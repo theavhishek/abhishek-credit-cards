@@ -22,6 +22,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/font.css?v=5">
   <link rel="stylesheet" href="/assets/site.css?v=4">
+  <script>/* If the stylesheets failed to load (flaky mobile network), reload once. site.css sets --shell. */addEventListener("load",function(){try{var k="css-retry",s=getComputedStyle(document.documentElement).getPropertyValue("--shell");if(s){sessionStorage.removeItem(k);return}if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.reload()}catch(e){}});</script>
   <link rel="stylesheet" href="/assets/plane-switch-home.css?v=3">
   <link rel="stylesheet" href="/assets/footer.css?v=7">
   <link rel="stylesheet" href="/assets/inner-page-refinement.css?v=3">
