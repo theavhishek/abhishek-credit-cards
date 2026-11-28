@@ -53,7 +53,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   html = html.replace(/(PVR INOX \()\d{4}(\))/g, `$1${year}$2`)
     .replace(/("dateModified":")[^"]+(")/g, `$1${asOf}$2`);
 
-  // Homepage: the biggest checked offer per bank, and every card review tagged in an offer's `reviews`.
+  // Homepage bento data: the biggest checked offer per bank; and every card review tagged in an offer's `reviews`.
   const outputs = new Map([[page, html]]);
   const fillIn = (file, name, body) => {
     let h = outputs.get(file) ?? read(file);
@@ -62,15 +62,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     outputs.set(file, h.replace(re, (_, a, b) => a + body + b));
   };
   const total = data.offers.filter((o) => core.isShown(core.effectiveStatus(o, asOf))).length;
+  // The homepage has no movie row since 2026-11-28; the bento "Movie offers" tile reads these picks from a template.
   fillIn("home.html", "home", `
-    <section class="hm-movies" aria-labelledby="movies-title">
-      <div class="hm-section-head hm-section-head-row">
-        <h2 id="movies-title">Movie and show offers</h2>
-        <a class="hm-more" href="/movie-offers">All ${total} offers<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <p class="mox-lead">The biggest card offers with no spend condition on BookMyShow, District and PVR INOX right now. Terms checked <time datetime="${asOf}">${core.fmtDate(asOf)}</time>.</p>
-      <ul class="mox-list">${ui.homePicks(data, asOf).map((o) => ui.miniHTML(o, data, asOf)).join("")}</ul>
-    </section>
+    <template id="bt-movie-offers"><ul class="mox-list">${ui.homePicks(data, asOf).map((o) => ui.miniHTML(o, data, asOf)).join("")}</ul></template>
     `);
   const slugs = [...new Set(data.offers.flatMap((o) => o.reviews || []))];
   for (const slug of slugs) {

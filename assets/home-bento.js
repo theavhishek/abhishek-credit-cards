@@ -38,13 +38,14 @@
     marquee.style.setProperty("--bt-duration", `${Math.max(24, reviews.length * 5)}s`);
   }
 
-  /* 5. Movie offers deck, built from the baked "Movie and show offers" row (pnpm build:movies keeps it current). */
+  /* 5. Movie offers deck, built from the #bt-movie-offers template that pnpm build:movies bakes into home.html. */
   const deck = root.querySelector("[data-bt-deck]");
   const today = new Date().toISOString().slice(0, 10);
-  const offers = [...document.querySelectorAll(".hm-movies .mox-item")]
+  const movieData = document.getElementById("bt-movie-offers");
+  const offers = [...(movieData ? movieData.content.querySelectorAll(".mox-item") : [])]
     .filter((li) => !li.dataset.end || li.dataset.end >= today)
     .map((li) => ({
-      logo: (li.querySelector(".mox-logo img") || {}).src || "",
+      logo: (li.querySelector(".mox-logo img") || { getAttribute: () => "" }).getAttribute("src") || "",
       name: (li.querySelector(".mox-name strong") || {}).textContent || "",
       where: (li.querySelector(".mox-name span") || {}).textContent || "",
       save: (li.querySelector(".mox-save") || {}).textContent || "",
