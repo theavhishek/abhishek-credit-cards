@@ -82,6 +82,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/geist-mono-vf.woff2" crossorigin>
   <link rel="stylesheet" href="assets/font.css?v=5">
   <link rel="stylesheet" href="assets/site.css?v=20261107">
+  <script>/* If the stylesheets failed to load (flaky mobile network), reload once. site.css sets --shell. */addEventListener("load",function(){try{var k="css-retry",s=getComputedStyle(document.documentElement).getPropertyValue("--shell");if(s){sessionStorage.removeItem(k);return}if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.reload()}catch(e){}});</script>
   <link rel="stylesheet" href="assets/responsive.css?v=20261011-1">
   <link rel="stylesheet" href="assets/plane-switch-home.css?v=3">
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/hero/abhishek-card-440.webp?v=2 440w, assets/hero/abhishek-card-880.webp?v=2 880w" imagesizes="(min-width: 960px) 380px, 300px">
