@@ -2,7 +2,7 @@
 // Writes the card offers row (scripts/offers/cards.mjs) into every page that shows it.
 //   node scripts/offers/build.mjs          write the pages
 //   node scripts/offers/build.mjs --check  fail if any page is out of date
-// Homepage: between <!-- offers:home:start/end --> (its own section in the page flow).
+// Homepage: no Card offers row since 2026-11-28 (Abhishek asked to remove it); the build skips home.html.
 // Other pages: between <!-- offers:start/end -->, a band between </main> and the footer. The /updates
 // article template gets the band too, so run `node scripts/updates/build.mjs` afterwards (pnpm build:offers does).
 import fs from "node:fs";
@@ -116,7 +116,7 @@ function build(rel) {
 }
 
 let stale = 0;
-for (const rel of [HOME, ...BAND_PAGES]) {
+for (const rel of BAND_PAGES) {
   const next = build(rel);
   if (next === read(rel)) continue;
   if (CHECK) { console.error(`out of date: ${rel}`); stale++; }
