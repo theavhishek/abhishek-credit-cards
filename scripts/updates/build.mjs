@@ -610,7 +610,7 @@ function buildSitemap() {
 function buildHome() {
   const latest = items.filter((i) => core.isCurrent(i, NOW)).slice(0, HOME_COUNT);
   if (!latest.length) return replaceBetween(read("home.html"), "updates:latest", "", "home.html");
-  const arrow = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const moreArrow = '<svg data-la="arrow-r" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="la-s" d="M5 12h14"/><path class="la-h" d="M13 6l6 6-6 6"/></svg>';
   const rows = latest.map((i) => {
     const href = core.itemHref(i) && !core.isExternal(core.itemHref(i)) ? core.itemHref(i) : `/updates#${i.slug}`;
     const ends = i.offer && i.offer.ends && i.offer.ends !== "ongoing" ? ` data-ends-at="${core.toMs(i.offer.ends, "end")}"` : "";
@@ -620,7 +620,7 @@ function buildHome() {
     <section class="hm-updates" aria-labelledby="updates-title">
       <div class="hm-section-head hm-section-head-row">
         <h2 id="updates-title">Latest updates</h2>
-        <a class="hm-more" href="https://avhishek.in/updates">All updates${arrow}</a>
+        <a class="hm-more" href="https://avhishek.in/updates">All updates${moreArrow}</a>
       </div>
       <ol class="hm-updates-list">
 ${rows.join("\n")}
