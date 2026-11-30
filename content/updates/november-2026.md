@@ -89,9 +89,3 @@ November had a bit of everything: one big U-turn, two cuts I'd already written a
 | 15 Dec | [ICICI](/updates/icici-credit-card-changes-december-2026) INOX and insurance perks end |
 | 15 Dec | Axis Vistara cards stop working for new spends |
 | 21 Dec | HDFC BizBlack reward changes start |
-
-## What I'd do
-
-- Move rent and utility bills to your RBL card from 1 December.
-- If you hold an Axis Vistara card, shift your spends before 15 December.
-- If you have an Axis movie offer card, check your last 3 months of spends before booking.
