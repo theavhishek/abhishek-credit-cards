@@ -29,7 +29,7 @@ Kotak has wrapped up its new year gifts early. The updated card terms (1 Decembe
 | **Redeeming rewards** | Free | ₹99 + GST each time |
 | **Railway spends** in a cycle | No fee | 1% + GST above ₹25,000 |
 | **Toll and bridge spends** in a cycle | No fee | 1% + GST above ₹25,000 |
-| **Rewards on discounted buys** | Kept | Can be taken back |
+| **Points when you get a sale discount** | You keep them | Kotak can take them back |
 | **Cash advance** by online transfer or demand draft | Allowed | Stopped, ATM only |
 
 ## Cards that skip the new fees
