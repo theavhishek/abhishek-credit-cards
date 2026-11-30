@@ -4,7 +4,7 @@ title: "Happy new year from Kotak: pay ₹99 to redeem your own reward points"
 summary: Kotak's new year gifts from 1 January 2027 are a ₹99 + GST fee per redemption, 1% on railway and toll spends above ₹25,000 a cycle, and points taken back on purchases that got an instant discount. Ten spend types stop counting for fee waivers too.
 category: devaluation
 confirmation: official
-published: 2026-11-30
+published: 2026-12-01
 issuer: Kotak Mahindra Bank
 reviews: [kotak-zepto-credit-card]
 tags: [kotak, kotak mahindra bank, fees and charges, reward redemption fee, railway, toll, fee waiver, milestone, instant discount, pvr, privy league, fortune, indianoil, devaluation]
