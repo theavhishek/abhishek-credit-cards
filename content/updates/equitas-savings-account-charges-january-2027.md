@@ -17,6 +17,9 @@ sources:
   - label: Equitas Bank, Revised charges for services from 1 Jan 2027 (copy)
     url: https://avhishek.in/assets/updates/equitas-savings-account-charges-january-2027.jpg
     kind: official
+  - label: Equitas Bank SMS link to the revised charges
+    url: https://www.gs.im/EQUTAS/e/mVB5hBWuxtk
+    kind: official
 ---
 A new year gift from Equitas: a low-balance fee. Today almost no Equitas savings account charges you for a low balance. From 1 January 2027, they will. This is the second cut from Equitas this month, after the [SELFE points cut](/updates/equitas-selfe-diamond-tier-point-value-cut).
 
@@ -48,6 +51,3 @@ The check runs at the end of each calendar quarter, and the fee is taken the qua
 ## What I'd do
 
 - I'm closing my Equitas account. There's nothing special left in it, and after the SELFE terms changed overnight, I can't trust this bank with my money.
-- Keep ₹20,000 on average across the quarter, not just on the last day.
-- If you met the old rule through FDs, RDs or SIPs (relationship value), that no longer counts. Only the savings balance does.
-- Once you're past your free limit, deposit cash in bigger lots: anything under ₹20,000 costs the ₹100 minimum.
