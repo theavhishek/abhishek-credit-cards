@@ -624,7 +624,7 @@ function buildHome() {
     return `          <li${ends}><a class="hm-update" href="${esc(href)}"><span class="hm-update-kicker" data-cat="${esc(i.category)}">${esc(core.categoryLabel(i.category))}</span><span class="hm-update-title">${esc(i.title)}</span><time class="hm-update-date" datetime="${core.isoDate(i.published)}">${esc(core.fmtDate(i.published))}</time></a></li>`;
   });
   const block = `
-    <section class="hm-updates" aria-labelledby="updates-title">
+    <section class="hm-updates" aria-labelledby="updates-title" hidden>
       <div class="hm-section-head hm-section-head-row">
         <h2 id="updates-title">Latest updates</h2>
         <a class="hm-more" href="https://avhishek.in/updates">All updates${moreArrow}</a>

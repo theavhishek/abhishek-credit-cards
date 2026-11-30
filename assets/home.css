@@ -644,11 +644,11 @@ html[data-theme="dark"] .hm-review-media { outline-color: oklch(1 0 0 / 0.1); }
   .hm-reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hm-reviews > li:nth-child(3):last-child { display: list-item; }
   .hm-tile-support { grid-column: span 7; }
-  .hm-tile-escalate { grid-column: span 5; }
-  .hm-tile-pay { grid-column: span 7; }
-  .hm-tile-loan { grid-column: span 5; }
-  .hm-tile-nocost { grid-column: span 7; }
-  .hm-tile-upi { grid-column: span 5; }
+  .hm-tile-escalate { grid-column: span 4; }
+  .hm-tile-pay { grid-column: span 4; }
+  .hm-tile-loan { grid-column: span 4; }
+  .hm-tile-nocost { grid-column: span 6; }
+  .hm-tile-upi { grid-column: span 6; }
   .hm-tile-soon { grid-column: 1 / -1; }
   .hm-tile-link { padding: 30px; min-height: 260px; }
   .hm-tile-support .hm-tile-link,

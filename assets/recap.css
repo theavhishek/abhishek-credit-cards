@@ -320,3 +320,8 @@ html[data-theme="dark"] .rc-art { --rc-mess: #fbbf24; }
 .rc-art .rv-article a.rc-pager-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; }
 .rc-art .rc-pager-next { margin: 0; color: var(--muted); font-size: 0.9375rem; }
 .rc-pager-next span { margin-inline-end: 8px; font-weight: 600; color: var(--text); }
+
+/* Filters hide items with [hidden]; keep that stronger than the grid/flex display rules above. */
+.rc-item[hidden],
+.rc-period[hidden],
+.rc-filter-note[hidden] { display: none !important; }
