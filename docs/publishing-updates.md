@@ -103,7 +103,7 @@ offer:
 ### Categories
 
 News: `launch`, `devaluation`, `revaluation` (a change in cardholders' favour), `banking`, `regulatory` (RBI and regulation),
-`rewards` (rewards and benefits changes), `announcement`.
+`rewards` (rewards and benefits changes), `announcement`, `recap` (the monthly roundup, one post per month, slug `credit-card-recap-<month>-<year>`).
 
 Offers: `card-offer`, `gift-card`, `cashback`, `spend-offer` (spend a target, earn a bonus), `shopping`, `travel`,
 `limited` (limited-time promotions).

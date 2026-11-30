@@ -30,6 +30,7 @@
     regulatory: { label: "RBI and regulation", plural: "RBI and regulation", type: "news" },
     rewards: { label: "Rewards change", plural: "Rewards and benefits changes", type: "news" },
     announcement: { label: "Announcement", plural: "Announcements", type: "news" },
+    recap: { label: "Monthly recap", plural: "Monthly recaps", type: "news" },
     "card-offer": { label: "Card offer", plural: "Credit card offers", type: "offer" },
     "gift-card": { label: "Gift card deal", plural: "Gift card deals", type: "offer" },
     cashback: { label: "Cashback deal", plural: "Cashback deals", type: "offer" },
