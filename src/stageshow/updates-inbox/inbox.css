@@ -38,6 +38,8 @@
   .ib-badge { font-size: 11px; font-weight: 600; color: #fff; padding: 3px 9px; border-radius: 999px; background: #1d4ed8; }
   .ib-badge[data-cat="devaluation"] { background: #dc2626; }
   .ib-badge[data-cat="launch"] { background: #4f46e5; }
+  .ib-badge[data-cat="revaluation"] { background: #047857; }
+  .ib-badge[data-cat="announcement"] { background: #7e22ce; }
   & .ss-stage[data-layout="compact"] .ib-window { left: 16px; }
 }
 html[data-theme="dark"] .ib { --ib-ink: #f2f2f2; --ib-muted: #9a9a9a; --ib-bg: #161618; --ib-line: rgba(255,255,255,.08); --ib-hl: #24201c; }

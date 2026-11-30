@@ -11,9 +11,9 @@ import './inbox.css'
 // /updates items arrive in it with their site badges. Back closes it: the loop.
 
 const ITEMS = [
-  { cat: 'devaluation', label: 'Devaluation', title: 'SBI Card’s new transport and fuel fees from 1 December 2026' },
-  { cat: 'spend-offer', label: 'Spend-based offer', title: 'ICICI Bank Visa KING Offer 2026: spend ₹2 lakh' },
-  { cat: 'launch', label: 'Card launch', title: 'Slice Business Credit Card launches in December 2026' },
+  { cat: 'devaluation', label: 'Devaluation', title: 'Happy new year from Kotak: pay ₹99 to redeem your own reward points' },
+  { cat: 'revaluation', label: 'Revaluation', title: 'RBL Bank revaluation: rent and utility bills now earn rewards, 1% fee goes' },
+  { cat: 'announcement', label: 'Announcement', title: 'slice S is coming: a premium membership with a zero forex Visa credit card' },
 ]
 type S = { arrived: boolean; open: boolean; shown: number }
 const START: S = { arrived: false, open: false, shown: 0 }
