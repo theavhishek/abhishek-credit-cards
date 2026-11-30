@@ -398,7 +398,7 @@ function buildArticle(item) {
         </section>` : "";
 
   const main = `<main id="article" class="rv up-article" tabindex="-1">
-${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])}
+${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [recapMonth(item)]]) : breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])}
 
     <header class="rv-hero">
       <div class="rv-hero-copy">
@@ -468,7 +468,9 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
         publisher: author,
         isBasedOn: item.sources.map((s) => s.url),
       },
-      crumbs([["Home", `${SITE}/`], ["Updates", `${SITE}/updates`], [item.title, canonical]]),
+      item.category === "recap"
+        ? crumbs([["Home", `${SITE}/`], ["Monthly recap", `${SITE}/recap`], [item.title, canonical]])
+        : crumbs([["Home", `${SITE}/`], ["Updates", `${SITE}/updates`], [item.title, canonical]]),
     ],
   };
 
@@ -482,6 +484,7 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
     "pnb-credit-card-charges-revised-november-2026": "PNB Card Charges from Nov 2026 | Avhishek",
     "pnb-navratri-dussehra-cashback-2026": "PNB Card Navratri Cashback | Avhishek",
   };
+  if (item.category === "recap") seoTitles[item.slug] = `${recapMonth(item)} Credit Card Recap: All Changes | Avhishek`;
   const shortTitle = item.title.length <= 49 ? item.title : item.title.slice(0, 46).replace(/\s+\S*$/, "") + "…";
   const title = seoTitles[item.slug] || `${shortTitle} | Avhishek`;
   const html = fill(template, {
@@ -507,7 +510,7 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
     coreVersion: assetVersions.core,
     scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n`,
   });
-  return previewise(html);
+  return previewise(item.category === "recap" ? recapNav(html) : html);
 }
 
 /* ---------- Archive ---------- */
@@ -604,7 +607,8 @@ function buildSitemap() {
     <changefreq>${freq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
-  const entries = [url(`${SITE}/updates`, newest, "daily", "0.8"), ...pages.map((i) => url(core.itemUrl(i), dateOnly(lastChanged(i)), "monthly", "0.6"))];
+  const recapLatest = recaps.length ? dateOnly(lastChanged(recaps[0])) : null;
+  const entries = [url(`${SITE}/updates`, newest, "daily", "0.8"), ...(recaps.length ? [url(`${SITE}/recap`, recapLatest, "monthly", "0.7")] : []), ...pages.map((i) => url(core.itemUrl(i), dateOnly(lastChanged(i)), "monthly", "0.6"))];
   return replaceBetween(read("sitemap.xml"), "updates", `\n${entries.join("\n")}\n  `, "sitemap.xml");
 }
 
@@ -654,7 +658,7 @@ function buildReviewNews() {
     let block = "";
     if (related.length) {
       const rows = related.map((i) => {
-        const href = i.page ? `/updates/${i.slug}` : `/updates#${i.slug}`;
+        const href = i.page ? core.pagePath(i) : `/updates#${i.slug}`;
         const ends = i.offer && i.offer.ends && i.offer.ends !== "ongoing" ? ` data-ends-at="${core.toMs(i.offer.ends, "end")}"` : "";
         return `            <li${ends}><a class="rv-news-item" href="${esc(href)}"><span class="rv-news-kicker" data-cat="${esc(i.category)}">${esc(core.categoryLabel(i.category))}</span><span class="rv-news-title">${esc(i.title)}</span><time class="rv-news-date" datetime="${core.isoDate(i.published)}">${esc(core.fmtDate(i.published))}</time></a></li>`;
       });
@@ -676,6 +680,198 @@ ${rows.join("\n")}
   return out;
 }
 
+/* ---------- Monthly recap: /recap hub, /recap/<month>-<year> pages, homepage tile ---------- */
+// A recap is an update with category: recap and a file named like november-2026.md.
+// Its tables end each row with a Type cell; the hub and the homepage count those.
+const recaps = pages.filter((i) => i.category === "recap")
+  .sort((a, b) => core.toMs(b.published, "start") - core.toMs(a.published, "start"));
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+function recapMonth(item) {
+  const m = /^([a-z]+)-(\d{4})$/.exec(item.slug);
+  return m && MONTHS.includes(m[1]) ? `${cap(m[1])} ${m[2]}` : item.title;
+}
+function nextMonthOf(item) {
+  const m = /^([a-z]+)-(\d{4})$/.exec(item.slug);
+  if (!m) return null;
+  const i = MONTHS.indexOf(m[1]);
+  const year = Number(m[2]) + (i === 11 ? 1 : 0);
+  const month = (i + 1) % 12;
+  const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return { label: `${cap(MONTHS[month])} ${year}`, short: cap(MONTHS[month]), out: `${last} ${cap(MONTHS[month])}` };
+}
+function recapBody(item) {
+  const text = read(item.file);
+  const end = text.indexOf("\n---", 3);
+  return end === -1 ? text : text.slice(end + 4);
+}
+const plain = (md) => md.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").replace(/ /g, " ").trim();
+const RECAP_KINDS = [
+  ["devaluation", "Devaluations", ["Devaluation"]],
+  ["revaluation", "Revaluations", ["Revaluation"]],
+  ["launch", "Launches", ["Launch"]],
+  ["offer", "Offers", ["Offer"]],
+  ["other", "Other changes", ["Announcement", "Benefit", "Change"]],
+];
+function recapStats(item) {
+  const counts = Object.fromEntries(RECAP_KINDS.map(([k]) => [k, 0]));
+  let total = 0;
+  for (const line of recapBody(item).split("\n")) {
+    if (!line.startsWith("|")) continue;
+    const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+    const type = cells[cells.length - 1];
+    const kind = RECAP_KINDS.find(([, , names]) => names.includes(type));
+    if (kind) { counts[kind[0]] += 1; total += 1; }
+  }
+  return { counts, total };
+}
+function recapComing(item) {
+  const rows = [];
+  let inside = false;
+  for (const line of recapBody(item).split("\n")) {
+    if (line.startsWith("## ")) { inside = /^## Coming in /.test(line); continue; }
+    if (!inside || !line.startsWith("|") || /^\|\s*-/.test(line)) continue;
+    const cells = line.split("|").slice(1, -1).map((c) => plain(c));
+    if (cells[0] === "Date") continue;
+    rows.push({ date: cells[0], text: cells[1] });
+  }
+  return rows;
+}
+const ARROW_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function recapStatsHtml(stats, cls, indent) {
+  return `<ul class="${cls}">\n` + RECAP_KINDS.filter(([k]) => stats.counts[k]).map(([k, label]) =>
+    `${indent}  <li data-kind="${k}"><strong>${stats.counts[k]}</strong><span>${label}</span></li>`).join("\n") + `\n${indent}</ul>`;
+}
+// Recap pages and the hub mark "Monthly recap" in the Explore menu, not Updates.
+function recapNav(html) {
+  return html
+    .replace(/(data-nav="updates") aria-current="(?:true|page)"/, "$1")
+    .replace('data-nav="recap">', 'data-nav="recap" aria-current="page">');
+}
+
+function buildRecapHub() {
+  const latest = recaps[0];
+  const canonical = `${SITE}/recap`;
+  let body;
+  if (!latest) {
+    body = `<p class="rc-empty">The first recap goes up at the end of the month.</p>`;
+  } else {
+    const stats = recapStats(latest);
+    const coming = recapComing(latest);
+    const next = nextMonthOf(latest);
+    const month = recapMonth(latest);
+    const monthWord = month.split(" ")[0];
+    body = `<div class="rc-feature">
+      <a class="rc-card" href="${esc(core.pagePath(latest))}">
+        <span class="rc-card-top"><span class="rc-month">${esc(month)}</span><span class="rc-latest">Latest</span></span>
+        <span class="rc-card-title">${esc(latest.title)}</span>
+        <span class="rc-card-sum">${esc(latest.summary)}</span>
+        ${recapStatsHtml(stats, "rc-stats", "        ")}
+        <span class="rc-go">Read the ${esc(monthWord)} recap${ARROW_SVG}</span>
+      </a>${coming.length && next ? `
+      <section class="rc-next" aria-labelledby="rc-next-title">
+        <h2 id="rc-next-title">Coming in ${esc(next.short)}</h2>
+        <ol>
+${coming.map((r) => `          <li><span class="rc-next-date">${esc(r.date)}</span><span>${esc(r.text)}</span></li>`).join("\n")}
+        </ol>
+      </section>` : ""}
+    </div>
+
+    <section class="rc-all" aria-labelledby="rc-all-title">
+      <h2 id="rc-all-title">Every recap</h2>
+      <ol class="rc-months">${next ? `
+        <li class="rc-month-card is-next" aria-label="${esc(next.label)} recap, out on ${esc(next.out)}"><span class="rc-month-name">${esc(next.label)}</span><span class="rc-month-meta">Out on ${esc(next.out)}</span></li>` : ""}
+${recaps.map((r) => {
+  const st = recapStats(r);
+  return `        <li><a class="rc-month-card" href="${esc(core.pagePath(r))}"><span class="rc-month-name">${esc(recapMonth(r))}</span><span class="rc-month-meta">${st.total} changes · ${st.counts.devaluation} devaluations</span>${ARROW_SVG}</a></li>`;
+}).join("\n")}
+      </ol>
+    </section>`;
+  }
+  const og = latest ? ogImage(latest) : { ...DEFAULT_OG };
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        url: canonical,
+        name: "Monthly credit card recap",
+        description: "Every Indian credit card launch, devaluation, revaluation and offer of the month, on one page.",
+        inLanguage: "en-IN",
+        isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Avhishek" },
+        author,
+        hasPart: recaps.map((r) => ({ "@type": "NewsArticle", headline: r.title, url: core.itemUrl(r), datePublished: articleDateTime(r.published) })),
+      },
+      crumbs([["Home", `${SITE}/`], ["Monthly recap", canonical]]),
+    ],
+  };
+  const main = `<main id="recap" class="up rc" tabindex="-1">
+${breadcrumbHtml([["Monthly recap"]])}
+    <header class="up-hero">
+      <p class="up-eyebrow">Monthly recap</p>
+      <h1>The month in cards<span class="up-dot">.</span></h1>
+      <p class="up-dek">Every credit card launch, devaluation, revaluation and offer from the month, on one page. A new recap goes up on the last day of each month.</p>
+    </header>
+    ${body}
+  </main>`;
+  const html = fill(template, {
+    source: "content/updates (category: recap)",
+    robots: "index, follow",
+    description: "Every Indian credit card launch, devaluation, revaluation and offer of the month, on one page. A new recap on the last day of each month.",
+    ogType: "website",
+    ogTitle: "Monthly credit card recap | Avhishek",
+    canonical,
+    ogImage: absolute(og.src),
+    ogImageWidth: String(og.width || 1200),
+    ogImageHeight: String(og.height || 630),
+    ogImageAlt: esc(og.alt || "Monthly credit card recap"),
+    articleMeta: "",
+    title: "Monthly Credit Card Recap: India | Avhishek",
+    jsonld: json(graph),
+    styles: `  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n`,
+    cssVersion: assetVersions.css,
+    bodyClass: "up-page rc-page",
+    skipTarget: "recap",
+    skipLabel: "Skip to the recap",
+    main,
+    coreVersion: assetVersions.core,
+    scripts: "",
+  });
+  return previewise(recapNav(html));
+}
+
+// Homepage: a wide "Monthly recap" tile at the top of the What's new bento.
+function buildHomeRecap(html) {
+  const latest = recaps[0];
+  if (!latest || !html.includes("<!-- recap:home:start -->")) return html;
+  const stats = recapStats(latest);
+  const month = recapMonth(latest);
+  const rows = RECAP_KINDS.filter(([k]) => stats.counts[k]).map(([k, label]) =>
+    `                  <span class="bt-recap-row" data-kind="${k}"><strong>${stats.counts[k]}</strong>${label}</span>`).join("\n");
+  const block = `
+        <li class="bt-card bt-card-recap">
+          <a class="bt-link" href="https://avhishek.in/recap">
+            <span class="bt-visual" aria-hidden="true">
+              <span class="bt-recap-sheet">
+                <span class="bt-recap-month">${esc(month)}</span>
+                <span class="bt-recap-total"><strong>${stats.total}</strong> changes</span>
+                <span class="bt-recap-rows">
+${rows}
+                </span>
+              </span>
+            </span>
+            <span class="bt-copy">
+              <span class="bt-icon" aria-hidden="true"><svg data-la="dots" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+              <span class="bt-title">Monthly recap: ${esc(month)}</span>
+              <span class="bt-text">Every launch, devaluation and offer of the month on one page, plus what changes next month.</span>
+              <span class="bt-go">Read the ${esc(month.split(" ")[0])} recap${ARROW_SVG}</span>
+            </span>
+          </a>
+        </li>
+        `;
+  return replaceBetween(html, "recap:home", block, "home.html");
+}
+
 /* ---------- Write or check ---------- */
 
 const outputs = new Map();
@@ -683,17 +879,20 @@ outputs.set("updates.html", buildHub());
 outputs.set("updates/archive.html", buildArchive());
 outputs.set("updates/feed.xml", buildFeed());
 outputs.set("assets/updates-index.json", indexJson);
-outputs.set("home.html", buildHome());
+outputs.set("home.html", buildHomeRecap(buildHome()));
+if (!PREVIEW || recaps.length) outputs.set("recap.html", buildRecapHub());
 for (const [rel, html] of buildReviewNews()) outputs.set(rel, html);
 if (!PREVIEW) outputs.set("sitemap.xml", buildSitemap());
-for (const item of pages) outputs.set(`updates/${item.slug}.html`, buildArticle(item));
+for (const item of pages) outputs.set(`${core.pagePath(item).slice(1)}.html`, buildArticle(item));
 
 // Generated article pages whose source file is gone (renamed, unpublished, made a draft).
-const updatesDir = path.join(OUT, "updates");
-const stale = fs.existsSync(updatesDir)
-  ? fs.readdirSync(updatesDir).filter((f) => f.endsWith(".html") && !outputs.has(`updates/${f}`) &&
-      fs.readFileSync(path.join(updatesDir, f), "utf8").includes(GENERATED_MARK)).map((f) => `updates/${f}`)
-  : [];
+const stale = ["updates", "recap"].flatMap((dir) => {
+  const full = path.join(OUT, dir);
+  return fs.existsSync(full)
+    ? fs.readdirSync(full).filter((f) => f.endsWith(".html") && !outputs.has(`${dir}/${f}`) &&
+        fs.readFileSync(path.join(full, f), "utf8").includes(GENERATED_MARK)).map((f) => `${dir}/${f}`)
+    : [];
+});
 
 const sameContent = (current, generated) => current.replace(/\r\n/g, "\n") === generated.replace(/\r\n/g, "\n");
 

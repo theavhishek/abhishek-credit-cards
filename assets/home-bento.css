@@ -409,3 +409,57 @@ html[data-theme="dark"] .bt-ticket { --bt-ok: #4ade80; background: var(--surface
   .bt-note,
   .bt-ticket { transition: none; }
 }
+
+/* 0. Monthly recap (wide, first row): month sheet with a count per kind of change. Baked by pnpm build:updates. */
+.bt-card-recap { grid-column: 1 / -1; }
+.bt-recap-sheet {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  gap: 10px;
+  width: min(320px, 100% - 48px);
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--page);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.25);
+}
+.bt-recap-month { font-size: 0.8125rem; font-weight: 600; color: var(--hm-orange, #fc6e20); }
+.bt-recap-total { font-size: 0.9375rem; color: var(--muted); }
+.bt-recap-total strong { margin-inline-end: 6px; font-size: 2.5rem; font-weight: 650; line-height: 1; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
+.bt-recap-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bt-recap-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.bt-recap-row strong { font-size: 1.125rem; font-weight: 650; color: var(--bt-kind, var(--text)); font-variant-numeric: tabular-nums; }
+.bt-recap-row[data-kind="devaluation"] { --bt-kind: #dc2626; }
+.bt-recap-row[data-kind="revaluation"] { --bt-kind: #047857; }
+.bt-recap-row[data-kind="launch"] { --bt-kind: #4f46e5; }
+.bt-recap-row[data-kind="offer"] { --bt-kind: #1d4ed8; }
+html[data-theme="dark"] .bt-recap-row[data-kind="devaluation"] { --bt-kind: #ff6b6b; }
+html[data-theme="dark"] .bt-recap-row[data-kind="revaluation"] { --bt-kind: #34d399; }
+html[data-theme="dark"] .bt-recap-row[data-kind="launch"] { --bt-kind: #a5b4fc; }
+html[data-theme="dark"] .bt-recap-row[data-kind="offer"] { --bt-kind: #60a5fa; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bt-recap-sheet { transition: scale 300ms var(--hm-ease); }
+  .bt-link:hover .bt-recap-sheet { scale: 1.03; }
+}
+/* Wide screens: copy on the left, sheet on the right, nothing faded. */
+@media (min-width: 720px) {
+  .bt-card-recap .bt-link { min-height: 320px; }
+  .bt-card-recap .bt-visual { -webkit-mask-image: none; mask-image: none; }
+  .bt-card-recap .bt-copy { max-width: 50%; }
+  .bt-recap-sheet { top: 50%; left: auto; right: 6%; translate: 0 -50%; width: 340px; }
+}
+@media (min-width: 720px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bt-link:hover .bt-recap-sheet { scale: 1.03; }
+}

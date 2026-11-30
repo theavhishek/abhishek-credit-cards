@@ -1,0 +1,140 @@
+/* Monthly recap hub (/recap). Built by scripts/updates/build.mjs; loads after updates.css.
+   Kind colours match the /updates badges: devaluation red, revaluation green, launch indigo, offer blue. */
+.rc {
+  --rc-devaluation: #dc2626;
+  --rc-revaluation: #047857;
+  --rc-launch: #4f46e5;
+  --rc-offer: #1d4ed8;
+  --rc-other: var(--muted);
+}
+html[data-theme="dark"] .rc {
+  --rc-devaluation: #ff6b6b;
+  --rc-revaluation: #34d399;
+  --rc-launch: #a5b4fc;
+  --rc-offer: #60a5fa;
+}
+
+.rc-feature { display: grid; gap: 16px; }
+@media (min-width: 960px) { .rc-feature { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; } }
+
+/* Latest recap card */
+.rc-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+@media (min-width: 720px) { .rc-card { padding: 36px; } }
+@media (hover: hover) {
+  .rc-card:hover { border-color: var(--line-strong); box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 18px 40px -22px rgb(0 0 0 / 0.22); }
+  .rc-card:hover .rc-go svg { translate: 3px 0; }
+}
+.rc-card-top { display: flex; align-items: center; gap: 10px; }
+.rc-month { font-size: 0.9375rem; font-weight: 600; color: var(--up-accent); }
+.rc-latest {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--up-brand);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.rc-card-title {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.rc-card-sum { max-width: 60ch; color: var(--muted); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+
+/* Count row: one number per kind of change */
+.up .rc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+  margin-block-start: 6px;
+}
+.rc-stats li {
+  display: grid;
+  gap: 2px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: var(--up-fill);
+}
+.rc-stats strong {
+  font-size: 2rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rc-kind, var(--text));
+}
+.rc-stats span { font-size: 0.8125rem; color: var(--muted); }
+:is(.rc-stats li, .rc-next li)[data-kind="devaluation"] { --rc-kind: var(--rc-devaluation); }
+:is(.rc-stats li, .rc-next li)[data-kind="revaluation"] { --rc-kind: var(--rc-revaluation); }
+:is(.rc-stats li, .rc-next li)[data-kind="launch"] { --rc-kind: var(--rc-launch); }
+:is(.rc-stats li, .rc-next li)[data-kind="offer"] { --rc-kind: var(--rc-offer); }
+:is(.rc-stats li, .rc-next li)[data-kind="other"] { --rc-kind: var(--rc-other); }
+
+.rc-go { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 4px; font-weight: 600; }
+.rc-go svg { flex: none; transition: translate 200ms var(--up-ease); }
+
+/* Coming next month */
+.rc-next {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+}
+.rc-next h2 { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; }
+.rc-next ol { display: grid; margin-block-start: 14px !important; }
+.rc-next li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 11px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.rc-next li:first-child { border-top: 0; }
+.rc-next-date { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Every recap */
+.rc-all { margin-block-start: 64px; }
+.rc-all h2 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; }
+.up .rc-months {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-block-start: 18px;
+}
+.rc-month-card {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+a.rc-month-card svg { position: absolute; top: 22px; right: 20px; color: var(--muted); transition: translate 200ms var(--up-ease); }
+@media (hover: hover) {
+  a.rc-month-card:hover { border-color: var(--line-strong); }
+  a.rc-month-card:hover svg { translate: 3px 0; color: var(--text); }
+}
+.rc-month-card.is-next { border-style: dashed; background: transparent; }
+.rc-month-card.is-next .rc-month-name { color: var(--muted); }
+.rc-month-name { font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.01em; }
+.rc-month-meta { font-size: 0.875rem; color: var(--muted); }
+.rc-empty { color: var(--muted); }

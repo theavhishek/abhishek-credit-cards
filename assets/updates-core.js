@@ -30,6 +30,7 @@
     regulatory: { label: "RBI and regulation", plural: "RBI and regulation", type: "news" },
     rewards: { label: "Rewards change", plural: "Rewards and benefits changes", type: "news" },
     announcement: { label: "Announcement", plural: "Announcements", type: "news" },
+    recap: { label: "Monthly recap", plural: "Monthly recaps", type: "news" },
     "card-offer": { label: "Card offer", plural: "Credit card offers", type: "offer" },
     "gift-card": { label: "Gift card deal", plural: "Gift card deals", type: "offer" },
     cashback: { label: "Cashback deal", plural: "Cashback deals", type: "offer" },
@@ -181,12 +182,17 @@
 
   function categoryLabel(key) { return CATEGORIES[key] ? CATEGORIES[key].label : key; }
 
+  // Monthly recaps live in their own section: /recap/<month>-<year>.
+  function pagePath(item) {
+    return (item.category === "recap" ? "/recap/" : "/updates/") + item.slug;
+  }
+
   function itemUrl(item) {
-    return item.page ? SITE + "/updates/" + item.slug : SITE + "/updates#" + item.slug;
+    return item.page ? SITE + pagePath(item) : SITE + "/updates#" + item.slug;
   }
 
   function itemHref(item) {
-    if (item.page) return "/updates/" + item.slug;
+    if (item.page) return pagePath(item);
     return item.link || "";
   }
 
@@ -401,6 +407,7 @@
     esc: esc,
     isExternal: isExternal,
     categoryLabel: categoryLabel,
+    pagePath: pagePath,
     itemUrl: itemUrl,
     itemHref: itemHref,
     shareLinks: shareLinks,
