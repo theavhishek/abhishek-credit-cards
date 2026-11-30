@@ -477,6 +477,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
 
   const seoTitles = {
+    "kotak-credit-card-changes-january-2027": "Kotak Credit Card Changes Jan 2027 | Avhishek",
     "equitas-savings-account-charges-january-2027": "Equitas Savings Charges from Jan 2027 | Avhishek",
     "amazon-pay-gift-card-limits-raised-2026": "Amazon Pay Gift Card Limits 2026: ₹50K a Month | Avhishek",
     "hdfc-credit-cards-against-fixed-deposit-2026": "HDFC Credit Cards Against FD: 12 Cards | Avhishek",
