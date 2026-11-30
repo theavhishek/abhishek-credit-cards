@@ -25,7 +25,7 @@ sources:
     url: https://www.flipkart.com/pages/cricketfever-tnc?BU=Mixed
     kind: official
 ---
-November had a bit of everything: one big U-turn, two cuts I'd already written about, one rare revaluation and a few new cards. Items with my own post link to it. The rest link to the bank or to the report I checked. Dates are when the change started or was first reported.
+November had a bit of everything: one big U-turn, two cuts I'd already written about, one rare revaluation and a few new cards. Items with my own post link to it. Dates are when the change started or was first reported.
 
 ## 1 to 10 November
 
@@ -44,7 +44,7 @@ November had a bit of everything: one big U-turn, two cuts I'd already written a
 
 | Date | What happened | Type |
 |---|---|---|
-| 11 Nov | **Amex** U-turn: CEO says the deducted points will be restored. | Revaluation |
+| 11 Nov | **Amex** U-turn: CEO says the deducted points will be restored. | Change |
 | 11 Nov | **HDFC Bank**: 12 credit cards now available against an FD, Regalia Gold and Marriott Bonvoy included. [My post](/updates/hdfc-credit-cards-against-fixed-deposit-2026) | Announcement |
 | 11 Nov | **ICICI**: INOX and insurance perks go, card replacement goes to ₹300. [My post](/updates/icici-credit-card-changes-december-2026) | Devaluation |
 | 13 Nov | **Amazon Pay**: gift card limit on cards up to ₹50,000 a month and ₹6 lakh a year. [My post](/updates/amazon-pay-gift-card-limits-raised-2026) | Announcement |
