@@ -473,6 +473,7 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
   };
 
   const seoTitles = {
+    "equitas-savings-account-charges-january-2027": "Equitas Savings Charges from Jan 2027 | Avhishek",
     "amazon-pay-gift-card-limits-raised-2026": "Amazon Pay Gift Card Limits 2026: ₹50K a Month | Avhishek",
     "hdfc-credit-cards-against-fixed-deposit-2026": "HDFC Credit Cards Against FD: 12 Cards | Avhishek",
     "bobcard-airport-lounge-list-33": "BOBCARD Lounge List 2026: 83 to 33 Lounges | Full List",
