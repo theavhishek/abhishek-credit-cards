@@ -182,7 +182,7 @@
     k: "update",
     t: item.title,
     d: item.summary,
-    u: item.page ? `${SITE}/updates/${item.slug}` : `${SITE}/updates#${item.slug}`,
+    u: item.page ? `${SITE}/${item.category === "recap" ? "recap" : "updates"}/${item.slug}` : `${SITE}/updates#${item.slug}`,
     w: [item.issuer, ...(item.cards || []), ...(item.tags || []), item.category, item.type].filter(Boolean).join(" "),
     label: item.category === "devaluation" ? "Devaluation" : item.category === "revaluation" ? "Revaluation" : item.type === "offer" ? "Offer" : "News",
     date: item.published || "",

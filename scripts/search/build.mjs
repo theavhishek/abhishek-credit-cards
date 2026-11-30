@@ -32,6 +32,7 @@ const pages = [
   { file: "support.html", t: "Bank support", u: "/bank-support", k: "page", w: "customer care helpline phone number email complaint nodal officer ombudsman" },
   { file: "card-reviews.html", t: "Card reviews", u: "/card-reviews", k: "page", w: "reviews cashback rewards fees" },
   { file: "updates.html", t: "Updates", u: "/updates", k: "page", w: "news offers devaluations launches" },
+  { file: "recap.html", t: "Monthly recap", u: "/recap", k: "page", w: "monthly recap roundup month summary devaluations launches offers" },
   { file: "portfolio.html", t: "My card collection", u: "https://cards.avhishek.in/", k: "page", w: "portfolio cards collection lifetime free rupay" },
   { file: "home.html", t: "Home", u: "/", k: "page", w: "avhishek home" },
   { file: "disclaimer.html", t: "Disclaimer", u: "/disclaimer", k: "page", w: "affiliate disclosure privacy" },

@@ -172,6 +172,28 @@
       "permanent": true
     },
     {
+      "source": "/recap",
+      "has": [
+        {
+          "type": "host",
+          "value": "cards\\.avhishek\\.in"
+        }
+      ],
+      "destination": "https://avhishek.in/recap",
+      "permanent": true
+    },
+    {
+      "source": "/recap/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cards\\.avhishek\\.in"
+        }
+      ],
+      "destination": "https://avhishek.in/recap/:path*",
+      "permanent": true
+    },
+    {
       "source": "/disclaimer",
       "has": [
         {

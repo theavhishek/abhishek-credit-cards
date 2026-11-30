@@ -103,7 +103,7 @@ offer:
 ### Categories
 
 News: `launch`, `devaluation`, `revaluation` (a change in cardholders' favour), `banking`, `regulatory` (RBI and regulation),
-`rewards` (rewards and benefits changes), `announcement`, `recap` (the monthly roundup, one post per month, slug `credit-card-recap-<month>-<year>`).
+`rewards` (rewards and benefits changes), `announcement`, `recap` (the monthly roundup: one file per month named like `november-2026.md`; it is published at /recap/<month>-<year>, the /recap hub and the homepage tile count the Type column of its tables, and "## Coming in <Month>" feeds the hub's next-month list).
 
 Offers: `card-offer`, `gift-card`, `cashback`, `spend-offer` (spend a target, earn a bonus), `shopping`, `travel`,
 `limited` (limited-time promotions).

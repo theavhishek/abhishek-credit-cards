@@ -182,12 +182,17 @@
 
   function categoryLabel(key) { return CATEGORIES[key] ? CATEGORIES[key].label : key; }
 
+  // Monthly recaps live in their own section: /recap/<month>-<year>.
+  function pagePath(item) {
+    return (item.category === "recap" ? "/recap/" : "/updates/") + item.slug;
+  }
+
   function itemUrl(item) {
-    return item.page ? SITE + "/updates/" + item.slug : SITE + "/updates#" + item.slug;
+    return item.page ? SITE + pagePath(item) : SITE + "/updates#" + item.slug;
   }
 
   function itemHref(item) {
-    if (item.page) return "/updates/" + item.slug;
+    if (item.page) return pagePath(item);
     return item.link || "";
   }
 
@@ -402,6 +407,7 @@
     esc: esc,
     isExternal: isExternal,
     categoryLabel: categoryLabel,
+    pagePath: pagePath,
     itemUrl: itemUrl,
     itemHref: itemHref,
     shareLinks: shareLinks,
