@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { loadItems, core, ROOT } from "./lib.mjs";
+import { loadItems, core, ROOT, inline, renderMarkdown, slugify } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const CHECK = args.includes("--check");
@@ -397,7 +397,8 @@ function buildArticle(item) {
           </ol>
         </section>` : "";
 
-  const main = `<main id="article" class="rv up-article" tabindex="-1">
+  const recapView = item.category === "recap" ? recapArticle(item) : null;
+  const main = `<main id="article" class="rv up-article${recapView ? " rc-art" : ""}" tabindex="-1">
 ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [recapMonth(item)]]) : breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])}
 
     <header class="rv-hero">
@@ -420,14 +421,14 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     </header>
     ${figure}
 
-    <div class="rv-body">
+    <div class="rv-body">${recapView ? recapView.toc : ""}
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
-        <section class="rv-section up-prose">
+        ${recapView ? recapView.body : `<section class="rv-section up-prose">
           ${withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
             : item.bodyHtml)}
-        </section>
+        </section>`}
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>
           <ul class="rv-sources">
@@ -501,14 +502,14 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     articleMeta: `  <meta property="article:published_time" content="${articleDateTime(item.published)}">\n  <meta property="article:modified_time" content="${articleDateTime(modified)}">\n`,
     title: esc(title),
     jsonld: json(graph),
-    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=21">\n  <link rel="stylesheet" href="/assets/follow.css?v=4">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n',
+    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=21">\n  <link rel="stylesheet" href="/assets/follow.css?v=4">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n' + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : ""),
     cssVersion: assetVersions.css,
     bodyClass: "reviews-page up-page",
     skipTarget: "article",
     skipLabel: "Skip to article",
     main,
     coreVersion: assetVersions.core,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }
@@ -747,6 +748,165 @@ function recapNav(html) {
   return html
     .replace(/(data-nav="updates") aria-current="(?:true|page)"/, "$1")
     .replace('data-nav="recap">', 'data-nav="recap" aria-current="page">');
+}
+
+
+/* Recap article: the Markdown tables become a filterable timeline, highlight cards and a countdown list. */
+const RECAP_LOGOS = [
+  [/amex|american express/i, "/assets/bank-logos/americanexpress.svg"],
+  [/amazon pay/i, "/assets/email/brands/amazon-pay.png"],
+  [/flipkart/i, "/assets/email/brands/flipkart.png"],
+  [/kotak/i, "/assets/bank-logos/kkbk.svg"],
+  [/hdfc|tata neu/i, "/assets/bank-logos/hdfc.svg"],
+  [/icici/i, "/assets/bank-logos/icic.svg"],
+  [/axis/i, "/assets/bank-logos/utib.svg"],
+  [/\bpnb\b/i, "/assets/bank-logos/punb.svg"],
+  [/hsbc/i, "/assets/bank-logos/hsbc.svg"],
+  [/bobcard|bank of baroda/i, "/assets/bank-logos/barb.svg"],
+  [/\bsbi\b/i, "/assets/bank-logos/sbin.svg"],
+  [/equitas/i, "/assets/bank-logos/esfb.svg"],
+  [/yes bank/i, "/assets/bank-logos/yesb.svg"],
+  [/indusind/i, "/assets/bank-logos/indb.svg"],
+  [/\brbl\b/i, "/assets/bank-logos/ratn.svg"],
+];
+function recapLogo(name) {
+  const hit = RECAP_LOGOS.find(([re]) => re.test(name));
+  return hit
+    ? `<span class="rc-logo"><img src="${hit[1]}" alt="" width="40" height="40" decoding="async"></span>`
+    : `<span class="rc-logo rc-logo-letter" aria-hidden="true">${esc(plain(name).charAt(0).toUpperCase())}</span>`;
+}
+const kindOf = (type) => (RECAP_KINDS.find(([, , names]) => names.includes(type)) || ["other"])[0];
+const MON3 = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function recapIso(dateText, item) {
+  const m = /^(\d{1,2})\s+([A-Za-z]{3})/.exec(plain(dateText));
+  const y = /(\d{4})$/.exec(item.slug);
+  if (!m || !y || MON3[m[2].toLowerCase()] == null) return "";
+  let year = Number(y[1]);
+  const month = MON3[m[2].toLowerCase()];
+  if (month < MONTHS.indexOf(item.slug.split("-")[0])) year += 1; // "Coming in January" after a December recap
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(m[1]).padStart(2, "0")}`;
+}
+const tableRows = (lines) => lines.filter((l) => l.startsWith("|") && !/^\|\s*:?-/.test(l))
+  .map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+// Splits "**Bank**: what changed. [My post](/updates/x)" into who, text and the trailing link.
+function splitEntry(cell) {
+  const link = /\s*\[([^\]]+)\]\(([^)\s]+)\)\s*$/.exec(cell);
+  const rest = link ? cell.slice(0, link.index) : cell;
+  const who = /^\*\*([^*]+)\*\*/.exec(rest);
+  return { who: who ? who[1] : "", rest, link: link ? { label: link[1], href: link[2] } : null };
+}
+function recapCta(link) {
+  if (!link) return "";
+  const own = link.href.startsWith("/");
+  const label = own ? (/review/i.test(link.label) ? "Read my review" : "Read my post") : `Source: ${link.label === "Report" ? "news report" : link.label}`;
+  return own
+    ? `<a class="rc-cta is-own" href="${esc(link.href)}">${esc(label)}${ARROW_SVG}</a>`
+    : `<a class="rc-cta" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>`;
+}
+const HIGHLIGHT_KIND = [[/best|good/i, "revaluation"], [/worst|cut/i, "devaluation"], [/mess|controvers/i, "mess"], [/watch|upcoming/i, "launch"]];
+
+function recapArticle(item) {
+  const text = recapBody(item).replace(/\r\n?/g, "\n");
+  const parts = text.split(/\n(?=## )/);
+  const intro = parts[0].startsWith("## ") ? "" : parts.shift();
+  const stats = recapStats(item);
+  const next = nextMonthOf(item);
+  const toc = [["glance", "At a glance"]];
+  const out = [];
+  const glance = `<section id="glance" class="rv-section rc-glance-wrap" aria-labelledby="glance-title">
+          ${intro.trim() ? renderMarkdown(intro.trim()).html : ""}
+          <h2 id="glance-title" class="sr-only">At a glance</h2>
+          <div class="rc-glance" role="group" aria-label="Show changes by type">
+            <button type="button" class="rc-filter" data-filter="all" aria-pressed="true"><strong>${stats.total}</strong><span>All changes</span></button>
+${RECAP_KINDS.filter(([k]) => stats.counts[k]).map(([k, label]) => `            <button type="button" class="rc-filter" data-filter="${k}" data-kind="${k}" aria-pressed="false"><strong>${stats.counts[k]}</strong><span>${label}</span></button>`).join("\n")}
+          </div>
+          <p class="rc-filter-note" aria-live="polite" hidden></p>
+        </section>`;
+  out.push(glance);
+  for (const part of parts) {
+    const lines = part.split("\n");
+    const heading = lines[0].replace(/^##\s+/, "").trim();
+    const id = (/^\d/.test(slugify(heading)) ? "days-" : "") + slugify(heading);
+    const rows = tableRows(lines.slice(1));
+    const head = rows[0] || [];
+    toc.push([id, heading]);
+    if (head.length && head[head.length - 1] === "Type") {
+      const items = rows.slice(1).map((r) => {
+        const e = splitEntry(r[1] || "");
+        const kind = kindOf(r[r.length - 1]);
+        const iso = recapIso(r[0], item);
+        const [day, mon] = plain(r[0]).split(" ");
+        return `            <li class="rc-item" data-kind="${kind}">
+              <time class="rc-date" datetime="${iso}"><span class="rc-day">${esc(day)}</span><span class="rc-mon">${esc(mon || "")}</span></time>
+              ${recapLogo(e.who || r[1])}
+              <div class="rc-item-body">
+                <span class="rc-badge" data-kind="${kind}">${esc(r[r.length - 1])}</span>
+                <p class="rc-text">${inline(e.rest.trim())}</p>
+                ${recapCta(e.link)}
+              </div>
+            </li>`;
+      });
+      out.push(`<section id="${id}" class="rv-section rc-period" aria-labelledby="${id}-title">
+          <h2 id="${id}-title">${esc(heading)}<span class="rc-count">${items.length} changes</span></h2>
+          <ol class="rc-timeline">
+${items.join("\n")}
+          </ol>
+        </section>`);
+    } else if (/in one line/i.test(heading)) {
+      const cards = rows.slice(1).map((r) => {
+        const label = plain(r[0]);
+        const kind = (HIGHLIGHT_KIND.find(([re]) => re.test(label)) || [null, "other"])[1];
+        return `            <li class="rc-hl" data-kind="${kind}">
+              <span class="rc-hl-label">${esc(label)}</span>
+              <span class="rc-hl-who">${recapLogo(r[1])}<strong>${inline(r[1])}</strong></span>
+              <p>${inline(r[2] || "")}</p>
+            </li>`;
+      });
+      out.push(`<section id="${id}" class="rv-section" aria-labelledby="${id}-title">
+          <h2 id="${id}-title">${esc(heading)}</h2>
+          <ul class="rc-highlights">
+${cards.join("\n")}
+          </ul>
+        </section>`);
+    } else if (/^Coming in /i.test(heading)) {
+      const list = rows.slice(1).map((r) => {
+        const iso = recapIso(r[0], item);
+        return `            <li data-date="${iso}">
+              <time class="rc-up-date" datetime="${iso}">${esc(plain(r[0]))}</time>
+              <span class="rc-up-text">${inline(r[1] || "")}</span>
+              <span class="rc-up-when" data-countdown="${iso}"></span>
+            </li>`;
+      });
+      out.push(`<section id="${id}" class="rv-section" aria-labelledby="${id}-title">
+          <h2 id="${id}-title">${esc(heading)}</h2>
+          <ol class="rc-upcoming">
+${list.join("\n")}
+          </ol>
+        </section>`);
+    } else {
+      out.push(`<section id="${id}" class="rv-section up-prose rc-prose" aria-labelledby="${id}-title">
+          <h2 id="${id}-title">${esc(heading)}</h2>
+          ${renderMarkdown(lines.slice(1).join("\n").trim()).html}
+        </section>`);
+    }
+  }
+  out.push(`<nav class="rv-section rc-pager" aria-label="More recaps">
+          <a class="rc-pager-link" href="/recap"><span>All monthly recaps</span>${ARROW_SVG}</a>${next ? `
+          <p class="rc-pager-next"><span>Next up</span>${esc(next.label)} recap, out on ${esc(next.out)}</p>` : ""}
+        </nav>`);
+  toc.push(["sources", "Sources"]);
+  const tocHtml = `
+      <aside class="rv-toc" aria-labelledby="toc-title">
+        <details class="rv-toc-box" open>
+          <summary id="toc-title">On this page</summary>
+          <nav aria-label="On this page">
+            <ol>
+${toc.map(([id, label]) => `              <li><a href="#${id}">${esc(label)}</a></li>`).join("\n")}
+            </ol>
+          </nav>
+        </details>
+      </aside>`;
+  return { toc: tocHtml, body: out.join("\n        ") };
 }
 
 function buildRecapHub() {
