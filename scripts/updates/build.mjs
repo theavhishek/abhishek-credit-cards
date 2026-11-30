@@ -435,12 +435,13 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
             ${onSite.join("\n            ")}
           </ul>
         </section>` : ""}
-        <section id="sources" class="rv-section" aria-labelledby="sources-title">
+        ${recapView ? `<section class="rv-section" aria-label="Disclaimer">
+          <p class="rv-fineprint">This site` : `<section id="sources" class="rv-section" aria-labelledby="sources-title">
           <h2 id="sources-title">Sources</h2>
           <ul class="rv-sources">
             ${item.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}<span class="rv-tag">${s.kind === "official" ? "Official" : s.kind === "report" ? "Report" : "Community"}</span><span class="sr-only"> (opens in a new tab)</span></a></li>`).join("\n            ")}
           </ul>
-          <p class="rv-fineprint">${fine}This site is independent and not affiliated with ${item.issuer ? esc(item.issuer) + " or any other bank" : "any bank"}. Nothing here is financial advice.</p>
+          <p class="rv-fineprint">${fine}This site`} is independent and not affiliated with ${item.issuer ? esc(item.issuer) + " or any other bank" : "any bank"}. Nothing here is financial advice.</p>
         </section>
         <section class="rv-section" aria-label="Share this update">
           ${shareBar(item)}
@@ -467,7 +468,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
         articleSection: core.categoryLabel(item.category),
         author,
         publisher: author,
-        isBasedOn: item.sources.map((s) => s.url),
+        ...(recapView ? {} : { isBasedOn: item.sources.map((s) => s.url) }),
       },
       item.category === "recap"
         ? crumbs([["Home", `${SITE}/`], ["Monthly recap", `${SITE}/recap`], [item.title, canonical]])
@@ -894,7 +895,6 @@ ${list.join("\n")}
           <a class="rc-pager-link" href="/recap"><span>All monthly recaps</span>${ARROW_SVG}</a>${next ? `
           <p class="rc-pager-next"><span>Next up</span>${esc(next.label)} recap, out on ${esc(next.out)}</p>` : ""}
         </nav>`);
-  toc.push(["sources", "Sources"]);
   const tocHtml = `
       <aside class="rv-toc" aria-labelledby="toc-title">
         <details class="rv-toc-box" open>
