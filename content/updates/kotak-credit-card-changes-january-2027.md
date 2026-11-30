@@ -16,6 +16,9 @@ sources:
   - label: "Kotak Bank, MITC and Cardholder Agreement, updated 1 Dec 2026 (PDF): pages 3, 5, 7, 8, 10, 26, 33, 40, 58–59 and 62"
     url: https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf
     kind: official
+  - label: "Kotak Bank, IndianOil Kotak Credit Card Key Fact Statement (PDF): ₹50,000 fee waiver today"
+    url: https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/KFS-Indian-Oil.pdf
+    kind: official
   - label: Kotak Bank, MITC and Cardholder Agreement page
     url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/mitc-and-ca.html
     kind: official
@@ -59,7 +62,7 @@ My favourite gift. You get a discount, Kotak takes the points back, everybody's 
 
 | Card | What changes |
 |---|---|
-| **IndianOil Kotak** | ₹449 annual fee waived only after ₹1,50,000 spends in a year |
+| **IndianOil Kotak** | Spends to waive the ₹449 annual fee go up from ₹50,000 to ₹1,50,000 a year |
 | **Privy League Signature** | PVR ticket benefit ends, and so does the 6,400 bonus points a quarter option (up to 25,600 a year) |
 | **Fortune** | No interest-free period on cash advances. Interest from the day you withdraw, 3.75% a month (45% a year) |
 
