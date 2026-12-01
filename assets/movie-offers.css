@@ -413,11 +413,15 @@ html[data-theme="dark"] .mo .mo-code-row { background: #000; }
 .mo .mo-more { margin-top: 12px; }
 .mo .mo-src {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px;
-  margin: auto 0 0 !important; padding-top: 14px;
+  margin: auto 0 0 !important; padding-top: 8px;
 }
 .mo .mo-offer > :nth-last-child(2) { margin-bottom: 16px; }
 .mo .mo-src { border-top: 1px solid var(--line); }
-.mo .mo-src a { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; text-decoration: underline dotted; text-underline-offset: 4px; }
+.mo .mo-src a.mo-src-link {
+  margin-left: auto; display: inline-grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 999px; color: var(--text); text-decoration: none; transition: background-color 0.15s var(--ease);
+}
+@media (hover: hover) { .mo .mo-src a.mo-src-link:hover { background: var(--mo-fill); } }
 /* Official card image beside the saving (data.cardArt). Offers without one keep the plain layout. */
 .mo-hero--art { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; margin-top: 18px; }
 .mo-hero--art .mo-type { margin-top: 0 !important; }
