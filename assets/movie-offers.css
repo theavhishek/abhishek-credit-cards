@@ -417,11 +417,14 @@ html[data-theme="dark"] .mo .mo-code-row { background: #000; }
 }
 .mo .mo-offer > :nth-last-child(2) { margin-bottom: 16px; }
 .mo .mo-src { border-top: 1px solid var(--line); }
-.mo .mo-src a.mo-src-link {
-  margin-left: auto; display: inline-grid; place-items: center; width: 36px; height: 36px;
-  border-radius: 999px; color: var(--text); text-decoration: none; transition: background-color 0.15s var(--ease);
-}
-@media (hover: hover) { .mo .mo-src a.mo-src-link:hover { background: var(--mo-fill); } }
+/* Whole offer card opens its terms: the name link stretches over the card; Full terms, Copy and change links stay on top. */
+.mo-offer { position: relative; transition: border-color 0.15s var(--ease); }
+.mo-offer-link { color: inherit; text-decoration: none; }
+.mo-offer-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0; }
+.mo-offer:has(.mo-offer-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mo-offer-link:focus-visible { outline: none; }
+.mo-offer .mo-more, .mo-offer .mo-code-row, .mo-offer .mo-change { position: relative; z-index: 1; }
+@media (hover: hover) { .mo-offer:has(.mo-offer-link):hover { border-color: color-mix(in srgb, var(--text) 28%, var(--line)); } }
 /* Official card image beside the saving (data.cardArt). Offers without one keep the plain layout. */
 .mo-hero--art { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; margin-top: 18px; }
 .mo-hero--art .mo-type { margin-top: 0 !important; }
