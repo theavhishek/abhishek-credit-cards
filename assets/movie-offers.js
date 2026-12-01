@@ -98,7 +98,7 @@
         ${code}
         ${changes}
         ${more ? `<details class="mo-more"><summary>Full terms</summary><div class="mo-more-body">${more}</div></details>` : ""}
-        <footer class="mo-src"><span class="mo-status mo-status--${st}">${esc(statusText)}</span><a href="${esc(o.source.url)}" target="_blank" rel="noopener noreferrer">Terms ${esc(sourceText(o, data))}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a></footer>
+        <footer class="mo-src">${st === "upcoming" ? `<span class="mo-status mo-status--${st}">${esc(statusText)}</span>` : ""}<a class="mo-src-link" href="${esc(o.source.url)}" target="_blank" rel="noopener noreferrer" title="${esc(`Terms ${o.source.type === "app" ? `on ${p.name}` : sourceText(o, data)}`)}" aria-label="${esc(`Terms ${o.source.type === "app" ? `on ${p.name}` : sourceText(o, data)} (opens in a new tab)`)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></footer>
       </article>
     </li>`;
   }
