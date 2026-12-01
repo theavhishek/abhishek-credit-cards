@@ -477,6 +477,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
 
   const seoTitles = {
+    "axis-magnus-burgundy-atlas-changes-2027": "Axis Magnus Burgundy & Atlas Changes 2027 | Avhishek",
     "kotak-credit-card-changes-january-2027": "Kotak Credit Card Changes Jan 2027 | Avhishek",
     "equitas-savings-account-charges-january-2027": "Equitas Savings Charges from Jan 2027 | Avhishek",
     "amazon-pay-gift-card-limits-raised-2026": "Amazon Pay Gift Card Limits 2026: ₹50K a Month | Avhishek",
