@@ -48,7 +48,7 @@ Axis has packed its new year gifts in three boxes: 1 January, 1 April and 1 July
 |---|---|---|
 | **Earn above ₹1.5 lakh** a month | 35 points per ₹200 | 24 points per ₹200 |
 | **Bonus points cap** | Spends up to your credit limit + ₹1.5 lakh | 40,000 bonus points a month, or that spend limit if lower |
-| **Travel EDGE 5X** (60 points per ₹200) | Up to ₹2 lakh a month | Up to ₹1 lakh a month |
+| **Travel EDGE 5X** (60 points per ₹200) | Up to ₹2 lakh a month | Up to ₹1 lakh a month, then 12 per ₹200 |
 | **Group A transfers** | 5 points = 4 miles | 5 points = 2 miles |
 | **Group B transfers** | 5 points = 4 miles | 5 points = 3 miles |
 | **Group A limit** a year | 2 lakh points | 1.5 lakh points |
@@ -65,6 +65,18 @@ After the bonus cap, you're back to 12 points per ₹200. A few Group A partners
 | **Travel EDGE** | 24 | 12 / 18 |
 
 That's up to two thirds of your miles gone on the accelerated spends. Thoughtful.
+
+## One month, before and after
+
+Axis's own example: ₹7 lakh credit limit, ₹10 lakh spent in a month.
+
+| | Before | From January |
+|---|---|---|
+| **Points** | 1,40,500 | 1,00,000 |
+| **Group A miles** | 1,12,400 (5:4) | 40,000 (5:2) |
+| **Group B miles** | 1,12,400 (5:4) | 60,000 (5:3) |
+
+Same spend, 29% fewer points, and 64% fewer Group A miles. Today the ₹7 lakh above ₹1.5 lakh earns 35 per ₹200. From January the bonus on it stops at 40,000, so it earns 82,000 instead of 1,22,500.
 
 ## No more pooling, from 1 April 2027
 
@@ -112,5 +124,7 @@ That's 75% fewer partner miles on Group A and 50% fewer on Group B, for double t
 - If you pool points from Select or another Axis card into Magnus, do it before 1 April.
 - On Magnus for Burgundy without ₹75 lakh with Axis, budget ₹47,200 a year with GST, or plan the exit before your July renewal.
 - On Atlas, ₹11,800 for half the miles at best. Decide before your renewal if it still deserves a slot.
+
+And the small print at the end of every notice: Axis can add or remove partners and change ratios, group limits and groups any time, without telling you.
 
 Happy new year from Axis Bank. Pay more, earn less.
