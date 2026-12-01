@@ -358,7 +358,7 @@ html[data-theme="dark"] .mo { --mo-warn: #fbbf24; --mo-ok: #4ade80; }
 @media (prefers-reduced-motion: reduce) { .mo-calc summary svg, .mo-more summary::after { transition: none; } }
 
 /* ---------- v5: offer cards (savings first, two-column facts, code box, source footer) ---------- */
-.mo .mo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.mo .mo-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .mo .mo-item { display: block; padding: 0; border: 0; }
 .mo-offer {
   display: flex; flex-direction: column; height: 100%;
@@ -432,6 +432,12 @@ html[data-theme="dark"] .mo .mo-code-row { background: #000; }
 .mo-art--landscape { width: 144px; }
 .mo-art--portrait { width: 76px; border-radius: 6px; }
 html[data-theme="dark"] .mo-art { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 10px 22px -12px rgb(0 0 0 / 0.8); }
+@media (max-width: 1100px) { .mo .mo-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Three cards a row: the status pill moves under the card name so long names keep room. */
+@media (min-width: 1101px) {
+  .mo-head { grid-template-columns: 48px minmax(0, 1fr); }
+  .mo-pill { grid-column: 2; justify-self: start; margin-top: -4px; }
+}
 @media (max-width: 900px) { .mo .mo-list { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .mo-offer { padding: 16px; }
