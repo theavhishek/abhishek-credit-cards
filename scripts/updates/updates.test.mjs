@@ -214,6 +214,6 @@ test("reviews show the updates that list them under \"Latest on this card\"", ()
   const html = fs.readFileSync(path.join(ROOT, "card-reviews/eternal-sbi-card.html"), "utf8");
   assert.match(html, /<!-- updates:related:start -->\s*<section id="latest-news" class="rv-section rv-news"/);
   assert.match(html, /href="\/updates\/sbi-card-transport-fuel-fee-december-2026"/);
-  const other = fs.readFileSync(path.join(ROOT, "card-reviews/hsbc-live-plus.html"), "utf8");
+  const other = fs.readFileSync(path.join(ROOT, "card-reviews/rbl-jalsa-credit-card.html"), "utf8");
   assert.match(other, /<!-- updates:related:start --><!-- updates:related:end -->/);
 });
