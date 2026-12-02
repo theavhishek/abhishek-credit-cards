@@ -64,6 +64,7 @@ confirmation: official          # news only: official, reported or unconfirmed
 link: /card-reviews/hsbc-live-plus         # optional: a related page on this site
 related: [another-update-file-name]        # optional: pin related updates
 reviews: [eternal-sbi-card]                 # optional: card reviews this affects; shows under "Latest on this card" there
+offers: [HSBC Live+, HSBC TravelOne]       # optional: affiliate offer banners (names from scripts/offers/cards.mjs), placed where the body has a {{offers}} line
 image: /assets/updates/infinia.webp        # optional, with imageAlt; shown at the top of the article
 imageAlt: What the image shows
 cta:                            # optional button under the byline, opens in a new tab

@@ -14,6 +14,8 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { loadItems, core, ROOT, inline, renderMarkdown, slugify } from "./lib.mjs";
+import { CARDS as OFFER_CARDS } from "../offers/cards.mjs";
+import { banner as offerBanner } from "../offers/banner.mjs";
 
 const args = process.argv.slice(2);
 const CHECK = args.includes("--check");
@@ -310,6 +312,13 @@ const limitHeadText = (c, fd) => {
   const n = c.cards.filter((card) => fd >= card.minFd).length;
   return n ? `${c.ratio}% of your FD. You can apply for ${n} of ${c.cards.length} cards.` : `${c.ratio}% of your FD, but it's below every card's minimum.`;
 };
+// Affiliate offer banners inside an article, where the body has {{offers}} (cards from scripts/offers/cards.mjs).
+function withOffers(item, html) {
+  if (!item.offers.length) return html;
+  const cards = item.offers.map((name) => OFFER_CARDS.find((c) => c.name === name));
+  const list = `<ul class="ofs-inline" aria-label="Card offers">\n${cards.map((c) => offerBanner(c, "            ")).join("\n")}\n          </ul>`;
+  return html.replace("<p>{{offers}}</p>", list);
+}
 function withLimitChecker(item, html) {
   if (!item.limitChecker) return html;
   return html.includes("<p>{{limit-checker}}</p>") ? html.replace("<p>{{limit-checker}}</p>", limitCheckerHtml(item)) : html + "\n" + limitCheckerHtml(item);
@@ -425,9 +434,9 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         ${recapView ? recapView.body : `<section class="rv-section up-prose">
-          ${withLimitChecker(item, item.calculator
+          ${withOffers(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml)}
+            : item.bodyHtml))}
         </section>`}
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>

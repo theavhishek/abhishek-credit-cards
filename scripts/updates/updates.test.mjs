@@ -217,3 +217,11 @@ test("reviews show the updates that list them under \"Latest on this card\"", ()
   const other = fs.readFileSync(path.join(ROOT, "card-reviews/rbl-jalsa-credit-card.html"), "utf8");
   assert.match(other, /<!-- updates:related:start --><!-- updates:related:end -->/);
 });
+
+test("{{offers}} places the listed card offer banners in the article", () => {
+  const html = fs.readFileSync(path.join(ROOT, "updates/hsbc-apple-pay-india-2026.html"), "utf8");
+  assert.match(html, /<ul class="ofs-inline" aria-label="Card offers">/);
+  assert.match(html, /href="https:\/\/linkzip\.in\/uipuhv" target="_blank" rel="sponsored noopener noreferrer"/);
+  assert.match(html, /href="https:\/\/linkzip\.in\/nkpwym" target="_blank" rel="sponsored noopener noreferrer"/);
+  assert.doesNotMatch(html, /\{\{offers\}\}/);
+});

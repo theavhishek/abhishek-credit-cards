@@ -6,6 +6,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { CARDS as OFFER_CARDS } from "../offers/cards.mjs";
 
 const require = createRequire(import.meta.url);
 export const core = require("../../assets/updates-core.js");
@@ -21,7 +22,7 @@ const MIN_PAGE_WORDS = 150;
 const TOP_KEYS = new Set([
   "type", "title", "summary", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "tile", "page", "archived", "draft", "offer",
-  "calculator", "limitChecker", "reviews",
+  "calculator", "limitChecker", "reviews", "offers",
 ]);
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
 const SOURCE_KEYS = new Set(["label", "url", "kind"]);
@@ -32,6 +33,7 @@ const CALC_MARKER = "{{calculator}}";
 const LIMIT_KEYS = new Set(["title", "intro", "ratio", "min", "max", "step", "value", "cards"]);
 const LIMIT_CARD_KEYS = new Set(["name", "minFd", "maxLimit"]);
 const LIMIT_MARKER = "{{limit-checker}}";
+const OFFERS_MARKER = "{{offers}}";
 const TILE_FIGURE_MAX = 6;
 const TILE_CAPTION_MAX = 20;
 
@@ -354,7 +356,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     if (core.isValidDate(d.published) && core.isValidDate(d.updated) && core.toMs(d.updated, "start") < core.toMs(d.published, "start")) {
       fail(`"updated" is earlier than "published".`);
     }
-    for (const key of ["cards", "tags", "related", "reviews"]) {
+    for (const key of ["cards", "tags", "related", "reviews", "offers"]) {
       if (d[key] != null && (!Array.isArray(d[key]) || d[key].some((v) => typeof v !== "string"))) fail(`"${key}" must be a list, like [one, two].`);
     }
     if (Array.isArray(d.reviews)) for (const rv of d.reviews) {
@@ -531,6 +533,12 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       }
     }
     if (parsed.body.includes(LIMIT_MARKER) && d.limitChecker == null) fail(`The body has ${LIMIT_MARKER} but there's no "limitChecker" block.`);
+    // Affiliate offer banners (names from scripts/offers/cards.mjs), placed where the body has {{offers}}.
+    if (Array.isArray(d.offers)) for (const name of d.offers) {
+      if (typeof name === "string" && !OFFER_CARDS.some((c) => c.name === name)) fail(`offers "${name}" isn't a card in scripts/offers/cards.mjs.`);
+    }
+    if (parsed.body.includes(OFFERS_MARKER) && !d.offers?.length) fail(`The body has ${OFFERS_MARKER} but there's no "offers" list.`);
+    if (d.offers?.length && !parsed.body.includes(OFFERS_MARKER)) fail(`"offers" is set but the body has no ${OFFERS_MARKER} line to place the banners.`);
 
     // Body and page
     const bodyProblems = [];
@@ -569,6 +577,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       link: d.link || null,
       related: d.related || [],
       reviews: Array.isArray(d.reviews) ? d.reviews : [],
+      offers: Array.isArray(d.offers) ? d.offers : [],
       image,
       cta,
       tile,

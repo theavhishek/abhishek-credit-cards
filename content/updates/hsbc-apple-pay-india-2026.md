@@ -9,6 +9,7 @@ issuer: HSBC India
 cards: [HSBC Live+, HSBC TravelOne, HSBC Premier, HSBC Taj, HSBC Visa Platinum, HSBC Privé]
 tags: [hsbc, apple pay, apple wallet, iphone, apple watch, tap to pay, contactless, tokenisation, axis]
 reviews: [hsbc-live-plus]
+offers: [HSBC Live+, HSBC TravelOne]
 tile:
   figure: 2nd
   caption: bank on Apple Pay
@@ -45,6 +46,8 @@ HSBC India credit cards went live on Apple Pay on 2 December 2026. That makes HS
 ## Which cards work
 
 Primary and add-on (supplementary) HSBC India retail credit cards. HSBC's FAQ names six: **Visa Platinum, Live+, TravelOne, Premier, Taj and Privé**. The two RuPay cards aren't on that list. HSBC debit cards and corporate credit cards aren't eligible.
+
+{{offers}}
 
 ## How to add your card
 
