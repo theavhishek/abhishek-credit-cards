@@ -85,6 +85,12 @@
   .ofs:hover, .ofs:active { transform: none; }
 }
 
+/* Inside an /updates article ({{offers}} marker): banners stacked, full article width. */
+.up-prose ul.ofs-inline { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.up-prose .ofs-inline > li { display: flex; margin: 0; }
+.up-prose .ofs-inline > li::marker { content: none; }
+.rv-article .up-prose a.ofs { color: #fff; font-weight: inherit; text-decoration: none; }
+
 @media (max-width: 860px) { .ofs-row { grid-auto-columns: 88%; } }
 @media (max-width: 640px) {
   .hm-offers { margin-top: 80px; }

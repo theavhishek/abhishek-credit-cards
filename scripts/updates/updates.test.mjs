@@ -214,6 +214,14 @@ test("reviews show the updates that list them under \"Latest on this card\"", ()
   const html = fs.readFileSync(path.join(ROOT, "card-reviews/eternal-sbi-card.html"), "utf8");
   assert.match(html, /<!-- updates:related:start -->\s*<section id="latest-news" class="rv-section rv-news"/);
   assert.match(html, /href="\/updates\/sbi-card-transport-fuel-fee-december-2026"/);
-  const other = fs.readFileSync(path.join(ROOT, "card-reviews/hsbc-live-plus.html"), "utf8");
+  const other = fs.readFileSync(path.join(ROOT, "card-reviews/rbl-jalsa-credit-card.html"), "utf8");
   assert.match(other, /<!-- updates:related:start --><!-- updates:related:end -->/);
+});
+
+test("{{offers}} places the listed card offer banners in the article", () => {
+  const html = fs.readFileSync(path.join(ROOT, "updates/hsbc-apple-pay-india-2026.html"), "utf8");
+  assert.match(html, /<ul class="ofs-inline" aria-label="Card offers">/);
+  assert.match(html, /href="https:\/\/linkzip\.in\/uipuhv" target="_blank" rel="sponsored noopener noreferrer"/);
+  assert.match(html, /href="https:\/\/linkzip\.in\/nkpwym" target="_blank" rel="sponsored noopener noreferrer"/);
+  assert.doesNotMatch(html, /\{\{offers\}\}/);
 });

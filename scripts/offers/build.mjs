@@ -10,6 +10,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { CARDS, CHECKED_ON } from "./cards.mjs";
+import { esc, banner } from "./banner.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CHECK = process.argv.includes("--check");
@@ -31,33 +32,10 @@ const BAND_PAGES = [
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 const hash = (rel) => crypto.createHash("sha256").update(read(rel)).digest("hex").slice(0, 8);
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CSS_V = hash("assets/offer-banners.css");
 const JS_V = hash("assets/offer-banners.js");
 
 const chevron = (d) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-
-function art(card) {
-  const alt = esc(`${card.name} credit card`);
-  if (card.art === "logo") {
-    return `<span class="ofs-art ofs-art--logo" aria-hidden="true"><span><img src="${card.src}" alt="" width="56" height="56" loading="lazy" decoding="async"></span></span>`;
-  }
-  const cls = card.art === "wide" ? "ofs-art ofs-art--wide" : "ofs-art";
-  return `<span class="${cls}"><img src="${card.src}" alt="${alt}" width="${card.width}" height="${card.height}" loading="lazy" decoding="async"></span>`;
-}
-
-// Facts and headlines are trusted repo data and may hold <b> for figures.
-const banner = (card, pad) => `${pad}<li>
-${pad}  <a class="ofs" style="--ofs-a:${card.colors[0]};--ofs-b:${card.colors[1]}" href="${esc(card.url)}" target="_blank" rel="sponsored noopener noreferrer">
-${pad}    ${art(card)}
-${pad}    <span class="ofs-copy">
-${pad}      <span class="ofs-pill"><b>${esc(card.name)}</b><i></i><span>${esc(card.bank)}</span></span>
-${pad}      <strong class="ofs-h">${card.headline}</strong>
-${pad}      <span class="ofs-facts">${card.facts.map((f) => `<span>${f}</span>`).join("")}</span>
-${pad}    </span>
-${pad}    <span class="sr-only"> (opens in a new tab)</span>
-${pad}  </a>
-${pad}</li>`;
 
 function section({ home }) {
   const rowId = home ? "hm-offers" : "ofs-row";
