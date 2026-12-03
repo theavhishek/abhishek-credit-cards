@@ -39,9 +39,9 @@ export const blogPosts: BlogPost[] = [
       "avatar": "/assets/abhishek-face-96.jpg"
     },
     "image": {
-      "src": "/assets/reviews/kotak-zepto-credit-card.jpg",
+      "src": "/assets/reviews/kotak-zepto-credit-card.jpg?v=2",
       "alt": "Kotak × Zepto credit card",
-      "srcset": "/assets/reviews/kotak-zepto-credit-card-800.webp 800w, /assets/reviews/kotak-zepto-credit-card-1200.webp 1200w, /assets/reviews/kotak-zepto-credit-card.jpg 1600w"
+      "srcset": "/assets/reviews/kotak-zepto-credit-card-800.webp?v=2 800w, /assets/reviews/kotak-zepto-credit-card-1200.webp?v=2 1200w, /assets/reviews/kotak-zepto-credit-card.jpg?v=2 1600w"
     },
     "featured": false
   },
