@@ -1,10 +1,11 @@
 ---
 type: news
 title: "Happy new year from Kotak: pay ₹99 to redeem your own reward points"
-summary: Kotak's new year gifts from 1 January 2027 are a ₹99 + GST fee per redemption, 1% on railway and toll spends above ₹25,000 a cycle, and points taken back on purchases that got an instant discount. Ten spend types stop counting for fee waivers too.
+summary: Kotak's new year gifts from 10 January 2027 are a ₹99 + GST fee per redemption, 1% on railway and toll spends above ₹25,000 a cycle, and points taken back on purchases that got an instant discount. Ten spend types stop counting for fee waivers too.
 category: devaluation
 confirmation: official
 published: 2026-12-01
+updated: 2026-12-03
 issuer: Kotak Mahindra Bank
 reviews: [kotak-zepto-credit-card]
 tags: [kotak, kotak mahindra bank, fees and charges, reward redemption fee, railway, toll, fee waiver, milestone, instant discount, pvr, privy league, fortune, indianoil, devaluation]
@@ -13,7 +14,7 @@ tile:
   caption: per redemption
   logo: /assets/bank-logos/kkbk.svg
 sources:
-  - label: "Kotak Bank, MITC and Cardholder Agreement, updated 1 Dec 2026 (PDF): pages 3, 5, 7, 8, 10, 26, 33, 40, 58–59 and 62"
+  - label: "Kotak Bank, MITC and Cardholder Agreement, updated 1 Dec 2026 (PDF): pages 3, 5, 7, 8, 10, 26, 33, 40, 58–59 and 62 (re-uploaded 2 Dec 2026 with 10 January 2027 dates)"
     url: https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf
     kind: official
   - label: "Kotak Bank, IndianOil Kotak Credit Card Key Fact Statement (PDF): ₹50,000 fee waiver today"
@@ -23,9 +24,9 @@ sources:
     url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/mitc-and-ca.html
     kind: official
 ---
-Kotak has wrapped up its new year gifts early. The updated card terms (1 December 2026) are packed with goodies, and every single one of them is for Kotak. Most open on 1 January 2027. PVR card holders are special, so theirs arrives early, on 20 December.
+Kotak has wrapped up its new year gifts early. The updated card terms (1 December 2026) are packed with goodies, and every single one of them is for Kotak. Most open on 10 January 2027 (Kotak first said 1 January, then moved it in a 2 December update). PVR card holders are special, so theirs arrives early, on 20 December.
 
-## Your new year gifts, from 1 January 2027
+## Your new year gifts, from 10 January 2027
 
 | What's changing | Before | After |
 |---|---|---|
@@ -46,7 +47,7 @@ Everyone else gets to pay. Generous. Railway and toll each get their own ₹25,0
 
 ## Rewards taken back on instant discounts
 
-My favourite gift. You get a discount, Kotak takes the points back, everybody's happy. Well, Kotak is. For bank offers that start on or after 1 January 2027, if your purchase gets an instant discount or cashback (say 10% off with a Kotak card in an Amazon sale), Kotak can reverse the normal reward points or cashback on that purchase.
+My favourite gift. You get a discount, Kotak takes the points back, everybody's happy. Well, Kotak is. For bank offers that start on or after 10 January 2027, if your purchase gets an instant discount or cashback (say 10% off with a Kotak card in an Amazon sale), Kotak can reverse the normal reward points or cashback on that purchase.
 
 - It happens within 90 days of the discount or cashback posting.
 - It covers every transaction that counted towards the offer.
@@ -62,7 +63,7 @@ My favourite gift. You get a discount, Kotak takes the points back, everybody's 
 
 | Card | What changes |
 |---|---|
-| **IndianOil Kotak** | Spends to waive the ₹449 annual fee go up from ₹50,000 to ₹1,50,000 a year |
+| **IndianOil Kotak** | Spends to waive the ₹449 annual fee go up from ₹50,000 to ₹1,50,000 a year, from 1 January 2027 |
 | **Privy League Signature** | PVR ticket benefit ends, and so does the 6,400 bonus points a quarter option (up to 25,600 a year) |
 | **Fortune** | No interest-free period on cash advances. Interest from the day you withdraw, 3.75% a month (45% a year) |
 
@@ -74,9 +75,9 @@ On PVR Gold, Privy Platinum and PVR INOX Kotak cards, spends on rent, wallet, on
 
 ## What I'd do
 
-- Redeem your points before 1 January, while it's still free to use your own rewards. After that, save up and redeem in one go.
+- Redeem your points before 10 January, while it's still free to use your own rewards. After that, save up and redeem in one go.
 - Keep railway and toll spends under ₹25,000 a cycle on Kotak, or move them to another card.
 - Before using a Kotak card for a sale discount, check the offer terms for the reversal line. The discount may still be worth more than the points you lose.
 - On a PVR card, put rent and bills on another card from 20 December. They won't get you tickets any more.
-- On Fortune, stop taking cash on the card. From January it costs 45% a year from day one.
+- On Fortune, stop taking cash on the card. From 10 January it costs 45% a year from day one.
 - Make a new year resolution: check which card actually deserves your spends in 2027.
