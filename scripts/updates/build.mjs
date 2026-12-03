@@ -482,6 +482,10 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
       item.category === "recap"
         ? crumbs([["Home", `${SITE}/`], ["Monthly recap", `${SITE}/recap`], [item.title, canonical]])
         : crumbs([["Home", `${SITE}/`], ["Updates", `${SITE}/updates`], [item.title, canonical]]),
+      ...(item.faq && item.faq.length ? [{
+        "@type": "FAQPage",
+        mainEntity: item.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+      }] : []),
     ],
   };
 

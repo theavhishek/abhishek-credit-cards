@@ -5,7 +5,10 @@ summary: slice has teased slice S, a premium membership with 115% of the RBI rep
 category: announcement
 confirmation: official
 published: 2026-11-24
+updated: 2026-12-03
 issuer: Slice
+link: /card-reviews/slice-business-credit-card
+related: [slice-business-credit-card-launch]
 cards: [slice S Visa credit card]
 tags: [slice, slice s, slice atom, premium membership, zero forex, visa signature, travel, monies, repo rate]
 tile:
@@ -44,6 +47,26 @@ The card in slice's poster is a pink card with **Visa Signature** printed on it,
 - Launch date
 
 slice support says eligibility and pricing will be shared when slice S goes live.
+
+## Common questions
+
+### What is slice S?
+slice S is an upcoming premium membership from slice. slice says it brings 115% of the RBI repo rate on money you set aside in slice atom, a Visa credit card with zero forex markup and 5x monies on travel bookings.
+
+### When will slice S launch?
+slice hasn't announced a launch date yet. slice support told me it's launching soon, and I'll update this post when the date is out.
+
+### How much will the slice S membership cost?
+slice hasn't shared the price. slice support says pricing will be shared when slice S goes live.
+
+### Who can get slice S?
+Eligibility isn't announced yet. slice says it will share it at launch.
+
+### Is the slice S card a credit card or a debit card?
+A credit card. slice calls it a Visa credit card, and the card in its poster has Visa Signature printed on it.
+
+### How do I get notified when slice S launches?
+Tap "Notify me on slice" at the top of this post. It opens slice's own slice S page.
 
 ## What I'd do
 

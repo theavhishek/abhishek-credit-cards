@@ -163,6 +163,29 @@ export function inline(text, problems) {
   return out.replace(/\u0000(\d+)\u0000/g, (_, n) => codes[n]);
 }
 
+// A "## Common questions" section whose questions are ### headings becomes
+// FAQPage structured data on the article. Answers are the plain text under each
+// question, so the visible text and the structured data always match.
+export function faqFromBody(body) {
+  if (!body) return [];
+  const lines = body.split(/\r?\n/);
+  const start = lines.findIndex((l) => /^##\s+(common questions|questions people ask|faq)\s*$/i.test(l.trim()));
+  if (start === -1) return [];
+  const out = [];
+  let current = null;
+  for (const line of lines.slice(start + 1)) {
+    if (/^##\s/.test(line)) break;
+    const q = /^###\s+(.+?)\s*$/.exec(line);
+    if (q) { current = { question: plain(q[1]), answer: [] }; out.push(current); continue; }
+    if (current && line.trim()) current.answer.push(plain(line.trim().replace(/^[-*]\s+/, "")));
+  }
+  return out.filter((f) => f.answer.length).map((f) => ({ question: f.question, answer: f.answer.join(" ") }));
+}
+
+function plain(text) {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").replace(/`([^`]+)`/g, "$1");
+}
+
 export function renderMarkdown(source, problems = []) {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const html = [];
@@ -589,6 +612,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       words,
       bodyHtml: rendered.html,
       headings: rendered.headings,
+      faq: faqFromBody(body),
       support: bankId && anchors.support.has(bankId) ? bankId : null,
       pay: bankId && anchors.pay.has(bankId) ? bankId : null,
     });

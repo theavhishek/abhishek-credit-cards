@@ -225,3 +225,10 @@ test("{{offers}} places the listed card offer banners in the article", () => {
   assert.match(html, /href="https:\/\/linkzip\.in\/nkpwym" target="_blank" rel="sponsored noopener noreferrer"/);
   assert.doesNotMatch(html, /\{\{offers\}\}/);
 });
+
+test("a Common questions section becomes FAQ data with plain-text answers", async () => {
+  const { faqFromBody } = await import("./lib.mjs");
+  const faq = faqFromBody("Intro.\n\n## Common questions\n\n### Is it **free**?\nNot yet, see [the page](https://x.test).\n\n### Empty one?\n\n## What I'd do\n\n### Not a question\nIgnored.");
+  assert.deepEqual(faq, [{ question: "Is it free?", answer: "Not yet, see the page." }]);
+  assert.deepEqual(faqFromBody("## Something else\n\n### Q\nA"), []);
+});
