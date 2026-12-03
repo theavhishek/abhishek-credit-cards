@@ -1,10 +1,11 @@
 ---
 type: news
-title: "HSBC India credit cards now work on Apple Pay, the 2nd bank after Axis"
-summary: From 2 December 2026, HSBC India's Visa and Mastercard credit cards work with Apple Pay on iPhone, Apple Watch, iPad and Mac. It's the second bank on Apple Pay in India after Axis, and the first foreign one. Debit and corporate cards aren't eligible.
+title: "HSBC Visa and Mastercard credit cards get Apple Pay"
+summary: Apple Pay is now available for eligible HSBC India Visa and Mastercard retail credit cards. Check which cards qualify, how to add yours to Apple Wallet, and where you can pay.
 category: announcement
 confirmation: official
 published: 2026-12-02
+updated: 2026-12-03
 issuer: HSBC India
 cards: [HSBC Live+, HSBC TravelOne, HSBC Premier, HSBC Taj, HSBC Visa Platinum, HSBC Privé]
 tags: [hsbc, apple pay, apple wallet, iphone, apple watch, tap to pay, contactless, tokenisation, axis]
@@ -17,6 +18,9 @@ tile:
 image: /assets/updates/hsbc-apple-pay-india-2026.jpg
 imageAlt: "HSBC's Apple Pay banner: a hand holding an iPhone showing an HSBC Premier Mastercard in Apple Wallet with a Done tick, on a red background"
 sources:
+  - label: HSBC India, Apple Pay launch announcement (2 Dec 2026)
+    url: https://www.about.hsbc.bank.in/-/media/india/en/news-and-media/261202-hsbc-india-introduces-apple-pay-for-credit-card-customers.pdf?sc_lang=en-GB
+    kind: official
   - label: HSBC India, Apple Pay page
     url: https://www.hsbc.bank.in/credit-cards/apple-pay/
     kind: official
@@ -30,32 +34,36 @@ sources:
     url: https://www.globalbankingandfinance.com/hsbc-rolls-out-apple-pay-credit-card-customers-india/
     kind: report
 ---
-HSBC India credit cards went live on Apple Pay on 2 December 2026. That makes HSBC the second bank on Apple Pay in India after Axis, which launched on 30 September 2026, and the first foreign bank.
+HSBC launched Apple Pay in India on 2 December 2026 for its eligible **Visa and Mastercard retail credit cards**. It joins Axis Bank, becoming the first international bank to offer Apple Pay in India.
+
+## Check your card first
+
+Primary and add-on (supplementary) cards qualify when the account is in good standing. HSBC's FAQ lists Visa Platinum, Live+, TravelOne, Premier, Taj and Privé. Check the network logo on your card before adding it.
+
+**HSBC RuPay cards, debit cards and corporate credit cards are currently excluded.** The card type and network matter, even if you already bank with HSBC.
+
+{{offers}}
 
 ## What you can do
 
 | | What HSBC says |
 |---|---|
 | **In stores** | Tap to pay with an iPhone or Apple Watch |
-| **Online and in apps** | Pay with Apple Pay on iPhone, iPad and Mac |
+| **Online and in apps** | Choose Apple Pay at participating checkouts on a compatible iPhone, iPad or Mac |
 | **Abroad** | Works wherever Apple Pay is accepted, if international use is on for your card |
 | **Approval** | Face ID, Touch ID or your device passcode |
-| **Rewards** | You earn the same points or cashback as with the physical card |
+| **Rewards** | Existing cashback and reward rules apply to eligible transactions |
 | **Fees** | No extra fee for Apple Pay. Normal card fees still apply |
-
-## Which cards work
-
-Primary and add-on (supplementary) HSBC India retail credit cards. HSBC's FAQ names six: **Visa Platinum, Live+, TravelOne, Premier, Taj and Privé**. The two RuPay cards aren't on that list. HSBC debit cards and corporate credit cards aren't eligible.
-
-{{offers}}
 
 ## How to add your card
 
-- **Apple Wallet:** tap **+**, choose Debit or Credit Card, and verify by SMS OTP, email OTP or a call to the bank.
-- **HSBC India Mobile Banking app:** pick the card and tap **Add card to Apple Wallet**. Add-on cards can't be added this way, only through Apple Wallet.
+- Open **Apple Wallet**, tap **+**, choose **Debit or Credit Card** and follow the verification steps.
+- Alternatively, select your eligible card in the **HSBC India Mobile Banking app** and tap **Add card to Apple Wallet**. Add-on cardholders must use Apple Wallet.
 
-Your card must be activated for online payments first. If online, contactless or international use is off, turn it on in the HSBC app, or call **[1800 121 4015](tel:18001214015)** from your registered mobile number.
+Activate online payments before setup. Enable contactless payments for tapping in stores, and international transactions when paying overseas. You can manage these settings in the HSBC app or call **[1800 121 4015](tel:18001214015)** from your registered mobile number.
 
-## What I'd do
+## Before your first payment
 
-If you have an iPhone and an HSBC card, add it now. Tap to pay with an iPhone is handy when you don't want to carry the card, and Apple Pay hides your card number from the merchant. Check that contactless is on in the HSBC app first, or the payment will fail at the counter.
+Once setup is complete, look for the contactless symbol in stores or an Apple Pay button online. Authenticate on your device to pay. For an Apple Watch, add the card through the Watch app on your paired iPhone.
+
+If Wallet says **Card Not Added**, check that your card is active and supported. If it still fails, contact **[HSBC support](/bank-support#bank-hsbc-india)**.
