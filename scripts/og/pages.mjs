@@ -96,6 +96,13 @@ export const PAGES = [
     subtitle: "How this site makes money, why nothing here is financial advice, and how it handles accuracy and privacy.",
   },
   {
+    file: "links.jpg",
+    alt: "Follow Abhishek Meena on WhatsApp, Instagram, X, YouTube and Telegram",
+    eyebrow: "Links",
+    title: "Follow Abhishek Meena",
+    subtitle: "WhatsApp channel, Instagram, X, YouTube and Telegram, all in one place.",
+  },
+  {
     file: "eternal-sbi-card.jpg",
     alt: "Eternal SBI Card review by Abhishek Meena: 10% off Zomato and District, ₹2,000 monthly cap, ₹499 fee",
     eyebrow: "Card review",
