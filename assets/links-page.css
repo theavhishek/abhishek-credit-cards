@@ -50,9 +50,9 @@
   grid-template-columns: 52px minmax(0, 1fr) auto;
   gap: 14px;
   align-items: center;
-  min-height: 88px;
+  min-height: 76px;
   padding: 14px 16px 14px 14px;
-  border-radius: 32px;
+  border-radius: 999px;
   background: var(--br);
   color: var(--ink);
   text-decoration: none;
@@ -91,7 +91,6 @@ html[data-theme="dark"] .lk-pill[data-brand="x"] .lk-logo { background: #0a0b0c;
 .lk-body { display: grid; gap: 3px; min-width: 0; }
 .lk-name { display: flex; align-items: center; gap: 6px; font-size: 1.125rem; font-weight: 700; line-height: 1.2; }
 .lk-tick { flex: none; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.2)); }
-.lk-desc { font-size: 0.9375rem; line-height: 1.35; opacity: 0.9; text-wrap: pretty; }
 .lk-count { margin-top: 2px; font-size: 0.8125rem; opacity: 0.85; white-space: nowrap; }
 .lk-count b { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .lk-verb {
@@ -147,11 +146,10 @@ html[data-theme="dark"] .lk-pill[data-brand="x"] .lk-verb { background: rgb(0 0 
 
 @media (max-width: 640px) {
   .lk { padding-block: 24px 72px; }
-  .lk-pill { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; min-height: 84px; padding: 12px 12px 12px 12px; border-radius: 28px; }
+  .lk-pill { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; min-height: 72px; padding: 12px; border-radius: 999px; }
   .lk-logo { width: 48px; height: 48px; }
   .lk-logo svg { width: 24px; height: 24px; }
   .lk-name { font-size: 1.0625rem; }
-  .lk-desc { font-size: 0.875rem; }
   .lk-verb { padding: 6px 8px 6px 12px; }
 }
 @media (max-width: 360px) { .lk-verb { font-size: 0; gap: 0; padding: 8px; } }
