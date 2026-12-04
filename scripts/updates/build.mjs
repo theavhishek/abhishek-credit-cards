@@ -319,6 +319,28 @@ function withOffers(item, html) {
   const list = `<ul class="ofs-inline" aria-label="Card offers">\n${cards.map((c) => offerBanner(c, "            ")).join("\n")}\n          </ul>`;
   return html.replace("<p>{{offers}}</p>", list);
 }
+// Before/after bar card, where the body has {{compare}}. Bars are sized against the larger amount.
+function withCompare(item, html) {
+  const c = item.compare;
+  if (!c) return html;
+  const top = Math.max(c.beforeAmount, c.afterAmount);
+  const w = (v) => `${+(v / top * 100).toFixed(2)}%`;
+  const worse = c.afterAmount > c.beforeAmount ? "up" : "down";
+  const card = `<figure class="up-compare" data-dir="${worse}">
+            <figcaption class="up-compare-title">${esc(c.title)}</figcaption>
+            <div class="up-compare-vals">
+              <p><span>${esc(c.beforeLabel)}</span><b>${esc(c.before)}</b></p>
+              <span class="up-compare-arrow" aria-hidden="true">→</span>
+              <p class="is-after"><span>${esc(c.afterLabel)}</span><b>${esc(c.after)}</b></p>
+            </div>
+            <div class="up-compare-bars" aria-hidden="true">
+              <span class="up-compare-bar"><i style="width:${w(c.beforeAmount)}"></i></span>
+              <span class="up-compare-bar is-after"><i style="width:${w(c.afterAmount)}"></i></span>
+            </div>
+            <p class="up-compare-note">${esc(c.note)}</p>
+          </figure>`;
+  return html.replace("<p>{{compare}}</p>", card);
+}
 function withLimitChecker(item, html) {
   if (!item.limitChecker) return html;
   return html.includes("<p>{{limit-checker}}</p>") ? html.replace("<p>{{limit-checker}}</p>", limitCheckerHtml(item)) : html + "\n" + limitCheckerHtml(item);
@@ -434,9 +456,9 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         ${recapView ? recapView.body : `<section class="rv-section up-prose">
-          ${withOffers(item, withLimitChecker(item, item.calculator
+          ${withCompare(item, withOffers(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml))}
+            : item.bodyHtml)))}
         </section>`}
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>
@@ -490,6 +512,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
 
   const seoTitles = {
+    "bobcard-credit-card-changes-january-2027": "BOBCARD Credit Card Changes Jan 2027 | Avhishek",
     "equitas-credit-card-devaluation-february-2027": "Equitas Credit Card Devaluation 2027: Revised Rewards & Benefits",
     "hsbc-apple-pay-india-2026": "HSBC Visa & Mastercard on Apple Pay India | Avhishek",
     "axis-magnus-burgundy-atlas-changes-2027": "Axis Magnus Burgundy & Atlas Changes 2027 | Avhishek",
