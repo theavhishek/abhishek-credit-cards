@@ -6,6 +6,7 @@ category: devaluation
 confirmation: official
 published: 2026-11-22
 issuer: Equitas Small Finance Bank
+related: [equitas-credit-card-devaluation-february-2027]
 tags: [equitas, selfe, xchange rewards, privilege program, reward points, devaluation]
 tile:
   figure: 50%
@@ -24,6 +25,8 @@ sources:
     url: https://equitas.bank.in/personal-banking/pay/credit-cards/selfe-credit-card
     kind: official
 ---
+**Update, 4 December 2026:** Equitas has pushed this change back to 1 February 2027. Today's rates stay until 31 January, and the values below now start on 1 February. [Read the update](/updates/equitas-credit-card-devaluation-february-2027).
+
 Equitas has quietly changed its top Xchange Rewards tier on the SELFE card. Diamond is now called "The Pinnacle of Luxury" on the rewards portal. Points are now worth half what they used to be, so the top tier drops from about 10% valueback to 5%. The new values are in Equitas's Privilege Program T&C dated November 2026.
 
 ## What's changing
