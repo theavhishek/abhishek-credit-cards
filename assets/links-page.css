@@ -16,7 +16,7 @@
 .lk-head {
   display: grid;
   justify-items: center;
-  margin-top: 24px;
+  margin-top: 8px;
   text-align: center;
 }
 .lk-avatar {
@@ -93,8 +93,12 @@
   color: var(--lk-ink);
 }
 .lk-icon svg { display: block; width: 24px; height: 24px; }
+.lk-icon img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .lk-text { display: grid; gap: 3px; min-width: 0; }
-.lk-name { font-size: 1.0625rem; font-weight: 650; line-height: 1.25; }
+.lk-name { display: flex; align-items: center; gap: 5px; font-size: 1.0625rem; font-weight: 650; line-height: 1.25; }
+.lk-tick { flex: none; color: #1d9bf0; }
+.lk-stats { display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+.lk-stat b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
 .lk-meta {
   overflow: hidden;
   color: var(--muted);
@@ -112,12 +116,11 @@
 .lk-link[data-brand="instagram"] { --lk-brand: #e1306c; }
 .lk-link[data-brand="youtube"] { --lk-brand: #ff0000; }
 .lk-link[data-brand="telegram"] { --lk-brand: #229ed9; }
-.lk-link[data-brand="x"],
-.lk-link[data-brand="github"] { --lk-brand: #111; }
-.lk-link[data-brand="desidime"],
+.lk-link[data-brand="x"] { --lk-brand: #111; }
+.lk-link[data-brand="desidime"] { --lk-brand: #f15a24; }
+.lk-link[data-brand="desidime"] .lk-icon { background: transparent; }
 .lk-link[data-brand="technofino"] { --lk-brand: var(--surface-muted); --lk-ink: var(--text); }
-html[data-theme="dark"] .lk-link[data-brand="x"],
-html[data-theme="dark"] .lk-link[data-brand="github"] { --lk-brand: #f5f5f7; --lk-ink: #0a0b0c; }
+html[data-theme="dark"] .lk-link[data-brand="x"] { --lk-brand: #f5f5f7; --lk-ink: #0a0b0c; }
 
 /* The WhatsApp channel is the main way to follow: give it a little more room. */
 .lk-link[data-brand="whatsapp"] { min-height: 88px; }
@@ -128,7 +131,6 @@ html[data-theme="dark"] .lk-link[data-brand="github"] { --lk-brand: #f5f5f7; --l
     border-color: color-mix(in srgb, var(--lk-brand) 40%, var(--line));
     background: color-mix(in srgb, var(--lk-brand) 5%, var(--surface));
   }
-  .lk-link[data-brand="desidime"]:hover,
   .lk-link[data-brand="technofino"]:hover { border-color: var(--line-strong); background: var(--surface); }
   .lk-link:hover .lk-go { color: var(--text); translate: 2px -2px; }
 }
