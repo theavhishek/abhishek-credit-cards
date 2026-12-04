@@ -22,7 +22,7 @@ const MIN_PAGE_WORDS = 150;
 const TOP_KEYS = new Set([
   "type", "title", "summary", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "tile", "page", "archived", "draft", "offer",
-  "calculator", "limitChecker", "reviews", "offers",
+  "calculator", "limitChecker", "compare", "reviews", "offers",
 ]);
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
 const SOURCE_KEYS = new Set(["label", "url", "kind"]);
@@ -34,6 +34,8 @@ const LIMIT_KEYS = new Set(["title", "intro", "ratio", "min", "max", "step", "va
 const LIMIT_CARD_KEYS = new Set(["name", "minFd", "maxLimit"]);
 const LIMIT_MARKER = "{{limit-checker}}";
 const OFFERS_MARKER = "{{offers}}";
+const COMPARE_KEYS = new Set(["title", "beforeLabel", "before", "beforeAmount", "afterLabel", "after", "afterAmount", "note"]);
+const COMPARE_MARKER = "{{compare}}";
 const TILE_FIGURE_MAX = 6;
 const TILE_CAPTION_MAX = 20;
 
@@ -556,6 +558,25 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       }
     }
     if (parsed.body.includes(LIMIT_MARKER) && d.limitChecker == null) fail(`The body has ${LIMIT_MARKER} but there's no "limitChecker" block.`);
+    // Before/after bar card (e.g. a milestone that needs more spend), placed where the body has {{compare}}.
+    let compare = null;
+    if (d.compare != null) {
+      const c = d.compare;
+      if (typeof c !== "object" || Array.isArray(c)) fail(`"compare" must be a block with before and after.`);
+      else {
+        for (const k of Object.keys(c)) if (!COMPARE_KEYS.has(k)) fail(`compare has an unknown field "${k}".`);
+        for (const k of ["title", "before", "after"]) if (typeof c[k] !== "string" || !c[k].trim()) fail(`compare.${k} is required.`);
+        const beforeAmount = Number(c.beforeAmount), afterAmount = Number(c.afterAmount);
+        if (!(beforeAmount > 0) || !(afterAmount > 0)) fail(`compare.beforeAmount and compare.afterAmount must be positive numbers (they size the bars).`);
+        else {
+          const pct = Math.round(Math.abs(afterAmount - beforeAmount) / beforeAmount * 100);
+          compare = { title: c.title, beforeLabel: c.beforeLabel || "Before", before: c.before, beforeAmount, afterLabel: c.afterLabel || "After", after: c.after, afterAmount,
+            note: c.note || `${pct}% ${afterAmount > beforeAmount ? "more" : "less"}` };
+        }
+      }
+    }
+    if (parsed.body.includes(COMPARE_MARKER) && d.compare == null) fail(`The body has ${COMPARE_MARKER} but there's no "compare" block.`);
+    if (d.compare != null && !parsed.body.includes(COMPARE_MARKER)) fail(`"compare" is set but the body has no ${COMPARE_MARKER} line to place it.`);
     // Affiliate offer banners (names from scripts/offers/cards.mjs), placed where the body has {{offers}}.
     if (Array.isArray(d.offers)) for (const name of d.offers) {
       if (typeof name === "string" && !OFFER_CARDS.some((c) => c.name === name)) fail(`offers "${name}" isn't a card in scripts/offers/cards.mjs.`);
@@ -570,7 +591,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     bodyProblems.forEach(fail);
     // The fee calculator's title, intro and slider wording are part of the article's text too.
     const calcText = calculator ? [calculator.title, calculator.intro, ...calculator.sliders.flatMap((sl) => [sl.label, sl.chargedOn])].join(" ") : "";
-    const limitText = limitChecker ? [limitChecker.title, limitChecker.intro].join(" ") : "";
+    const limitText = [limitChecker ? [limitChecker.title, limitChecker.intro].join(" ") : "", compare ? [compare.title, compare.note].join(" ") : ""].join(" ").trim();
     const words = body ? wordCount(body) + (calcText ? wordCount(calcText) : 0) + (limitText ? wordCount(limitText) : 0) : 0;
     const page = d.page == null ? words >= MIN_PAGE_WORDS : d.page;
     if (d.page === true && words < MIN_PAGE_WORDS) fail(`"page: true" needs a body of at least ${MIN_PAGE_WORDS} words (has ${words}); short items stay in the feed.`);
@@ -609,6 +630,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       offer,
       calculator,
       limitChecker,
+      compare,
       words,
       bodyHtml: rendered.html,
       headings: rendered.headings,

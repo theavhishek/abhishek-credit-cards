@@ -15,46 +15,51 @@ sources:
   - label: "BOBCARD, Revision to product features, benefits and charges, effective 5 January 2027 (PDF)"
     url: https://media.bobcard.co.in/media/nkgjmmtc/bobcard_revision_product_features_benefits_charges-effective-050127.pdf
     kind: official
+compare:
+  title: Annual spend to earn 20,000 reward points
+  beforeLabel: Currently
+  before: ₹5 lakh
+  beforeAmount: 500000
+  afterLabel: From 5 January 2027
+  after: ₹8 lakh
+  afterAmount: 800000
+  note: 60% more spend for the same points
 ---
 BOBCARD has joined the January 2027 devaluation party. Seven changes land on **5 January 2027**, and every one of them is a gift for BOBCARD, not for you.
 
-## Your new year gifts, from 5 January 2027
+## 1. Reward points calculation changed
 
-| What's changing | Before | After |
+| Card | Current | From 5 Jan 2027 |
 |---|---|---|
-| **Reward points** | On the full amount | Rounded down to ₹100 |
-| **Eterna milestone** (20,000 points) | Spend ₹5 lakh a year | Spend ₹8 lakh a year |
-| **Points as cashback** | Free | ₹99 + GST (₹116.82) each time |
-| **Minimum cashback redemption** | 1,000 points | 2,000 points |
-| **Points on EMI** | You keep them | No points, or taken back |
-| **Card replacement** | ₹100 | ₹250 |
-| **DCC fee** | None | 1% to 3.5% + GST |
+| **Most BOBCARD cards** | Full transaction amount | Rounded down to multiples of ₹100 |
+| **HPCL Energie** | Rounded up to multiples of ₹150 | Rounded down to multiples of ₹150 |
 
-## Rounding down, everywhere
+**Example:**
 
-You spend ₹2,750, BOBCARD pays points on ₹2,700. The same rounding hits accelerated points on hotels and flights booked through the rewards portal.
+- Regular cards: ₹2,750 spend → points on ₹2,700.
+- HPCL Energie: ₹1,860 spend → points on ₹1,800 instead of ₹1,950.
 
-**HPCL Energie** has it worse. Its spends used to round **up** to the next ₹150, so ₹1,860 earned points on ₹1,950. From 5 January it rounds **down** to ₹1,800.
+This also applies to accelerated points on hotels and flights booked through the rewards portal.
 
-Not touched: Cashback, Etihad Guest, Etihad Premium, OneCard, UNI and Scapia.
+**Exempted cards:** Cashback, Etihad Guest, Etihad Premium, OneCard, UNI and Scapia.
 
-## Eterna: 60% more spend for the same points
+## 2. Eterna milestone devalued
 
-Eterna and Eterna FD holders now need **₹8,00,000** in an anniversary year (12 months from the month you got the card) for the same 20,000 points. Thoughtful.
+{{compare}}
 
-## Who skips the redemption gifts
+Applies to both Eterna and Eterna FD cards. The anniversary year runs 12 months from the month you got the card.
 
-| Change | Not charged on |
-|---|---|
-| **₹99 cashback fee** | Cashback, Etihad Guest, OneCard, UNI, Scapia |
-| **2,000-point minimum** | Easy, Easy FD, Select, Select FD, Cashback, Etihad, UNI, Scapia |
-| **₹250 replacement** | UNI, Scapia (Etihad Guest Premium pays ₹2,500) |
+## 3. Reward redemption fee introduced
 
-The replacement charge applies to primary and add-on cards. EMI reversal applies to every BOBCARD card.
+| Redeeming points as cashback | Current | From 5 Jan 2027 |
+|---|---|---|
+| **Fee per request** | Free | ₹99 + GST (₹116.82) |
 
-## DCC fee by card
+**Exempted cards:** Cashback, Etihad Guest, OneCard, UNI and Scapia.
 
-DCC means paying in rupees abroad, or paying an Indian merchant that's registered outside India.
+## 4. DCC fee introduced
+
+DCC (Dynamic Currency Conversion) means paying in rupees abroad, or paying an Indian merchant that's registered outside India.
 
 | Card | DCC fee |
 |---|---|
@@ -62,15 +67,42 @@ DCC means paying in rupees abroad, or paying an Indian merchant that's registere
 | **Eterna, Eterna FD, Tiara, Varunah Premium** | 2% + GST |
 | **Varunah Plus** | 2.5% + GST |
 | **Sentinel, Yoddha, Rakshamah, Vikram** | 3% + GST |
-| **Everything else on the list** | 3.5% + GST |
+| **Premier, Cashback, Select, Easy, HPCL Energie, IRCTC, Snapdeal and others** | 3.5% + GST |
 
-The 3.5% list: Premier, Premier FD, Cashback, Select, Select FD, Easy, Easy FD, Prime, Corporate, Empower Business, Micro, ICAI Exclusive, ICSI Diamond, CMA One, Renaissance, BGGB Pragati, BUPB Pragati, BRKGB Pragati, Varunah, IRCTC, HPCL Energie, Snapdeal and Ujjivan.
+Full 3.5% list: Premier, Premier FD, Cashback, Select, Select FD, Easy, Easy FD, Prime, Corporate, Empower Business, Micro, ICAI Exclusive, ICSI Diamond, CMA One, Renaissance, BGGB Pragati, BUPB Pragati, BRKGB Pragati, Varunah, IRCTC, HPCL Energie, Snapdeal and Ujjivan.
+
+## 5. Minimum cashback redemption doubled
+
+| Minimum points to redeem as cashback | Current | From 5 Jan 2027 |
+|---|---|---|
+| **Points needed** | 1,000 | 2,000 |
+
+**Exempted cards:** Easy, Easy FD, Select, Select FD, Cashback, Etihad, UNI and Scapia.
+
+## 6. Reward points reversed on EMI
+
+| Spend converted to EMI | Current | From 5 Jan 2027 |
+|---|---|---|
+| **Reward points** | You keep them | No points, and credited points are reversed |
+
+Applies to every BOBCARD credit card.
+
+## 7. Card replacement charges increased
+
+| Card | Current | From 5 Jan 2027 |
+|---|---|---|
+| **Regular BOBCARD cards** | ₹100 | ₹250 |
+| **Etihad Guest Premium** | ₹100 | ₹2,500 |
+
+Applies to primary and add-on cards. UNI and Scapia are exempted.
+
+## Overall impact
+
+The biggest losers are **Eterna and HPCL Energie** cardholders: Eterna needs 60% more spend for the same milestone, and HPCL Energie loses its round-up.
 
 ## What I'd do
 
-- Redeem your points as cashback before 5 January, while it's still free and 1,000 points is enough.
-- Eterna holders below ₹8 lakh a year: the milestone is gone for you. Check whether the card still pays its fee.
-- HPCL Energie holders: the rounding trick is dead. Compare with another fuel card.
+- Redeem your points as cashback before 5 January, while it's free and 1,000 points is enough.
 - Abroad, always pay in the local currency, never in rupees.
 - Don't convert a spend to EMI if you care about the points on it.
 

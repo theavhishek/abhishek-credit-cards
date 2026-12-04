@@ -1144,3 +1144,34 @@ a.up-thumb { transition: opacity 150ms ease-out; }
 .up-prose .rv-table td em { display: block; margin-block-start: 2px; font-style: normal; font-size: var(--rv-fs-small, 0.875rem); line-height: 1.4; color: var(--muted); }
 .up-prose .rv-table td { vertical-align: top; }
 .up-prose .rv-table:has(.up-inline-img) td:not(:first-child), .up-prose .rv-table:has(.up-inline-img) th { white-space: nowrap; }
+
+/* Before/after bar card in articles ({{compare}} in the body, `compare:` frontmatter). */
+.up-compare {
+  margin: 20px 0 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.up-compare-title { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
+.up-compare-vals { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+.up-compare-vals p { display: grid; gap: 4px; margin: 0; }
+.up-compare-vals span { color: var(--muted); font-size: .9rem; }
+.up-compare-vals b { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.up-compare-vals .is-after b { color: var(--up-danger); }
+.up-compare-arrow { align-self: center; color: var(--muted); font-size: 1.1rem; padding-top: 18px; }
+.up-compare-bars { display: grid; gap: 10px; margin-top: 18px; }
+.up-compare-bar { display: block; height: 12px; border-radius: 999px; background: var(--up-fill-strong); overflow: hidden; }
+.up-compare-bar i { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--muted) 75%, var(--surface)); }
+.up-compare-bar.is-after i { background: var(--up-danger-fill); }
+.up-compare-note {
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--up-danger);
+  background: color-mix(in srgb, var(--up-danger-fill) 12%, transparent);
+  font-size: .88rem;
+  font-weight: 500;
+}
+@media (max-width: 640px) { .up-compare { padding: 18px; } }

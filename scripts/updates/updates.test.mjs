@@ -226,6 +226,14 @@ test("{{offers}} places the listed card offer banners in the article", () => {
   assert.doesNotMatch(html, /\{\{offers\}\}/);
 });
 
+test("{{compare}} places the before/after bar card with bars sized to the larger amount", () => {
+  const html = fs.readFileSync(path.join(ROOT, "updates/bobcard-credit-card-changes-january-2027.html"), "utf8");
+  assert.match(html, /<figure class="up-compare" data-dir="up">/);
+  assert.match(html, /<i style="width:62\.5%"><\/i>/);
+  assert.match(html, /<span class="up-compare-bar is-after"><i style="width:100%"><\/i>/);
+  assert.doesNotMatch(html, /\{\{compare\}\}/);
+});
+
 test("a Common questions section becomes FAQ data with plain-text answers", async () => {
   const { faqFromBody } = await import("./lib.mjs");
   const faq = faqFromBody("Intro.\n\n## Common questions\n\n### Is it **free**?\nNot yet, see [the page](https://x.test).\n\n### Empty one?\n\n## What I'd do\n\n### Not a question\nIgnored.");
