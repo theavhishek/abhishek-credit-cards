@@ -51,6 +51,18 @@
       "permanent": false
     },
     {
+      "source": "/social",
+      "has": [{ "type": "host", "value": "avhishek\\.in" }],
+      "destination": "/links",
+      "permanent": false
+    },
+    {
+      "source": "/links",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/links",
+      "permanent": true
+    },
+    {
       "source": "/home",
       "has": [
         {

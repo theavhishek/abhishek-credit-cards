@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Links page (avhishek.in/links): every social account in one list.
+   Site tokens only; brand colours sit on the icon tiles.
+   ========================================================================== */
+
+.lk {
+  --lk-gutter: 20px;
+  width: min(600px, 100% - 2 * var(--lk-gutter));
+  margin-inline: auto;
+  padding-block: 40px 96px;
+}
+.lk:focus { outline: none; }
+.lk :where(h1, h2, p, ul) { margin: 0; }
+
+/* ---------- Heading ---------- */
+.lk-head {
+  display: grid;
+  justify-items: center;
+  margin-top: 24px;
+  text-align: center;
+}
+.lk-avatar {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-muted);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 28px -14px rgb(0 0 0 / 0.35);
+}
+.lk-title {
+  margin-top: 18px !important;
+  color: var(--text);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.lk-dek {
+  max-width: 44ch;
+  margin-top: 12px !important;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---------- Groups ---------- */
+.lk-group { margin-top: 36px; }
+.lk-group-title {
+  padding-inline: 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.lk-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px !important;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- One link ---------- */
+.lk-link {
+  --lk-brand: var(--text);
+  --lk-ink: #fff;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 18px;
+  gap: 14px;
+  align-items: center;
+  min-height: 76px;
+  padding: 12px 18px 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, scale;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+.lk-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--lk-brand);
+  color: var(--lk-ink);
+}
+.lk-icon svg { display: block; width: 24px; height: 24px; }
+.lk-text { display: grid; gap: 3px; min-width: 0; }
+.lk-name { font-size: 1.0625rem; font-weight: 650; line-height: 1.25; }
+.lk-meta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-wrap: pretty;
+}
+.lk-go {
+  color: var(--soft);
+  transition: translate 200ms var(--ease), color 160ms ease-out;
+}
+
+.lk-link[data-brand="whatsapp"] { --lk-brand: #25d366; }
+.lk-link[data-brand="instagram"] { --lk-brand: #e1306c; }
+.lk-link[data-brand="youtube"] { --lk-brand: #ff0000; }
+.lk-link[data-brand="telegram"] { --lk-brand: #229ed9; }
+.lk-link[data-brand="x"],
+.lk-link[data-brand="github"] { --lk-brand: #111; }
+.lk-link[data-brand="desidime"],
+.lk-link[data-brand="technofino"] { --lk-brand: var(--surface-muted); --lk-ink: var(--text); }
+html[data-theme="dark"] .lk-link[data-brand="x"],
+html[data-theme="dark"] .lk-link[data-brand="github"] { --lk-brand: #f5f5f7; --lk-ink: #0a0b0c; }
+
+/* The WhatsApp channel is the main way to follow: give it a little more room. */
+.lk-link[data-brand="whatsapp"] { min-height: 88px; }
+.lk-link[data-brand="whatsapp"] .lk-meta { white-space: normal; }
+
+@media (hover: hover) {
+  .lk-link:hover {
+    border-color: color-mix(in srgb, var(--lk-brand) 40%, var(--line));
+    background: color-mix(in srgb, var(--lk-brand) 5%, var(--surface));
+  }
+  .lk-link[data-brand="desidime"]:hover,
+  .lk-link[data-brand="technofino"]:hover { border-color: var(--line-strong); background: var(--surface); }
+  .lk-link:hover .lk-go { color: var(--text); translate: 2px -2px; }
+}
+.lk-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lk-link:active { scale: 0.98; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-go { transition: none; }
+}
+
+/* ---------- Share ---------- */
+.lk-share-wrap { display: grid; justify-items: center; gap: 8px; margin-top: 36px; }
+.lk-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease-out, scale 160ms ease-out;
+}
+@media (hover: hover) { .lk-share:hover { background: var(--surface-muted); } }
+.lk-share:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .lk-share:active { scale: 0.96; } }
+.lk-share-status { min-height: 1.3em; color: var(--muted); font-size: 0.875rem; }
+
+@media (max-width: 640px) {
+  .lk { padding-block: 24px 72px; }
+  .lk-head { margin-top: 16px; }
+  .lk-link { min-height: 72px; padding: 12px 14px 12px 12px; border-radius: 20px; }
+}

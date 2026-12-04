@@ -35,6 +35,7 @@ const pages = [
   { file: "recap.html", t: "Monthly recap", u: "/recap", k: "page", w: "monthly recap roundup month summary devaluations launches offers" },
   { file: "portfolio.html", t: "My card collection", u: "https://cards.avhishek.in/", k: "page", w: "portfolio cards collection lifetime free rupay" },
   { file: "home.html", t: "Home", u: "/", k: "page", w: "avhishek home" },
+  { file: "links.html", t: "Links", u: "/links", k: "page", w: "social instagram whatsapp channel telegram youtube x twitter follow" },
   { file: "disclaimer.html", t: "Disclaimer", u: "/disclaimer", k: "page", w: "affiliate disclosure privacy" },
 ];
 
