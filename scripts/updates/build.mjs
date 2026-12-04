@@ -490,6 +490,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
 
   const seoTitles = {
+    "bobcard-credit-card-changes-january-2027": "BOBCARD Credit Card Changes Jan 2027 | Avhishek",
     "equitas-credit-card-devaluation-february-2027": "Equitas Credit Card Devaluation 2027: Revised Rewards & Benefits",
     "hsbc-apple-pay-india-2026": "HSBC Visa & Mastercard on Apple Pay India | Avhishek",
     "axis-magnus-burgundy-atlas-changes-2027": "Axis Magnus Burgundy & Atlas Changes 2027 | Avhishek",
