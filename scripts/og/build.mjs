@@ -75,7 +75,8 @@ function shortDate(value) {
   return `${p.d} ${MONTHS[p.m - 1]} ${p.y}`;
 }
 function dateRange(start, end) {
-  if (!start) return end ? `Until ${shortDate(end)}` : "";
+  if (String(end).toLowerCase() === "ongoing") end = null; // offers with no end date
+  if (!start) return end ? `Until ${shortDate(end)}` : "Ongoing offer";
   if (!end) return `From ${shortDate(start)}`;
   const a = dayParts(start);
   const b = dayParts(end);

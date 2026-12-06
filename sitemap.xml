@@ -171,7 +171,7 @@
   <!-- updates:start -->
   <url>
     <loc>https://avhishek.in/updates</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -180,6 +180,12 @@
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://avhishek.in/updates/idfc-first-smart-salary-account-cashback-offer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://avhishek.in/updates/equitas-credit-card-devaluation-february-2027</loc>

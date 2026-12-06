@@ -217,6 +217,10 @@ end date and add `updated`.
 - The body supports paragraphs, `##` and `###` headings, `-` and `1.` lists,
   `> quotes`, `**bold**`, `*italic*`, `` `code` `` and `[links](https://...)`.
   Raw HTML is not allowed.
+- A screenshot or poster on its own line, `![What it shows](/assets/updates/file.webp "Optional caption")`,
+  becomes a figure in the body. Tall phone screenshots are shown narrower and
+  wide banners at a reduced width. Use each picture once and only where it shows
+  something the text doesn't.
 
 Brief offers should stay feed items. Only write an article when there is
 something to explain.

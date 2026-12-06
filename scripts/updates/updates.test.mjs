@@ -9,6 +9,16 @@ import { core, parseFrontmatter, renderMarkdown, loadItems, ROOT } from "./lib.m
 
 const ist = (s) => Date.parse(s.replace(" ", "T") + "+05:30");
 
+test("an image on its own line becomes a figure with its size and caption", () => {
+  const problems = [];
+  const { html } = renderMarkdown('![Invite banner](/assets/updates/idfc-first-smart-salary-invite-banner.webp "In the app")', problems);
+  assert.deepEqual(problems, []);
+  assert.match(html, /<figure class="up-body-figure is-strip"><img src="\/assets\/updates\/idfc-first-smart-salary-invite-banner.webp" alt="Invite banner" width="913" height="171" loading="lazy" decoding="async"><figcaption>In the app<\/figcaption><\/figure>/);
+  const bad = [];
+  renderMarkdown("![x](https://example.com/a.png)", bad);
+  assert.equal(bad.length, 1);
+});
+
 test("dates are read as India time", () => {
   assert.equal(core.toMs("2026-10-31", "start"), Date.parse("2026-10-30T18:30:00Z"));
   assert.equal(core.toMs("2026-10-31", "end"), Date.parse("2026-10-31T18:29:59.999Z"));
