@@ -62,7 +62,3 @@ Open the IDFC FIRST app and look on your savings account dashboard for this bann
 3. Give your HR or payroll team your IDFC FIRST account details.
 
 ![IDFC FIRST app screen: Zero Balance Account on monthly salary credit of ₹50,000 or more, then Find your employer and apply](/assets/updates/idfc-first-smart-salary-zero-balance.webp "The zero balance condition and the employer search, as shown in the app.")
-
-## What I'd do
-
-If your salary already goes to a bank you're happy with, the zero balance is the real benefit here; the cashback is a six-month bonus. Only switch if you'll keep ₹50,000+ coming in every month, and keep ₹25,000 in the account if you use the debit card for lounges.
