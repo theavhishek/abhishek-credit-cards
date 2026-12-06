@@ -1036,6 +1036,19 @@ a.up-thumb { transition: opacity 150ms ease-out; }
 }
 .up-article-figure.is-portrait { max-width: 480px; }
 .up-article-figure figcaption { margin-block-start: 8px; font-size: 0.8125rem; color: var(--muted); }
+/* Screenshots inside an article body: ![alt](/assets/... "Caption") on its own line */
+.up-prose .up-body-figure { margin: 24px 0; }
+.up-prose .up-body-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+.up-prose .up-body-figure.is-portrait { max-width: 320px; }
+.up-prose .up-body-figure.is-strip { max-width: 520px; }
+.up-prose .up-body-figure figcaption { margin-block-start: 8px; font-size: 0.8125rem; color: var(--muted); }
 .up-article .rv-body { grid-template-columns: minmax(0, 1fr); margin-block-start: 40px; }
 .up-article .rv-article { max-width: 68ch; }
 /* Keep a clear gap between the “Offer details” heading and its panel. */

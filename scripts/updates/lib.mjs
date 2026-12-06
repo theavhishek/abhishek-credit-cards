@@ -188,6 +188,19 @@ function plain(text) {
   return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").replace(/`([^`]+)`/g, "$1");
 }
 
+function bodyFigure(alt, src, caption, problems) {
+  if (!src.startsWith("/assets/")) { problems.push(`Image "${src}" must be a file under /assets/.`); return ""; }
+  const abs = path.join(ROOT, src);
+  if (!fs.existsSync(abs)) { problems.push(`Image ${src} doesn't exist.`); return ""; }
+  if (!alt.trim()) problems.push(`Image ${src} needs alt text: ![What it shows](${src}).`);
+  let size = null;
+  try { size = imageSize(abs); } catch { size = null; }
+  if (!size) { problems.push(`Couldn't read the size of ${src}; use a PNG, JPEG or WebP file.`); return ""; }
+  const shape = size.height > size.width * 1.15 ? " is-portrait" : size.width > size.height * 2.6 ? " is-strip" : "";
+  const cap = caption ? `<figcaption>${inline(caption, problems)}</figcaption>` : "";
+  return `<figure class="up-body-figure${shape}"><img src="${src}" alt="${esc(alt)}" width="${size.width}" height="${size.height}" loading="lazy" decoding="async">${cap}</figure>`;
+}
+
 export function renderMarkdown(source, problems = []) {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const html = [];
@@ -245,9 +258,13 @@ export function renderMarkdown(source, problems = []) {
     } else if ((m = /^>\s?(.*)$/.exec(line))) {
       flushPara(); flushList();
       quote.push(m[1]);
+    } else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/.exec(line.trim()))) {
+      // A screenshot or poster on its own line: ![alt](/assets/...) or ![alt](/assets/... "Caption")
+      flushAll();
+      html.push(bodyFigure(m[1], m[2], m[3], problems));
     } else if (/^!\[/.test(line.trim())) {
       flushAll();
-      problems.push("Images in the body aren't supported yet; use the image field instead.");
+      problems.push(`Couldn't read the image line "${line.trim().slice(0, 60)}"; write it as ![alt](/assets/file.webp "Caption").`);
     } else if (/^<[a-z!/]/i.test(line.trim())) {
       flushAll();
       problems.push(`Raw HTML isn't allowed in the body: "${line.trim().slice(0, 40)}"`);
@@ -263,7 +280,7 @@ export function renderMarkdown(source, problems = []) {
 }
 
 export function wordCount(markdown) {
-  const text = markdown.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[#>*_`-]/g, " ");
+  const text = markdown.replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[#>*_`-]/g, " ");
   return (text.match(/[\p{L}\p{N}₹%][\p{L}\p{N}₹%,.'’]*/gu) || []).length;
 }
 
