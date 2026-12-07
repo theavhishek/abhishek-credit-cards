@@ -104,36 +104,61 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-drop[data-status="upcoming"] { background: var(--dl-fill); }
 .dl-timer {
   display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas: "label at" "clock clock";
-  align-items: baseline;
-  gap: 10px 12px;
-  padding: 18px 22px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 20px 22px;
 }
-.dl-timer-label { grid-area: label; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
-.dl-timer-at { grid-area: at; justify-self: end; color: var(--muted); font-size: 0.8125rem; }
-.dl-timer-clock { grid-area: clock; display: flex; gap: 8px; }
-.dl-t {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  flex: 1 1 0;
-  max-width: 86px;
-  padding: 10px 6px 8px;
-  border-radius: 14px;
-  background: var(--dl-fill);
-}
+.dl-timer-meta { display: grid; gap: 4px; min-width: 0; }
+.dl-timer-label { font-size: 0.875rem; font-weight: 600; color: var(--text); }
+.dl-timer-at { color: var(--muted); font-size: 0.8125rem; white-space: nowrap; }
+.dl-timer-clock { display: flex; align-items: flex-start; }
+.dl-t { display: grid; justify-items: center; gap: 7px; min-width: 1.45em; font-size: 2.25rem; }
 .dl-t b {
-  font-family: var(--site-mono, ui-monospace, monospace);
-  font-size: 1.75rem;
+  display: block;
+  font-size: 1em;
   font-weight: 650;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
-.dl-t small { color: var(--muted); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.02em; }
+.dl-t small {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dl-t-sep {
+  font-style: normal;
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 0.88;
+  color: color-mix(in srgb, var(--muted) 55%, transparent);
+  padding-inline: 4px;
+}
+.dl-t-gap { width: 10px; }
+.dl-timer-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--dl-fill);
+  overflow: hidden;
+}
+.dl-timer-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--dl-ok);
+  transform-origin: left;
+  transform: scaleX(var(--left, 1));
+  transition: transform 1s linear;
+}
 .dl-timer.is-soon .dl-t b { color: var(--dl-hot); }
-.dl-drop[data-status="upcoming"] .dl-t { background: var(--surface); }
+.dl-timer.is-soon .dl-timer-bar i { background: var(--dl-hot); }
+.dl-drop[data-status="upcoming"] .dl-timer-label { color: var(--muted); }
 .dl-drop-note { margin: -4px 22px 12px; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
 .dl-drop-note b { color: var(--text); font-weight: 600; }
 
@@ -220,8 +245,8 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   .dl-app { border-radius: 22px; }
   .dl-app-head { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; padding: 16px; }
   .dl-app-icon { width: 44px; height: 44px; border-radius: 12px; }
-  .dl-timer { padding: 14px 16px; }
-  .dl-t b { font-size: 1.5rem; }
+  .dl-timer { padding: 16px; gap: 12px; }
+  .dl-t, .dl-t-sep { font-size: 1.75rem; }
   .dl-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; }
   .dl-logo { width: 44px; height: 44px; border-radius: 12px; }
   .dl-fig b { font-size: 1.5rem; }
@@ -231,9 +256,81 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dl-live::before { animation: none; }
-  .dl-month summary svg, .dl-cat { transition: none; }
+  .dl-month summary svg, .dl-cat, .dl-timer-bar i { transition: none; }
 }
 @media (max-width: 640px) {
   .dl-app-name h2 { font-size: 1.125rem; }
   .dl-app-name h2 span { white-space: nowrap; }
+}
+
+/* ---------- Phone: one app at a time ---------- */
+.dl-switch { display: none; }
+@media (max-width: 899px) {
+  html.dl-js .dl-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  html.dl-js .dl-board[data-show="cred"] .dl-app--slice,
+  html.dl-js .dl-board[data-show="slice"] .dl-app--cred { display: none; }
+}
+.dl-sw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 180ms ease-out, color 180ms ease-out;
+}
+.dl-sw img { width: 22px; height: 22px; border-radius: 6px; }
+.dl-sw span { display: none; }
+.dl-sw i {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--dl-fill);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.dl-sw[aria-pressed="true"] { background: var(--text); color: var(--page); }
+.dl-sw[aria-pressed="true"] i { background: color-mix(in srgb, var(--page) 20%, transparent); }
+.dl-sw:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (min-width: 420px) { .dl-sw span { display: inline; font-weight: 500; opacity: 0.75; } }
+
+/* ---------- Past deals: app filter, best of the day ---------- */
+.dl-pastf { display: none; gap: 8px; margin: 0 0 14px; }
+html.dl-js .dl-pastf { display: flex; }
+.dl-past-deals em { font-style: normal; }
+.dl-past-deals .is-best em { color: var(--dl-ok); font-weight: 650; }
+@media (max-width: 640px) {
+  .dl-past-deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; font-size: 0.875rem; }
+  .dl-past-deals li { align-items: flex-start; min-width: 0; }
+  .dl-past-deals li > span { display: grid; min-width: 0; line-height: 1.3; }
+  .dl-past-deals b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .dl-past-deals small { font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dl-sw { transition: none; } }
+/* Narrow phones: label and end time on one line, clock full width under it. */
+@media (max-width: 480px) {
+  .dl-timer { grid-template-columns: minmax(0, 1fr); }
+  .dl-timer-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .dl-timer-clock { justify-content: space-between; }
+  .dl-t, .dl-t-sep { font-size: 2.25rem; }
+  .dl-t { flex: 1 1 0; }
+  .dl-t-gap { display: none; }
 }

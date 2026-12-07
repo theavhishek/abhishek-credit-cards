@@ -188,14 +188,17 @@
   }
   const appIcon = (source, size = 44) => `<img class="dl-app-icon" src="/assets/brands/${source}.webp" alt="" width="${size}" height="${size}">`;
 
-  /** Live countdown: HH:MM:SS, with days for weekly drops. The browser updates it every second. */
-  function timerHTML(target, now, label, at) {
+  /** Live countdown: HH:MM:SS, with days for weekly drops, and a bar for how much of the drop is
+   *  left (live drops only, `from` = drop start). The browser updates it every second. */
+  function timerHTML(target, now, label, at, from) {
     const c = clock(target - now);
     const unit = (v, u) => `<span class="dl-t"><b data-u="${u}">${v}</b><small>${{ d: c.d === 1 ? "day" : "days", h: "hrs", m: "min", s: "sec" }[u]}</small></span>`;
-    return `<div class="dl-timer" data-dl-timer="${target}">
-          <span class="dl-timer-label">${label}</span>
-          <span class="dl-timer-clock" role="timer" aria-label="${esc(label)} ${fmtLeft(target - now)}">${c.d ? unit(c.d, "d") : ""}${unit(c.h, "h")}${unit(c.m, "m")}${unit(c.s, "s")}</span>
-          <span class="dl-timer-at">${esc(at)}</span>
+    const sep = `<i class="dl-t-sep" aria-hidden="true">:</i>`;
+    const left = from != null && target > from ? Math.min(1, Math.max(0, (target - now) / (target - from))) : null;
+    return `<div class="dl-timer${target - now < 3600e3 ? " is-soon" : ""}" data-dl-timer="${target}"${from != null ? ` data-dl-from="${from}"` : ""}>
+          <span class="dl-timer-meta"><span class="dl-timer-label">${label}</span><span class="dl-timer-at">${esc(at)}</span></span>
+          <span class="dl-timer-clock" role="timer" aria-label="${esc(label)} ${fmtLeft(target - now)}">${c.d ? `${unit(c.d, "d")}<i class="dl-t-gap" aria-hidden="true"></i>` : ""}${unit(c.h, "h")}${sep}${unit(c.m, "m")}${sep}${unit(c.s, "s")}</span>
+          ${left != null ? `<span class="dl-timer-bar" aria-hidden="true"><i style="--left:${left.toFixed(4)}"></i></span>` : ""}
         </div>`;
   }
 
@@ -236,15 +239,19 @@
     const lastDay = isoOf(end - 1000);
     const deals = drop.deals.map((d, i) => ({ d, i })).sort((a, b) => rank(a.d, drop, now) - rank(b.d, drop, now) || a.i - b.i).map(({ d }) => d);
     const liveCount = deals.filter((d) => dealLive(d, drop, now)).length;
+    // A limit every deal shares ("Valid once") reads once under the timer, not on every row.
+    const shared = deals.length > 1 && deals.every((d) => d.limit && d.limit === deals[0].limit) ? deals[0].limit : null;
+    const rows = shared ? deals.map((d) => ({ ...d, limit: undefined })) : deals;
+    const note = [drop.note && (/[.!?]$/.test(drop.note) ? drop.note : `${drop.note}.`), shared && `Each offer: ${shared.charAt(0).toLowerCase()}${shared.slice(1)}.`].filter(Boolean).join(" ");
     const timer = status === "upcoming"
       ? timerHTML(start, now, `Next ${src.program} starts in`, `${fmtDay(isoOf(start))}, ${fmtTime(start)}`)
-      : timerHTML(end, now, "Ends in", `${fmtTime(end) === "midnight" ? "Midnight" : fmtTime(end)}, ${fmtDay(lastDay)}`);
+      : timerHTML(end, now, "Ends in", `${fmtTime(end) === "midnight" ? "Midnight" : fmtTime(end)}, ${fmtDay(lastDay)}`, start);
     const range = fmtRange(drop.date, lastDay);
     return `<section class="dl-drop" data-status="${status}" id="${esc(dropId(drop))}" aria-label="${esc(drop.title || `${src.name} ${src.program}`)}, ${range}">
         ${timer}
-        ${drop.title || drop.note ? `<p class="dl-drop-note">${drop.title ? `<b>${esc(drop.title)}</b>` : ""}${drop.note ? ` ${esc(drop.note)}` : ""}</p>` : ""}
+        ${drop.title || note ? `<p class="dl-drop-note">${drop.title ? `<b>${esc(drop.title)}</b>` : ""}${note ? ` ${esc(note)}` : ""}</p>` : ""}
         <ol class="dl-rows">
-          ${deals.map((d, i) => dealHTML(d, drop, now, status === "live" && i === 0 && liveCount > 1)).join("\n          ")}
+          ${rows.map((d, i) => dealHTML(d, drop, now, status === "live" && i === 0 && liveCount > 1)).join("\n          ")}
         </ol>
         <p class="dl-none" hidden>None in this category.</p>
       </section>`;
@@ -279,6 +286,15 @@
     </article>`;
   }
   const boardHTML = (data, now) => ["cred", "slice"].map((s) => appHTML(data, s, now)).join("\n    ");
+
+  /** Phone-width switch between the two app columns, with each app's live deal count. */
+  function switchHTML(data, now, show = "cred") {
+    return ["cred", "slice"].map((s) => {
+      const n = liveDrops(data, now).filter((d) => d.source === s && dropStatus(d, now) === "live")
+        .reduce((k, d) => k + d.deals.filter((x) => dealLive(x, d, now)).length, 0);
+      return `<button type="button" class="dl-sw" data-app="${s}" aria-pressed="${s === show}"><img src="/assets/brands/${s}.webp" alt="" width="22" height="22">${SOURCES[s].name} <span>${SOURCES[s].program}</span>${n ? `<i>${n}</i>` : ""}</button>`;
+    }).join("");
+  }
 
   /** Category chips for what is live now ("All" first). Empty when there's too little to filter. */
   function catsHTML(data, now) {
@@ -316,7 +332,7 @@
       <ol class="dl-past">
         ${drops.map((d) => `<li class="dl-past-row" data-source="${d.source}">
           <span class="dl-past-when"><img src="/assets/brands/${d.source}.webp" alt="" width="22" height="22" loading="lazy"><span><b>${esc(SOURCES[d.source].name)}</b> <time datetime="${d.date}">${fmtRange(d.date, isoOf(dropWindow(d).end - 1000))}</time></span></span>
-          <ul class="dl-past-deals">${d.deals.map((x) => `<li>${logoHTML(x, 24, "dl-plogo")}<span><b>${esc(x.brand)}</b> ${esc(dealHeadline(x, d))}${x.value != null ? ` <small>on ${inr(x.value)}</small>` : x.cap != null ? ` <small>up to ${inr(x.cap)}</small>` : ""}</span></li>`).join("")}</ul>
+          <ul class="dl-past-deals">${[...d.deals].sort((p, q) => rank(p, d, Infinity) - rank(q, d, Infinity)).map((x, j) => `<li${j === 0 && d.deals.length > 1 ? ` class="is-best"` : ""}>${logoHTML(x, 24, "dl-plogo")}<span><b>${esc(x.brand)}</b> <em>${esc(dealHeadline(x, d))}</em>${x.value != null ? ` <small>on ${inr(x.value)}</small>` : x.cap != null ? ` <small>up to ${inr(x.cap)}</small>` : ""}</span></li>`).join("")}</ul>
         </li>`).join("\n        ")}
       </ol>
     </details>`;
@@ -389,7 +405,7 @@
   const api = {
     SOURCES, CATS, BRANDS, esc, inr, istMs, istParts, isoOf, todayIST, addDays, fmtDate, fmtDay, fmtRange, fmtTime, fmtLeft, clock, parseWhen,
     brandOf, dropWindow, dealEnd, dropStatus, dealLive, dropId, dealHeadline, figureParts, dealDetail, counts,
-    liveDrops, pastDrops, boardHTML, appHTML, catsHTML, archiveHTML, dropHTML, homeHTML, timerHTML, validate,
+    liveDrops, pastDrops, boardHTML, switchHTML, appHTML, catsHTML, archiveHTML, dropHTML, homeHTML, timerHTML, validate,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.DealsCore = api;
