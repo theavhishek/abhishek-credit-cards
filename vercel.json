@@ -151,6 +151,17 @@
       "permanent": true
     },
     {
+      "source": "/deals",
+      "has": [
+        {
+          "type": "host",
+          "value": "cards\\.avhishek\\.in"
+        }
+      ],
+      "destination": "https://avhishek.in/deals",
+      "permanent": true
+    },
+    {
       "source": "/movie-offers",
       "has": [
         {
