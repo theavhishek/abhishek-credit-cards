@@ -1,23 +1,81 @@
-/* /deals logic shared by the page, the build script and the tests: Indian times, deal labels,
+/* /deals logic shared by the page, the build script and the tests: Indian times, brands and logos,
  * live / upcoming / ended status, the page and homepage markup, and data validation.
  * No DOM access in this file. Data: assets/deals-data.js (window.DAILY_DEALS). */
 (function (root) {
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const IST = 330 * 60e3; // India is UTC+5:30 all year.
+  const DAY = 864e5;
+  // CRED Deal of the Day runs one day; slice Spark runs a week. A drop can set its own `ends`.
   const SOURCES = {
-    cred: { name: "CRED", program: "Deal of the Day", seen: "Seen on CRED", kind: "off" },
-    slice: { name: "slice", program: "Spark", seen: "Seen on slice Spark", kind: "cashback" },
+    cred: { name: "CRED", program: "Deal of the Day", cadence: "Daily", days: 1, kind: "off" },
+    slice: { name: "slice", program: "Spark", cadence: "Weekly", days: 7, kind: "cashback" },
   };
-  // Brand logos already on the site (128px PNGs made for the deals email).
-  const LOGOS = new Set(["amazon", "amazon-pay", "bigbasket", "cinepolis", "cred", "decathlon", "dominos", "flipkart", "goibibo", "pantaloons", "starbucks", "tata-cliq", "uber", "urban-company", "yatra", "zomato"]);
+  const CATS = {
+    food: "Food", groceries: "Groceries", shopping: "Shopping", fashion: "Fashion", beauty: "Beauty", electronics: "Electronics",
+    travel: "Travel", rides: "Rides", entertainment: "Entertainment", health: "Health", home: "Home", jewellery: "Jewellery",
+    fuel: "Fuel", bills: "Bills", learning: "Learning",
+  };
+  // Brands with an official app icon in assets/brands/<slug>.webp, their category, and other names people write.
+  const BRANDS = {
+    abhibus: ["AbhiBus", "travel"], adidas: ["adidas", "fashion"], agoda: ["Agoda", "travel"], "air-india": ["Air India", "travel"],
+    airbnb: ["Airbnb", "travel"], airtel: ["Airtel", "bills"], ajio: ["AJIO", "fashion"], "allen-solly": ["Allen Solly", "fashion"],
+    "amazon-pay": ["Amazon Pay", "shopping", "amazon pay gift card"], amazon: ["Amazon", "shopping", "amazon shopping voucher|amazon shopping|amazon voucher"],
+    "apollo-247": ["Apollo 24|7", "health", "apollo|apollo pharmacy|apollo 247"], apple: ["Apple", "electronics", "apple gift card|app store"],
+    audible: ["Audible", "entertainment"], "barbeque-nation": ["Barbeque Nation", "food", "bbq nation"], bata: ["Bata", "fashion"],
+    behrouz: ["Behrouz Biryani", "food", "behrouz"], bewakoof: ["Bewakoof", "fashion"], bigbasket: ["bigbasket", "groceries", "big basket|bb now"],
+    blinkit: ["Blinkit", "groceries"], "blue-tokai": ["Blue Tokai", "food"], bluestone: ["BlueStone", "jewellery"], boat: ["boAt", "electronics"],
+    booking: ["Booking.com", "travel", "booking com"], bookmyshow: ["BookMyShow", "entertainment", "bms|book my show"], box8: ["BOX8", "food"],
+    bpcl: ["BPCL", "fuel", "bharat petroleum|hello bpcl"], "burger-king": ["Burger King", "food"], "cafe-coffee-day": ["Café Coffee Day", "food", "ccd|cafe coffee day"],
+    caratlane: ["CaratLane", "jewellery"], chaayos: ["Chaayos", "food"], chumbak: ["Chumbak", "home"], cinepolis: ["Cinépolis", "entertainment", "cinepolis"],
+    cleartrip: ["Cleartrip", "travel"], "country-delight": ["Country Delight", "groceries"], cred: ["CRED", "shopping"], decathlon: ["Decathlon", "fashion"],
+    district: ["District", "entertainment", "district by zomato"], dominos: ["Domino's", "food", "dominos|domino's pizza"], easemytrip: ["EaseMyTrip", "travel", "ease my trip"],
+    eatsure: ["EatSure", "food"], eazydiner: ["EazyDiner", "food"], fabindia: ["Fabindia", "fashion"], fastrack: ["Fastrack", "fashion"],
+    firstcry: ["FirstCry", "shopping"], flipkart: ["Flipkart", "shopping"], goibibo: ["Goibibo", "travel"], hamleys: ["Hamleys", "shopping"],
+    hm: ["H&M", "fashion", "h and m|h&m"], "home-centre": ["Home Centre", "home"], hpcl: ["HPCL", "fuel", "hp pay|hindustan petroleum"],
+    ikea: ["IKEA", "home"], "indian-oil": ["IndianOil", "fuel", "indian oil|iocl"], indigo: ["IndiGo", "travel"], irctc: ["IRCTC", "travel"],
+    ixigo: ["ixigo", "travel"], jio: ["Jio", "bills", "myjio|jio recharge"], jiohotstar: ["JioHotstar", "entertainment", "hotstar|jio hotstar"],
+    jiomart: ["JioMart", "groceries"], jockey: ["Jockey", "fashion"], kfc: ["KFC", "food"], kindle: ["Kindle", "learning"], lenskart: ["Lenskart", "fashion"],
+    levis: ["Levi's", "fashion", "levis"], licious: ["Licious", "groceries"], lifestyle: ["Lifestyle", "fashion"], makemytrip: ["MakeMyTrip", "travel", "mmt|make my trip"],
+    mamaearth: ["Mamaearth", "beauty"], "max-fashion": ["Max Fashion", "fashion", "max"], mcdonalds: ["McDonald's", "food", "mcdonalds|mcd"],
+    meesho: ["Meesho", "shopping"], myntra: ["Myntra", "fashion"], netflix: ["Netflix", "entertainment"], netmeds: ["Netmeds", "health"],
+    noise: ["Noise", "electronics"], "nykaa-fashion": ["Nykaa Fashion", "fashion"], "nykaa-man": ["Nykaa Man", "beauty"], nykaa: ["Nykaa", "beauty"],
+    "ola-electric": ["Ola Electric", "electronics"], ola: ["Ola", "rides", "ola cabs"], oyo: ["OYO", "travel"], pantaloons: ["Pantaloons", "fashion"],
+    pepperfry: ["Pepperfry", "home"], "peter-england": ["Peter England", "fashion"], pharmeasy: ["PharmEasy", "health"], "pizza-hut": ["Pizza Hut", "food"],
+    plum: ["Plum", "beauty"], "prime-video": ["Prime Video", "entertainment", "amazon prime video|amazon prime"], puma: ["PUMA", "fashion"],
+    purplle: ["Purplle", "beauty"], "pvr-inox": ["PVR INOX", "entertainment", "pvr|inox"], rapido: ["Rapido", "rides"], raymond: ["Raymond", "fashion"],
+    redbus: ["redBus", "travel"], "reliance-digital": ["Reliance Digital", "electronics"], "shoppers-stop": ["Shoppers Stop", "fashion"], shopsy: ["Shopsy", "shopping"],
+    slice: ["slice", "shopping"], snitch: ["Snitch", "fashion"], sonyliv: ["Sony LIV", "entertainment", "sonyliv|sony liv"], "souled-store": ["The Souled Store", "fashion", "souled store"],
+    spotify: ["Spotify", "entertainment"], starbucks: ["Starbucks", "food"], sugar: ["SUGAR Cosmetics", "beauty", "sugar"], swiggy: ["Swiggy", "food", "swiggy instamart|instamart|swiggy dineout|dineout"],
+    tanishq: ["Tanishq", "jewellery"], "tata-1mg": ["Tata 1mg", "health", "1mg"], "tata-cliq": ["Tata CLiQ", "fashion", "tata cliq fashion|tata cliq luxury"],
+    "tata-neu": ["Tata Neu", "shopping"], "tata-play": ["Tata Play", "bills"], "the-man-company": ["The Man Company", "beauty"], "third-wave": ["Third Wave Coffee", "food", "third wave"],
+    titan: ["Titan", "jewellery"], uber: ["Uber", "rides"], udemy: ["Udemy", "learning"], uniqlo: ["UNIQLO", "fashion"], "urban-company": ["Urban Company", "home", "uc|urbanclap"],
+    "urban-ladder": ["Urban Ladder", "home"], "van-heusen": ["Van Heusen", "fashion"], vi: ["Vi", "bills", "vodafone idea|vodafone"], "vijay-sales": ["Vijay Sales", "electronics"],
+    westside: ["Westside", "fashion"], yatra: ["Yatra", "travel"], youtube: ["YouTube", "entertainment", "youtube premium"], zara: ["ZARA", "fashion"],
+    zee5: ["ZEE5", "entertainment", "zee 5"], zepto: ["Zepto", "groceries"], zomato: ["Zomato", "food"],
+  };
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
-  const pct = (n) => (Number.isInteger(n) ? String(n) : String(+n.toFixed(2))) + "%";
+  const num = (n) => (Number.isInteger(n) ? String(n) : String(+n.toFixed(2)));
   const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s + "T00:00:00Z"));
   const isTime = (s) => typeof s === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
-  const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const key = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’.]/g, "").replace(/\s+/g, " ").trim();
+
+  // Brand name (as written in the data) → brand slug.
+  const ALIAS = new Map();
+  for (const [s, [name, , aka]] of Object.entries(BRANDS)) {
+    ALIAS.set(key(name), s);
+    ALIAS.set(key(s.replace(/-/g, " ")), s);
+    if (aka) for (const a of aka.split("|")) ALIAS.set(key(a), s);
+  }
+  /** { slug, cat, logo } for a deal: its own `logo`/`cat` win, then the brand list. */
+  function brandOf(deal) {
+    const s = deal.logo || ALIAS.get(key(deal.brand)) || slug(deal.brand);
+    const b = BRANDS[s];
+    return { slug: s, cat: deal.cat || (b && b[1]) || null, logo: b ? `/assets/brands/${s}.webp` : null };
+  }
 
   /** "2026-12-07" + "18:30" (India) → epoch ms. */
   function istMs(date, time = "00:00") {
@@ -33,57 +91,76 @@
     const m = t.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})$/);
     return m && isDate(m[1]) && isTime(m[2]) ? { date: m[1], time: m[2] } : null;
   }
-  /** Parts of an epoch in India time. */
   function istParts(ms) {
     const d = new Date(ms + IST);
     return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), h: d.getUTCHours(), min: d.getUTCMinutes() };
   }
-  const todayIST = (now = Date.now()) => { const p = istParts(now); return `${p.y}-${String(p.m + 1).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`; };
+  const isoOf = (ms) => { const p = istParts(ms); return `${p.y}-${String(p.m + 1).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`; };
+  const todayIST = (now = Date.now()) => isoOf(now);
+  const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
   const fmtDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
   const fmtDay = (iso) => { const [, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]}`; };
+  /** "8–14 Dec", "29 Dec – 4 Jan". */
+  function fmtRange(a, b) {
+    if (a === b) return fmtDay(a);
+    const [, ma, da] = a.split("-").map(Number);
+    const [, mb, db] = b.split("-").map(Number);
+    return ma === mb ? `${da}–${db} ${MONTHS[mb - 1]}` : `${fmtDay(a)} – ${fmtDay(b)}`;
+  }
+  /** "9 PM", "9:30 AM", "midnight" (23:59). */
   function fmtTime(ms) {
     const p = istParts(ms);
     if (p.h === 23 && p.min === 59) return "midnight";
     const h = p.h % 12 || 12;
     return `${h}${p.min ? ":" + String(p.min).padStart(2, "0") : ""} ${p.h < 12 ? "AM" : "PM"}`;
   }
-  /** "5h 12m", "48m", "2 days". */
+  /** Countdown parts: { d, h, m, s }; h, m and s are zero-padded. */
+  function clock(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const pad = (n) => String(n).padStart(2, "0");
+    return { d: Math.floor(t / 86400), h: pad(Math.floor((t % 86400) / 3600)), m: pad(Math.floor((t % 3600) / 60)), s: pad(t % 60) };
+  }
+  /** "5h 12m" style text, for the homepage and screen readers. */
   function fmtLeft(ms) {
-    const min = Math.max(1, Math.ceil(ms / 60e3));
-    if (min < 60) return `${min}m`;
-    const h = Math.floor(min / 60);
-    if (h < 48) return `${h}h${min % 60 ? " " + (min % 60) + "m" : ""}`;
-    return `${Math.round(h / 24)} days`;
+    const c = clock(ms);
+    if (c.d) return `${c.d}d ${+c.h}h`;
+    if (+c.h) return `${+c.h}h ${+c.m}m`;
+    return `${Math.max(1, +c.m)}m`;
   }
 
-  /** Start and end (epoch ms) of a drop: from its date at 00:00 to 23:59 India time unless set. */
+  /** Start and end (epoch ms). Default: `date` 00:00 to 23:59:59 on the last day (1 day CRED, 7 days slice). */
   function dropWindow(drop) {
     const s = parseWhen(drop.starts, drop.date) || { date: drop.date, time: "00:00" };
-    const e = parseWhen(drop.ends, drop.date) || { date: drop.date, time: "23:59" };
+    const e = parseWhen(drop.ends, drop.date) || { date: addDays(drop.date, ((SOURCES[drop.source] || {}).days || 1) - 1), time: "23:59" };
     return { start: istMs(s.date, s.time), end: istMs(e.date, e.time) + (e.time === "23:59" ? 59e3 : 0) };
   }
-  /** A single deal's end: its own `ends`, else the drop's. */
   function dealEnd(deal, drop) {
     const e = parseWhen(deal.ends, drop.date);
     return e ? istMs(e.date, e.time) + (e.time === "23:59" ? 59e3 : 0) : dropWindow(drop).end;
   }
-  /** "upcoming" | "live" | "ended" at `now`. */
   function dropStatus(drop, now) {
-    const { start } = dropWindow(drop);
+    const { start, end } = dropWindow(drop);
     if (now < start) return "upcoming";
+    if (now >= end) return "ended";
     return drop.deals.some((x) => !x.soldOut && dealEnd(x, drop) > now) ? "live" : "ended";
   }
   const dealLive = (deal, drop, now) => !deal.soldOut && dealEnd(deal, drop) > now;
   const dropId = (drop) => drop.id || `${drop.source}-${drop.date}`;
-  const logoSlug = (deal) => deal.logo || slug(deal.brand);
 
-  /** Big figure ("29% off", "₹100 cashback", or the deal's own text) and the line under it. */
+  const kindOf = (deal, drop) => deal.kind || SOURCES[drop.source].kind;
+  /** "29% off", "₹100 cashback", or the deal's own text. */
   function dealHeadline(deal, drop) {
-    const kind = deal.kind || SOURCES[drop.source].kind;
-    const word = kind === "cashback" ? "cashback" : "off";
-    if (deal.discount != null) return `${pct(deal.discount)} ${word}`;
+    const word = kindOf(deal, drop) === "cashback" ? "cashback" : "off";
+    if (deal.discount != null) return `${num(deal.discount)}% ${word}`;
     if (deal.flat != null) return `${inr(deal.flat)} ${word}`;
     return deal.text;
+  }
+  /** Big figure split for the deal row: { big: "29%", small: "off" }. */
+  function figureParts(deal, drop) {
+    const word = kindOf(deal, drop) === "cashback" ? "cashback" : "off";
+    if (deal.discount != null) return { big: `${num(deal.discount)}%`, small: word };
+    if (deal.flat != null) return { big: inr(deal.flat), small: word };
+    return { big: deal.text, small: "" };
   }
   function dealDetail(deal) {
     return [
@@ -93,72 +170,125 @@
       deal.note,
     ].filter(Boolean).join(" · ");
   }
+  // Sort key: the biggest discount first, then flat amounts; sold out and ended last.
+  const rank = (deal, drop, now) => (dealLive(deal, drop, now) ? 0 : 1e6) - (deal.discount != null ? deal.discount * 100 : deal.flat != null ? deal.flat / 10 : 0);
 
   // ---------- Markup ----------
-  const SOURCE_ICON = {
-    cred: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.3 7.5 9.5 4.3-1.2 7.5-5 7.5-9.5V6z"/></svg>',
-    slice: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>',
-  };
-  function logoHTML(deal, size = 40) {
-    const s = logoSlug(deal);
-    if (LOGOS.has(s)) return `<img class="dl-logo" src="/assets/email/brands/${s}.png" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
-    return `<span class="dl-logo dl-logo--text" aria-hidden="true">${esc(deal.brand.charAt(0).toUpperCase())}</span>`;
+  function logoHTML(deal, size = 48, cls = "dl-logo") {
+    const b = brandOf(deal);
+    if (b.logo) return `<img class="${cls}" src="${b.logo}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
+    return `<span class="${cls} ${cls}--text" aria-hidden="true">${esc(deal.brand.trim().charAt(0).toUpperCase())}</span>`;
   }
-  function timeHTML(drop, status, now) {
-    const { start, end } = dropWindow(drop);
-    if (status === "upcoming") return `<span class="dl-when dl-when--soon" data-dl-start="${start}">Starts ${istParts(start).d === istParts(now).d ? "at" : fmtDay(todayIST(start)) + ","} ${fmtTime(start)}</span>`;
-    return `<span class="dl-when" data-dl-end="${end}">Ends in <b>${fmtLeft(end - now)}</b><span class="dl-when-at"> · ${fmtTime(end) === "midnight" ? "at midnight" : "at " + fmtTime(end)}</span></span>`;
+  const appIcon = (source, size = 44) => `<img class="dl-app-icon" src="/assets/brands/${source}.webp" alt="" width="${size}" height="${size}">`;
+
+  /** Live countdown: HH:MM:SS, with days for weekly drops. The browser updates it every second. */
+  function timerHTML(target, now, label, at) {
+    const c = clock(target - now);
+    const unit = (v, u) => `<span class="dl-t"><b data-u="${u}">${v}</b><small>${{ d: c.d === 1 ? "day" : "days", h: "hrs", m: "min", s: "sec" }[u]}</small></span>`;
+    return `<div class="dl-timer" data-dl-timer="${target}">
+          <span class="dl-timer-label">${label}</span>
+          <span class="dl-timer-clock" role="timer" aria-label="${esc(label)} ${fmtLeft(target - now)}">${c.d ? unit(c.d, "d") : ""}${unit(c.h, "h")}${unit(c.m, "m")}${unit(c.s, "s")}</span>
+          <span class="dl-timer-at">${esc(at)}</span>
+        </div>`;
   }
-  function dealHTML(deal, drop, now) {
+
+  function dealHTML(deal, drop, now, top) {
     const live = dealLive(deal, drop, now);
     const end = dealEnd(deal, drop);
+    const b = brandOf(deal);
+    const f = figureParts(deal, drop);
     const own = deal.ends && end !== dropWindow(drop).end;
-    const flag = deal.soldOut ? '<span class="dl-flag">Sold out</span>' : !live ? '<span class="dl-flag">Ended</span>' : own ? `<span class="dl-flag dl-flag--soon">Till ${fmtTime(end)}</span>` : "";
-    const detail = dealDetail(deal);
-    return `<li class="dl-deal${live ? "" : " is-over"}" data-dl-deal-end="${end}">
-          ${logoHTML(deal)}
-          <span class="dl-deal-copy"><span class="dl-brand">${esc(deal.brand)}</span>${flag}
-          <span class="dl-figure">${esc(dealHeadline(deal, drop))}</span>${detail ? `<span class="dl-detail">${esc(detail)}</span>` : ""}</span>
-        </li>`;
+    const meta = [b.cat && CATS[b.cat], deal.value != null && `${inr(deal.value)} gift card`, deal.note].filter(Boolean);
+    const terms = [
+      deal.cap != null && `Up to ${inr(deal.cap)}`,
+      deal.min != null && `Min. ${inr(deal.min)}`,
+      deal.limit,
+      deal.validity && `Card valid ${deal.validity}`,
+      deal.use,
+    ].filter(Boolean);
+    const flag = deal.soldOut ? '<span class="dl-flag">Sold out</span>'
+      : !live ? '<span class="dl-flag">Ended</span>'
+      : own ? `<span class="dl-flag dl-flag--soon">Till ${fmtTime(end)}</span>`
+      : top ? '<span class="dl-flag dl-flag--top">Highest discount</span>' : "";
+    return `<li class="dl-row${live ? "" : " is-over"}" data-cat="${b.cat || "other"}" data-end="${end}">
+            ${logoHTML(deal)}
+            <span class="dl-row-copy">
+              <span class="dl-brand">${esc(deal.brand)}</span>
+              ${meta.length ? `<span class="dl-meta">${meta.map(esc).join(" · ")}</span>` : ""}
+              ${terms.length || flag ? `<span class="dl-terms">${flag}${terms.map((t) => `<span>${esc(t)}</span>`).join("")}</span>` : ""}
+            </span>
+            <span class="dl-fig"><b>${esc(f.big)}</b>${f.small ? `<small>${f.small}</small>` : ""}</span>
+          </li>`;
   }
-  /** One live or upcoming drop as a card. */
+
+  /** One drop inside its app column: timer, then deals, biggest discount first. */
   function dropHTML(drop, now) {
     const src = SOURCES[drop.source];
     const status = dropStatus(drop, now);
-    const n = drop.deals.length;
-    return `<article class="dl-drop" data-source="${drop.source}" data-status="${status}" id="${esc(dropId(drop))}" aria-labelledby="${esc(dropId(drop))}-t">
-      <header class="dl-drop-head">
-        <span class="dl-src dl-src--${drop.source}">${SOURCE_ICON[drop.source]}${esc(src.seen)}</span>
-        ${timeHTML(drop, status, now)}
+    const { start, end } = dropWindow(drop);
+    const lastDay = isoOf(end - 1000);
+    const deals = drop.deals.map((d, i) => ({ d, i })).sort((a, b) => rank(a.d, drop, now) - rank(b.d, drop, now) || a.i - b.i).map(({ d }) => d);
+    const liveCount = deals.filter((d) => dealLive(d, drop, now)).length;
+    const timer = status === "upcoming"
+      ? timerHTML(start, now, `Next ${src.program} starts in`, `${fmtDay(isoOf(start))}, ${fmtTime(start)}`)
+      : timerHTML(end, now, "Ends in", `${fmtTime(end) === "midnight" ? "Midnight" : fmtTime(end)}, ${fmtDay(lastDay)}`);
+    const range = fmtRange(drop.date, lastDay);
+    return `<section class="dl-drop" data-status="${status}" id="${esc(dropId(drop))}" aria-label="${esc(drop.title || `${src.name} ${src.program}`)}, ${range}">
+        ${timer}
+        ${drop.title || drop.note ? `<p class="dl-drop-note">${drop.title ? `<b>${esc(drop.title)}</b>` : ""}${drop.note ? ` ${esc(drop.note)}` : ""}</p>` : ""}
+        <ol class="dl-rows">
+          ${deals.map((d, i) => dealHTML(d, drop, now, status === "live" && i === 0 && liveCount > 1)).join("\n          ")}
+        </ol>
+        <p class="dl-none" hidden>None in this category.</p>
+      </section>`;
+  }
+
+  const sortLive = (a, b) => dropWindow(a).start - dropWindow(b).start || dropWindow(a).end - dropWindow(b).end;
+  const sortPast = (a, b) => b.date.localeCompare(a.date) || dropWindow(b).end - dropWindow(a).end || a.source.localeCompare(b.source);
+  const liveDrops = (data, now) => data.drops.filter((d) => dropStatus(d, now) !== "ended").sort(sortLive);
+  const pastDrops = (data, now) => data.drops.filter((d) => dropStatus(d, now) === "ended").sort(sortPast);
+
+  /** One app column: icon + name header, then its live and upcoming drops, or an empty note. */
+  function appHTML(data, source, now) {
+    const src = SOURCES[source];
+    const drops = liveDrops(data, now).filter((d) => d.source === source);
+    const live = drops.filter((d) => dropStatus(d, now) === "live");
+    const last = pastDrops(data, now).find((d) => d.source === source);
+    const sub = live.length ? `${src.cadence} · ${fmtRange(live[0].date, isoOf(dropWindow(live[0]).end - 1000))}` : src.cadence;
+    const empty = `<div class="dl-empty">
+        <p><b>No ${src.program} ${source === "slice" ? "this week" : "today"} yet.</b> ${source === "slice" ? "This week’s Sparks show" : "Today’s deals show"} up here as soon as they go live.${last ? ` Last one: <time datetime="${last.date}">${fmtDay(last.date)}</time>.` : ""}</p>
+      </div>`;
+    return `<article class="dl-app dl-app--${source}" data-source="${source}" aria-labelledby="dl-${source}-title">
+      <header class="dl-app-head">
+        ${appIcon(source)}
+        <div class="dl-app-name">
+          <h2 id="dl-${source}-title">${src.name} <span>${src.program}</span></h2>
+          <p>${sub}</p>
+        </div>
+        ${live.length ? `<span class="dl-live">Live</span>` : ""}
       </header>
-      <h3 class="dl-drop-title" id="${esc(dropId(drop))}-t">${esc(drop.title || `${src.name} ${src.program}`)} <span class="dl-drop-date"><time datetime="${drop.date}">${fmtDate(drop.date)}</time> · ${n} ${n === 1 ? "deal" : "deals"}</span></h3>
-      ${drop.note ? `<p class="dl-drop-note">${esc(drop.note)}</p>` : ""}
-      <ul class="dl-deals">
-        ${drop.deals.map((d) => dealHTML(d, drop, now)).join("")}
-      </ul>
+      ${live.length ? "" : empty}
+      ${drops.map((d) => dropHTML(d, now)).join("\n      ")}
     </article>`;
   }
-  const sortLive = (a, b) => dropWindow(a).start - dropWindow(b).start || dropWindow(a).end - dropWindow(b).end || a.source.localeCompare(b.source);
-  const sortPast = (a, b) => b.date.localeCompare(a.date) || dropWindow(b).end - dropWindow(a).end || a.source.localeCompare(b.source);
+  const boardHTML = (data, now) => ["cred", "slice"].map((s) => appHTML(data, s, now)).join("\n    ");
 
-  function liveDrops(data, now) {
-    return data.drops.filter((d) => dropStatus(d, now) !== "ended").sort(sortLive);
-  }
-  function pastDrops(data, now) {
-    return data.drops.filter((d) => dropStatus(d, now) === "ended").sort(sortPast);
-  }
-
-  function liveHTML(data, now) {
-    const list = liveDrops(data, now);
-    if (!list.length) return emptyHTML(data, now);
-    return list.map((d) => dropHTML(d, now)).join("\n    ");
-  }
-  function emptyHTML(data, now) {
-    const last = pastDrops(data, now)[0];
-    return `<div class="dl-empty">
-      <p class="dl-empty-title">No live deals right now.</p>
-      <p class="dl-empty-text">CRED Deal of the Day and slice Spark deals show up here on the day they go live, and move to past deals once they end.${last ? ` The last one was on <time datetime="${last.date}">${fmtDate(last.date)}</time>.` : ""}</p>
-    </div>`;
+  /** Category chips for what is live now ("All" first). Empty when there's too little to filter. */
+  function catsHTML(data, now) {
+    const counts = new Map();
+    for (const drop of liveDrops(data, now)) {
+      if (dropStatus(drop, now) !== "live") continue;
+      for (const deal of drop.deals) {
+        if (!dealLive(deal, drop, now)) continue;
+        const c = brandOf(deal).cat || "other";
+        counts.set(c, (counts.get(c) || 0) + 1);
+      }
+    }
+    const total = [...counts.values()].reduce((a, b) => a + b, 0);
+    if (total < 4 || counts.size < 2) return "";
+    const list = [...counts].sort((a, b) => b[1] - a[1]);
+    return `<button type="button" class="dl-cat" data-cat="all" aria-pressed="true">All <span>${total}</span></button>` +
+      list.map(([c, n]) => `<button type="button" class="dl-cat" data-cat="${c}" aria-pressed="false">${c === "other" ? "Other" : CATS[c]} <span>${n}</span></button>`).join("");
   }
 
   /** Ended drops, newest first, grouped by month. The newest month is open. */
@@ -178,28 +308,34 @@
       <summary><span>${MONTHS_LONG[m - 1]} ${y}</span><span class="dl-month-count">${count} ${count === 1 ? "deal" : "deals"}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
       <ol class="dl-past">
         ${drops.map((d) => `<li class="dl-past-row" data-source="${d.source}">
-          <span class="dl-past-when"><time datetime="${d.date}">${fmtDay(d.date)}</time><span class="dl-src dl-src--${d.source} dl-src--sm">${esc(SOURCES[d.source].name)}</span></span>
-          <ul class="dl-past-deals">${d.deals.map((x) => `<li><span>${esc(x.brand)}</span> ${esc(dealHeadline(x, d))}${x.value != null ? ` <span class="dl-past-sub">on ${inr(x.value)}</span>` : x.cap != null ? ` <span class="dl-past-sub">up to ${inr(x.cap)}</span>` : ""}</li>`).join("")}</ul>
+          <span class="dl-past-when"><img src="/assets/brands/${d.source}.webp" alt="" width="22" height="22" loading="lazy"><span><b>${esc(SOURCES[d.source].name)}</b> <time datetime="${d.date}">${fmtRange(d.date, isoOf(dropWindow(d).end - 1000))}</time></span></span>
+          <ul class="dl-past-deals">${d.deals.map((x) => `<li>${logoHTML(x, 24, "dl-plogo")}<span><b>${esc(x.brand)}</b> ${esc(dealHeadline(x, d))}${x.value != null ? ` <small>on ${inr(x.value)}</small>` : x.cap != null ? ` <small>up to ${inr(x.cap)}</small>` : ""}</span></li>`).join("")}</ul>
         </li>`).join("\n        ")}
       </ol>
     </details>`;
     }).join("\n    ");
   }
 
-  /** Filter tab counts: live and upcoming drops per source. */
-  function counts(data, now) {
-    const live = liveDrops(data, now);
-    return { all: live.length, cred: live.filter((d) => d.source === "cred").length, slice: live.filter((d) => d.source === "slice").length };
-  }
-
-  /** Homepage bento tile visual: up to 4 live deals as coupons, newest drop first. */
+  /** Homepage bento tile visual: up to 4 live deals as coupons, biggest discount first. */
   function homeHTML(data, now) {
     const picks = [];
     for (const drop of liveDrops(data, now).filter((d) => dropStatus(d, now) === "live")) {
       for (const deal of drop.deals) if (dealLive(deal, drop, now)) picks.push({ deal, drop });
     }
-    picks.sort((a, b) => (b.deal.discount || 0) - (a.deal.discount || 0));
-    return picks.slice(0, 4).map(({ deal, drop }) => `<li class="bt-coupon" data-end="${dealEnd(deal, drop)}">${logoHTML(deal, 32)}<span class="bt-coupon-name"><b>${esc(deal.brand)}</b><span>${drop.source === "slice" ? "slice Spark" : "CRED"}</span></span><span class="bt-coupon-fig">${esc(dealHeadline(deal, drop))}</span></li>`).join("");
+    picks.sort((a, b) => rank(a.deal, a.drop, now) - rank(b.deal, b.drop, now));
+    return picks.slice(0, 4).map(({ deal, drop }) => `<li class="bt-coupon" data-end="${dealEnd(deal, drop)}">${logoHTML(deal, 32)}<span class="bt-coupon-name"><b>${esc(deal.brand)}</b><span>${SOURCES[drop.source].name} ${SOURCES[drop.source].program}</span></span><span class="bt-coupon-fig">${esc(dealHeadline(deal, drop))}</span></li>`).join("");
+  }
+
+  /** Live deal count per app, for the page and tests. */
+  function counts(data, now) {
+    const n = { all: 0, cred: 0, slice: 0 };
+    for (const drop of liveDrops(data, now)) {
+      if (dropStatus(drop, now) !== "live") continue;
+      const k = drop.deals.filter((d) => dealLive(d, drop, now)).length;
+      n[drop.source] += k;
+      n.all += k;
+    }
+    return n;
   }
 
   // ---------- Validation ----------
@@ -230,18 +366,23 @@
         if (figures.length !== 1) errors.push(`${dat}: give exactly one of discount (%), flat (₹) or text`);
         if (deal.discount != null && !(typeof deal.discount === "number" && deal.discount > 0 && deal.discount <= 100)) errors.push(`${dat}: discount must be a number from 0 to 100`);
         for (const k of ["flat", "value", "cap", "min"]) if (deal[k] != null && !(typeof deal[k] === "number" && deal[k] > 0)) errors.push(`${dat}: ${k} must be a positive number of rupees`);
+        for (const k of ["note", "limit", "validity", "use"]) if (deal[k] != null && typeof deal[k] !== "string") errors.push(`${dat}: ${k} must be text`);
         if (deal.kind != null && deal.kind !== "off" && deal.kind !== "cashback") errors.push(`${dat}: kind must be "off" or "cashback"`);
+        if (deal.cat != null && !CATS[deal.cat]) errors.push(`${dat}: cat must be one of ${Object.keys(CATS).join(", ")}`);
         if (deal.ends != null && !parseWhen(deal.ends, drop.date)) errors.push(`${dat}: ends must be "HH:MM" or "YYYY-MM-DD HH:MM"`);
-        if (deal.logo != null && !LOGOS.has(deal.logo)) warnings.push(`${dat}: no logo "${deal.logo}" in assets/email/brands/, a letter tile shows instead`);
+        if (deal.logo != null && !BRANDS[deal.logo]) errors.push(`${dat}: no logo "${deal.logo}" in assets/brands/`);
+        const b = brandOf(deal);
+        if (!b.logo) warnings.push(`${dat}: no logo for "${deal.brand}" in assets/brands/ (add one; a letter tile shows until then)`);
+        if (!b.cat) warnings.push(`${dat}: no category for "${deal.brand}" (add cat:)`);
       });
     });
     return { errors, warnings };
   }
 
   const api = {
-    SOURCES, LOGOS, esc, inr, istMs, istParts, todayIST, fmtDate, fmtDay, fmtTime, fmtLeft, parseWhen,
-    dropWindow, dealEnd, dropStatus, dealLive, dropId, dealHeadline, dealDetail,
-    liveDrops, pastDrops, liveHTML, archiveHTML, dropHTML, emptyHTML, counts, homeHTML, validate,
+    SOURCES, CATS, BRANDS, esc, inr, istMs, istParts, isoOf, todayIST, addDays, fmtDate, fmtDay, fmtRange, fmtTime, fmtLeft, clock, parseWhen,
+    brandOf, dropWindow, dealEnd, dropStatus, dealLive, dropId, dealHeadline, figureParts, dealDetail, counts,
+    liveDrops, pastDrops, boardHTML, appHTML, catsHTML, archiveHTML, dropHTML, homeHTML, timerHTML, validate,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.DealsCore = api;

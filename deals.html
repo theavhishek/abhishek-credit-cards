@@ -70,7 +70,7 @@
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
   <link rel="stylesheet" href="/assets/glass-buttons.css?v=2">
   <link rel="stylesheet" href="/assets/site-search.css?v=3">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do these deals come from?","acceptedAnswer":{"@type":"Answer","text":"From the CRED and slice apps, on the day I see them. Each one says which app it was seen on. The deal and its terms inside the app are final, so if anything here differs, the app wins."}},{"@type":"Question","name":"When does a deal disappear from this page?","acceptedAnswer":{"@type":"Answer","text":"At the end time the app shows, or at midnight India time when it shows none. It then moves to Past deals with the figures it had that day."}},{"@type":"Question","name":"Why is there no link to buy?","acceptedAnswer":{"@type":"Answer","text":"These deals live inside the CRED and slice apps, so open the app to buy or activate one. A deal can sell out before its end time."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do these deals come from?","acceptedAnswer":{"@type":"Answer","text":"From the CRED and slice apps, as I see them there. Each deal sits under the app it’s in. The deal and its terms inside the app are final, so if anything here differs, the app wins."}},{"@type":"Question","name":"When does a deal end?","acceptedAnswer":{"@type":"Answer","text":"CRED’s Deal of the Day lasts for the day and slice Spark offers run for the week. Each timer counts down to the end time the app shows, or to midnight India time on the last day when it shows none. The deal then moves to Past deals with the figures it had."}},{"@type":"Question","name":"Why is there no link to buy?","acceptedAnswer":{"@type":"Answer","text":"These deals live inside the CRED and slice apps, so open the app to buy or activate one. A deal can sell out before its end time."}}]}</script>
   <link rel="stylesheet" href="/assets/offer-banners.css?v=b773b41e">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="b6b0f159-c0a5-4471-8c4c-0e32e4dfe13f"></script>
 </head>
@@ -128,26 +128,43 @@
     <section class="sp-hero ce-hero dl-hero" aria-labelledby="page-title">
       <div class="sp-hero-copy">
         <p class="sp-verified"><span class="sp-verified-dot" aria-hidden="true"></span>Updated <!-- deals:updated --><time datetime="2026-12-07">7 Dec 2026</time><!-- /deals:updated --></p>
-        <h1 id="page-title" class="sp-title"><span class="sp-title-ink">CRED &amp; slice</span> <span class="sp-title-foil">daily deals.</span></h1>
-        <p class="sp-lead">CRED Deal of the Day and slice Spark, as I see them in the apps, with when each one ends. A deal leaves this list the moment it ends.</p>
+        <h1 id="page-title" class="sp-title"><span class="sp-title-ink">CRED &amp; slice</span> <span class="sp-title-foil">deals today.</span></h1>
+        <p class="sp-lead">Today’s CRED Deal of the Day and this week’s slice Spark, biggest discount first, with a live timer on each.</p>
       </div>
     </section>
 
-    <section id="deals" class="dl-wrap" aria-labelledby="dl-live-title" tabindex="-1">
-      <div class="dl-bar">
-        <h2 id="dl-live-title" class="dl-h2">Live now</h2>
-        <div class="dl-tabs" role="group" aria-label="Show deals from">
-          <button type="button" class="dl-tab" data-view="all" aria-pressed="true">All <span class="dl-tab-count"><!-- deals:count-all -->0<!-- /deals:count-all --></span></button>
-          <button type="button" class="dl-tab" data-view="cred" aria-pressed="false">CRED <span class="dl-tab-count"><!-- deals:count-cred -->0<!-- /deals:count-cred --></span></button>
-          <button type="button" class="dl-tab" data-view="slice" aria-pressed="false">slice Spark <span class="dl-tab-count"><!-- deals:count-slice -->0<!-- /deals:count-slice --></span></button>
+    <section id="deals" class="dl-wrap" aria-label="Live deals" tabindex="-1">
+      <div class="dl-cats" role="group" aria-label="Show deals for"><!-- deals:cats --><!-- /deals:cats --></div>
+      <div class="dl-board" data-dl-board><!-- deals:board -->
+    <article class="dl-app dl-app--cred" data-source="cred" aria-labelledby="dl-cred-title">
+      <header class="dl-app-head">
+        <img class="dl-app-icon" src="/assets/brands/cred.webp" alt="" width="44" height="44">
+        <div class="dl-app-name">
+          <h2 id="dl-cred-title">CRED <span>Deal of the Day</span></h2>
+          <p>Daily</p>
         </div>
+        
+      </header>
+      <div class="dl-empty">
+        <p><b>No Deal of the Day today yet.</b> Today’s deals show up here as soon as they go live.</p>
       </div>
-      <div class="dl-live" data-dl-live><!-- deals:live -->
-    <div class="dl-empty">
-      <p class="dl-empty-title">No live deals right now.</p>
-      <p class="dl-empty-text">CRED Deal of the Day and slice Spark deals show up here on the day they go live, and move to past deals once they end.</p>
-    </div>
-    <!-- /deals:live --></div>
+      
+    </article>
+    <article class="dl-app dl-app--slice" data-source="slice" aria-labelledby="dl-slice-title">
+      <header class="dl-app-head">
+        <img class="dl-app-icon" src="/assets/brands/slice.webp" alt="" width="44" height="44">
+        <div class="dl-app-name">
+          <h2 id="dl-slice-title">slice <span>Spark</span></h2>
+          <p>Weekly</p>
+        </div>
+        
+      </header>
+      <div class="dl-empty">
+        <p><b>No Spark this week yet.</b> This week’s Sparks show up here as soon as they go live.</p>
+      </div>
+      
+    </article>
+    <!-- /deals:board --></div>
     </section>
 
     <section class="dl-wrap dl-wrap--past" aria-labelledby="dl-past-title">
@@ -163,8 +180,8 @@
         <h2 id="faq-title">Questions people ask</h2>
       </div>
       <div class="ce-faq">
-        <details><summary>Where do these deals come from?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>From the CRED and slice apps, on the day I see them. Each one says which app it was seen on. The deal and its terms inside the app are final, so if anything here differs, the app wins.</p></div></details>
-        <details><summary>When does a deal disappear from this page?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>At the end time the app shows, or at midnight India time when it shows none. It then moves to Past deals with the figures it had that day.</p></div></details>
+        <details><summary>Where do these deals come from?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>From the CRED and slice apps, as I see them there. Each deal sits under the app it’s in. The deal and its terms inside the app are final, so if anything here differs, the app wins.</p></div></details>
+        <details><summary>When does a deal end?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>CRED’s Deal of the Day lasts for the day and slice Spark offers run for the week. Each timer counts down to the end time the app shows, or to midnight India time on the last day when it shows none. The deal then moves to Past deals with the figures it had.</p></div></details>
         <details><summary>Why is there no link to buy?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>These deals live inside the CRED and slice apps, so open the app to buy or activate one. A deal can sell out before its end time.</p></div></details>
       </div>
     </section>

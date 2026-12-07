@@ -494,7 +494,7 @@ html[data-theme="dark"] .bt-deals { --bt-ok: #4ade80; }
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
 html[data-theme="dark"] .bt-coupon { background: var(--surface-soft); box-shadow: none; }
-.bt-coupon .dl-logo { display: block; width: 32px; height: 32px; border-radius: 8px; object-fit: cover; background: #fff; }
+.bt-coupon .dl-logo { display: block; width: 32px; height: 32px; border-radius: 9px; box-shadow: none; object-fit: cover; background: #fff; }
 .bt-coupon .dl-logo--text { display: grid; place-items: center; background: var(--page); color: var(--text); font-weight: 650; font-size: 0.875rem; box-shadow: 0 0 0 1px var(--line); }
 .bt-coupon-name { display: grid; min-width: 0; font-size: 0.8125rem; line-height: 1.3; }
 .bt-coupon-name b { overflow: hidden; font-weight: 650; white-space: nowrap; text-overflow: ellipsis; }

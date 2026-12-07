@@ -30,12 +30,11 @@ function fill(html, name, body, file) {
 }
 
 export function bake(data, core, now, pages) {
-  const n = core.counts(data, now);
   let page = pages.deals;
   page = fill(page, "updated", `<time datetime="${data.updated}">${core.fmtDate(data.updated)}</time>`, "deals.html");
-  page = fill(page, "live", `\n    ${core.liveHTML(data, now)}\n    `, "deals.html");
+  page = fill(page, "cats", core.catsHTML(data, now), "deals.html");
+  page = fill(page, "board", `\n    ${core.boardHTML(data, now)}\n    `, "deals.html");
   page = fill(page, "past", `\n    ${core.archiveHTML(data, now)}\n    `, "deals.html");
-  for (const k of ["all", "cred", "slice"]) page = fill(page, `count-${k}`, String(n[k]), "deals.html");
   page = page.replace(/("dateModified":")[^"]+(")/, `$1${data.updated}$2`);
   const picks = core.homeHTML(data, now);
   const home = fill(pages.home, "home", `<ul class="bt-coupons" data-bt-coupons>${picks}</ul>`, "home.html");

@@ -1,77 +1,70 @@
-/* /deals in the browser: re-renders the baked lists with the real time (so a deal that ended after
- * the last build moves to "Past deals"), keeps the countdowns ticking and filters by app.
+/* /deals in the browser: re-renders the baked board with the real time, ticks every timer each
+ * second, moves ended deals to "Past deals" on time, and filters by category.
  * Markup and logic live in deals-core.js; data in deals-data.js. */
 (function () {
   const C = window.DealsCore;
   const data = window.DAILY_DEALS;
-  const live = document.querySelector("[data-dl-live]");
+  const board = document.querySelector("[data-dl-board]");
   const past = document.querySelector("[data-dl-past]");
-  if (!C || !data || !live || !past) return;
+  const cats = document.querySelector(".dl-cats");
+  if (!C || !data || !board || !past) return;
   document.documentElement.classList.add("dl-js");
-
-  const tabs = [...document.querySelectorAll(".dl-tab")];
-  let view = new URLSearchParams(location.search).get("app");
-  if (!["cred", "slice"].includes(view)) view = "all";
+  let cat = "all";
 
   function apply() {
-    for (const t of tabs) t.setAttribute("aria-pressed", String(t.dataset.view === view));
-    let shown = 0;
-    for (const d of live.querySelectorAll(".dl-drop")) {
-      const on = view === "all" || d.dataset.source === view;
-      d.hidden = !on;
-      if (on) shown++;
+    for (const b of cats.querySelectorAll(".dl-cat")) b.setAttribute("aria-pressed", String(b.dataset.cat === cat));
+    for (const drop of board.querySelectorAll(".dl-drop")) {
+      let shown = 0;
+      for (const r of drop.querySelectorAll(".dl-row")) {
+        const on = cat === "all" || r.dataset.cat === cat;
+        r.hidden = !on;
+        if (on) shown++;
+      }
+      drop.querySelector(".dl-none").hidden = shown > 0;
     }
-    for (const r of past.querySelectorAll(".dl-past-row")) r.hidden = !(view === "all" || r.dataset.source === view);
-    for (const m of past.querySelectorAll(".dl-month")) m.hidden = !m.querySelector(".dl-past-row:not([hidden])");
-    const none = live.querySelector(".dl-none");
-    if (none) none.hidden = shown > 0 || !live.querySelector(".dl-drop");
   }
 
+  let nextChange = Infinity;
   function render() {
     const now = Date.now();
-    const n = C.counts(data, now);
-    live.innerHTML = C.liveHTML(data, now) + `<p class="dl-none" hidden>No live ${view === "slice" ? "slice Spark" : "CRED"} deals right now.</p>`;
-    // Keep the months the reader opened.
+    board.innerHTML = C.boardHTML(data, now);
+    cats.innerHTML = C.catsHTML(data, now);
+    if (![...cats.querySelectorAll(".dl-cat")].some((b) => b.dataset.cat === cat)) cat = "all";
     const open = new Set([...past.querySelectorAll(".dl-month[open] summary span:first-child")].map((s) => s.textContent));
     past.innerHTML = C.archiveHTML(data, now);
     if (open.size) for (const m of past.querySelectorAll(".dl-month")) m.open = open.has(m.querySelector("summary span").textContent);
-    const bar = document.querySelector(".dl-tabs");
-    if (bar) bar.hidden = n.all === 0;
-    for (const t of tabs) {
-      const c = t.querySelector(".dl-tab-count");
-      if (c) c.textContent = n[t.dataset.view];
-    }
+    // The next moment anything starts or ends: a timer target or a single deal's own end.
+    nextChange = Math.min(Infinity, ...[...board.querySelectorAll("[data-dl-timer]")].map((t) => +t.dataset.dlTimer),
+      ...[...board.querySelectorAll(".dl-row:not(.is-over)")].map((r) => +r.dataset.end));
     apply();
+    tick();
   }
 
-  // Countdown text only; a full re-render when something starts or ends.
   function tick() {
     const now = Date.now();
-    let changed = false;
-    for (const el of live.querySelectorAll("[data-dl-end]")) {
-      const end = +el.dataset.dlEnd;
-      if (end <= now) { changed = true; break; }
-      const b = el.querySelector("b");
-      if (b) b.textContent = C.fmtLeft(end - now);
+    if (now >= nextChange) return render();
+    for (const t of board.querySelectorAll("[data-dl-timer]")) {
+      const left = +t.dataset.dlTimer - now;
+      const c = C.clock(left);
+      for (const b of t.querySelectorAll("b[data-u]")) {
+        const v = String(c[b.dataset.u]);
+        if (b.textContent !== v) b.textContent = v;
+      }
+      // Screen readers get a calm label that changes once a minute, not every second.
+      const clockEl = t.querySelector("[role=timer]");
+      const label = `${t.querySelector(".dl-timer-label").textContent} ${C.fmtLeft(left)}`;
+      if (clockEl.getAttribute("aria-label") !== label) clockEl.setAttribute("aria-label", label);
+      t.classList.toggle("is-soon", left < 3600e3);
     }
-    for (const el of live.querySelectorAll("[data-dl-start], [data-dl-deal-end]")) {
-      const t = +(el.dataset.dlStart || el.dataset.dlDealEnd);
-      if (t <= now && !el.classList.contains("is-over")) { changed = true; break; }
-    }
-    if (changed) render();
   }
 
-  for (const t of tabs) {
-    t.addEventListener("click", () => {
-      view = t.dataset.view;
-      const url = new URL(location.href);
-      if (view === "all") url.searchParams.delete("app");
-      else url.searchParams.set("app", view);
-      history.replaceState(null, "", url);
-      apply();
-    });
-  }
+  cats.addEventListener("click", (e) => {
+    const b = e.target.closest(".dl-cat");
+    if (!b) return;
+    cat = b.dataset.cat;
+    apply();
+  });
   render();
-  setInterval(tick, 30e3);
+  setInterval(tick, 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 })();
