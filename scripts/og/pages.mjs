@@ -62,6 +62,16 @@ export const PAGES = [
     visual: { logos: ["hdfc.svg", "icic.svg", "utib.svg", "sbin.svg", "hsbc.svg", "yesb.svg", "ratn.svg", "indb.svg", "scbl.svg"] },
   },
   {
+    file: "deals.jpg",
+    alt: "CRED Deal of the Day and slice Spark deals on avhishek.in",
+    eyebrow: "Daily deals",
+    title: "Today’s CRED and slice deals.",
+    subtitle: "CRED Deal of the Day and slice Spark in one place, with when each deal ends.",
+    stats: [["2", "apps"], ["Daily", "with end times"]],
+    // Brand logos made for the deals email (assets/email/brands), reached from the bank-logos folder.
+    visual: { logos: ["cred", "cinepolis", "dominos", "flipkart", "zomato", "starbucks", "amazon-pay", "uber", "tata-cliq"].map((s) => `../email/brands/${s}.png`) },
+  },
+  {
     file: "loan-emi-calculator.jpg",
     alt: "Loan EMI Calculator on avhishek.in: EMI, interest, fees and prepayments",
     eyebrow: "Calculators",

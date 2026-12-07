@@ -76,6 +76,18 @@
     }
   }
 
+  /* 6. Daily deals: coupons baked by pnpm build:deals; drop the ones that ended since the build. */
+  const coupons = root.querySelector("[data-bt-coupons]");
+  if (coupons) {
+    const prune = () => {
+      const now = Date.now();
+      for (const li of [...coupons.children]) if (+li.dataset.end <= now) li.remove();
+      coupons.closest("[data-bt-deals]").classList.toggle("has-deals", coupons.children.length > 0);
+    };
+    prune();
+    setInterval(prune, 60e3);
+  }
+
   /* 2-4 need the updates index (same file the site search uses). */
   fetch("/assets/updates-index.json", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))

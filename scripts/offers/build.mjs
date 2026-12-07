@@ -22,6 +22,7 @@ const BAND_PAGES = [
   "support.html",
   "pay-credit-card-bill.html",
   "movie-offers.html",
+  "deals.html",
   "credit-card-upi-id.html",
   "calculator/loan-emi.html",
   "calculator/no-cost-emi.html",

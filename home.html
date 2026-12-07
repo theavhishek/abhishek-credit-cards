@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="/assets/backdrop.css?v=10">
   <link rel="stylesheet" href="/assets/header.css?v=10">
   <link rel="stylesheet" href="/assets/home.css?v=54">
-  <link rel="stylesheet" href="/assets/home-bento.css?v=6">
+  <link rel="stylesheet" href="/assets/home-bento.css?v=7">
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
@@ -88,6 +88,7 @@
             <a href="https://avhishek.in/calculator/loan-emi" class="nav-tools-link" data-nav="loan"><svg data-la="coins" class="nav-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle class="la-coin" cx="16" cy="9" r="2.9"/><circle class="la-coin" cx="6" cy="5" r="3"/></svg><span class="nav-tools-text"><span>Loan EMI calculator</span><small class="nav-tools-tagline">Your EMI, real cost and prepayment savings</small></span></a>
             <a href="https://avhishek.in/calculator/no-cost-emi" class="nav-tools-link" data-nav="nocost"><svg data-la="turn" class="nav-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path class="la-b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/></svg><span class="nav-tools-text"><span>No-Cost EMI calculator</span><small class="nav-tools-tagline">The real cost behind a No-Cost EMI</small></span></a>
             <a href="https://avhishek.in/movie-offers" class="nav-tools-link" data-nav="movies"><svg data-la="tear" class="nav-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><g class="la-tl"><path d="M14 5H5a2 2 0 0 0-2 2v2a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h9"/><path d="M14 5v2M14 11v2M14 17v2"/></g><path class="la-tr" d="M14 5h5a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2h-5"/></svg><span class="nav-tools-text"><span>Movie ticket offers</span><small class="nav-tools-tagline">Card offers on BookMyShow, District, PVR</small></span></a>
+            <a href="https://avhishek.in/deals" class="nav-tools-link" data-nav="deals"><svg data-la="draw" class="nav-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path class="la-d" pathLength="1" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span class="nav-tools-text"><span>Daily deals</span><small class="nav-tools-tagline">CRED Deal of the Day and slice Spark</small></span></a>
           </nav>
           <button type="button" class="site-search-btn" aria-label="Search the site" title="Search (/)"><svg data-la="lens" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g class="la-g"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></svg></button>
           <label class="plane-switch" title="Switch day / night mode">
@@ -237,6 +238,22 @@
               <span class="bt-title">Movie offers</span>
               <span class="bt-text">Card offers on BookMyShow, District and PVR INOX, with the caps and codes from each offer’s terms.</span>
               <span class="bt-go">Find your card’s offer<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="bt-card bt-card-deals">
+          <a class="bt-link" href="/deals">
+            <span class="bt-visual" aria-hidden="true">
+              <span class="bt-deals" data-bt-deals>
+                <!-- deals:home --><ul class="bt-coupons" data-bt-coupons></ul><!-- /deals:home -->
+                <span class="bt-deals-empty"><span class="bt-deals-src">CRED <i>Deal of the Day</i></span><span class="bt-deals-src">slice <i>Spark</i></span><span class="bt-deals-wait">Today’s deals land here when they go live</span></span>
+              </span>
+            </span>
+            <span class="bt-copy">
+              <span class="bt-icon" aria-hidden="true"><svg data-la="draw" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="la-d" pathLength="1" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+              <span class="bt-title">Daily deals</span>
+              <span class="bt-text">Today’s CRED Deal of the Day and this week’s slice Spark, with a live timer on each.</span>
+              <span class="bt-go">See today’s deals<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </span>
           </a>
         </li>
@@ -545,6 +562,7 @@
               <li><a href="https://avhishek.in/card-reviews">Card reviews</a></li>
               <li><a href="https://avhishek.in/updates">News and offers</a></li>
               <li><a href="https://avhishek.in/recap">Monthly recap</a></li>
+              <li><a href="https://avhishek.in/deals">Daily deals</a></li>
               <li><a href="https://avhishek.in/bank-support">Bank support</a></li>
               <li><a href="https://avhishek.in/pay-credit-card-bill">Pay your card bill</a></li>
             </ul>
@@ -584,7 +602,7 @@
   <script src="/assets/pay-data.js?v=5" defer></script>
   <script src="/assets/card-reviews.js?v=4" defer></script>
   <script src="/assets/home.js?v=14" defer></script>
-  <script src="/assets/home-bento.js?v=4" defer></script>
+  <script src="/assets/home-bento.js?v=5" defer></script>
   <script src="/assets/follow.js?v=1" defer></script>
   <script type="module" src="/assets/arc-tabs.js?v=7"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>

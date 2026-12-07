@@ -463,3 +463,66 @@ html[data-theme="dark"] .bt-recap-row[data-kind="offer"] { --bt-kind: #60a5fa; }
 @media (min-width: 720px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .bt-link:hover .bt-recap-sheet { scale: 1.03; }
 }
+
+/* 6. Daily deals (wide, last row): today's CRED and slice deals as coupons, baked by pnpm build:deals.
+   With no live deal, the two app labels show instead. */
+.bt-card-deals { grid-column: 1 / -1; }
+.bt-card-deals .bt-visual { -webkit-mask-image: none; mask-image: none; }
+.bt-deals {
+  --bt-ok: #15803d;
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: min(340px, calc(100% - 48px));
+  translate: -50% 0;
+  transition: scale 300ms var(--hm-ease);
+}
+html[data-theme="dark"] .bt-deals { --bt-ok: #4ade80; }
+.bt-coupons { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bt-deals:not(.has-deals) .bt-coupons,
+.bt-deals.has-deals .bt-deals-empty { display: none; }
+.bt-coupon {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+html[data-theme="dark"] .bt-coupon { background: var(--surface-soft); box-shadow: none; }
+.bt-coupon .dl-logo { display: block; width: 32px; height: 32px; border-radius: 9px; box-shadow: none; object-fit: cover; background: #fff; }
+.bt-coupon .dl-logo--text { display: grid; place-items: center; background: var(--page); color: var(--text); font-weight: 650; font-size: 0.875rem; box-shadow: 0 0 0 1px var(--line); }
+.bt-coupon-name { display: grid; min-width: 0; font-size: 0.8125rem; line-height: 1.3; }
+.bt-coupon-name b { overflow: hidden; font-weight: 650; white-space: nowrap; text-overflow: ellipsis; }
+.bt-coupon-name span { overflow: hidden; color: var(--muted); font-size: 0.6875rem; white-space: nowrap; text-overflow: ellipsis; }
+.bt-coupon-fig { padding-left: 12px; border-left: 1px dashed var(--line-strong); color: var(--bt-ok); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bt-deals-empty { display: grid; justify-items: center; gap: 10px; padding-top: 18px; }
+.bt-deals-src {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 1rem;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 30px -20px rgb(0 0 0 / 0.25);
+}
+.bt-deals-src:nth-child(1) { rotate: -3deg; translate: -18px 0; }
+.bt-deals-src:nth-child(2) { rotate: 2.5deg; translate: 22px 0; }
+.bt-deals-src i { color: var(--muted); font-style: normal; font-weight: 500; }
+.bt-deals-wait { margin-top: 6px; color: var(--muted); font-size: 0.8125rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-deals { scale: 1.03; } }
+@media (min-width: 1024px) {
+  .bt-card-deals .bt-link { min-height: 320px; }
+  .bt-card-deals .bt-copy { max-width: 46%; }
+  .bt-deals { top: 50%; left: auto; right: 7%; width: 380px; translate: 0 -50%; }
+}
+@media (max-width: 1023px) {
+  .bt-coupon:nth-child(n+4) { display: none; }
+}
