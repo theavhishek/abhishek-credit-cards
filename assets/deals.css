@@ -139,6 +139,22 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   padding-inline: 4px;
 }
 .dl-t-gap { width: 10px; }
+.dl-arc-clock {
+  width: clamp(9rem, 21vw, 15rem);
+  min-width: 0;
+  --foreground: var(--text);
+  --font-body: var(--site-font);
+  --tracking-body: normal;
+  --tracking-display: -0.045em;
+  --text-xs: 0.6875rem;
+  --text-5xl: 2.25rem;
+  --text-4xl: 1.75rem;
+  --text-muted: var(--muted);
+  --duration-considered: 180ms;
+  --ease-standard: ease-out;
+  --success: var(--dl-ok);
+}
+.dl-timer.is-soon .dl-arc-clock { --foreground: var(--dl-hot); }
 .dl-timer-bar {
   grid-column: 1 / -1;
   height: 4px;
@@ -328,6 +344,7 @@ html.dl-js .dl-pastf { display: flex; }
 /* Narrow phones: label and end time on one line, clock full width under it. */
 @media (max-width: 480px) {
   .dl-timer { grid-template-columns: minmax(0, 1fr); }
+  .dl-arc-clock { width: 100%; }
   .dl-timer-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .dl-timer-clock { justify-content: space-between; }
   .dl-t, .dl-t-sep { font-size: 2.25rem; }

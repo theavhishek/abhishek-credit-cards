@@ -28,8 +28,16 @@
   }
 
   let nextChange = Infinity;
+  let mountCountdowns;
+  let unmountCountdowns;
+
+  function upgradeCountdowns() {
+    unmountCountdowns = mountCountdowns?.(board, tick);
+  }
+
   function render() {
     const now = Date.now();
+    unmountCountdowns?.();
     board.innerHTML = C.boardHTML(data, now);
     if (sw) sw.innerHTML = C.switchHTML(data, now, app);
     cats.innerHTML = C.catsHTML(data, now);
@@ -44,6 +52,7 @@
     nextChange = Math.min(Infinity, ...[...board.querySelectorAll("[data-dl-timer]")].map((t) => +t.dataset.dlTimer),
       ...[...board.querySelectorAll(".dl-row:not(.is-over)")].map((r) => +r.dataset.end));
     apply();
+    upgradeCountdowns();
     tick();
   }
 
@@ -53,18 +62,19 @@
     if (now >= nextChange) return render();
     for (const t of board.querySelectorAll("[data-dl-timer]")) {
       const left = +t.dataset.dlTimer - now;
-      const c = C.clock(left);
-      for (const b of t.querySelectorAll("b[data-u]")) {
-        const v = String(c[b.dataset.u]);
-        if (b.textContent !== v) {
-          b.textContent = v;
-          if (!still && b.animate) b.animate([{ transform: "translateY(-0.35em)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+      const clockEl = t.querySelector(".dl-timer-clock");
+      if (clockEl) {
+        const c = C.clock(left);
+        for (const b of clockEl.querySelectorAll("b[data-u]")) {
+          const v = String(c[b.dataset.u]);
+          if (b.textContent !== v) {
+            b.textContent = v;
+            if (!still && b.animate) b.animate([{ transform: "translateY(-0.35em)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+          }
         }
+        const label = `${t.querySelector(".dl-timer-label").textContent} ${C.fmtLeft(left)}`;
+        if (clockEl.getAttribute("aria-label") !== label) clockEl.setAttribute("aria-label", label);
       }
-      // Screen readers get a calm label that changes once a minute, not every second.
-      const clockEl = t.querySelector("[role=timer]");
-      const label = `${t.querySelector(".dl-timer-label").textContent} ${C.fmtLeft(left)}`;
-      if (clockEl.getAttribute("aria-label") !== label) clockEl.setAttribute("aria-label", label);
       t.classList.toggle("is-soon", left < 3600e3);
       const bar = t.querySelector(".dl-timer-bar i");
       if (bar) bar.style.setProperty("--left", Math.min(1, Math.max(0, left / (+t.dataset.dlTimer - +t.dataset.dlFrom))).toFixed(4));
@@ -92,6 +102,14 @@
     apply();
   });
   render();
+  if (board.querySelector("[data-dl-timer]")) {
+    import("./deals-countdown.js?v=1").then((module) => {
+      mountCountdowns = module.mountCountdowns;
+      upgradeCountdowns();
+    }).catch(() => {
+      // The baked timer stays functional if the enhancement fails to load.
+    });
+  }
   setInterval(tick, 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 })();
