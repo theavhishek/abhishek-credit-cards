@@ -29,7 +29,7 @@
     bpcl: ["BPCL", "fuel", "bharat petroleum|hello bpcl"], "burger-king": ["Burger King", "food"], "cafe-coffee-day": ["Café Coffee Day", "food", "ccd|cafe coffee day"],
     caratlane: ["CaratLane", "jewellery"], chaayos: ["Chaayos", "food"], chumbak: ["Chumbak", "home"], cinepolis: ["Cinépolis", "entertainment", "cinepolis"],
     cleartrip: ["Cleartrip", "travel"], "country-delight": ["Country Delight", "groceries"], cred: ["CRED", "shopping"], decathlon: ["Decathlon", "fashion"],
-    district: ["District", "entertainment", "district by zomato"], dominos: ["Domino's", "food", "dominos|domino's pizza"], easemytrip: ["EaseMyTrip", "travel", "ease my trip"],
+    district: ["District", "entertainment", "district by zomato|district movies|district dining"], dominos: ["Domino's", "food", "dominos|domino's pizza"], easemytrip: ["EaseMyTrip", "travel", "ease my trip"],
     eatsure: ["EatSure", "food"], eazydiner: ["EazyDiner", "food"], fabindia: ["Fabindia", "fashion"], fastrack: ["Fastrack", "fashion"],
     firstcry: ["FirstCry", "shopping"], flipkart: ["Flipkart", "shopping"], goibibo: ["Goibibo", "travel", "goibibo hotel|goibibo hotels|goibibo flight"], hamleys: ["Hamleys", "shopping"],
     hm: ["H&M", "fashion", "h and m|h&m"], "home-centre": ["Home Centre", "home"], hpcl: ["HPCL", "fuel", "hp pay|hindustan petroleum"],
