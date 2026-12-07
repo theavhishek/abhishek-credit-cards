@@ -47,6 +47,7 @@
     tick();
   }
 
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function tick() {
     const now = Date.now();
     if (now >= nextChange) return render();
@@ -55,13 +56,18 @@
       const c = C.clock(left);
       for (const b of t.querySelectorAll("b[data-u]")) {
         const v = String(c[b.dataset.u]);
-        if (b.textContent !== v) b.textContent = v;
+        if (b.textContent !== v) {
+          b.textContent = v;
+          if (!still && b.animate) b.animate([{ transform: "translateY(-0.35em)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+        }
       }
       // Screen readers get a calm label that changes once a minute, not every second.
       const clockEl = t.querySelector("[role=timer]");
       const label = `${t.querySelector(".dl-timer-label").textContent} ${C.fmtLeft(left)}`;
       if (clockEl.getAttribute("aria-label") !== label) clockEl.setAttribute("aria-label", label);
       t.classList.toggle("is-soon", left < 3600e3);
+      const bar = t.querySelector(".dl-timer-bar i");
+      if (bar) bar.style.setProperty("--left", Math.min(1, Math.max(0, left / (+t.dataset.dlTimer - +t.dataset.dlFrom))).toFixed(4));
     }
   }
 

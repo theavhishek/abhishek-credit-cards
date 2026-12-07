@@ -188,14 +188,17 @@
   }
   const appIcon = (source, size = 44) => `<img class="dl-app-icon" src="/assets/brands/${source}.webp" alt="" width="${size}" height="${size}">`;
 
-  /** Live countdown: HH:MM:SS, with days for weekly drops. The browser updates it every second. */
-  function timerHTML(target, now, label, at) {
+  /** Live countdown: HH:MM:SS, with days for weekly drops, and a bar for how much of the drop is
+   *  left (live drops only, `from` = drop start). The browser updates it every second. */
+  function timerHTML(target, now, label, at, from) {
     const c = clock(target - now);
     const unit = (v, u) => `<span class="dl-t"><b data-u="${u}">${v}</b><small>${{ d: c.d === 1 ? "day" : "days", h: "hrs", m: "min", s: "sec" }[u]}</small></span>`;
-    return `<div class="dl-timer" data-dl-timer="${target}">
-          <span class="dl-timer-label">${label}</span>
-          <span class="dl-timer-clock" role="timer" aria-label="${esc(label)} ${fmtLeft(target - now)}">${c.d ? unit(c.d, "d") : ""}${unit(c.h, "h")}${unit(c.m, "m")}${unit(c.s, "s")}</span>
-          <span class="dl-timer-at">${esc(at)}</span>
+    const sep = `<i class="dl-t-sep" aria-hidden="true">:</i>`;
+    const left = from != null && target > from ? Math.min(1, Math.max(0, (target - now) / (target - from))) : null;
+    return `<div class="dl-timer${target - now < 3600e3 ? " is-soon" : ""}" data-dl-timer="${target}"${from != null ? ` data-dl-from="${from}"` : ""}>
+          <span class="dl-timer-meta"><span class="dl-timer-label">${label}</span><span class="dl-timer-at">${esc(at)}</span></span>
+          <span class="dl-timer-clock" role="timer" aria-label="${esc(label)} ${fmtLeft(target - now)}">${c.d ? `${unit(c.d, "d")}<i class="dl-t-gap" aria-hidden="true"></i>` : ""}${unit(c.h, "h")}${sep}${unit(c.m, "m")}${sep}${unit(c.s, "s")}</span>
+          ${left != null ? `<span class="dl-timer-bar" aria-hidden="true"><i style="--left:${left.toFixed(4)}"></i></span>` : ""}
         </div>`;
   }
 
@@ -242,7 +245,7 @@
     const note = [drop.note && (/[.!?]$/.test(drop.note) ? drop.note : `${drop.note}.`), shared && `Each offer: ${shared.charAt(0).toLowerCase()}${shared.slice(1)}.`].filter(Boolean).join(" ");
     const timer = status === "upcoming"
       ? timerHTML(start, now, `Next ${src.program} starts in`, `${fmtDay(isoOf(start))}, ${fmtTime(start)}`)
-      : timerHTML(end, now, "Ends in", `${fmtTime(end) === "midnight" ? "Midnight" : fmtTime(end)}, ${fmtDay(lastDay)}`);
+      : timerHTML(end, now, "Ends in", `${fmtTime(end) === "midnight" ? "Midnight" : fmtTime(end)}, ${fmtDay(lastDay)}`, start);
     const range = fmtRange(drop.date, lastDay);
     return `<section class="dl-drop" data-status="${status}" id="${esc(dropId(drop))}" aria-label="${esc(drop.title || `${src.name} ${src.program}`)}, ${range}">
         ${timer}
