@@ -237,3 +237,66 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   .dl-app-name h2 { font-size: 1.125rem; }
   .dl-app-name h2 span { white-space: nowrap; }
 }
+
+/* ---------- Phone: one app at a time ---------- */
+.dl-switch { display: none; }
+@media (max-width: 899px) {
+  html.dl-js .dl-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  html.dl-js .dl-board[data-show="cred"] .dl-app--slice,
+  html.dl-js .dl-board[data-show="slice"] .dl-app--cred { display: none; }
+}
+.dl-sw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 180ms ease-out, color 180ms ease-out;
+}
+.dl-sw img { width: 22px; height: 22px; border-radius: 6px; }
+.dl-sw span { display: none; }
+.dl-sw i {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--dl-fill);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.dl-sw[aria-pressed="true"] { background: var(--text); color: var(--page); }
+.dl-sw[aria-pressed="true"] i { background: color-mix(in srgb, var(--page) 20%, transparent); }
+.dl-sw:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (min-width: 420px) { .dl-sw span { display: inline; font-weight: 500; opacity: 0.75; } }
+
+/* ---------- Past deals: app filter, best of the day ---------- */
+.dl-pastf { display: none; gap: 8px; margin: 0 0 14px; }
+html.dl-js .dl-pastf { display: flex; }
+.dl-past-deals em { font-style: normal; }
+.dl-past-deals .is-best em { color: var(--dl-ok); font-weight: 650; }
+@media (max-width: 640px) {
+  .dl-past-deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; font-size: 0.875rem; }
+  .dl-past-deals li { align-items: flex-start; min-width: 0; }
+  .dl-past-deals li > span { display: grid; min-width: 0; line-height: 1.3; }
+  .dl-past-deals b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .dl-past-deals small { font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dl-sw { transition: none; } }

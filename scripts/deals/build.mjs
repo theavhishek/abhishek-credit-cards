@@ -33,6 +33,7 @@ export function bake(data, core, now, pages) {
   let page = pages.deals;
   page = fill(page, "updated", `<time datetime="${data.updated}">${core.fmtDate(data.updated)}</time>`, "deals.html");
   page = fill(page, "cats", core.catsHTML(data, now), "deals.html");
+  page = fill(page, "switch", core.switchHTML(data, now), "deals.html");
   page = fill(page, "board", `\n    ${core.boardHTML(data, now)}\n    `, "deals.html");
   page = fill(page, "past", `\n    ${core.archiveHTML(data, now)}\n    `, "deals.html");
   page = page.replace(/("dateModified":")[^"]+(")/, `$1${data.updated}$2`);

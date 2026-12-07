@@ -7,9 +7,12 @@
   const board = document.querySelector("[data-dl-board]");
   const past = document.querySelector("[data-dl-past]");
   const cats = document.querySelector(".dl-cats");
+  const sw = document.querySelector(".dl-switch");
+  const pastf = document.querySelector(".dl-pastf");
   if (!C || !data || !board || !past) return;
   document.documentElement.classList.add("dl-js");
   let cat = "all";
+  let app = "cred";
 
   function apply() {
     for (const b of cats.querySelectorAll(".dl-cat")) b.setAttribute("aria-pressed", String(b.dataset.cat === cat));
@@ -28,11 +31,15 @@
   function render() {
     const now = Date.now();
     board.innerHTML = C.boardHTML(data, now);
+    if (sw) sw.innerHTML = C.switchHTML(data, now, app);
     cats.innerHTML = C.catsHTML(data, now);
     if (![...cats.querySelectorAll(".dl-cat")].some((b) => b.dataset.cat === cat)) cat = "all";
     const open = new Set([...past.querySelectorAll(".dl-month[open] summary span:first-child")].map((s) => s.textContent));
-    past.innerHTML = C.archiveHTML(data, now);
+    const src = past.dataset.src || "all";
+    past.innerHTML = C.archiveHTML(src === "all" ? data : { ...data, drops: data.drops.filter((d) => d.source === src) }, now);
     if (open.size) for (const m of past.querySelectorAll(".dl-month")) m.open = open.has(m.querySelector("summary span").textContent);
+    const first = past.querySelector(".dl-month");
+    if (first && !past.querySelector(".dl-month[open]")) first.open = true;
     // The next moment anything starts or ends: a timer target or a single deal's own end.
     nextChange = Math.min(Infinity, ...[...board.querySelectorAll("[data-dl-timer]")].map((t) => +t.dataset.dlTimer),
       ...[...board.querySelectorAll(".dl-row:not(.is-over)")].map((r) => +r.dataset.end));
@@ -58,6 +65,20 @@
     }
   }
 
+  if (sw) sw.addEventListener("click", (e) => {
+    const b = e.target.closest(".dl-sw");
+    if (!b) return;
+    app = b.dataset.app;
+    board.dataset.show = app;
+    for (const x of sw.querySelectorAll(".dl-sw")) x.setAttribute("aria-pressed", String(x === b));
+  });
+  if (pastf) pastf.addEventListener("click", (e) => {
+    const b = e.target.closest(".dl-cat");
+    if (!b) return;
+    past.dataset.src = b.dataset.src;
+    for (const x of pastf.querySelectorAll(".dl-cat")) x.setAttribute("aria-pressed", String(x === b));
+    render();
+  });
   cats.addEventListener("click", (e) => {
     const b = e.target.closest(".dl-cat");
     if (!b) return;
