@@ -12,8 +12,8 @@ tile:
   figure: 5:2
   caption: Amex to Air India
   logo: /assets/bank-logos/americanexpress.svg
-image: /assets/updates/amex-air-india-maharaja-club-transfer.jpg
-imageAlt: "Air India's American Express partner photo, a traveller with a laptop in an airport lounge with Air India planes outside, with the text: Amex points now fly Air India. 5:2 on Platinum, Centurion and Platinum Corporate, 3:1 on every other Amex card."
+image: /assets/updates/amex-air-india-maharaja-club-card-ratios.jpg
+imageAlt: "Air India's American Express partner photo, a traveller with a laptop in an airport lounge with Air India planes outside, with the text: Amex points now fly Air India. 5:2 on Platinum Card, Centurion and Platinum Corporate. 3:1 on Platinum Reserve, Platinum Travel, Gold Card, MRCC, SmartEarn, Gold Corporate and Green Corporate."
 cta:
   label: Transfer on Amex
   url: https://global.americanexpress.co.in/myca/rewards/transfer-points
