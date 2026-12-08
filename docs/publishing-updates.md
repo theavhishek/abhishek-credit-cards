@@ -189,6 +189,33 @@ limitChecker:
 Take the minimum FD and maximum limit from the bank's own page, and say in the
 intro where the ratio comes from.
 
+### Points converter
+
+Points-transfer posts (a card's reward points to an airline or hotel programme)
+can carry a converter: the reader picks their card, types or slides their
+points and sees what they get. Add a `converter:` block and put `{{converter}}`
+on its own line in the body:
+
+```yaml
+converter:
+  title: Convert your points            # optional
+  intro: Pick your card and enter your balance.   # optional
+  fromLabel: Membership Rewards points
+  toLabel: Maharaja Points
+  min: 900                              # minimum transfer
+  max: 900000                           # maximum transfer
+  step: 100                             # slider step, optional
+  value: 30000                          # starting value, optional
+  note: Minimum 900 points a transfer.  # optional line under the result
+  rates:
+    - name: Platinum Card, Centurion    # the cards that share this ratio
+      from: 5
+      to: 2
+```
+
+The result is rounded down to whole points. Take every ratio and limit from the
+partner's or the bank's own page.
+
 ## How offer status works
 
 Status is worked out in Indian Standard Time, in the visitor's browser, every

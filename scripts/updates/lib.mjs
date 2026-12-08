@@ -22,7 +22,7 @@ const MIN_PAGE_WORDS = 150;
 const TOP_KEYS = new Set([
   "type", "title", "summary", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "tile", "page", "archived", "draft", "offer",
-  "calculator", "limitChecker", "compare", "reviews", "offers",
+  "calculator", "limitChecker", "converter", "compare", "reviews", "offers",
 ]);
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
 const SOURCE_KEYS = new Set(["label", "url", "kind"]);
@@ -33,6 +33,9 @@ const CALC_MARKER = "{{calculator}}";
 const LIMIT_KEYS = new Set(["title", "intro", "ratio", "min", "max", "step", "value", "cards"]);
 const LIMIT_CARD_KEYS = new Set(["name", "minFd", "maxLimit"]);
 const LIMIT_MARKER = "{{limit-checker}}";
+const CONVERT_KEYS = new Set(["title", "intro", "fromLabel", "toLabel", "min", "max", "step", "value", "note", "rates"]);
+const CONVERT_RATE_KEYS = new Set(["name", "from", "to"]);
+const CONVERT_MARKER = "{{converter}}";
 const OFFERS_MARKER = "{{offers}}";
 const COMPARE_KEYS = new Set(["title", "beforeLabel", "before", "beforeAmount", "afterLabel", "after", "afterAmount", "note"]);
 const COMPARE_MARKER = "{{compare}}";
@@ -575,6 +578,40 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       }
     }
     if (parsed.body.includes(LIMIT_MARKER) && d.limitChecker == null) fail(`The body has ${LIMIT_MARKER} but there's no "limitChecker" block.`);
+    // Points converter: pick a card group, enter points, see the partner points at that group's ratio.
+    let converter = null;
+    if (d.converter != null) {
+      const c = d.converter;
+      if (typeof c !== "object" || Array.isArray(c)) fail(`"converter" must be a block with labels and rates.`);
+      else {
+        for (const key of Object.keys(c)) if (!CONVERT_KEYS.has(key)) fail(`converter: unknown field "${key}".`);
+        for (const key of ["fromLabel", "toLabel"]) if (typeof c[key] !== "string" || !c[key].trim()) fail(`converter.${key} is required.`);
+        const num = {};
+        for (const key of ["min", "max", "step", "value"]) {
+          if (c[key] == null) continue;
+          num[key] = Number(c[key]);
+          if (!Number.isFinite(num[key]) || num[key] <= 0) fail(`converter.${key} must be a positive number.`);
+        }
+        if (num.max == null) fail(`converter.max is required.`);
+        const min = num.min ?? 1;
+        const value = num.value ?? min;
+        if (num.max != null && (value < min || value > num.max)) fail(`converter.value must be between min and max.`);
+        if (!Array.isArray(c.rates) || !c.rates.length) fail(`converter.rates needs at least one rate.`);
+        else {
+          const rates = c.rates.map((raw, n) => {
+            const at = `converter.rates[${n + 1}]`;
+            for (const key of Object.keys(raw)) if (!CONVERT_RATE_KEYS.has(key)) fail(`${at}: unknown field "${key}".`);
+            if (!raw.name || typeof raw.name !== "string") fail(`${at}.name is required.`);
+            const from = Number(raw.from), to = Number(raw.to);
+            if (!(from > 0) || !(to > 0)) fail(`${at}.from and .to must be positive numbers.`);
+            return { name: raw.name, from, to };
+          });
+          converter = { title: c.title || "Convert your points", intro: c.intro || "", fromLabel: c.fromLabel, toLabel: c.toLabel,
+            min, max: num.max, step: num.step || 100, value, note: c.note || "", rates };
+        }
+      }
+    }
+    if (parsed.body.includes(CONVERT_MARKER) && d.converter == null) fail(`The body has ${CONVERT_MARKER} but there's no "converter" block.`);
     // Before/after bar card (e.g. a milestone that needs more spend), placed where the body has {{compare}}.
     let compare = null;
     if (d.compare != null) {
@@ -608,7 +645,8 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     bodyProblems.forEach(fail);
     // The fee calculator's title, intro and slider wording are part of the article's text too.
     const calcText = calculator ? [calculator.title, calculator.intro, ...calculator.sliders.flatMap((sl) => [sl.label, sl.chargedOn])].join(" ") : "";
-    const limitText = [limitChecker ? [limitChecker.title, limitChecker.intro].join(" ") : "", compare ? [compare.title, compare.note].join(" ") : ""].join(" ").trim();
+    const limitText = [limitChecker ? [limitChecker.title, limitChecker.intro].join(" ") : "", compare ? [compare.title, compare.note].join(" ") : "",
+      converter ? [converter.title, converter.intro, converter.note].join(" ") : ""].join(" ").trim();
     const words = body ? wordCount(body) + (calcText ? wordCount(calcText) : 0) + (limitText ? wordCount(limitText) : 0) : 0;
     const page = d.page == null ? words >= MIN_PAGE_WORDS : d.page;
     if (d.page === true && words < MIN_PAGE_WORDS) fail(`"page: true" needs a body of at least ${MIN_PAGE_WORDS} words (has ${words}); short items stay in the feed.`);
@@ -647,6 +685,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       offer,
       calculator,
       limitChecker,
+      converter,
       compare,
       words,
       bodyHtml: rendered.html,

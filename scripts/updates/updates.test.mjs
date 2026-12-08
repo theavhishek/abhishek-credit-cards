@@ -220,6 +220,20 @@ test("credit limit checker: read from the frontmatter and baked into the article
   assert.doesNotMatch(html, /\{\{limit-checker\}\}/);
 });
 
+test("points converter: read from the frontmatter and baked into the article", () => {
+  const { items } = loadItems();
+  const item = items.find((i) => i.slug === "amex-membership-rewards-air-india-maharaja-club");
+  assert.deepEqual(item.converter.rates.map((r) => [r.from, r.to]), [[5, 2], [3, 1]]);
+  assert.equal(item.converter.min, 900);
+  assert.equal(item.converter.max, 900000);
+  const html = fs.readFileSync(path.join(ROOT, "updates/amex-membership-rewards-air-india-maharaja-club.html"), "utf8");
+  assert.match(html, /<section class="rv-calc up-calc up-conv" data-conv data-min="900" data-max="900000"/);
+  assert.match(html, /You get <strong class="up-conv-total">12,000<\/strong> Maharaja Points/);
+  assert.match(html, /<input type="radio" name="conv-rate" value="1" data-from="3" data-to="1">/);
+  assert.match(html, /<script src="\/assets\/updates-convert\.js\?v=/);
+  assert.doesNotMatch(html, /\{\{converter\}\}/);
+});
+
 test("reviews show the updates that list them under \"Latest on this card\"", () => {
   const html = fs.readFileSync(path.join(ROOT, "card-reviews/eternal-sbi-card.html"), "utf8");
   assert.match(html, /<!-- updates:related:start -->\s*<section id="latest-news" class="rv-section rv-news"/);
