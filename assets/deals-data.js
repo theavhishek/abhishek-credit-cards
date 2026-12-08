@@ -8,7 +8,9 @@
  * - Copy figures exactly as the app shows them. No "you save ₹X" maths.
  * - CRED Deal of the Day runs one day, slice Spark a week: a drop is live from `date` 00:00
  *   (or `starts`) to 23:59 on its last day (or `ends`), India time, then moves to "Past deals"
- *   on its own; nothing needs deleting. Deals show biggest discount first.
+ *   on its own; nothing needs deleting. Deals show biggest discount first, except on CRED where
+ *   Amazon Shopping Voucher, Amazon Pay and Flipkart always lead (in that order) and get a
+ *   "Best deal" tag from 3%, 2% and 5% off (rule in deals-core.js PINNED / BEST_AT).
  *
  * Drop fields
  *   source  "cred" (Deal of the Day) or "slice" (Spark)                    required

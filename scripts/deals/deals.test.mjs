@@ -104,7 +104,7 @@ test("validation catches missing or doubled figures and bad times", () => {
   assert.ok(errors.some((e) => /0 to 100/.test(e)));
 });
 
-test("baking puts each app in its column, biggest discount first, and fills the homepage tile", () => {
+test("baking puts each app in its column, pinned gift cards then biggest discount, and fills the homepage tile", () => {
   const data = sampleDeals("2026-12-07");
   const pages = { deals: readFileSync(new URL("../../deals.html", import.meta.url), "utf8"), home: readFileSync(new URL("../../home.html", import.meta.url), "utf8") };
   const { deals, home } = bake(data, C, at("2026-12-07", "10:00"), pages);
@@ -112,8 +112,10 @@ test("baking puts each app in its column, biggest discount first, and fills the 
   const past = deals.match(/<!-- deals:past -->([\s\S]*?)<!-- \/deals:past -->/)[1];
   const cred = board.slice(board.indexOf('dl-app--cred'), board.indexOf('dl-app--slice'));
   const slice = board.slice(board.indexOf('dl-app--slice'));
-  assert.ok(cred.indexOf("Cinepolis") < cred.indexOf("Domino") && cred.indexOf("Domino") < cred.indexOf("Amazon Pay"));
-  assert.ok(cred.indexOf("Amazon Pay") < cred.indexOf("Zomato"), "sold out goes last");
+  assert.ok(cred.indexOf("Amazon Pay") < cred.indexOf("Cinepolis") && cred.indexOf("Cinepolis") < cred.indexOf("Domino"), "Amazon Pay is pinned above bigger discounts");
+  assert.doesNotMatch(board, /Highest discount/);
+  assert.match(cred.slice(cred.indexOf("Amazon Pay"), cred.indexOf("Cinepolis")), /Best deal/, "Amazon Pay 2% is a best deal");
+  assert.ok(cred.indexOf("Domino") < cred.indexOf("Zomato"), "sold out goes last");
   assert.match(cred, /Next Deal of the Day starts in/);
   assert.match(slice, /Swiggy/);
   assert.match(slice, /data-u="d">4</);
@@ -124,5 +126,5 @@ test("baking puts each app in its column, biggest discount first, and fills the 
   const tile = home.match(/<!-- deals:home -->([\s\S]*?)<!-- \/deals:home -->/)[1];
   assert.equal((tile.match(/class="bt-coupon"/g) || []).length, 4);
   assert.doesNotMatch(tile, /Zomato/);
-  assert.match(tile, /^<ul[^>]*><li[^>]*><img[^>]*cinepolis/);
+  assert.match(tile, /^<ul[^>]*><li[^>]*><img[^>]*amazon-pay/);
 });

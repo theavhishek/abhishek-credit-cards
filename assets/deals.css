@@ -206,7 +206,7 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-terms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
 .dl-terms span { padding: 2px 8px; border-radius: 999px; background: var(--dl-fill); color: var(--muted); font-size: 0.75rem; font-weight: 500; line-height: 1.5; }
 .dl-terms .dl-flag { font-weight: 650; }
-.dl-terms .dl-flag--top { background: color-mix(in srgb, var(--dl-hot) 13%, transparent); color: var(--dl-hot); }
+.dl-terms .dl-flag--best { background: color-mix(in srgb, var(--dl-ok) 14%, transparent); color: var(--dl-ok); }
 .dl-terms .dl-flag--soon { color: var(--dl-hot); }
 .dl-fig { display: grid; justify-items: end; text-align: right; }
 .dl-fig b { color: var(--dl-ok); font-size: 1.875rem; font-weight: 750; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }

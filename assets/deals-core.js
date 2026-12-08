@@ -177,8 +177,18 @@
       deal.note,
     ].filter(Boolean).join(" · ");
   }
-  // Sort key: the biggest discount first, then flat amounts; sold out and ended last.
-  const rank = (deal, drop, now) => (dealLive(deal, drop, now) ? 0 : 1e6) - (deal.discount != null ? deal.discount * 100 : deal.flat != null ? deal.flat / 10 : 0);
+  // Abhishek's rule (2026-12-08): on CRED these gift cards always lead the list, in this order,
+  // and get "Best deal" from these discounts up (Amazon Shopping Voucher 3%, Amazon Pay 2%, Flipkart 5%).
+  const PINNED = ["amazon", "amazon-pay", "flipkart"];
+  const BEST_AT = { amazon: 3, "amazon-pay": 2, flipkart: 5 };
+  const pinOf = (deal, drop) => (drop.source === "cred" ? PINNED.indexOf(brandOf(deal).slug) : -1);
+  const isBestDeal = (deal, drop) => {
+    const s = drop.source === "cred" && brandOf(deal).slug;
+    return !!s && s in BEST_AT && deal.discount != null && deal.discount >= BEST_AT[s];
+  };
+  // Sort key: pinned gift cards first, then the biggest discount, then flat amounts; sold out and ended last.
+  const rank = (deal, drop, now) => (dealLive(deal, drop, now) ? 0 : 1e6)
+    + (pinOf(deal, drop) >= 0 ? pinOf(deal, drop) - 1e5 : -(deal.discount != null ? deal.discount * 100 : deal.flat != null ? deal.flat / 10 : 0));
 
   // ---------- Markup ----------
   function logoHTML(deal, size = 48, cls = "dl-logo") {
@@ -202,7 +212,7 @@
         </div>`;
   }
 
-  function dealHTML(deal, drop, now, top) {
+  function dealHTML(deal, drop, now) {
     const live = dealLive(deal, drop, now);
     const end = dealEnd(deal, drop);
     const b = brandOf(deal);
@@ -219,7 +229,7 @@
     const flag = deal.soldOut ? '<span class="dl-flag">Sold out</span>'
       : !live ? '<span class="dl-flag">Ended</span>'
       : own ? `<span class="dl-flag dl-flag--soon">Till ${fmtTime(end)}</span>`
-      : top ? '<span class="dl-flag dl-flag--top">Highest discount</span>' : "";
+      : isBestDeal(deal, drop) ? '<span class="dl-flag dl-flag--best">Best deal</span>' : "";
     return `<li class="dl-row${live ? "" : " is-over"}" data-cat="${b.cat || "other"}" data-end="${end}">
             ${logoHTML(deal)}
             <span class="dl-row-copy">
@@ -231,14 +241,13 @@
           </li>`;
   }
 
-  /** One drop inside its app column: timer, then deals, biggest discount first. */
+  /** One drop inside its app column: timer, then deals (pinned gift cards, then biggest discount). */
   function dropHTML(drop, now) {
     const src = SOURCES[drop.source];
     const status = dropStatus(drop, now);
     const { start, end } = dropWindow(drop);
     const lastDay = isoOf(end - 1000);
     const deals = drop.deals.map((d, i) => ({ d, i })).sort((a, b) => rank(a.d, drop, now) - rank(b.d, drop, now) || a.i - b.i).map(({ d }) => d);
-    const liveCount = deals.filter((d) => dealLive(d, drop, now)).length;
     // A limit every deal shares ("Valid once") reads once under the timer, not on every row.
     const shared = deals.length > 1 && deals.every((d) => d.limit && d.limit === deals[0].limit) ? deals[0].limit : null;
     const rows = shared ? deals.map((d) => ({ ...d, limit: undefined })) : deals;
@@ -251,7 +260,7 @@
         ${timer}
         ${drop.title || note ? `<p class="dl-drop-note">${drop.title ? `<b>${esc(drop.title)}</b>` : ""}${note ? ` ${esc(note)}` : ""}</p>` : ""}
         <ol class="dl-rows">
-          ${rows.map((d, i) => dealHTML(d, drop, now, status === "live" && i === 0 && liveCount > 1)).join("\n          ")}
+          ${rows.map((d) => dealHTML(d, drop, now)).join("\n          ")}
         </ol>
         <p class="dl-none" hidden>None in this category.</p>
       </section>`;
@@ -332,7 +341,7 @@
       <ol class="dl-past">
         ${drops.map((d) => `<li class="dl-past-row" data-source="${d.source}">
           <span class="dl-past-when"><img src="/assets/brands/${d.source}.webp" alt="" width="22" height="22" loading="lazy"><span><b>${esc(SOURCES[d.source].name)}</b> <time datetime="${d.date}">${fmtRange(d.date, isoOf(dropWindow(d).end - 1000))}</time></span></span>
-          <ul class="dl-past-deals">${[...d.deals].sort((p, q) => rank(p, d, Infinity) - rank(q, d, Infinity)).map((x, j) => `<li${j === 0 && d.deals.length > 1 ? ` class="is-best"` : ""}>${logoHTML(x, 24, "dl-plogo")}<span><b>${esc(x.brand)}</b> <em>${esc(dealHeadline(x, d))}</em>${x.value != null ? ` <small>on ${inr(x.value)}</small>` : x.cap != null ? ` <small>up to ${inr(x.cap)}</small>` : ""}</span></li>`).join("")}</ul>
+          <ul class="dl-past-deals">${[...d.deals].sort((p, q) => rank(p, d, Infinity) - rank(q, d, Infinity)).map((x) => `<li${isBestDeal(x, d) ? ` class="is-best"` : ""}>${logoHTML(x, 24, "dl-plogo")}<span><b>${esc(x.brand)}</b> <em>${esc(dealHeadline(x, d))}</em>${x.value != null ? ` <small>on ${inr(x.value)}</small>` : x.cap != null ? ` <small>up to ${inr(x.cap)}</small>` : ""}</span></li>`).join("")}</ul>
         </li>`).join("\n        ")}
       </ol>
     </details>`;
