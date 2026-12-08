@@ -75,6 +75,7 @@ const assetVersions = {
   article: hash(read("assets/updates-article.js")),
   calc: hash(read("assets/updates-calc.js")),
   limit: hash(read("assets/updates-limit.js")),
+  convert: hash(read("assets/updates-convert.js")),
 };
 
 const lastChanged = (item) => item.updated || item.published;
@@ -375,6 +376,55 @@ function limitCheckerHtml(item) {
         </section>`;
 }
 
+/* ---------- Points converter (converter: in the frontmatter) ---------- */
+// Same maths and wording as assets/updates-convert.js, so the page reads right before (or without) JavaScript.
+const num = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+const convertFor = (rate, points) => Math.floor(points * rate.to / rate.from);
+const convertWhy = (c, rate, points) => {
+  if (points < c.min) return `The minimum transfer is ${num.format(c.min)} points.`;
+  if (points > c.max) return `The most you can move is ${num.format(c.max)} points.`;
+  return `Every ${rate.from} points become ${rate.to}.`;
+};
+function withConverter(item, html) {
+  if (!item.converter) return html;
+  return html.includes("<p>{{converter}}</p>") ? html.replace("<p>{{converter}}</p>", converterHtml(item)) : html + "\n" + converterHtml(item);
+}
+function converterHtml(item) {
+  const c = item.converter;
+  const rate = c.rates[0];
+  const pct = (v) => `${+((v - c.min) / (c.max - c.min) * 100).toFixed(3)}%`;
+  const rates = c.rates.map((r, n) => `<label class="up-conv-card">
+                <input type="radio" name="conv-rate" value="${n}" data-from="${r.from}" data-to="${r.to}"${n === 0 ? " checked" : ""}>
+                <span class="up-conv-card-name">${esc(r.name)}</span>
+                <span class="up-conv-card-rate">${r.from} : ${r.to}</span>
+              </label>`).join("\n              ");
+  return `<section class="rv-calc up-calc up-conv" data-conv data-min="${c.min}" data-max="${c.max}" data-to-label="${esc(c.toLabel)}" id="points-converter" aria-labelledby="conv-title">
+          <div class="rv-calc-intro">
+            <h2 id="conv-title">${esc(c.title)}</h2>${c.intro ? `\n            <p>${esc(c.intro)}</p>` : ""}
+          </div>
+          <div class="up-calc-row">
+            <fieldset class="up-conv-cards">
+              <legend>Your card</legend>
+              ${rates}
+            </fieldset>
+            <div class="rv-calc-input up-conv-input">
+              <label for="conv-points">${esc(c.fromLabel)}</label>
+              <input id="conv-points" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="${num.format(c.value)}">
+            </div>
+            <div class="rv-meter">
+              <div class="rv-meter-rail">
+                <div class="rv-meter-track" aria-hidden="true">
+                  <span class="rv-meter-earn up-calc-fill" style="inline-size:${pct(c.value)}"></span>
+                </div>
+                <input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}" aria-label="${esc(c.fromLabel)}" aria-valuetext="${num.format(c.value)}">
+              </div>
+              <div class="rv-meter-scale" aria-hidden="true"><span>${num.format(c.min)}</span><span>${num.format(c.max)}</span></div>
+            </div>
+            <p class="up-calc-result" role="status"><span class="up-calc-fee">You get <strong class="up-conv-total">${num.format(convertFor(rate, c.value))}</strong> ${esc(c.toLabel)}</span><span class="up-calc-why">${esc(convertWhy(c, rate, c.value))}</span></p>${c.note ? `\n            <p class="up-conv-note">${esc(c.note)}</p>` : ""}
+          </div>
+        </section>`;
+}
+
 // A post's own 1200×630 card when one has been rendered, else its poster, else the hub image.
 function ogImage(item) {
   const file = `updates/${item.slug}.jpg`;
@@ -456,9 +506,9 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         ${recapView ? recapView.body : `<section class="rv-section up-prose">
-          ${withCompare(item, withOffers(item, withLimitChecker(item, item.calculator
+          ${withCompare(item, withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml)))}
+            : item.bodyHtml))))}
         </section>`}
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>
@@ -550,7 +600,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     skipLabel: "Skip to article",
     main,
     coreVersion: assetVersions.core,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }
