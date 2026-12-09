@@ -5,10 +5,10 @@ summary: slice has teased slice S, a premium membership with 115% of the RBI rep
 category: announcement
 confirmation: official
 published: 2026-11-24
-updated: 2026-12-03
+updated: 2026-12-10
 issuer: Slice
 link: /card-reviews/slice-business-credit-card
-related: [slice-business-credit-card-launch]
+related: [slice-s-membership-benefits-price, slice-business-credit-card-launch]
 cards: [slice S Visa credit card]
 tags: [slice, slice s, slice atom, premium membership, zero forex, visa signature, travel, monies, repo rate]
 tile:
@@ -24,6 +24,8 @@ sources:
     url: https://slice.bank.in/t?c=slice-s
     kind: official
 ---
+**Update, 10 December 2026:** slice has now shown the full slice S benefits and the price, ₹299 a month or ₹2,999 a year. [Read the update](/updates/slice-s-membership-benefits-price).
+
 slice has started teasing slice S, its upcoming premium membership. I asked slice support about it, and they confirmed it's launching soon. Here's what slice has said so far, and what it hasn't.
 
 ## What slice S offers
