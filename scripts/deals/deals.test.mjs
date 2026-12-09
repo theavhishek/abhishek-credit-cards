@@ -106,7 +106,7 @@ test("validation catches missing or doubled figures and bad times", () => {
 
 test("baking puts each app in its column, pinned gift cards then biggest discount, and fills the homepage tile", () => {
   const data = sampleDeals("2026-12-07");
-  const pages = { deals: readFileSync(new URL("../../deals.html", import.meta.url), "utf8"), home: readFileSync(new URL("../../home.html", import.meta.url), "utf8") };
+  const pages = { deals: readFileSync(new URL("../../cred-slice-deals.html", import.meta.url), "utf8"), home: readFileSync(new URL("../../home.html", import.meta.url), "utf8") };
   const { deals, home } = bake(data, C, at("2026-12-07", "10:00"), pages);
   const board = deals.match(/<!-- deals:board -->([\s\S]*?)<!-- \/deals:board -->/)[1];
   const past = deals.match(/<!-- deals:past -->([\s\S]*?)<!-- \/deals:past -->/)[1];
