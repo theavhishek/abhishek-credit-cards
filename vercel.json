@@ -151,17 +151,6 @@
       "permanent": true
     },
     {
-      "source": "/deals",
-      "has": [
-        {
-          "type": "host",
-          "value": "cards\\.avhishek\\.in"
-        }
-      ],
-      "destination": "https://avhishek.in/cred-slice-deals",
-      "permanent": true
-    },
-    {
       "source": "/cred-slice-deals",
       "has": [
         {
@@ -170,11 +159,6 @@
         }
       ],
       "destination": "https://avhishek.in/cred-slice-deals",
-      "permanent": true
-    },
-    {
-      "source": "/deals",
-      "destination": "/cred-slice-deals",
       "permanent": true
     },
     {
