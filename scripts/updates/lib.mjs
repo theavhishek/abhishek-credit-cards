@@ -279,7 +279,50 @@ export function renderMarkdown(source, problems = []) {
     }
   }
   flushAll();
-  return { html: html.join("\n"), headings };
+  return { html: faqAccordion(html).join("\n"), headings };
+}
+
+// The "## Common questions" section renders like the card-review FAQs: each
+// ### question becomes a native <details> accordion (.rv-faq) with a topic
+// icon, and the text under it is the answer. Structured data comes from
+// faqFromBody, so the visible answers and the FAQPage data stay the same.
+const FAQ_HEADING = /^<h2 id="[^"]*">(common questions|questions people ask|faq)<\/h2>$/i;
+const FAQ_ICON_ATTRS = 'class="rv-faq-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const FAQ_ICONS = [
+  [/forex|international|abroad|currency/i, '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'], // globe
+  [/interest|repo|savings|\bfd\b|deposit/i, '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>'], // trending-up
+  [/limit|\bcap\b|capped|maximum/i, '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'], // gauge
+  [/notif|alert|remind/i, '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>'], // bell
+  [/\bwhen\b|launch|date|deadline|until/i, '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'], // calendar
+  [/\bwho\b|eligib/i, '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'], // users
+  [/\bcard\b|debit|rupay|visa/i, '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>'], // credit-card
+  [/cost|price|fee|charge|pay|₹|gst/i, '<path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>'], // indian-rupee
+  [/membership|premium|what is/i, '<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>'], // crown
+];
+const FAQ_FALLBACK = '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'; // info
+
+export function faqIcon(question) {
+  const hit = FAQ_ICONS.find(([re]) => re.test(question));
+  return `<svg ${FAQ_ICON_ATTRS}>${hit ? hit[1] : FAQ_FALLBACK}</svg>`;
+}
+
+function faqAccordion(blocks) {
+  const start = blocks.findIndex((b) => FAQ_HEADING.test(b));
+  if (start === -1) return blocks;
+  let end = blocks.findIndex((b, n) => n > start && /^<h2[\s>]/.test(b));
+  if (end === -1) end = blocks.length;
+  const section = blocks.slice(start + 1, end);
+  if (!section.some((b) => /^<h3[\s>]/.test(b))) return blocks;
+  const out = [];
+  const items = [];
+  let current = null;
+  for (const b of section) {
+    const q = /^<h3 id="[^"]*">(.*)<\/h3>$/.exec(b);
+    if (q) { current = { q: q[1], body: [] }; items.push(current); continue; }
+    if (current) current.body.push(b); else out.push(b);
+  }
+  const details = items.map((it) => `<details><summary>${faqIcon(it.q.replace(/<[^>]+>/g, ""))}${it.q}</summary>${it.body.join("")}</details>`);
+  return [...blocks.slice(0, start + 1), ...out, `<div class="rv-faq">\n${details.join("\n")}\n</div>`, ...blocks.slice(end)];
 }
 
 export function wordCount(markdown) {
