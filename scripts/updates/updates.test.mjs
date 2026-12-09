@@ -264,3 +264,13 @@ test("a Common questions section becomes FAQ data with plain-text answers", asyn
   assert.deepEqual(faq, [{ question: "Is it free?", answer: "Not yet, see the page." }]);
   assert.deepEqual(faqFromBody("## Something else\n\n### Q\nA"), []);
 });
+
+test("Common questions render as review-style FAQ accordions with a topic icon", async () => {
+  const { renderMarkdown } = await import("./lib.mjs");
+  const { html } = renderMarkdown("Intro.\n\n## Common questions\n\n### How much does it cost?\n₹299 a month.\n\n### Is there forex markup?\nNo.\n\n## What I'd do\n\nWait.");
+  assert.match(html, /<div class="rv-faq">/);
+  assert.equal((html.match(/<details><summary><svg class="rv-faq-icon"/g) || []).length, 2);
+  assert.match(html, /<details><summary><svg[^>]*><path d="M6 3h12"\/>.*How much does it cost\?<\/summary><p>₹299 a month.<\/p><\/details>/);
+  assert.match(html, /<h2 id="what-i-d-do">|<h2 id="what-id-do">|<h2 id="what-i/);
+  assert.doesNotMatch(html, /<h3/);
+});
