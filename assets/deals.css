@@ -300,8 +300,9 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 44px;
-  padding: 0 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 10px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -312,9 +313,25 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   cursor: pointer;
   transition: background-color 180ms ease-out, color 180ms ease-out;
 }
-.dl-sw img { width: 22px; height: 22px; border-radius: 6px; }
-.dl-sw span { display: none; }
+.dl-sw img { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+/* Name over program ("CRED" / "Deal of the Day"), each on one line, so nothing wraps on phones. */
+.dl-sw-name { display: grid; min-width: 0; font-weight: 650; line-height: 1.15; text-align: left; }
+.dl-sw-name span {
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.75;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Phones: "Daily" / "Weekly" instead of the full program name, so it fits on one line. */
+.dl-sw-name .dl-sw-short { display: none; }
+@media (max-width: 480px) {
+  .dl-sw-name .dl-sw-long { display: none; }
+  .dl-sw-name .dl-sw-short { display: block; }
+}
 .dl-sw i {
+  flex: none;
   min-width: 20px;
   padding: 1px 6px;
   border-radius: 999px;
@@ -326,7 +343,6 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-sw[aria-pressed="true"] { background: var(--text); color: var(--page); }
 .dl-sw[aria-pressed="true"] i { background: color-mix(in srgb, var(--page) 20%, transparent); }
 .dl-sw:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-@media (min-width: 420px) { .dl-sw span { display: inline; font-weight: 500; opacity: 0.75; } }
 
 /* ---------- Past deals: app filter, best of the day ---------- */
 .dl-pastf { display: none; gap: 8px; margin: 0 0 14px; }

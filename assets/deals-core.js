@@ -301,7 +301,7 @@
     return ["cred", "slice"].map((s) => {
       const n = liveDrops(data, now).filter((d) => d.source === s && dropStatus(d, now) === "live")
         .reduce((k, d) => k + d.deals.filter((x) => dealLive(x, d, now)).length, 0);
-      return `<button type="button" class="dl-sw" data-app="${s}" aria-pressed="${s === show}"><img src="/assets/brands/${s}.webp" alt="" width="22" height="22">${SOURCES[s].name} <span>${SOURCES[s].program}</span>${n ? `<i>${n}</i>` : ""}</button>`;
+      return `<button type="button" class="dl-sw" data-app="${s}" aria-pressed="${s === show}"><img src="/assets/brands/${s}.webp" alt="" width="22" height="22"><b class="dl-sw-name">${SOURCES[s].name}<span class="dl-sw-long">${SOURCES[s].program}</span><span class="dl-sw-short">${SOURCES[s].cadence}</span></b>${n ? `<i>${n}</i>` : ""}</button>`;
     }).join("");
   }
 
