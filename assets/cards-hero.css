@@ -303,9 +303,10 @@ html[data-theme="dark"] .ch-title-foil {
 }
 
 .ch-stats {
+  --ch-stat-gap: clamp(20px, 4vw, 44px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, max-content));
-  column-gap: clamp(20px, 4vw, 44px);
+  column-gap: var(--ch-stat-gap);
   margin: 40px 0 0;
   padding-top: 20px;
   border-top: 1px solid var(--line);
@@ -326,6 +327,15 @@ html[data-theme="dark"] .ch-title-foil {
   font-variant-numeric: tabular-nums;
 }
 
+.legend { container-type: inline-size; }
+@container (min-width: 70rem) {
+  .legend-items { column-gap: 12px; }
+  .legend-items > span + span {
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid var(--line);
+  }
+}
+
 /* ---------- Wide screens: card left, copy right ---------- */
 @media (min-width: 960px) {
   .ch-hero {
@@ -336,6 +346,17 @@ html[data-theme="dark"] .ch-title-foil {
     padding-block: 32px 80px;
   }
   .ch-stage { --cw: clamp(300px, 27vw, 372px); padding-block: 24px 0; padding-inline-start: 28px; }
+  .ch-stats > div + div { position: relative; }
+  .ch-stats > div + div::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--ch-stat-gap) / -2);
+    inline-size: 1px;
+    block-size: 32px;
+    background: var(--line);
+    transform: translateY(-50%);
+  }
 }
 
 /* ---------- Phones ---------- */

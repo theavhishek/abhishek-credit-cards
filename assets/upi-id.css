@@ -17,6 +17,11 @@ html[data-theme="dark"] .ui { --ui-warn-bg: color-mix(in srgb, #f59e0b 12%, var(
   .ui-calc { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
 }
 
+.ui #how {
+  padding-block-start: clamp(16px, 3vw, 24px);
+  border-block-start: 1px solid var(--line);
+}
+
 /* ---------- Bank picker ---------- */
 .ui-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
 .ui-pick {

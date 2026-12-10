@@ -216,6 +216,14 @@ html[data-theme="dark"] .ce-more { background: color-mix(in srgb, var(--surface-
 .ce-sub-num { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .ce-list { display: grid; margin-top: 14px; border-top: 1px solid var(--line); }
 .ce-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 9px; border-bottom: 1px solid var(--line); }
+.ce-list--summary > div {
+  padding-block: 7px;
+  border-block-end: 0;
+}
+.ce-list--summary > .ce-summary-total {
+  padding-block-start: 11px;
+  border-block-start: 1px solid var(--line-strong);
+}
 .ce-list dt { color: var(--muted); font-size: 0.875rem; line-height: 1.35; }
 .ce-list dd { font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
 .ce-list .is-strong dt { color: var(--text); font-weight: 600; }

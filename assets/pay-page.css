@@ -25,6 +25,10 @@ html[data-theme="dark"] .py {
   padding-top: 32px;
   border-top: 1px solid var(--line);
 }
+.py-safety + .sp-directory {
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line);
+}
 .py-safety-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .py-safety-head h2,
 .py-bbps h2 {

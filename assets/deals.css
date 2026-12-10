@@ -16,7 +16,11 @@ html[data-theme="dark"] .dl {
 .dl-wrap { margin-block: 8px 64px; scroll-margin-top: 96px; }
 .dl-wrap:focus { outline: none; }
 .dl-hero + .dl-wrap { margin-block-start: 28px; }
-.dl-wrap--past { margin-block-end: 24px; }
+.dl-wrap--past {
+  margin-block-end: 24px;
+  padding-block-start: clamp(16px, 3vw, 24px);
+  border-block-start: 1px solid var(--line);
+}
 .dl-h2 { margin: 0; font-size: 1.5rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
 .dl-sub { margin: 6px 0 18px; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 

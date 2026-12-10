@@ -1,5 +1,9 @@
 /* Homepage "What's new" bento (home.html only). Visuals are built by home-bento.js. */
-.hm-bento { margin-top: 112px; }
+.hm-bento {
+  margin-top: 64px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--line);
+}
 .bt-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -396,7 +400,7 @@ html[data-theme="dark"] .bt-ticket { --bt-ok: #4ade80; background: var(--surface
   .bt-copy { padding: 30px; }
 }
 @media (max-width: 640px) {
-  .hm-bento { margin-top: 80px; }
+  .hm-bento { margin-top: 48px; padding-block-start: 20px; }
   .bt-link { min-height: 400px; border-radius: 24px; }
   .bt-copy { padding: 22px; }
   .bt-beam { top: 18px; width: calc(100% - 40px); }
