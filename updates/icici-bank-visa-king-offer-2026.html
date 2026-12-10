@@ -73,11 +73,22 @@
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
   <link rel="stylesheet" href="/assets/glass-buttons.css?v=2">
   <link rel="stylesheet" href="/assets/site-search.css?v=3">
+  <link rel="stylesheet" href="/assets/deals-bar.css?v=1">
   <link rel="stylesheet" href="/assets/offer-banners.css?v=8b8d773c">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="b6b0f159-c0a5-4471-8c4c-0e32e4dfe13f"></script>
 </head>
 <body class="reviews-page up-page unified-navbar">
   <a class="skip-link" href="#article">Skip to article</a>
+  <section class="deals-bar" id="dealsBar" aria-label="Today's deals">
+    <div class="db-inner">
+      <span aria-hidden="true"></span>
+      <div class="db-viewport">
+        <div class="db-face"><p class="db-msg"><span class="db-text"><span><b>CRED Deal of the Day</b> and <b>slice Spark</b> deals, checked daily</span></span><a class="db-cta" href="/cred-slice-deals">See deals <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div>
+      </div>
+      <button class="db-close" type="button" aria-label="Hide deals bar for today"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </section>
+  <script>try{if(+localStorage.getItem("avh-deals-bar-hidden-until")>Date.now())document.getElementById("dealsBar").hidden=true}catch(e){}</script>
   <header class="topbar">
     <div class="topbar-shell" id="navbarShell">
       <nav class="topbar-inner" aria-label="Main navigation">
@@ -424,6 +435,7 @@
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=8" defer></script>
   <script src="/assets/site-search.js?v=4" defer></script>
+  <script src="/assets/deals-bar.js?v=1" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>
 </html>

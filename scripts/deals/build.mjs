@@ -1,5 +1,6 @@
 // Validates assets/deals-data.js and bakes the live list, past deals, tab counts and the
-// homepage "Daily deals" bento tile into cred-slice-deals.html and home.html, using the same markup code as
+// homepage "Daily deals" bento tile into cred-slice-deals.html and home.html (and the site-wide deals bar
+// data, assets/deals-bar.json), using the same markup code as
 // the browser (assets/deals-core.js), so the page reads without JavaScript. The browser re-renders
 // with the real time, so a deal that ends after this build still leaves the live list on time.
 //   pnpm build:deals            after adding or editing a drop
@@ -69,6 +70,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else {
     writeFileSync(new URL("cred-slice-deals.html", root), out.deals);
     writeFileSync(new URL("home.html", root), out.home);
+    writeFileSync(new URL("assets/deals-bar.json", root), JSON.stringify(core.barJSON(data, now)) + "\n");
     console.log(`Baked cred-slice-deals.html and home.html: ${core.liveDrops(data, now).length} live or upcoming, ${core.pastDrops(data, now).length} past, data valid`);
   }
 }

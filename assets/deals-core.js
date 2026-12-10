@@ -358,6 +358,21 @@
     return picks.slice(0, 4).map(({ deal, drop }) => `<li class="bt-coupon" data-end="${dealEnd(deal, drop)}">${logoHTML(deal, 32)}<span class="bt-coupon-name"><b>${esc(deal.brand)}</b><span>${SOURCES[drop.source].name} ${SOURCES[drop.source].program}</span></span><span class="bt-coupon-fig">${esc(dealHeadline(deal, drop))}</span></li>`).join("");
   }
 
+  /** Site-wide deals bar (assets/deals-bar.json): one entry per live or upcoming drop with its window,
+   *  deal count and best figure ("29% off", "₹250 cashback"). The browser shows the ones live right now. */
+  function barJSON(data, now) {
+    const drops = liveDrops(data, now).map((drop) => {
+      const { start, end } = dropWindow(drop);
+      const deals = drop.deals.filter((d) => !d.soldOut);
+      const word = (d) => (kindOf(d, drop) === "cashback" ? "cashback" : "off");
+      const pct = deals.filter((d) => d.discount != null).sort((a, b) => b.discount - a.discount)[0];
+      const flat = deals.filter((d) => d.flat != null).sort((a, b) => b.flat - a.flat)[0];
+      const best = pct ? `${num(pct.discount)}% ${word(pct)}` : flat ? `${inr(flat.flat)} ${word(flat)}` : null;
+      return { source: drop.source, start, end, count: deals.length, best };
+    });
+    return { updated: data.updated, drops };
+  }
+
   /** Live deal count per app, for the page and tests. */
   function counts(data, now) {
     const n = { all: 0, cred: 0, slice: 0 };
@@ -414,7 +429,7 @@
   const api = {
     SOURCES, CATS, BRANDS, esc, inr, istMs, istParts, isoOf, todayIST, addDays, fmtDate, fmtDay, fmtRange, fmtTime, fmtLeft, clock, parseWhen,
     brandOf, dropWindow, dealEnd, dropStatus, dealLive, dropId, dealHeadline, figureParts, dealDetail, counts,
-    liveDrops, pastDrops, boardHTML, switchHTML, appHTML, catsHTML, archiveHTML, dropHTML, homeHTML, timerHTML, validate,
+    liveDrops, pastDrops, boardHTML, switchHTML, appHTML, catsHTML, archiveHTML, dropHTML, homeHTML, timerHTML, barJSON, validate,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.DealsCore = api;
