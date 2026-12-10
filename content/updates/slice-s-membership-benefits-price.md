@@ -54,16 +54,15 @@ The savings rate, support and app perks are only on the app screens. The rest is
 
 ## What the monies are worth
 
-You earn 1 slice money per ₹1 on eligible spends. slice pays monies out as cash, and the rate depends on how many you hold:
+slice gives 1 slice money per ₹1 on eligible spends, and pays them out as cash at 1%. So with slice S you get:
 
-| Monies balance | Cash rate | Travel · autopay · other |
+| Spend | Monies per ₹1 | Cashback |
 |---|---|---|
-| Up to 3 lakh | 1% | 5% · 3% · 1% |
-| 3 to 5 lakh | 1.5% | 7.5% · 4.5% · 1.5% |
-| Over 5 lakh | 2% | 10% · 6% · 2% |
-| Over 5 lakh + ₹5L balance | 3% | 15% · 9% · 3% |
+| Flights and hotels in the slice app | 5 | 5% |
+| UPI autopay | 3 | 3% |
+| International (Visa card) and other spends | 1 | 1% |
 
-For most people it's the first row: **5% on travel, 3% on autopay, 1% abroad**. The 3% rate also needs a ₹5 lakh average balance across slice savings and atoms over the last 90 days. That's where the app's "up to 3% cashback on international spends" comes from. slice hasn't mentioned any cap on the 5x or 3x monies.
+The cash rate goes up only if you hold a lot of monies: 1.5% above 3 lakh monies, 2% above 5 lakh, and 3% above 5 lakh if you also keep a ₹5 lakh average balance in slice savings and atoms. That top rate is where the app's "up to 3% cashback on international spends" comes from. slice hasn't mentioned any cap on the 5x or 3x monies.
 
 ## The atom-backed limit
 
@@ -130,4 +129,4 @@ Yes. You can get the Visa card on the atom-backed limit, and the fee comes out o
 
 ## What I'd do
 
-At the 1% cash rate, the 5% on travel and 3% on autopay are what make slice S pay off. The zero forex card helps too if you travel abroad. If you were refused a normal card, the atom-backed Visa is a simple way to get one. I'd wait for the slice S terms on renewals and refunds before paying for a whole year.
+The 5% on travel and 3% on autopay are what make slice S pay off. The zero forex card helps too if you travel abroad. If you were refused a normal card, the atom-backed Visa is a simple way to get one. I'd wait for the slice S terms on renewals and refunds before paying for a whole year.
