@@ -11,7 +11,8 @@
 
 .lp-chart { position: relative; height: 150px; margin-block-start: 28px; border-block-end: 1px solid var(--line); }
 .lp-bars { display: grid; grid-template-columns: repeat(var(--lp-cols), minmax(0, 1fr)); align-items: end; gap: 3px; height: 100%; margin: 0; padding: 0; list-style: none; }
-.lp-bars li { position: relative; height: var(--h); min-height: 2px; border-radius: 4px 4px 1px 1px; background: var(--rv-brand); opacity: 0.88; cursor: default; outline: none; transform-origin: bottom; transition: opacity 160ms var(--ease, ease); }
+.lp-bars li, .lp-category-bar { background: var(--rv-brand); opacity: 0.88; }
+.lp-bars li { position: relative; height: var(--h); min-height: 2px; border-radius: 4px 4px 1px 1px; cursor: default; outline: none; transform-origin: bottom; transition: opacity 160ms var(--ease, ease); }
 
 .lp-bars:hover li { opacity: 0.4; }
 .lp-bars li:hover, .lp-bars li:focus-visible { opacity: 1; }
@@ -45,6 +46,23 @@
 /* Month labels under the bars when every bar sits in one year. */
 .lp-mos li { padding-inline: 0; border: 0; text-align: center; }
 @media (min-width: 640px) { .lp-few .lp-bars, .lp-few .lp-yrs { gap: 14px; } }
+
+/* Horizontal bars keep longer category labels readable at narrow widths. */
+.lp-redemption-stats { flex-wrap: wrap; gap: 12px 20px; }
+.lp-redemption-stats .lp-yr { display: block; font-weight: 400; }
+.rv-section .lp-category-title { margin-block: 20px 12px; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
+.lp-category-chart { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.lp-category-chart li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; font-size: var(--rv-fs-small); }
+.lp-category-chart strong { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lp-category-track { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--line); }
+.lp-category-bar { display: block; width: var(--w); height: 100%; border-radius: inherit; }
+
+@media (max-width: 639px) {
+  .lp-redemption-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+  .lp-redemption-stats .lp-yr { line-height: 1.4; }
+  .lp-redemption-stats time { white-space: nowrap; }
+  .lp-category-chart { gap: 8px; }
+}
 
 /* HSBC Live+ complimentary benefits: brand tile from HSBC's offer art beside the claim link. */
 .lp-perks { display: flex; align-items: center; gap: 18px; margin-block-end: 16px; padding: 14px; border: 1px solid var(--line); border-radius: var(--rv-radius-md); background: var(--surface); }

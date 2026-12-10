@@ -9,6 +9,25 @@ export type BlogPost = {
 export const blogCategories = ["Cashback","Launched","Pre-launch","Guide"];
 export const blogPosts: BlogPost[] = [
   {
+    "id": "sbi-debit-card-rewardz",
+    "title": "SBI Rewardz on Debit Cards: 2026 Guide",
+    "excerpt": "Turn your credit card bill payments into SBI Rewardz points using a physical or virtual SBI debit card. Earn 0.25% to 1.25% in value back through tier-based rewards, the ₹1 lakh monthly milestone and birthday-month…",
+    "category": "Guide",
+    "date": "2026-12-11",
+    "readTime": 12,
+    "author": {
+      "name": "Abhishek Meena",
+      "role": "Independent card reviewer",
+      "avatar": "/assets/abhishek-face-96.jpg"
+    },
+    "image": {
+      "src": "/assets/reviews/sbi-debit-card-rewardz.jpg",
+      "alt": "SBI debit card earning SBI Rewardz points",
+      "srcset": "/assets/reviews/sbi-debit-card-rewardz-800.webp 800w, /assets/reviews/sbi-debit-card-rewardz-1200.webp 1200w, /assets/reviews/sbi-debit-card-rewardz.jpg 1600w"
+    },
+    "featured": false
+  },
+  {
     "id": "hsbc-live-plus",
     "title": "HSBC Live+ Credit Card",
     "excerpt": "10% cashback on everyday categories sounds generous. The catch is one ₹1,200 cap shared across all of them, every billing cycle. Here is when that works for you, and when it doesn’t.",
@@ -42,25 +61,6 @@ export const blogPosts: BlogPost[] = [
       "src": "/assets/reviews/kotak-zepto-credit-card.jpg?v=2",
       "alt": "Kotak × Zepto credit card",
       "srcset": "/assets/reviews/kotak-zepto-credit-card-800.webp?v=2 800w, /assets/reviews/kotak-zepto-credit-card-1200.webp?v=2 1200w, /assets/reviews/kotak-zepto-credit-card.jpg?v=2 1600w"
-    },
-    "featured": false
-  },
-  {
-    "id": "sbi-debit-card-rewardz",
-    "title": "SBI Rewardz on Debit Cards: 2026 Guide",
-    "excerpt": "Turn your credit card bill payments into SBI Rewardz points using a physical or virtual SBI debit card. Earn 0.25% to 1.25% in value back through tier-based rewards, the ₹1 lakh monthly milestone and birthday-month…",
-    "category": "Guide",
-    "date": "2026-11-15",
-    "readTime": 12,
-    "author": {
-      "name": "Abhishek Meena",
-      "role": "Independent card reviewer",
-      "avatar": "/assets/abhishek-face-96.jpg"
-    },
-    "image": {
-      "src": "/assets/reviews/sbi-debit-card-rewardz.jpg",
-      "alt": "SBI debit card earning SBI Rewardz points",
-      "srcset": "/assets/reviews/sbi-debit-card-rewardz-800.webp 800w, /assets/reviews/sbi-debit-card-rewardz-1200.webp 1200w, /assets/reviews/sbi-debit-card-rewardz.jpg 1600w"
     },
     "featured": false
   },
