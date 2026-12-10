@@ -1,15 +1,16 @@
 ---
 type: news
 title: "slice S price and benefits revealed: ₹299 a month for 6.9% on atom and a zero forex Visa card"
-summary: slice S costs ₹299 a month or ₹2,999 a year. It brings 115% of the repo rate on atom savings, a zero forex Visa card with up to 3% back abroad, 5x monies on flights and hotels, and a credit limit that grows with your atom balance.
+summary: slice S costs ₹299 a month or ₹2,999 a year. slice's card terms now confirm 5x monies on travel, 3x on UPI autopay, a zero forex Visa card and an extra limit of up to 90% of your atom balance, with 6.9% interest on atom.
 category: announcement
 confirmation: official
 published: 2026-12-10
+updated: 2026-12-10
 issuer: Slice
 link: /card-reviews/slice-business-credit-card
 related: [slice-s-premium-membership-zero-forex-visa-card]
 cards: [slice S Visa credit card]
-tags: [slice, slice s, slice atom, premium membership, membership fee, zero forex, visa signature, pay in 4, upi autopay, monies, repo rate, kiwi neon]
+tags: [slice, slice s, atom backed credit limit, secured credit card, mitc, slice atom, premium membership, membership fee, zero forex, visa signature, pay in 4, upi autopay, monies, repo rate, kiwi neon]
 tile:
   figure: ₹299
   caption: a month
@@ -19,40 +20,86 @@ sources:
   - label: slice app, slice S membership screens (shown above)
     url: https://slice.bank.in/t?c=slice-s
     kind: official
+  - label: slice, Cardmember Agreement, slice S Services section
+    url: https://slice.bank.in/cc-terms
+    kind: official
+  - label: slice, credit card MITC (sections I and K)
+    url: https://slice.bank.in/cc-mitc
+    kind: official
   - label: Reserve Bank of India, current policy repo rate (6.00%)
     url: https://www.rbi.org.in/
     kind: official
 ---
-slice has put the full slice S page in its app, with prices. It's a paid membership, a lot like Kiwi Neon: you pay a fee and get better rates and a second card. Everything in the first table is on slice's own screens. The leaks at the end are not.
+slice has put the full slice S page in its app, with prices, and has now added a slice S section to its credit card agreement and MITC. It's a paid membership, a lot like Kiwi Neon: you pay a fee and get better rewards and a second card. Everything below comes from those official sources, except the leaks at the end.
 
 ## What slice confirms
 
 | Benefit | What you get |
 |---|---|
+| **Travel** | 5x monies on flights and hotels booked in the slice app's travel section |
+| **UPI autopay** | 3x monies on autopay mandates, like Netflix |
+| **Visa card** | Zero forex markup, 1x monies on eligible international spends |
+| **Atom-backed limit** | Extra limit of up to 90% of your atom balance |
+| **Two cards, one limit** | RuPay for UPI, Visa for everything else, one bill |
+| **Pay in 4** | No-cost EMI over 4 months on spends of ₹1,500 or more |
 | **Savings** | 115% of the RBI repo rate on money in atom, credited daily |
-| **Visa card** | Zero forex markup, up to 3% cashback on international spends |
-| **Travel** | 5x monies on flights and hotels booked in the slice app |
-| **Credit limit** | Your atom balance adds to your limit |
-| **Two cards, one limit** | RuPay for UPI, Visa for everything else |
-| **Pay in 4** | No-cost EMI on spends above ₹1,500 |
-| **UPI autopay** | 3x monies on subscriptions like Netflix |
 | **Support** | 24/7 priority support on chat, voice or video |
 | **Other perks** | Unlimited credit score refresh, custom app theme and icons |
 
+The savings rate, support and app perks are only on the app screens. The rest is also in the card terms.
+
 ## Price
 
-**₹299 a month or ₹2,999 a year.** slice doesn't say whether GST is included, so the real price could be 18% higher.
+**₹299 a month or ₹2,999 a year.** The agreement says the fee includes GST when it's billed to your card, so ₹299 should be the full amount. slice sends a notice at least 24 hours before each charge, and the whole fee goes into that month's minimum amount due. If slice turned you down for an unsecured card, the fee comes out of your savings account instead.
 
-## How the pieces work
+## What the monies are worth
 
-- **Interest:** the RBI repo rate is 6.00% today, so 115% of it is **6.9% a year** on atom balances. If the repo rate moves, this moves with it.
-- **Credit limit:** slice's screen only says atom adds to your limit. From what's been shared so far, you need a separate atom for it, and your limit for the month is your card limit plus that atom's balance at the start of the billing month. Adding money mid-month won't raise it, but taking money out lowers it for the rest of the month. It works like Roarbank's limit.
-- **Two cards:** the new Visa card shares one limit with your RuPay card, the way Scapia does it. The card in slice's poster says Visa Signature.
-- **Pay in 4:** a 4-month option added next to the 2 and 3 month EMIs slice already has.
+slice gives 1 slice money per ₹1 on eligible spends, and pays them out as cash at 1%. So with slice S you get:
+
+| Spend | Monies per ₹1 | Cashback |
+|---|---|---|
+| Flights and hotels in the slice app | 5 | 5% |
+| UPI autopay | 3 | 3% |
+| International (Visa card) and other spends | 1 | 1% |
+
+The cash rate goes up only if you hold a lot of monies: 1.5% above 3 lakh monies, 2% above 5 lakh, and 3% above 5 lakh if you also keep a ₹5 lakh average balance in slice savings and atoms. That top rate is where the app's "up to 3% cashback on international spends" comes from. slice hasn't mentioned any cap on the 5x or 3x monies.
+
+## The atom-backed limit
+
+- **How much:** up to 90% of your atom balance. You need at least ₹100 in atom, and your total limit can't go above ₹20 lakh.
+- **Opt-in:** you have to ask for it and agree to a lien on your atoms. It doesn't switch on by itself.
+- **Moves with your atoms:** a new atom can raise the limit, and a smaller balance lowers it. This replaces what I wrote earlier about a start-of-month balance. The agreement doesn't say that.
+- **Order:** spends use your normal limit first, then the atom-backed part.
+- **Locked money:** the atom money backing what you've spent can't be withdrawn until you repay it.
+
+slice's own example: with ₹10,000 in atom, you get up to ₹9,000 of limit. Spend ₹4,500 of it and ₹5,000 stays locked. Spend the full ₹9,000 and all ₹10,000 stays locked.
+
+If slice turned down your application for a normal card, you can still get the Visa card on the atom-backed limit, so slice S also works as a secured card. One thing doesn't match: the MITC says subscribers may get up to 100% of their collateral, but the agreement says 90%. I'd plan around 90%.
+
+## The Visa card
+
+- You have to request and activate it separately. It doesn't come with the membership.
+- It's in your own name, not an add-on card for family.
+- It shares your RuPay card's limit, statement and due date.
+- No cash withdrawals, on the Visa card or on the atom-backed limit.
+- A replacement costs ₹500 + GST.
+- Neither document calls it Visa Signature. Only slice's poster shows that.
+
+## Pay in 4
+
+The MITC already lists 2, 3, 4 and 6 month no-cost EMIs for every cardholder, subject to eligibility. slice S makes 4 months available to members. EMI spends earn no monies, and closing one early costs 3.5% + GST.
+
+## Rules that still apply
+
+slice S doesn't change the card's normal rules:
+
+- **No monies on:** fuel, rent, wallet loads, insurance, education, government payments, gaming and EMIs.
+- **Surcharges:** 2% on fuel above ₹25,000 a cycle, 1% on utilities above ₹25,000, 1% on rent above ₹10,000, and 1% on education and wallet loads. All of these are plus GST, with a ₹10 minimum.
+- **If you cancel:** the slice S benefits and the Visa card switch off, but your RuPay card stays. Atom money backing unpaid dues stays locked until you pay.
 
 ## Unconfirmed leaks
 
-None of this is on slice's screens. Treat it as rumour until slice says it.
+None of this is in slice's app or documents. Treat it as rumour until slice says it.
 
 - First month at ₹49 + GST
 - 1 domestic lounge visit a quarter
@@ -61,22 +108,25 @@ None of this is on slice's screens. Treat it as rumour until slice says it.
 - 0.25x monies on fuel
 - 4x monies on groceries
 
-At ₹2,999 a year, I wouldn't be surprised if the Visa card turns out to be metal. That's my guess, not a leak.
+At ₹2,999 a year, I wouldn't be surprised if the Visa card turns out to be metal. That's my guess, not a leak. Renewals, pausing and refunds come under separate slice S terms, which slice hasn't published yet.
 
 ## Common questions
 
 ### How much does slice S cost?
-₹299 a month or ₹2,999 a year, as shown in the slice app. slice hasn't said whether GST is extra.
+₹299 a month or ₹2,999 a year, as shown in the slice app. slice's agreement says the fee billed to your card includes GST.
 
 ### What interest does slice S give on atom?
 115% of the RBI repo rate, credited daily. With the repo rate at 6.00%, that's 6.9% a year.
 
 ### Does the slice S Visa card charge forex markup?
-No. slice says zero forex markup, with up to 3% cashback on international spends.
+No. The bank charges no forex markup on it, and eligible international spends earn 1x monies.
 
-### Does adding money to atom raise my limit straight away?
-No, as far as we know. The balance at the start of the billing month sets the limit for that month.
+### How much extra limit do I get from atom?
+Up to 90% of your atom balance, with your total limit capped at ₹20 lakh. It goes up or down as your atom balance changes.
+
+### Can I get slice S if slice rejected my credit card application?
+Yes. You can get the Visa card on the atom-backed limit, and the fee comes out of your savings account.
 
 ## What I'd do
 
-slice S makes sense if you already keep money in atom and spend abroad, because both perks pay you back every month. If you don't, wait for slice to say whether GST is extra and which of the leaks are real before you pay ₹2,999.
+The 5% on travel and 3% on autopay are what make slice S pay off. The zero forex card helps too if you travel abroad. If you were refused a normal card, the atom-backed Visa is a simple way to get one. I'd wait for the slice S terms on renewals and refunds before paying for a whole year.
