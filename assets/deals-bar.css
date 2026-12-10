@@ -3,13 +3,13 @@
 .deals-bar {
   --db-close-size: 44px;
   --db-muted: var(--muted);
-  /* Waiver chip palette, with a darker light-mode face for button text contrast. */
-  --db-button-top: #336bef;
-  --db-button-bottom: #1d4ed8;
-  --db-button-lip: #a9c1f7;
+  /* The homepage headline's orange, deepened for contrast at button text size. */
+  --db-button-top: #ce4810;
+  --db-button-bottom: #c2410c;
+  --db-button-lip: #8e2d08;
   --db-button-sheen: rgb(255 255 255 / 28%);
   --db-button-edge: rgb(0 0 0 / 4%);
-  --db-button-shadow: rgb(40 36 28 / 22%);
+  --db-button-shadow: rgb(104 38 10 / 22%);
   --db-ease: var(--ease, cubic-bezier(.25, 1, .5, 1));
   position: relative;
   z-index: 101;
@@ -21,8 +21,7 @@
   margin-bottom: 6px;
 }
 html[data-theme="dark"] .deals-bar {
-  --db-button-top: #2563eb;
-  --db-button-lip: #142b73;
+  --db-button-lip: #702105;
   --db-button-sheen: rgb(255 255 255 / 16%);
   --db-button-edge: rgb(0 0 0 / 35%);
   --db-button-shadow: rgb(0 0 0 / 50%);
