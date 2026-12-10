@@ -596,6 +596,7 @@ p.up-cal-legend { justify-content: center; }
 }
 .up-title {
   margin-block-start: 8px !important;
+  font-family: var(--font-heading);
   font-size: var(--type-card);
   font-weight: var(--type-card-weight);
   line-height: var(--type-card-leading);
