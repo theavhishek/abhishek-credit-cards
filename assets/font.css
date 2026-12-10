@@ -181,6 +181,19 @@ h2,
   line-height: var(--leading-tight);
 }
 
+/* Headline-style titles that are not h1/h2 elements (homepage tiles,
+   review and update rows, recap cards) use the headline font too. Figures
+   and prices stay in Geist. */
+.bt-title,
+.hm-tile-title,
+.hm-review-title,
+.hm-update-title,
+.rv-news-title,
+.rc-card-title,
+.ce-prose h3 {
+  font-family: var(--font-heading);
+}
+
 /* Small label headings (13-15px) stay in Geist: a display face reads
    badly at label sizes. */
 .gf-heading,
