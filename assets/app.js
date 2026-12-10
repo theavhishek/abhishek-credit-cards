@@ -42,7 +42,7 @@
 
   const bankLogoFiles = {
     "Axis Bank":"utib.svg","Kotak Mahindra Bank":"kkbk.svg","SBI Card":"sbin.svg",
-    "IDFC FIRST Bank":"idfb.svg","ICICI Bank":"icic.svg","BOBCARD":"barb.svg",
+    "IDFC FIRST Bank":"idfb.svg","ICICI Bank":"icic.svg","BOBCARD":"barb.svg","Scapia":"scapia.webp",
     "YES BANK":"yesb.svg","HDFC Bank":"hdfc.svg","Punjab National Bank":"punb.svg",
     "Indian Bank":"idib.svg","Bank of India":"bkid.svg","Canara Bank":"cnrb.svg",
     "OneCard":"onecard.svg","RBL Bank":"ratn.svg","IndusInd Bank":"indb.svg",
@@ -52,7 +52,7 @@
   };
   const bankShort = {
     "Axis Bank":"AXIS","Kotak Mahindra Bank":"KOTAK","SBI Card":"SBI CARD","IDFC FIRST Bank":"IDFC FIRST",
-    "ICICI Bank":"ICICI","BOBCARD":"BOBCARD","YES BANK":"YES BANK","HDFC Bank":"HDFC",
+    "ICICI Bank":"ICICI","BOBCARD":"BOBCARD","Scapia":"SCAPIA","YES BANK":"YES BANK","HDFC Bank":"HDFC",
     "Punjab National Bank":"PNB","Indian Bank":"INDIAN BANK","Bank of India":"BOI","Canara Bank":"CANARA",
     "OneCard":"ONECARD","RBL Bank":"RBL","IndusInd Bank":"INDUSIND","Equitas Small Finance Bank":"EQUITAS",
     "AU Small Finance Bank":"AU SFB","HSBC India":"HSBC","American Express":"AMEX","SBM Bank India":"SBM",
@@ -94,7 +94,7 @@
   setText("#year", new Date().getFullYear());
 
   setText("#statCards", cards.length);
-  setText("#statBanks", new Set(cards.map(c => c.bank)).size);
+  setText("#statBanks", new Set(cards.map(c => c.issuer || c.bank)).size);
   setText("#statRupay", cards.filter(c => c.network === "RuPay").length);
   setText("#statPartner", cards.filter(c => c.tag === "❤️").length);
 
@@ -149,10 +149,12 @@
     "State Bank of India":["sbi"]
   };
 
+  const cardName = (card) => card.issuer ? card.issuer + " " + card.card : card.card;
+
   function filteredCards() {
     const q = (search?.value || "").trim().toLowerCase();
     return cards.filter(card => {
-      const haystack = [card.bank,...(bankAliases[card.bank] || []),card.card,card.network,card.rewardType,card.annualFee,card.tag,...(card.bestFor||[])].filter(Boolean).join(" ").toLowerCase();
+      const haystack = [card.bank,card.issuer,...(bankAliases[card.issuer || card.bank] || []),card.card,card.network,card.rewardType,card.annualFee,card.tag,...(card.bestFor||[]),cardName(card),card.network].filter(Boolean).join(" ").toLowerCase();
       return (!q || haystack.includes(q)) &&
         (!bankFilter || bankFilter.value === "all" || card.bank === bankFilter.value) &&
         (!networkFilter || networkFilter.value === "all" || card.network === networkFilter.value) &&
@@ -189,7 +191,7 @@
 
   function cardRow(card) {
     const fee = feeInfo(card);
-    return `<div class="card-row"><span class="card-copy"><span class="card-title-line"><strong class="card-name">${esc(card.card)}</strong>${card.network?`<span class="network">${esc(card.network)}</span>`:""}</span><span class="card-meta-line"><span>${esc(card.rewardType||"Rewards")}</span>${tags(card)}</span></span><span class="fee-pill ${fee.cls}">${fee.label}</span></div>`;
+    return `<div class="card-row"><span class="card-copy"><span class="card-title-line"><strong class="card-name">${esc(cardName(card))}</strong>${card.network?`<span class="network">${esc(card.network)}</span>`:""}</span><span class="card-meta-line"><span>${esc(card.rewardType||"Rewards")}</span>${tags(card)}</span></span><span class="fee-pill ${fee.cls}">${fee.label}</span></div>`;
   }
 
   function bankGroup(group) {

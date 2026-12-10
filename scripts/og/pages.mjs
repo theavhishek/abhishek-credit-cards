@@ -27,11 +27,11 @@ export const PAGES = [
   },
   {
     file: "portfolio.jpg",
-    alt: "Abhishek Meena’s credit card portfolio: 51 cards across Indian banks",
+    alt: "Abhishek Meena’s credit card portfolio: 53 cards across Indian banks",
     eyebrow: "My card portfolio",
     title: "Credit cards I actually manage.",
     subtitle: "Searchable by bank, network, lifetime-free status and RuPay on UPI.",
-    stats: [["51", "cards I hold"]],
+    stats: [["53", "cards I hold"]],
     visual: { cards: ["amex-platinum-travel", "icici-emeralde-private", "hdfc-diners-black"] },
   },
   {

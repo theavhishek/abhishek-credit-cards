@@ -15,7 +15,7 @@
   /* ---------- Live counts ---------- */
   const counts = {
     "cards": cards.length,
-    "card-banks": new Set(cards.map(card => card.bank)).size,
+    "card-banks": new Set(cards.map(card => card.issuer || card.bank)).size,
     "support-banks": supportBanks.length,
     "support-banks-rest": Math.max(supportBanks.length - 7, 0),
     "pay-banks": Object.keys(payMethods).length
@@ -49,7 +49,7 @@
     "Bank of India":"bkid.svg", "Canara Bank":"cnrb.svg", "RBL Bank":"ratn.svg", "IndusInd Bank":"indb.svg", "AU Small Finance Bank":"aubl.svg",
     "HSBC India":"hsbc.svg", "American Express":"americanexpress.svg", "CSB Bank":"csbk.svg", "Federal Bank":"fdrl.svg",
     "Standard Chartered Bank":"scbl.svg", "Union Bank of India":"ubin.svg", "DBS Bank":"dbs.svg", "OneCard":"onecard.svg",
-    "Equitas Small Finance Bank":"esfb.svg", "SBM Bank India":"sbm.png", "Unity Small Finance Bank":"unity-custom.png"
+    "Equitas Small Finance Bank":"esfb.svg", "Scapia":"scapia.webp", "SBM Bank India":"sbm.png", "Unity Small Finance Bank":"unity-custom.png"
   };
   const digits = value => String(value).replace(/\D/g, "");
 
@@ -111,7 +111,7 @@
 
   // Cards in the collection
   cards.forEach(card => {
-    const label = card.bank === "BOBCARD" ? "BOBCARD" : (shortNames[card.bank] || card.bank.replace(/ Bank$/, ""));
+    const label = card.issuer || (card.bank === "BOBCARD" ? "BOBCARD" : shortNames[card.bank] || card.bank.replace(/ Bank$/, ""));
     const name = `${label} ${card.card}`;
     const fee = card.annualFee === "LTF" ? "Lifetime free" : card.annualFee || "";
     items.push({
@@ -120,7 +120,7 @@
       sub: [card.network, fee, card.rewardType].filter(Boolean).join(", "),
       href: `https://cards.avhishek.in/?q=${encodeURIComponent(card.card)}`,
       logo: marks[card.bank] ? `assets/bank-logos/${marks[card.bank]}` : "",
-      hay: `${card.bank} ${shortNames[card.bank] || ""} ${card.card} ${card.network || ""} ${card.rewardType || ""} ${fee} ${arr(card.bestFor).join(" ")}`.toLowerCase()
+      hay: `${name} ${card.bank} ${shortNames[card.bank] || ""} ${card.card} ${card.network || ""} ${card.rewardType || ""} ${fee} ${arr(card.bestFor).join(" ")}`.toLowerCase()
     });
   });
 
