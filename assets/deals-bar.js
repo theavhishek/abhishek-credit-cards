@@ -49,9 +49,9 @@
     const what = d.best ? `<span class="db-wide">${count}, </span>up to ${esc(d.best)}` : count;
     const slide = total > 1 ? ` role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}"` : "";
     return `<div class="db-face"${slide}><p class="db-msg">
-      <span class="db-text"><img class="db-app" src="/assets/brands/${d.source}.webp" alt="" width="18" height="18"><span><b>${app.name} ${app.program}:</b> ${what}</span></span>
-      <span class="db-count">Ends in <span class="db-time" role="timer" aria-live="off" data-end="${d.end}"></span></span>
-      <a class="db-cta" href="/cred-slice-deals">See deals ${arrow}</a>
+      <span class="db-text"><img class="db-app" src="/assets/brands/${d.source}.webp" alt="" width="18" height="18"><span><b>${app.name}<span class="db-wide"> ${app.program}</span>:</b> ${what}</span></span>
+      <span class="db-count"><span class="db-label">Ends in</span> <span class="db-time" role="timer" aria-live="off" data-end="${d.end}"></span></span>
+      <a class="db-cta" href="/cred-slice-deals"><span class="db-cta-label">See deals</span> ${arrow}</a>
     </p></div>`;
   }
 

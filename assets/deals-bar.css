@@ -14,6 +14,7 @@
   color: var(--text);
   background: var(--surface-muted);
   border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
 }
 html[data-theme="dark"] .deals-bar { background: var(--surface); }
 .deals-bar[hidden] { display: none; }
@@ -32,7 +33,7 @@ html[data-theme="dark"] .deals-bar { background: var(--surface); }
 .db-viewport { position: relative; min-height: 32px; overflow: hidden; transition: height .45s var(--db-ease); }
 
 /* Faces overlap in place; the entering one sets the height and the viewport eases to it. */
-.db-face { display: flex; min-height: 32px; align-items: center; justify-content: center; }
+.db-face { position: relative; display: flex; min-height: 32px; align-items: center; justify-content: center; }
 .db-viewport.is-js .db-face { position: absolute; inset: 0 0 auto; }
 .db-face.is-hidden { visibility: hidden; }
 .db-msg {
@@ -96,12 +97,21 @@ html[data-theme="dark"] .deals-bar { background: var(--surface); }
   .db-cta:hover svg { transform: translateX(2px); }
 }
 
-/* Narrow bars drop the mirror column and read from the start edge. */
+/* Phones: one compact line. Icon, offer (cut with an ellipsis if needed), the timer as a small chip and an
+ * no arrow; the whole line is the link. The count, "Ends in" and the "See deals" words drop out. */
 @container (max-width: 560px) {
-  .db-inner { grid-template-columns: 0 minmax(0, 1fr) var(--db-icon); gap: 0 8px; padding-left: 14px; }
+  .db-inner { grid-template-columns: 0 minmax(0, 1fr) var(--db-icon); gap: 0 4px; padding: 2px 4px 2px 12px; }
   .db-face { justify-content: flex-start; }
-  .db-msg { justify-content: flex-start; column-gap: 10px; text-align: left; }
+  .db-msg { flex-wrap: nowrap; justify-content: flex-start; gap: 0 8px; width: 100%; padding: 6px 0; text-align: left; white-space: nowrap; }
+  .db-text { flex: 1 1 auto; overflow: hidden; }
+  .db-text > span { overflow: hidden; text-overflow: ellipsis; }
   .db-wide { display: none; }
+  .db-label, .db-cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .db-count, .db-cta { flex: none; }
+  .db-time { padding: 3px 6px; border-radius: 6px; background: color-mix(in oklab, var(--text) 7%, transparent); font-size: 12px; }
+  .db-cta { width: 0; color: var(--db-muted); }
+  .db-cta svg { display: none; }
+  .db-cta::after { content: ""; position: absolute; inset: 0; }
 }
 
 /* Motion: next message rises from below and the old one leaves upward; digits drop in from above. */
