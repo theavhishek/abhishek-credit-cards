@@ -14,7 +14,7 @@
 @media (min-width: 720px) { .ofs-band { --ofs-gutter: 32px; } }
 .ofs-band :where(h2, p, ul) { margin: 0; }
 .ofs-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
-.ofs-title { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; color: var(--text); }
+.ofs-title { font-size: var(--type-section); font-weight: var(--type-section-weight); line-height: var(--type-section-leading); letter-spacing: var(--type-section-tracking); color: var(--text); }
 .ofs-title::after { content: ""; display: inline-block; inline-size: .17em; block-size: .17em; margin-inline-start: .06em; background: #fc6e20; }
 .ofs-btns { display: flex; gap: 8px; }
 .ofs-btns[hidden] { display: none; }

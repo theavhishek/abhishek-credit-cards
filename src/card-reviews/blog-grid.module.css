@@ -20,7 +20,7 @@
 /* Hero matches the site's other page heroes: orange label like /updates, heavy display title whose last word takes the site foil (orange by day, gold by night; colours and shine come from polish.css .sp-title-foil), larger lead. */
 .eyebrow { margin: 0 0 var(--space-3); color: #c2410c; font-size: var(--text-sm); font-weight: 600; letter-spacing: normal; }
 :global(html[data-theme="dark"]) .eyebrow { color: #ff7a33; }
-.title { margin: 0; font-family: var(--font-display); font-size: clamp(3.5rem, 1.6rem + 6cqi, 6rem); font-weight: 700; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
+.title { margin: 0; font-family: var(--font-display); font-size: var(--type-hero, clamp(3.5rem, 1.6rem + 6cqi, 6rem)); font-weight: var(--type-hero-weight, 700); letter-spacing: var(--type-hero-tracking, -.045em); line-height: var(--type-hero-leading, .98); text-wrap: balance; }
 .foil { padding-bottom: .06em; background: linear-gradient(180deg, #ea5a12, #c2410c); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (forced-colors: active) { .foil { background: none; color: CanvasText; } }
 .description { max-width: 54ch; margin: 18px 0 0; color: var(--text-secondary); font-size: clamp(1.0625rem, 1rem + .3cqi, 1.25rem); line-height: 1.5; text-wrap: pretty; }

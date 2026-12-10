@@ -28,10 +28,10 @@ html[data-theme="dark"] .py {
 .py-safety-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .py-safety-head h2,
 .py-bbps h2 {
-  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-size: var(--type-section);
+  font-weight: var(--type-section-weight);
+  line-height: var(--type-section-leading);
+  letter-spacing: var(--type-section-tracking);
 }
 .py-safety-head p { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 .py-tips {

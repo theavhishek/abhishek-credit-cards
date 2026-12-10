@@ -26,9 +26,9 @@
   margin-top: 18px !important;
   color: var(--text);
   font-size: clamp(2.125rem, 1.7rem + 1.8vw, 3rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
 }
 .lk-dek {
   max-width: 34ch;

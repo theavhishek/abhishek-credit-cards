@@ -230,10 +230,10 @@ html[data-theme] .ch-ambient.is-swapping { opacity: 0; }
   max-width: 11ch;
   margin: 0;
   color: var(--text);
-  font-size: clamp(2.625rem, 1.5rem + 4.6vw, 5.25rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: var(--type-hero);
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
   text-wrap: balance;
 }
 .ch-title > span { display: block; }
@@ -264,9 +264,9 @@ html[data-theme="dark"] .ch-title-foil {
   max-width: 40ch;
   margin: 20px 0 0;
   color: var(--muted);
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  font-size: var(--type-lead);
+  line-height: var(--type-lead-leading);
+  letter-spacing: var(--tracking-normal);
   text-wrap: pretty;
 }
 .ch-actions {

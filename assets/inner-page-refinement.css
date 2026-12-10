@@ -36,7 +36,7 @@ html[data-theme="dark"] .bank-group { box-shadow: none; }
 
 /* Reviews use the same type family but need a shorter path to the first story. */
 #card-reviews-root { padding-top: 56px; }
-#card-reviews-root h1 { font-weight: 600; }
+#card-reviews-root h1 { font-weight: var(--type-hero-weight, 600); }
 #card-reviews-root h1 + p { max-width: 62ch; }
 
 /* The support directory is the task; its intro remains, with less competition
@@ -106,7 +106,7 @@ html[data-theme="dark"] .bank-group { box-shadow: none; }
   .legend-items > span { font-size: 11px; }
 
   #card-reviews-root { padding-top: 56px; }
-  #card-reviews-root h1 { font-size: clamp(44px, 14vw, 56px); }
+  #card-reviews-root h1 { font-size: var(--type-hero); }
 
   .support-hero-intro { padding-top: 14px; padding-bottom: 16px; }
   .support-intro-title { font-size: clamp(30px, 8vw, 38px); }

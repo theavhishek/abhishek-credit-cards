@@ -12,10 +12,10 @@
   --rv-radius-md: 16px;
   --rv-radius-sm: 10px;
   --rv-ease: cubic-bezier(0.2, 0, 0, 1);
-  --rv-fs-body: 1.0625rem;       /* 17px */
-  --rv-fs-lead: 1.25rem;         /* 20px */
-  --rv-fs-h2: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
-  --rv-fs-h3: 1.0625rem;
+  --rv-fs-body: var(--type-body, 1.0625rem);   /* 17 -> 18px */
+  --rv-fs-lead: var(--type-lead, 1.25rem);     /* 18 -> 21px */
+  --rv-fs-h2: var(--type-section, clamp(1.5rem, 1.2rem + 1vw, 1.875rem));
+  --rv-fs-h3: var(--type-sub, 1.0625rem);
   --rv-fs-small: 0.875rem;
   --rv-fs-caption: 0.8125rem;
 }
@@ -56,7 +56,7 @@ html { scroll-padding-top: 112px; }
   margin-inline: auto;
   padding-block: 112px 96px;
   font-size: var(--rv-fs-body);
-  line-height: 1.6;
+  line-height: var(--type-body-leading, 1.6);
 }
 .rv:focus { outline: none; }
 /* card-reviews.css sets overflow: hidden on main, which stops the sticky
@@ -80,17 +80,17 @@ html { scroll-padding-top: 112px; }
 }
 .rv-hero h1 {
   max-width: 14ch;
-  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
-  font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-size: var(--type-hero);
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
   text-wrap: balance;
 }
 .rv-dek {
   max-width: 54ch;
   margin-block-start: 20px !important;
   font-size: var(--rv-fs-lead);
-  line-height: 1.5;
+  line-height: var(--type-lead-leading, 1.5);
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -437,17 +437,23 @@ html { scroll-padding-top: 112px; }
   margin-block-start: 56px;
 }
 .rv-section > * + * { margin-block-start: 18px; }
+.rv-section > p + p { margin-block-start: var(--type-body-space, 18px); }
+/* A heading that follows content inside one section gets room above it,
+   so it reads as the start of a new block, not a caption of the last one. */
+.rv-section > * + h2 { margin-block-start: 1.5em; }
+.rv-section > * + h3 { margin-block-start: 1.6em; }
 .rv-section h2 {
   font-size: var(--rv-fs-h2);
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-weight: var(--type-section-weight, 650);
+  line-height: var(--type-section-leading, 1.2);
+  letter-spacing: var(--type-section-tracking, -0.02em);
   text-wrap: balance;
 }
 .rv-section h3 {
   font-size: var(--rv-fs-h3);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: var(--type-card-leading, 1.3);
+  letter-spacing: var(--type-card-tracking, 0);
 }
 .rv-section p { text-wrap: pretty; }
 .rv-section p strong { font-weight: 600; }
