@@ -593,7 +593,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     articleMeta: `  <meta property="article:published_time" content="${articleDateTime(item.published)}">\n  <meta property="article:modified_time" content="${articleDateTime(modified)}">\n`,
     title: esc(title),
     jsonld: json(graph),
-    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=20261210">\n  <link rel="stylesheet" href="/assets/follow.css?v=4">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n' + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : ""),
+    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=20261210b">\n  <link rel="stylesheet" href="/assets/follow.css?v=4">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n' + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : ""),
     cssVersion: assetVersions.css,
     bodyClass: "reviews-page up-page",
     skipTarget: "article",
