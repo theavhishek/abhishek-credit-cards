@@ -122,6 +122,18 @@ html[data-theme="dark"] .hm-soon { --soon-bg: #111113; --soon-edge: #2a2a2e; box
   initial-value: -60deg;
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hm-card-kind {
+    display: inline-grid;
+    overflow: hidden;
+    text-align: center;
+    vertical-align: top;
+  }
+  .hm-card-kind > span { grid-area: 1 / 1; }
+  .hm-card-kind-credit { animation: hm-card-credit 2.4s cubic-bezier(0.3, 0.1, 0.2, 1) 2.55s both; }
+  .hm-card-kind-debit {
+    display: block;
+    animation: hm-card-debit 2.4s cubic-bezier(0.3, 0.1, 0.2, 1) 2.55s both;
+  }
   .hm-title-accent::before,
   .hm-title-accent::after {
     content: "";
@@ -149,6 +161,16 @@ html[data-theme="dark"] .hm-soon { --soon-bg: #111113; --soon-edge: #2a2a2e; box
                 0 0.06em 0.5em 0.09em rgb(252 110 32 / 0.28);
     animation: hm-accent-halo 2.45s ease-in-out 0.65s both;
   }
+}
+@keyframes hm-card-credit {
+  0%, 82%, 100% { opacity: 1; transform: translateY(0); }
+  18% { opacity: 0; transform: translateY(-100%); }
+  19%, 64% { opacity: 0; transform: translateY(100%); }
+}
+@keyframes hm-card-debit {
+  0% { opacity: 0; transform: translateY(100%); }
+  18%, 64% { opacity: 1; transform: translateY(0); }
+  82%, 100% { opacity: 0; transform: translateY(-100%); }
 }
 @keyframes hm-accent-edge {
   from { --hm-edge-angle: -60deg; opacity: 0; }
