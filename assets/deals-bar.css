@@ -1,0 +1,134 @@
+/* Site-wide deals bar above the navbar: CRED Deal of the Day and slice Spark, linking to /cred-slice-deals.
+ * A no-React port of the UI Arc announcement bar (uiarc.dev/components/announcement-bar): messages rise in
+ * from below while the bar eases to the new height, a live countdown whose digits drop in, and a dismiss
+ * button that collapses the bar. Markup sits in every page except /cred-slice-deals; behaviour in deals-bar.js. */
+.deals-bar {
+  --db-icon: 32px;
+  --db-muted: var(--muted);
+  --db-ease: var(--ease, cubic-bezier(.25, 1, .5, 1));
+  position: relative;
+  z-index: 101;
+  overflow: hidden;
+  container-type: inline-size;
+  font-family: var(--site-font, inherit);
+  color: var(--text);
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+html[data-theme="dark"] .deals-bar { background: var(--surface); }
+.deals-bar[hidden] { display: none; }
+.deals-bar.is-closing { transition: height .32s var(--db-ease), opacity .2s ease; opacity: 0; }
+
+/* The side column mirrors the close button, so the message stays centred on the page. */
+.db-inner {
+  display: grid;
+  grid-template-columns: var(--db-icon) minmax(0, 1fr) var(--db-icon);
+  align-items: center;
+  gap: 12px;
+  max-width: var(--shell, 1200px);
+  margin-inline: auto;
+  padding: 4px 8px 4px 16px;
+}
+.db-viewport { position: relative; min-height: 32px; overflow: hidden; transition: height .45s var(--db-ease); }
+
+/* Faces overlap in place; the entering one sets the height and the viewport eases to it. */
+.db-face { position: relative; display: flex; min-height: 32px; align-items: center; justify-content: center; }
+.db-viewport.is-js .db-face { position: absolute; inset: 0 0 auto; }
+.db-face.is-hidden { visibility: hidden; }
+.db-msg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 6px 0;
+  font-size: var(--fs-sm, 13px);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+.db-text { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.db-text b { font-weight: 600; }
+.db-app { flex: none; width: 18px; height: 18px; border-radius: 5px; box-shadow: 0 0 0 1px var(--line); }
+
+/* Countdown: one run of text; each digit is a cell so a changed digit can drop in from above. */
+.db-count { display: inline-flex; align-items: baseline; gap: 6px; color: var(--db-muted); white-space: nowrap; }
+.db-time { display: inline-flex; align-items: baseline; line-height: 1.15; color: var(--text); font-family: var(--site-mono, inherit); font-weight: 500; font-variant-numeric: tabular-nums; }
+.db-digit { position: relative; display: inline-block; overflow: hidden; overflow: clip; text-align: center; }
+.db-digit > .db-sizer { visibility: hidden; }
+.db-digit > .db-df { position: absolute; inset: 0; display: block; }
+.db-sep { padding-inline: 1px; color: var(--db-muted); font-weight: 400; }
+.db-day { margin: 0 .35em 0 1px; color: var(--db-muted); font-weight: 400; }
+
+.db-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.db-cta svg { transition: transform .2s var(--db-ease); }
+
+.db-close {
+  display: grid;
+  width: var(--db-icon);
+  height: var(--db-icon);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--db-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s var(--db-ease), background-color .2s var(--db-ease), transform .2s var(--db-ease);
+}
+.db-close:active { background: color-mix(in oklab, currentColor 12%, transparent); color: var(--text); }
+.db-close:focus-visible, .db-cta:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.db-close:focus:not(:focus-visible), .db-cta:focus:not(:focus-visible) { outline: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .db-close:hover { background: color-mix(in oklab, currentColor 10%, transparent); color: var(--text); }
+  .db-cta:hover svg { transform: translateX(2px); }
+}
+
+/* Phones: one compact line. Icon, offer (cut with an ellipsis if needed), the timer as a small chip and an
+ * no arrow; the whole line is the link. The count, "Ends in" and the "See deals" words drop out. */
+@container (max-width: 560px) {
+  .db-inner { grid-template-columns: 0 minmax(0, 1fr) var(--db-icon); gap: 0 4px; padding: 2px 4px 2px 12px; }
+  .db-face { justify-content: flex-start; }
+  .db-msg { flex-wrap: nowrap; justify-content: flex-start; gap: 0 8px; width: 100%; padding: 6px 0; text-align: left; white-space: nowrap; }
+  .db-text { flex: 1 1 auto; overflow: hidden; }
+  .db-text > span { overflow: hidden; text-overflow: ellipsis; }
+  .db-wide { display: none; }
+  .db-label, .db-cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .db-count, .db-cta { flex: none; }
+  .db-time { padding: 3px 6px; border-radius: 6px; background: color-mix(in oklab, var(--text) 7%, transparent); font-size: 12px; }
+  .db-cta { width: 0; color: var(--db-muted); }
+  .db-cta svg { display: none; }
+  .db-cta::after { content: ""; position: absolute; inset: 0; }
+}
+
+/* Motion: next message rises from below and the old one leaves upward; digits drop in from above. */
+@media (prefers-reduced-motion: no-preference) {
+  .db-face.is-in { animation: db-rise .5s var(--db-ease) both; }
+  .db-face.is-out { animation: db-leave .22s ease both; }
+  .db-df.is-in { animation: db-digit-in .32s var(--db-ease) both; }
+  .db-df.is-out { animation: db-digit-out .2s ease both; }
+  .db-close:active { transform: scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-viewport, .db-close, .db-cta svg { transition: none; }
+  .deals-bar.is-closing { transition: opacity .15s linear; }
+  .db-face.is-in { animation: db-fade .2s linear both; }
+}
+@keyframes db-rise { from { opacity: 0; transform: translateY(70%); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes db-leave { to { opacity: 0; transform: translateY(-60%); filter: blur(2px); } }
+@keyframes db-digit-in { from { opacity: 0; transform: translateY(-70%); } }
+@keyframes db-digit-out { to { opacity: 0; transform: translateY(70%); } }
+@keyframes db-fade { from { opacity: 0; } }

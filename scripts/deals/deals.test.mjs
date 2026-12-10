@@ -128,3 +128,20 @@ test("baking puts each app in its column, pinned gift cards then biggest discoun
   assert.doesNotMatch(tile, /Zomato/);
   assert.match(tile, /^<ul[^>]*><li[^>]*><img[^>]*amazon-pay/);
 });
+
+test("deals bar data: live and upcoming drops with count and best figure, sold out left out", () => {
+  const data = { updated: "2026-12-07", drops: [
+    { source: "cred", date: "2026-12-07", deals: [{ brand: "Amazon Pay", discount: 2 }, { brand: "Cinepolis", discount: 29 }, { brand: "Zomato", discount: 40, soldOut: true }] },
+    { source: "slice", date: "2026-12-04", deals: [{ brand: "District Dining", flat: 250 }, { brand: "redBus", flat: 300 }] },
+    { source: "cred", date: "2026-12-06", deals: [{ brand: "Myntra", discount: 10 }] },
+  ] };
+  const bar = C.barJSON(data, at("2026-12-07", "12:00"));
+  assert.deepEqual(bar.drops.map((d) => [d.source, d.count, d.best]), [["slice", 2, "₹300 cashback"], ["cred", 2, "29% off"]]);
+  assert.equal(bar.drops[1].end, at("2026-12-07", "23:59") + 59e3);
+});
+
+test("every page except /cred-slice-deals carries the deals bar", () => {
+  const pages = ["home.html", "updates.html", "support.html", "card-reviews.html", "scripts/updates/templates/page.html"];
+  for (const p of pages) assert.match(readFileSync(new URL(`../../${p}`, import.meta.url), "utf8"), /id="dealsBar"[\s\S]*deals-bar\.js\?v=/, p);
+  assert.doesNotMatch(readFileSync(new URL("../../cred-slice-deals.html", import.meta.url), "utf8"), /dealsBar|deals-bar/);
+});

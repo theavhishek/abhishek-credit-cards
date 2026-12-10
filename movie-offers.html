@@ -71,12 +71,23 @@
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
   <link rel="stylesheet" href="/assets/glass-buttons.css?v=2">
   <link rel="stylesheet" href="/assets/site-search.css?v=3">
+  <link rel="stylesheet" href="/assets/deals-bar.css?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does an offer not work on my card?","acceptedAnswer":{"@type":"Answer","text":"Most offers depend on the card variant, the network (Visa, Mastercard or RuPay), a monthly limit and sometimes the day or the app. Open the offer’s terms on the platform: they list the exact cards and limits. The platform applies the discount on the payment page, so the final check is there."}},{"@type":"Question","name":"How does the savings calculator work?","acceptedAnswer":{"@type":"Answer","text":"It takes your ticket price, number of tickets, platform and show date, and works out what each offer with checked terms takes off that booking: Buy 1 Get 1 caps, % caps, flat amounts, minimum tickets and booking value, and allowed days. Offers that need earlier spend are marked, because it can’t know your spend. Cashback and points are left out unless you include them, since they aren’t taken off the price, and convenience fees aren’t counted."}},{"@type":"Question","name":"Do I need a promo code?","acceptedAnswer":{"@type":"Answer","text":"Usually not. On BookMyShow most bank offers apply when you pick the offer on the payment page and pay with the eligible card. If an offer needs a code, its terms say so."}},{"@type":"Question","name":"Which ticket is free on Buy 1 Get 1?","acceptedAnswer":{"@type":"Answer","text":"With Buy 1 Get 1 offers the discount is usually on the second ticket, up to the cap in the terms. Convenience fees and taxes are often not covered."}},{"@type":"Question","name":"How current is this list?","acceptedAnswer":{"@type":"Answer","text":"Each offer shows the date its source was read. “Terms checked” offers had their caps, limits and dates read from the official terms, or from the offer terms inside the platform’s app; “Listed” offers only show the platform’s headline so far. Banks change these often, so the official terms win if anything here differs."}}]}</script>
   <link rel="stylesheet" href="/assets/offer-banners.css?v=8b8d773c">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="b6b0f159-c0a5-4471-8c4c-0e32e4dfe13f"></script>
 </head>
 <body class="calc-page mo-page unified-navbar">
   <a class="skip-link" href="#offers">Skip to the offers</a>
+  <section class="deals-bar" id="dealsBar" aria-label="Today's deals">
+    <div class="db-inner">
+      <span aria-hidden="true"></span>
+      <div class="db-viewport">
+        <div class="db-face"><p class="db-msg"><span class="db-text"><span><b>CRED Deal of the Day</b> and <b>slice Spark</b> deals, checked daily</span></span><a class="db-cta" href="/cred-slice-deals"><span class="db-cta-label">See deals</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div>
+      </div>
+      <button class="db-close" type="button" aria-label="Hide deals bar for today"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </section>
+  <script>try{if(+localStorage.getItem("avh-deals-bar-hidden-until")>Date.now())document.getElementById("dealsBar").hidden=true}catch(e){}</script>
   <header class="topbar">
     <div class="topbar-shell" id="navbarShell">
       <nav class="topbar-inner" aria-label="Main navigation">
@@ -4623,6 +4634,7 @@
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=8" defer></script>
   <script src="/assets/site-search.js?v=4" defer></script>
+  <script src="/assets/deals-bar.js?v=2" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>
 </html>

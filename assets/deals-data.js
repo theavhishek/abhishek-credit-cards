@@ -1,7 +1,8 @@
 /* Daily deals on /deals: CRED Deal of the Day and slice Spark.
  *
  * Add one drop per CRED day or slice week, anywhere in the list (the page sorts), then run
- * `pnpm build:deals` and commit this file with cred-slice-deals.html and home.html.
+ * `pnpm build:deals` and commit this file with cred-slice-deals.html, home.html and assets/deals-bar.json
+ * (the site-wide deals bar).
  *
  * Rules
  * - Only deals Abhishek saw in the app (or posted). Never invent a brand, figure or time.
