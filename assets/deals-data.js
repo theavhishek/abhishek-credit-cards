@@ -737,6 +737,17 @@ window.DAILY_DEALS = {
       { brand: "Domino's", discount: 14, value: 1000 },
       { brand: "Amazon Pay", discount: 1, value: 3000 },
     ] },
+    // 11 Dec: from Abhishek's post in project chat.
+    { source: "cred", date: "2026-12-11", deals: [
+      { brand: "PVR Cinemas", discount: 19, value: 2000, logo: "pvr-inox" },
+      { brand: "Myntra", discount: 4, value: 2500 },
+      { brand: "Blinkit", discount: 3, value: 2500 },
+      { brand: "Flipkart", discount: 3.75, value: 3000 },
+      { brand: "Reliance Smart Bazaar", discount: 3.5, value: 5000 },
+      { brand: "Urban Company", discount: 4.5, value: 1000 },
+      { brand: "Google Play", discount: 5, value: 1000 },
+      { brand: "AJIO", discount: 7.5, value: 3000 },
+    ] },
 
     // slice Spark (cashback, weekly), 11 Sep to 10 Dec 2026, from the screenshots in DesiDime weekly posts
     // (file Abhishek shared 8 Dec). Dates are the post dates; each week runs 7 days.
