@@ -12,12 +12,14 @@
   const INTERVAL = 6000;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fallback = viewport.innerHTML;
+  const dealsHref = viewport.querySelector(".db-cta").getAttribute("href");
 
   // Dismiss: hide until midnight India time, so the next day's deals show again.
   close.addEventListener("click", () => {
     const end = Math.floor((Date.now() + IST) / 864e5 + 1) * 864e5 - IST;
     try { localStorage.setItem(KEY, String(end)); } catch (e) { /* storage can be blocked */ }
     stop();
+    clearTimeout(tickTimer);
     bar.style.height = bar.offsetHeight + "px";
     void bar.offsetHeight;
     bar.classList.add("is-closing");
@@ -29,7 +31,6 @@
     cred: { name: "CRED", program: "Deal of the Day", unit: ["gift card", "gift cards"], when: "" },
     slice: { name: "slice", program: "Spark", unit: ["offer", "offers"], when: " this week" },
   };
-  const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   let drops = [];
@@ -44,14 +45,14 @@
 
   function faceHTML(d, i, total) {
     const app = APPS[d.source];
-    // Phones drop the count ("5 offers this week, ") and keep the best figure, so the bar stays two lines.
+    // Phones keep the program name and the best figure, with the count shown on wider screens.
     const count = `${d.count} ${app.unit[d.count === 1 ? 0 : 1]}${app.when}`;
     const what = d.best ? `<span class="db-wide">${count}, </span>up to ${esc(d.best)}` : count;
     const slide = total > 1 ? ` role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}"` : "";
     return `<div class="db-face"${slide}><p class="db-msg">
-      <span class="db-text"><img class="db-app" src="/assets/brands/${d.source}.webp" alt="" width="18" height="18"><span><b>${app.name}<span class="db-wide"> ${app.program}</span>:</b> ${what}</span></span>
+      <span class="db-text"><img class="db-app" src="/assets/brands/${d.source}.webp" alt="" width="20" height="20"><span class="db-copy"><b>${app.name} ${app.program}</b> <span class="db-summary">${what}</span></span></span>
       <span class="db-count"><span class="db-label">Ends in</span> <span class="db-time" role="timer" aria-live="off" data-end="${d.end}"></span></span>
-      <a class="db-cta" href="/cred-slice-deals"><span class="db-cta-label">See deals</span> ${arrow}</a>
+      <a class="db-cta" href="${esc(dealsHref)}">See deals</a>
     </p></div>`;
   }
 
@@ -100,6 +101,7 @@
   const sig = (arr) => arr.map((d) => d.source + d.start).join();
   function tick() {
     clearTimeout(tickTimer);
+    if (bar.hidden || bar.classList.contains("is-closing")) return;
     const now = Date.now();
     if (sig(liveNow(now)) !== sig(list)) { build(now); return; }
     if (face) for (const el of face.querySelectorAll(".db-time")) renderTime(el, now);
@@ -137,7 +139,7 @@
   }
 
   const rotating = () => list.length > 1 && !reduced.matches;
-  const running = () => rotating() && !paused.hover && !paused.focus && !paused.hidden;
+  const running = () => !bar.hidden && !bar.classList.contains("is-closing") && rotating() && !paused.hover && !paused.focus && !paused.hidden;
   function stop() {
     clearTimeout(rotateTimer);
     rotateTimer = 0;
@@ -185,7 +187,7 @@
   fetch("/assets/deals-bar.json", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : null))
     .then((json) => {
-      if (!json || !Array.isArray(json.drops)) return;
+      if (bar.hidden || bar.classList.contains("is-closing") || !json || !Array.isArray(json.drops)) return;
       drops = json.drops.filter((d) => APPS[d.source] && d.end > d.start);
       viewport.classList.add("is-js");
       face = viewport.querySelector(".db-face");
