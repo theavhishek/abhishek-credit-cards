@@ -58,18 +58,18 @@ html[data-theme="dark"] {
 }
 .up-hero h1 {
   margin-block-start: 12px;
-  font-size: clamp(2.5rem, 1.45rem + 4.2vw, 4.5rem);
-  font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-size: var(--type-hero);
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
   text-wrap: balance;
 }
 .up-dot { color: var(--up-brand); }
 .up-dek {
   max-width: 54ch;
   margin-block-start: 18px !important;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  line-height: 1.5;
+  font-size: var(--type-lead);
+  line-height: var(--type-lead-leading);
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -596,10 +596,10 @@ p.up-cal-legend { justify-content: center; }
 }
 .up-title {
   margin-block-start: 8px !important;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.022em;
+  font-size: var(--type-card);
+  font-weight: var(--type-card-weight);
+  line-height: var(--type-card-leading);
+  letter-spacing: var(--type-card-tracking);
   text-wrap: balance;
 }
 .up-title a {
@@ -1024,7 +1024,7 @@ a.up-thumb { transition: opacity 150ms ease-out; }
 
 /* ---------- Article pages (with review-page.css) ---------- */
 .up-article .rv-hero { grid-template-columns: minmax(0, 1fr); padding-block-end: 8px; }
-.up-article .rv-hero h1 { max-width: 22ch; font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem); }
+.up-article .rv-hero h1 { max-width: 22ch; font-size: var(--type-title, clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem)); }
 .up-article .up-item-top { padding: 0; margin-block-end: 16px; }
 .up-article-figure { margin-block-start: 32px !important; max-width: 860px; }
 .up-article-figure img {
@@ -1063,7 +1063,7 @@ a.up-thumb { transition: opacity 150ms ease-out; }
 .up-prose ul { list-style: disc; }
 .up-prose ol { list-style: decimal; }
 .up-prose li::marker { color: var(--muted); }
-.up-prose h3 { font-size: 1.125rem; font-weight: 650; }
+.up-prose h3 { font-size: var(--type-sub, 1.125rem); font-weight: 600; }
 
 .up-sharebar {
   display: flex;
@@ -1115,7 +1115,7 @@ a.up-thumb { transition: opacity 150ms ease-out; }
   .up-terms dt { padding-block-start: 0; }
   .up-terms dd { margin-block: 2px 12px; }
   .up-terms > div:last-child dd { margin-block-end: 0; }
-  .up-title { font-size: 1.25rem; line-height: 1.25; }
+  .up-title { font-size: 1.25rem; }
   .up-summary { font-size: 0.9375rem; }
   .up-item.has-thumb .up-title { font-size: 1.1875rem; }
   .up-item .up-offer-value { font-size: 1.75rem; }

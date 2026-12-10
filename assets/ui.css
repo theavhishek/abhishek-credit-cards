@@ -85,9 +85,9 @@ html body #card-reviews-root :has(> button[aria-pressed]) { gap: 8px; }
 .not-found-page main.not-found h1 {
   margin: 0;
   font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
   text-wrap: balance;
 }
 .not-found-lead {

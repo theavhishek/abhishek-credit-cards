@@ -50,10 +50,10 @@ html[data-theme="dark"] .sp {
 .sp-title {
   max-width: 12ch;
   color: var(--text);
-  font-size: clamp(2.5rem, 1.5rem + 3.9vw, 4.5rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.042em;
+  font-size: var(--type-hero);
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
   text-wrap: balance;
 }
 .sp-title > span { display: block; }
@@ -70,8 +70,8 @@ html[data-theme="dark"] .sp-title-foil { background-image: linear-gradient(180de
   max-width: 38ch;
   margin-top: 20px !important;
   color: var(--muted);
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  line-height: 1.5;
+  font-size: var(--type-lead);
+  line-height: var(--type-lead-leading);
   text-wrap: pretty;
 }
 .sp-hero-link {
@@ -160,10 +160,10 @@ html[data-theme="dark"] .sp-title-foil { background-image: linear-gradient(180de
 .sp-guide-head { display: grid; gap: 10px; max-width: 60ch; }
 .sp-guide-head h2,
 .sp-dir-bar h2 {
-  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-size: var(--type-section);
+  font-weight: var(--type-section-weight);
+  line-height: var(--type-section-leading);
+  letter-spacing: var(--type-section-tracking);
 }
 .sp-guide-head p { color: var(--muted); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
 .sp-guide-steps {

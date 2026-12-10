@@ -10,7 +10,7 @@
 .art img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 500ms var(--ease-standard); }
 .excerpt { display: -webkit-box; overflow: hidden; color: var(--text-secondary); font-size: 14px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-wrap: pretty; }
 .tileTitle, .tileTitleWide { margin: 0; color: var(--foreground); text-wrap: balance; }
-.tileTitle { font-size: 18px; font-weight: 600; letter-spacing: -.015em; line-height: 1.28; }
+.tileTitle { font-size: var(--type-card, 18px); font-weight: var(--type-card-weight, 600); letter-spacing: var(--type-card-tracking, -.015em); line-height: var(--type-card-leading, 1.28); }
 .tileTitleWide { font-size: clamp(24px, 1rem + 1.4vw, 32px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
 
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }

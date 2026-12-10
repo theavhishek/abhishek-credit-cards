@@ -85,10 +85,10 @@ html[data-theme="dark"] .hm-soon { --soon-bg: #111113; --soon-edge: #2a2a2e; box
 .hm-title {
   max-width: 14ch;
   color: var(--text);
-  font-size: clamp(2.75rem, 1.5rem + 5.2vw, 5.75rem);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.045em;
+  font-size: var(--type-hero);
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
   text-wrap: balance;
 }
 .hm-title > span { display: block; }
@@ -138,8 +138,8 @@ html[data-theme="dark"] .hm-title-foil { background-image: linear-gradient(180de
   max-width: 52ch;
   margin-top: 22px !important;
   color: var(--muted);
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  line-height: 1.5;
+  font-size: var(--type-lead);
+  line-height: var(--type-lead-leading);
   text-wrap: pretty;
 }
 .hm-lead [data-count] { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -286,10 +286,10 @@ html[data-theme="dark"] .hm-title-foil { background-image: linear-gradient(180de
 .hm-section-head { display: grid; gap: 8px; }
 .hm-section-head h2,
 .hm-about h2 {
-  font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
-  font-weight: 650;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: var(--type-section);
+  font-weight: var(--type-section-weight);
+  line-height: var(--type-section-leading);
+  letter-spacing: var(--type-section-tracking);
 }
 .hm-section-head p { color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .hm-section-head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
@@ -802,7 +802,7 @@ body.home-page { overflow-x: clip; }
 @media (min-width: 960px) {
   .hm-hero--wall { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); padding-block: 24px; }
   .hm-hero--wall .hm-hero-copy { justify-items: start; text-align: left; }
-  .hm-hero--wall .hm-title { font-size: clamp(3rem, 1rem + 4.2vw, 5rem); }
+  .hm-hero--wall .hm-title { font-size: var(--type-hero); }
   .hm-hero--wall .hm-search { width: min(520px, 100%); }
   .hm-wall {
     --cw: 170px;
