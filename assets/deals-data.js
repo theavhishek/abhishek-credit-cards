@@ -54,7 +54,7 @@
  *   ] },
  */
 window.DAILY_DEALS = {
-  updated: "2026-12-10",
+  updated: "2026-12-11",
   drops: [
     // CRED Deal of the Day (gift cards), 1 Oct to 8 Dec 2026, discounts as first posted each day.
     // Source: daily CRED gift card posts on DesiDime, file Abhishek shared 8 Dec (no data for 6 Oct and 30 Oct).
@@ -831,6 +831,14 @@ window.DAILY_DEALS = {
       { brand: "redBus", flat: 250, min: 999, use: "Buses and trains only", limit: "Valid once" },
       { brand: "Apollo 24|7", discount: 30, cap: 100, min: 149, use: "Online purchases only", limit: "Valid once" },
       { brand: "The House of Rare", flat: 250, min: 999, use: "Online purchases only", limit: "Valid once" },
+    ] },
+    // 11-17 Dec: from Abhishek's post in project chat.
+    { source: "slice", date: "2026-12-11", note: "Activate the Spark, then pay via slice UPI with your slice credit card", deals: [
+      { brand: "Blinkit", flat: 50, min: 249, limit: "Valid once" },
+      { brand: "ixigo", discount: 10, cap: 1000, min: 2999, use: "Flights and hotels only; full payment and slice in 3", limit: "Valid once" },
+      { brand: "Mobile prepaid recharge", flat: 75, min: 499, use: "Jio, Airtel, BSNL and Vi prepaid; pay in slice Recharge & bills", limit: "Valid once", cat: "bills", logo: "slice" },
+      { brand: "Urban Company", discount: 20, cap: 200, min: 300, use: "Online purchases only", limit: "Valid once" },
+      { brand: "AJIO", discount: 20, cap: 300, min: 1199, use: "App purchases only", limit: "Valid once" },
     ] },
   ],
 };
