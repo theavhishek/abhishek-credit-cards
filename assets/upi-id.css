@@ -253,3 +253,6 @@ html[data-theme="dark"] .ui { --ui-warn-bg: color-mix(in srgb, #f59e0b 12%, var(
 .ui-others img { inline-size: 22px; block-size: 22px; padding: 2px; border-radius: 50%; background: #fff; object-fit: contain; }
 .ui-others a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (hover: hover) { .ui-others a:hover { border-color: var(--line-strong); } }
+
+/* The phone frame keeps its system type; app content follows the site typeface. */
+.ss-hero-demo[data-stageshow="upi-pay"] .ssu-app { font-family: var(--site-font); }

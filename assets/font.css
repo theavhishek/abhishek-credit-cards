@@ -1,13 +1,9 @@
 /* ==========================================================================
-   Geist Typography System by Vercel
-   Universal Design System Typography for avhishek.in & cards.avhishek.in
+   Shared typography for avhishek.in and cards.avhishek.in
    ========================================================================== */
 
-/* 1. Self-hosted Variable Fonts (Zero layout shift, instant load)
-   Geist 1.9 variable (wght 100-900), subset to Latin, Latin-1, punctuation,
-   currency (incl. ₹ U+20B9), arrows and maths signs, with every OpenType
-   feature kept. The older subset had no ₹ glyph, so every rupee amount on
-   the site was drawn in a system fallback font. */
+/* 1. Self-hosted variable fonts
+   Geist is the sans-serif fallback. Geist Mono is used for fixed-width data. */
 @font-face {
   font-family: "Geist";
   src: url("geist-sans-vf-1.9.woff2") format("woff2");
@@ -24,10 +20,8 @@
   font-display: swap;
 }
 
-/* Headline font: Bricolage Grotesque (OFL, Ateliertriay), variable wght
-   200-800, Latin from Google Fonts via fontsource, plus a 1 KB face that
-   holds only its ₹ glyph. Picked by Abhishek on 2026-12-10. Body text,
-   labels and figures stay in Geist. */
+/* Bricolage Grotesque is the site typeface. The small companion face
+   keeps the rupee sign in Bricolage as well. */
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("bricolage-grotesque-vf.woff2") format("woff2");
@@ -51,12 +45,11 @@
   --font-geist-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Monaco, Consolas, monospace;
 
-  /* Global website tokens mapped to Geist */
-  --site-font: var(--font-geist-sans);
+  --site-font: "Bricolage Grotesque", var(--font-geist-sans);
   --site-mono: var(--font-geist-mono);
-  --font-display: var(--font-geist-sans);
-  --font-body: var(--font-geist-sans);
-  --font-heading: "Bricolage Grotesque", var(--font-geist-sans);
+  --font-display: var(--site-font);
+  --font-body: var(--site-font);
+  --font-heading: var(--site-font);
 
   /* Typography Scale (UI sizes) */
   --text-2xs: 0.6875rem; /* 11px */
@@ -70,11 +63,11 @@
   --text-3xl: 2.75rem;   /* 44px */
   --text-4xl: 3.5rem;    /* 56px */
 
-  /* Letter Spacing scale calibrated for Geist */
+  /* Letter spacing by text role */
   --tracking-tighter: -0.045em; /* hero and display headings */
   --tracking-tight: -0.025em;   /* section headings */
   --tracking-snug: -0.015em;    /* card and component titles */
-  --tracking-normal: 0em;       /* reading text: Geist is already tight */
+  --tracking-normal: 0em;       /* reading text */
   --tracking-ui: -0.006em;      /* buttons, chips, nav */
   --tracking-wide: 0.02em;
   --tracking-wider: 0.05em;
@@ -123,7 +116,7 @@
 html,
 body {
   font-family: var(--site-font);
-  font-feature-settings: "cv01" 1, "cv02" 1, "kern" 1, "liga" 1;
+  font-kerning: normal;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -181,9 +174,7 @@ h2,
   line-height: var(--leading-tight);
 }
 
-/* Headline-style titles that are not h1/h2 elements (homepage tiles,
-   review and update rows, recap cards) use the headline font too. Figures
-   and prices stay in Geist. */
+/* Titles that are not marked up as page or section headings. */
 .bt-title,
 .hm-tile-title,
 .hm-review-title,
@@ -194,8 +185,7 @@ h2,
   font-family: var(--font-heading);
 }
 
-/* Small label headings (13-15px) stay in Geist: a display face reads
-   badly at label sizes. */
+/* Small component headings use the primary site font. */
 .gf-heading,
 .lg-short-title,
 .lg-toc-title,
@@ -270,28 +260,13 @@ li,
   letter-spacing: var(--tracking-snug);
 }
 
-/* 10. Geist Mono Technical, Financial & Status Readouts */
+/* 10. Fixed-width figures and contact details */
 .stat-meta strong,
-.collection-count,
-.support-count-badge,
-.reviews-count-badge,
-.support-verified-date,
-.fee-pill,
-.bank-short,
-.network,
-.mini-tag,
-.method-step-pill,
 .error-code,
 .support-contact-chip a,
 .support-link-value,
-.support-footnote,
 .detail strong,
-.specimen-badge,
-.specimen-verdict-value,
-.support-group-label,
-.card-meta-line,
-.crafted-badge strong,
-.legal-badge {
+.specimen-verdict-value {
   font-family: var(--site-mono);
   font-feature-settings: "tnum" 1;
   font-variant-numeric: tabular-nums;
@@ -331,6 +306,7 @@ li,
 .support-count-badge strong,
 .reviews-count-badge strong {
   font-family: var(--site-mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
 
