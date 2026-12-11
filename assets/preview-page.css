@@ -60,6 +60,25 @@ html[data-theme="dark"] {
 }
 .pv-status span:last-child { color: var(--muted); font-weight: 500; }
 
+/* Phone: when the two labels don't fit on one line, the second one drops to
+   its own line, left-aligned under the first, instead of both wrapping side
+   by side. Pills that fit on one line look the same as before. */
+@media (max-width: 560px) {
+  .pv-status {
+    position: relative;
+    flex-wrap: wrap;
+    column-gap: 10px;
+    row-gap: 2px;
+    padding-inline-start: 28px;
+    border-radius: 18px;
+  }
+  .pv-status-dot {
+    position: absolute;
+    inset-inline-start: 10px;
+    top: calc(6px + 0.65em - 4px);
+  }
+}
+
 .rv-hero-card .pv-art {
   display: block;
   width: 100%;
