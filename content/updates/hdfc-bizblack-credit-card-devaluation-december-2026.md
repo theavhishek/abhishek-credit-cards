@@ -1,13 +1,14 @@
 ---
 type: news
-title: "HDFC BizBlack Metal devaluation: tax rewards cut by 40% from 21 December 2026"
-summary: HDFC BizBlack tax rewards cut by 40%, income tax and GST excluded from ₹50,000 accelerated reward eligibility, and quarterly milestone reduced to ₹4 lakh with additional exclusions.
+title: "HDFC Biz Black (BizBlack) Metal devaluation: tax rewards cut by 40% from 21 December 2026"
+summary: HDFC Biz Black (BizBlack) tax rewards cut by 40%, income tax and GST excluded from ₹50,000 accelerated reward eligibility, and the milestone moves to ₹4 lakh a calendar quarter with more exclusions.
 category: devaluation
 confirmation: official
 published: 2026-12-12
+updated: 2026-12-12
 issuer: HDFC Bank
 cards: [HDFC BizBlack Metal Edition Credit Card]
-tags: [hdfc bank, bizblack, biz black metal, business credit cards, tax payments, gst, income tax, advance tax, hdfc bizblack devaluation, hdfc bizblack gst rewards, bizblack tax payment rewards, hdfc bizblack changes 2027, 5x rewards, smartbuy bizdeals, milestone, reward points]
+tags: [hdfc bank, bizblack, biz black, hdfc biz black, biz black devaluation, biz black metal, business credit cards, tax payments, gst, income tax, advance tax, hdfc bizblack devaluation, hdfc bizblack gst rewards, bizblack tax payment rewards, hdfc bizblack changes 2027, 5x rewards, smartbuy bizdeals, milestone, reward points]
 tile:
   figure: −40%
   caption: tax rewards
@@ -18,6 +19,9 @@ sources:
     kind: official
   - label: "HDFC Bank, BizBlack Metal revised terms from 21 December 2026 (PDF)"
     url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-black/pdfs/biz-black-t-and-c.pdf
+    kind: official
+  - label: "HDFC Bank, BizBlack Metal milestone benefit terms, existing (PDF)"
+    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/BIZ/BizBlack_Credit_Card_Milestone_Benefit.pdf
     kind: official
   - label: "HDFC Bank, BizBlack Metal reward points programme terms, current (PDF)"
     url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-black/pdfs/biz-black-rp-t-and-c-updated.pdf
@@ -42,7 +46,7 @@ rewardCalc:
   bonusCap: 7500
   totalCap: 150000
   voucher: 5000
-  note: "The 7,500-point bonus cap is shared by tax, GST and the other 5X spends. Points are worked out on each slider's total, before per-transaction rounding. The voucher row assumes you spend the same every month of a calendar quarter; from 1 January tax and GST don't count. Category caps (insurance, grocery, utility, telecom) aren't included."
+  note: "The 7,500-point bonus cap is shared by tax, GST and the other 5X spends. Points are worked out on each slider's total, before per-transaction rounding. The voucher row checks one calendar quarter of spend, the same every month, against ₹5 lakh till now and ₹4 lakh from 1 January. HDFC's existing milestone terms count ₹5 lakh per voucher over a calendar year, so the till-now column is a quarterly view. From 1 January tax and GST don't count. Category caps (insurance, grocery, utility, telecom) aren't included."
   before:
     label: Till 20 Dec
     taxPoints: 5
@@ -71,7 +75,7 @@ rewardCalc:
     - name: Statement cashback
       value: 0.3
 ---
-BizBlack was the one card that paid properly on income tax and GST. From **21 December 2026** HDFC cuts that by 40% and stops tax payments from unlocking 5X. The quarterly milestone gets easier on paper (₹4 lakh instead of ₹5 lakh) from **1 January 2027**, but tax no longer counts towards it.
+HDFC Biz Black (BizBlack) was the one card that paid properly on income tax and GST. From **21 December 2026** HDFC cuts that by 40% and stops tax payments from unlocking 5X. From **1 January 2027** the milestone moves to ₹4 lakh a calendar quarter for one ₹5,000 voucher, and income tax and GST no longer count towards it.
 
 ## What's changing
 
@@ -84,9 +88,9 @@ BizBlack was the one card that paid properly on income tax and GST. From **21 De
 | **₹50,000 for 5X** | Any spend, tax included | Non-tax spends only |
 | **5X bonus cap** | 7,500 RP a cycle | 7,500 RP a cycle |
 | **Overall cap** | 1,50,000 RP a cycle | Unchanged |
-| **Quarterly milestone** (from 1 Jan 2027) | ₹5 lakh | ₹4 lakh |
+| **Milestone spend** (from 1 Jan 2027) | ₹5 lakh a voucher, calendar year | ₹4 lakh a calendar quarter |
 | **Milestone voucher** | ₹5,000 | ₹5,000 |
-| **Tax towards milestone** | Counts | Excluded |
+| **Income tax and GST towards milestone** | Not explicitly excluded | Excluded |
 | **Max milestone vouchers a year** | ₹20,000 | ₹20,000 |
 
 Percentages assume ₹1 a point (SmartBuy flights and hotels), before caps and rounding.
@@ -156,19 +160,21 @@ With 5X unlocked and nothing else using the bonus cap:
 
 Without 5X it's a flat 2% at any amount. All at ₹1 a point, before payment gateway charges and GST on them.
 
-## 5. Quarterly milestone: ₹4 lakh, without tax
+## 5. Milestone: ₹4 lakh a quarter, without tax
 
-From **1 January 2027** the ₹5,000 voucher (Taj stay or SmartBuy flight) needs ₹4 lakh a quarter instead of ₹5 lakh.
+From **1 January 2027** the ₹5,000 voucher (Taj stay or SmartBuy flight) needs ₹4 lakh of eligible spends in a calendar quarter.
 
-| Milestone | Now | From 1 Jan 2027 |
+| Feature | Existing | Revised (from 1 Jan 2027) |
 |---|---|---|
-| **Spend a quarter** | ₹5 lakh | ₹4 lakh |
-| **Voucher** | ₹5,000 (1%) | ₹5,000 (1.25%) |
-| **Vouchers a quarter** | 1 | 1 |
-| **Max a year** | ₹20,000 | ₹20,000 |
-| **Spend for all four** | ₹20 lakh | ₹16 lakh |
+| **Milestone spending** | ₹5 lakh | ₹4 lakh |
+| **Calculation period** | Calendar year, as per existing milestone PDF | Calendar quarter |
+| **Maximum vouchers** | 4 annually | 1 per quarter |
+| **Maximum annual voucher value** | ₹20,000 | ₹20,000 |
+| **Income tax and GST** | Not explicitly excluded | Excluded |
 
-**Doesn't count:** income tax, GST, fuel, rent and EMI.
+**Doesn't count today:** EMI, rent and petrol. **Doesn't count from 1 January 2027:** income tax, GST, fuel, rent and EMI.
+
+HDFC's 3 November 2026 letter presents the change as a lower quarterly milestone replacing "the earlier ₹5 lakh milestone", while its older dedicated milestone terms set ₹5,000 for every ₹5 lakh spent within a calendar year (January to December).
 
 Quarters are calendar quarters, not billing cycles: Q1 January to March, Q2 April to June, Q3 July to September, Q4 October to December, ₹4 lakh each. On ₹4 lakh of regular spends a quarter, base points plus the voucher come to about 4.58% (₹1 a point, voucher fully used).
 
@@ -216,9 +222,9 @@ Existing MCC rules and transaction charges still apply.
 | Feature | Details |
 |---|---|
 | **Joining fee** | ₹10,000 + GST |
+| **Joining fee waiver** | Not mentioned in current official terms |
 | **Renewal fee** | ₹10,000 + GST |
-| **Joining fee waiver** | ₹1.5 lakh in the first 90 days |
-| **Renewal fee waiver** | ₹7.5 lakh a year |
+| **Renewal fee waiver** | ₹7.5 lakh annual eligible spending |
 | **Regular rewards** | Up to 3.33% |
 | **Forex markup** | 2% + GST |
 | **DCC markup** | 1% + GST |
@@ -226,7 +232,7 @@ Existing MCC rules and transaction charges still apply.
 
 The ₹4 lakh milestone and the ₹50,000 rule for 5X are separate from the ₹7.5 lakh fee waiver.
 
-Not part of this change: cards set up from 15 September 2026 also get ALL Accor+ Explorer membership on ₹1.5 lakh of eligible spends in the first 90 days.
+Not part of this change: cards set up from 15 September 2026 also get ALL Accor+ Explorer membership on ₹1.5 lakh of eligible spends in the first 90 days. That ₹1.5 lakh condition is for the Accor+ welcome membership, not a joining fee waiver.
 
 ## Who loses, who gains
 
@@ -234,19 +240,19 @@ Not part of this change: cards set up from 15 September 2026 also get ALL Accor+
 
 - Business owners who use BizBlack mainly for income tax and GST.
 - Anyone who can't put ₹50,000 of non-tax spends on it every cycle.
-- Anyone who reached the quarterly milestone with tax payments.
+- Anyone who used tax payments towards the milestone.
 - Anyone redeeming as statement cashback instead of travel.
 
 **Gains:**
 
 - Businesses with steady non-tax spends.
-- Anyone who struggled to hit ₹5 lakh a quarter.
+- Anyone with ₹4 lakh of eligible spends every quarter: all four vouchers on ₹16 lakh instead of ₹20 lakh.
 - Anyone already using the 5X business categories and travel redemptions.
 
 ## My take
 
-BizBlack was worth holding because it paid on income tax and GST, where most cards give little or nothing. HDFC has cut that rate by 40% and made 5X much harder for anyone who mostly pays tax on it. The ₹4 lakh milestone looks better, but with tax excluded many existing cardholders won't reach it.
+BizBlack was worth holding because it paid on income tax and GST, where most cards give little or nothing. HDFC has cut that rate by 40% and made 5X much harder for anyone who mostly pays tax on it. The ₹4 lakh milestone looks better, but it now has to be met every quarter with tax excluded, so many existing cardholders won't reach it.
 
-It's still a good card if your business has real non-tax spends. If you hold it mainly to pay taxes, it's lost most of its point.
+Biz Black is still a good card if your business has real non-tax spends. If you hold it mainly to pay taxes, it's lost most of its point.
 
 **Verdict:** a big devaluation for tax-heavy users, a small gain for regular business spenders.
