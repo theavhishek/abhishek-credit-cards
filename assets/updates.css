@@ -1172,6 +1172,34 @@ a.up-thumb { transition: opacity 150ms ease-out; }
   .up-conv-input input { max-inline-size: none; text-align: start; }
 }
 
+/* ---------- Rewards calculator on update articles (rewardCalc: in the frontmatter) ---------- */
+.up-rwd-body { display: grid; gap: 22px; min-width: 0; padding-block-start: 22px; border-block-start: 1px solid var(--line); }
+.up-rwd-slider { display: grid; gap: 6px; min-width: 0; }
+.up-rwd-slider .rv-calc-input output { font-size: 1.75rem; }
+.up-rwd-slider .rv-meter-scale { margin-block-start: 6px; }
+.up-rwd-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.up-rwd-opts legend { margin-block-end: 10px; padding: 0; font-size: var(--rv-fs-small); font-weight: 500; color: var(--muted); }
+.up-rwd-opt { position: relative; display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--page); font-size: var(--rv-fs-small); line-height: 1.35; color: var(--muted); cursor: pointer; transition: border-color 160ms var(--ease, ease), background-color 160ms var(--ease, ease); }
+.up-rwd-opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.up-rwd-opt b { font-weight: 650; font-variant-numeric: tabular-nums; }
+.up-rwd-opt:hover { border-color: color-mix(in srgb, var(--text) 35%, var(--line)); }
+.up-rwd-opt:has(input:checked) { border-color: var(--text); background: var(--surface); color: var(--text); }
+.up-rwd-opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.up-rwd-summary { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.up-rwd-summary strong { font-weight: 650; font-variant-numeric: tabular-nums; }
+.up-rwd-down { font-weight: 650; color: var(--up-danger); }
+.up-rwd-up { font-weight: 650; color: var(--up-ok); }
+.up-rwd-results { min-width: 0; overflow-x: auto; }
+.up-rwd-table, .up-prose .up-rwd-table { inline-size: 100%; margin: 0; border-collapse: collapse; font-size: var(--rv-fs-small); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.up-rwd-table th, .up-rwd-table td { padding: 10px 8px; border-block-start: 1px solid var(--line); text-align: end; vertical-align: top; }
+.up-rwd-table thead th, .up-rwd-table thead td { border-block-start: 0; padding-block-start: 0; font-weight: 600; color: var(--muted); }
+.up-rwd-table th[scope="row"] { padding-inline-start: 0; text-align: start; font-weight: 500; color: var(--muted); }
+.up-rwd-table td:last-child { padding-inline-end: 0; font-weight: 600; }
+.up-rwd-total th[scope="row"], .up-rwd-total td { color: var(--text); font-size: 1.0625rem; font-weight: 650; }
+.up-rwd-yes { color: var(--up-ok); }
+.up-rwd-no { color: var(--up-danger); }
+.up-rwd-cap { display: inline-block; margin-inline-start: 4px; padding: 0 6px; border-radius: 999px; background: var(--up-fill-strong); font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+
 /* ---------- Small images inside update tables (card thumbnails) ---------- */
 .up-prose .up-inline-img { display: block; inline-size: 72px; block-size: auto; aspect-ratio: 1.586; object-fit: contain; margin-block-end: 8px; border-radius: 5px; }
 .up-prose .rv-table td em { display: block; margin-block-start: 2px; font-style: normal; font-size: var(--rv-fs-small, 0.875rem); line-height: 1.4; color: var(--muted); }

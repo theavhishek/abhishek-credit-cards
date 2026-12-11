@@ -22,7 +22,7 @@ const MIN_PAGE_WORDS = 150;
 const TOP_KEYS = new Set([
   "type", "title", "summary", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "tile", "page", "archived", "draft", "offer",
-  "calculator", "limitChecker", "converter", "compare", "reviews", "offers",
+  "calculator", "limitChecker", "converter", "compare", "rewardCalc", "reviews", "offers",
 ]);
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
 const SOURCE_KEYS = new Set(["label", "url", "kind"]);
@@ -37,6 +37,10 @@ const CONVERT_KEYS = new Set(["title", "intro", "fromLabel", "toLabel", "min", "
 const CONVERT_RATE_KEYS = new Set(["name", "from", "to"]);
 const CONVERT_MARKER = "{{converter}}";
 const OFFERS_MARKER = "{{offers}}";
+const REWARD_KEYS = new Set(["title", "intro", "taxLabel", "taxMax", "taxValue", "accelLabel", "accelMax", "accelValue", "spendLabel", "spendMax", "spendValue", "step",
+  "minSpend", "bonusCap", "totalCap", "voucher", "note", "before", "after", "redemptions"]);
+const REWARD_ERA_KEYS = new Set(["label", "taxPoints", "taxPer", "spendPoints", "spendPer", "multiplier", "taxCountsForMin", "milestone", "taxCountsForMilestone"]);
+const REWARD_MARKER = "{{rewards}}";
 const COMPARE_KEYS = new Set(["title", "beforeLabel", "before", "beforeAmount", "afterLabel", "after", "afterAmount", "note"]);
 const COMPARE_MARKER = "{{compare}}";
 const TILE_FIGURE_MAX = 6;
@@ -702,6 +706,50 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
         }
       }
     }
+    // Rewards calculator: tax and other-spend sliders, points before and after a reward change.
+    let rewardCalc = null;
+    if (d.rewardCalc != null) {
+      const c = d.rewardCalc;
+      const at = (k) => `rewardCalc.${k}`;
+      if (typeof c !== "object" || Array.isArray(c)) fail(`"rewardCalc" must be a block with before, after and redemptions.`);
+      else {
+        for (const k of Object.keys(c)) if (!REWARD_KEYS.has(k)) fail(`rewardCalc: unknown field "${k}".`);
+        for (const k of ["taxLabel", "accelLabel", "spendLabel"]) if (typeof c[k] !== "string" || !c[k].trim()) fail(`${at(k)} is required.`);
+        const n = {};
+        for (const k of ["taxMax", "taxValue", "accelMax", "accelValue", "spendMax", "spendValue", "step", "minSpend", "bonusCap", "totalCap", "voucher"]) {
+          n[k] = Number(c[k]);
+          if (c[k] == null || !Number.isFinite(n[k]) || n[k] < 0) fail(`${at(k)} must be a number.`);
+        }
+        if (n.taxValue > n.taxMax || n.accelValue > n.accelMax || n.spendValue > n.spendMax) fail(`rewardCalc start values must be within the slider max.`);
+        const eras = {};
+        for (const name of ["before", "after"]) {
+          const e = c[name];
+          if (!e || typeof e !== "object" || Array.isArray(e)) { fail(`${at(name)} must be a block.`); continue; }
+          for (const k of Object.keys(e)) if (!REWARD_ERA_KEYS.has(k)) fail(`${at(name)}: unknown field "${k}".`);
+          if (typeof e.label !== "string" || !e.label.trim()) fail(`${at(name)}.label is required.`);
+          const out = { label: e.label };
+          for (const k of ["taxPoints", "taxPer", "spendPoints", "spendPer", "multiplier", "milestone"]) {
+            out[k] = Number(e[k]);
+            if (!(out[k] > 0)) fail(`${at(name)}.${k} must be a positive number.`);
+          }
+          for (const k of ["taxCountsForMin", "taxCountsForMilestone"]) {
+            if (typeof e[k] !== "boolean") fail(`${at(name)}.${k} must be true or false.`);
+            out[k] = !!e[k];
+          }
+          eras[name] = out;
+        }
+        if (!Array.isArray(c.redemptions) || !c.redemptions.length) fail(`${at("redemptions")} needs at least one option.`);
+        const redemptions = (Array.isArray(c.redemptions) ? c.redemptions : []).map((r, i) => {
+          const value = Number(r.value);
+          if (!r.name || typeof r.name !== "string" || !(value > 0)) fail(`${at("redemptions")}[${i + 1}] needs a name and a positive value.`);
+          return { name: r.name, value };
+        });
+        rewardCalc = { title: c.title || "Check your rewards", intro: c.intro || "", note: c.note || "", taxLabel: c.taxLabel, accelLabel: c.accelLabel, spendLabel: c.spendLabel,
+          ...n, step: n.step || 5000, before: eras.before, after: eras.after, redemptions };
+      }
+    }
+    if (parsed.body.includes(REWARD_MARKER) && d.rewardCalc == null) fail(`The body has ${REWARD_MARKER} but there's no "rewardCalc" block.`);
+    if (d.rewardCalc != null && !parsed.body.includes(REWARD_MARKER)) fail(`"rewardCalc" is set but the body has no ${REWARD_MARKER} line to place it.`);
     if (parsed.body.includes(COMPARE_MARKER) && d.compare == null) fail(`The body has ${COMPARE_MARKER} but there's no "compare" block.`);
     if (d.compare != null && !parsed.body.includes(COMPARE_MARKER)) fail(`"compare" is set but the body has no ${COMPARE_MARKER} line to place it.`);
     // Affiliate offer banners (names from scripts/offers/cards.mjs), placed where the body has {{offers}}.
@@ -719,7 +767,8 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     // The fee calculator's title, intro and slider wording are part of the article's text too.
     const calcText = calculator ? [calculator.title, calculator.intro, ...calculator.sliders.flatMap((sl) => [sl.label, sl.chargedOn])].join(" ") : "";
     const limitText = [limitChecker ? [limitChecker.title, limitChecker.intro].join(" ") : "", compare ? [compare.title, compare.note].join(" ") : "",
-      converter ? [converter.title, converter.intro, converter.note].join(" ") : ""].join(" ").trim();
+      converter ? [converter.title, converter.intro, converter.note].join(" ") : "",
+      rewardCalc ? [rewardCalc.title, rewardCalc.intro, rewardCalc.note].join(" ") : ""].join(" ").trim();
     const words = body ? wordCount(body) + (calcText ? wordCount(calcText) : 0) + (limitText ? wordCount(limitText) : 0) : 0;
     const page = d.page == null ? words >= MIN_PAGE_WORDS : d.page;
     if (d.page === true && words < MIN_PAGE_WORDS) fail(`"page: true" needs a body of at least ${MIN_PAGE_WORDS} words (has ${words}); short items stay in the feed.`);
@@ -760,6 +809,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       limitChecker,
       converter,
       compare,
+      rewardCalc,
       words,
       bodyHtml: rendered.html,
       headings: rendered.headings,
