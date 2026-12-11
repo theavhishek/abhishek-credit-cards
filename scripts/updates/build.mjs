@@ -16,6 +16,8 @@ import crypto from "node:crypto";
 import { loadItems, core, ROOT, inline, renderMarkdown, slugify } from "./lib.mjs";
 import { CARDS as OFFER_CARDS } from "../offers/cards.mjs";
 import { banner as offerBanner } from "../offers/banner.mjs";
+import { createRequire } from "node:module";
+const REWARDS = createRequire(import.meta.url)("../../assets/updates-rewards.js");
 
 const args = process.argv.slice(2);
 const CHECK = args.includes("--check");
@@ -76,6 +78,7 @@ const assetVersions = {
   calc: hash(read("assets/updates-calc.js")),
   limit: hash(read("assets/updates-limit.js")),
   convert: hash(read("assets/updates-convert.js")),
+  rewards: hash(read("assets/updates-rewards.js")),
 };
 
 const lastChanged = (item) => item.updated || item.published;
@@ -425,6 +428,55 @@ function converterHtml(item) {
         </section>`;
 }
 
+/* ---------- Rewards calculator (rewardCalc: in the frontmatter) ---------- */
+// assets/updates-rewards.js does the maths for both the baked HTML and the live view.
+function withRewardCalc(item, html) {
+  if (!item.rewardCalc) return html;
+  return html.replace("<p>{{rewards}}</p>", rewardCalcHtml(item));
+}
+function rewardCalcHtml(item) {
+  const c = item.rewardCalc;
+  const value = c.redemptions[0].value;
+  const out = REWARDS.results(c, c.taxValue, c.accelValue, c.spendValue, value);
+  const pct = (v, max) => `${+(v / max * 100).toFixed(3)}%`;
+  const cfg = { minSpend: c.minSpend, bonusCap: c.bonusCap, totalCap: c.totalCap, voucher: c.voucher, before: c.before, after: c.after };
+  const slider = (id, label, v, max) => `<div class="up-rwd-slider">
+              <div class="rv-calc-input">
+                <label for="${id}">${esc(label)}</label>
+                <output for="${id}">${rupees(v)}</output>
+              </div>
+              <div class="rv-meter">
+                <div class="rv-meter-rail">
+                  <div class="rv-meter-track" aria-hidden="true">
+                    <span class="rv-meter-earn up-calc-fill" style="inline-size:${pct(v, max)}"></span>
+                  </div>
+                  <input id="${id}" type="range" min="0" max="${max}" step="${c.step}" value="${v}" aria-valuetext="${rupees(v)}">
+                </div>
+                <div class="rv-meter-scale" aria-hidden="true"><span>₹0</span><span>${rupees(max)}</span></div>
+              </div>
+            </div>`;
+  const options = c.redemptions.map((r, n) => `<label class="up-rwd-opt">
+                <input type="radio" name="rwd-value" value="${r.value}"${n === 0 ? " checked" : ""}>
+                <span>${esc(r.name)}</span><b>₹${r.value < 1 ? r.value.toFixed(2) : r.value} a point</b>
+              </label>`).join("\n              ");
+  return `<section class="rv-calc up-calc up-rwd" data-rwd="${esc(JSON.stringify(cfg))}" id="rewards-calculator" aria-labelledby="rwd-title">
+          <div class="rv-calc-intro">
+            <h2 id="rwd-title">${esc(c.title)}</h2>${c.intro ? `\n            <p>${esc(c.intro)}</p>` : ""}
+          </div>
+          <div class="up-rwd-body">
+            ${slider("rwd-tax", c.taxLabel, c.taxValue, c.taxMax)}
+            ${slider("rwd-accel", c.accelLabel, c.accelValue, c.accelMax)}
+            ${slider("rwd-spend", c.spendLabel, c.spendValue, c.spendMax)}
+            <fieldset class="up-rwd-opts">
+              <legend>How you redeem points</legend>
+              ${options}
+            </fieldset>
+            <p class="up-rwd-summary" role="status">${out.summary}</p>
+            <div class="up-rwd-results">${out.table}</div>${c.note ? `\n            <p class="up-conv-note">${esc(c.note)}</p>` : ""}
+          </div>
+        </section>`;
+}
+
 // A post's own 1200×630 card when one has been rendered, else its poster, else the hub image.
 function ogImage(item) {
   const file = `updates/${item.slug}.jpg`;
@@ -509,9 +561,9 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         ${recapView ? recapView.body : `<section class="rv-section up-prose">
-          ${withCompare(item, withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
+          ${withRewardCalc(item, withCompare(item, withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml))))}
+            : item.bodyHtml)))))}
         </section>`}
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>
@@ -565,6 +617,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
 
   const seoTitles = {
+    "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC BizBlack Devaluation 2026: Tax Rewards Cut by 40%",
     "bobcard-credit-card-changes-january-2027": "BOBCARD Credit Card Changes Jan 2027 | Avhishek",
     "equitas-credit-card-devaluation-february-2027": "Equitas Credit Card Devaluation 2027: Revised Rewards & Benefits",
     "hsbc-apple-pay-india-2026": "HSBC Visa & Mastercard on Apple Pay India | Avhishek",
@@ -580,13 +633,17 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     "pnb-credit-card-charges-revised-november-2026": "PNB Card Charges from Nov 2026 | Avhishek",
     "pnb-navratri-dussehra-cashback-2026": "PNB Card Navratri Cashback | Avhishek",
   };
+  // Search-result descriptions that differ from the feed summary.
+  const seoDescriptions = {
+    "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC BizBlack Metal Credit Card tax rewards reduced by 40% from 21 December 2026. Check revised 5X rewards, spending conditions and milestone benefits.",
+  };
   if (item.category === "recap") seoTitles[item.slug] = `${recapMonth(item)} Credit Card Recap: All Changes | Avhishek`;
   const shortTitle = item.title.length <= 49 ? item.title : item.title.slice(0, 46).replace(/\s+\S*$/, "") + "…";
   const title = seoTitles[item.slug] || `${shortTitle} | Avhishek`;
   const html = fill(template, {
     source: item.file.replaceAll("\\", "/"),
     robots: "index, follow",
-    description: esc(item.summary),
+    description: esc(seoDescriptions[item.slug] || item.summary),
     ogType: "article",
     ogTitle: esc(item.title),
     canonical,
@@ -604,7 +661,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     skipLabel: "Skip to article",
     main,
     coreVersion: assetVersions.core,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }

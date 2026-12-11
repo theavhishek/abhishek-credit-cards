@@ -1,0 +1,252 @@
+---
+type: news
+title: "HDFC BizBlack Metal devaluation: tax rewards cut by 40% from 21 December 2026"
+summary: HDFC BizBlack tax rewards cut by 40%, income tax and GST excluded from ₹50,000 accelerated reward eligibility, and quarterly milestone reduced to ₹4 lakh with additional exclusions.
+category: devaluation
+confirmation: official
+published: 2026-12-12
+issuer: HDFC Bank
+cards: [HDFC BizBlack Metal Edition Credit Card]
+tags: [hdfc bank, bizblack, biz black metal, business credit cards, tax payments, gst, income tax, advance tax, hdfc bizblack devaluation, hdfc bizblack gst rewards, bizblack tax payment rewards, hdfc bizblack changes 2027, 5x rewards, smartbuy bizdeals, milestone, reward points]
+tile:
+  figure: −40%
+  caption: tax rewards
+  logo: /assets/bank-logos/hdfc.svg
+sources:
+  - label: "HDFC Bank, BizBlack Metal changes effective 21 December 2026, customer communication (PDF)"
+    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-black/pdfs/biz-black-customer-communication-3-nov-2026.pdf
+    kind: official
+  - label: "HDFC Bank, BizBlack Metal revised terms from 21 December 2026 (PDF)"
+    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-black/pdfs/biz-black-t-and-c.pdf
+    kind: official
+  - label: "HDFC Bank, BizBlack Metal reward points programme terms, current (PDF)"
+    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-black/pdfs/biz-black-rp-t-and-c-updated.pdf
+    kind: official
+  - label: HDFC Bank, BizBlack Metal Edition fees and charges
+    url: https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card/fees-and-charges
+    kind: official
+rewardCalc:
+  title: Check your BizBlack rewards
+  intro: Slide to what you put on the card in one statement cycle. The table shows your points now and from 21 December side by side.
+  taxLabel: Income tax and GST paid
+  taxMax: 1000000
+  taxValue: 100000
+  accelLabel: Other 5X spends (SmartPay, PayZapp, MMT MyBiz, Nuclei)
+  accelMax: 300000
+  accelValue: 20000
+  spendLabel: Regular spends (no fuel, rent, wallet, education or EMI)
+  spendMax: 300000
+  spendValue: 20000
+  step: 5000
+  minSpend: 50000
+  bonusCap: 7500
+  totalCap: 150000
+  voucher: 5000
+  note: "The 7,500-point bonus cap is shared by tax, GST and the other 5X spends. Points are worked out on each slider's total, before per-transaction rounding. The voucher row assumes you spend the same every month of a calendar quarter; from 1 January tax and GST don't count. Category caps (insurance, grocery, utility, telecom) aren't included."
+  before:
+    label: Till 20 Dec
+    taxPoints: 5
+    taxPer: 150
+    spendPoints: 5
+    spendPer: 150
+    multiplier: 5
+    taxCountsForMin: true
+    milestone: 500000
+    taxCountsForMilestone: true
+  after:
+    label: From 21 Dec
+    taxPoints: 4
+    taxPer: 200
+    spendPoints: 5
+    spendPer: 150
+    multiplier: 5
+    taxCountsForMin: false
+    milestone: 400000
+    taxCountsForMilestone: false
+  redemptions:
+    - name: SmartBuy flights and hotels
+      value: 1
+    - name: Product catalogue
+      value: 0.5
+    - name: Statement cashback
+      value: 0.3
+---
+BizBlack was the one card that paid properly on income tax and GST. From **21 December 2026** HDFC cuts that by 40% and stops tax payments from unlocking 5X. The quarterly milestone gets easier on paper (₹4 lakh instead of ₹5 lakh) from **1 January 2027**, but tax no longer counts towards it.
+
+## What's changing
+
+| Benefit | Now | From 21 Dec 2026 |
+|---|---|---|
+| **Income tax rewards** | 5 RP/₹150 (3.33%) | 4 RP/₹200 (2%) |
+| **GST rewards** | 5 RP/₹150 (3.33%) | 4 RP/₹200 (2%) |
+| **Max 5X rate on tax** | 16.67% | 10% |
+| **Regular spends** | 5 RP/₹150 | Unchanged |
+| **₹50,000 for 5X** | Any spend, tax included | Non-tax spends only |
+| **5X bonus cap** | 7,500 RP a cycle | 7,500 RP a cycle |
+| **Overall cap** | 1,50,000 RP a cycle | Unchanged |
+| **Quarterly milestone** (from 1 Jan 2027) | ₹5 lakh | ₹4 lakh |
+| **Milestone voucher** | ₹5,000 | ₹5,000 |
+| **Tax towards milestone** | Counts | Excluded |
+| **Max milestone vouchers a year** | ₹20,000 | ₹20,000 |
+
+Percentages assume ₹1 a point (SmartBuy flights and hotels), before caps and rounding.
+
+{{rewards}}
+
+## 1. Tax and GST rewards cut by 40%
+
+Income tax, advance tax and GST drop from 5 RP per ₹150 to 4 RP per ₹200. Both the base rate (3.33% → 2%) and the best 5X rate (16.67% → 10%) fall by 40%. How much that's worth depends on how you redeem:
+
+| Redemption | Base rate on tax | 5X rate on tax |
+|---|---|---|
+| **Travel (₹1 a point)** | 3.33% → 2% | 16.67% → 10% |
+| **Product catalogue** | 1.67% → 1% | 8.33% → 5% |
+| **Statement cashback** | 1% → 0.6% | 5% → 3% |
+
+## 2. ₹50,000 for 5X: tax no longer counts
+
+Till now, tax and GST payments helped you reach the ₹50,000 a cycle needed for 5X. From 21 December you need **₹50,000 of retail spends other than income tax and GST** in the billing cycle. SmartPay, PayZapp, MMT MyBiz and Nuclei spends count; EMI doesn't. It doesn't matter if your total card spend is far above ₹50,000. Once you cross ₹50,000, tax payments still earn 5X.
+
+| Tax payments | Other spends | 5X? |
+|---|---|---|
+| ₹1,00,000 | ₹0 | No |
+| ₹2,00,000 | ₹20,000 | No |
+| ₹50,000 | ₹49,000 | No |
+| ₹50,000 | ₹50,000 | Yes |
+| ₹1,00,000 | ₹50,000 | Yes |
+| ₹2,00,000 | ₹75,000 | Yes |
+
+## 3. Where 5X still applies
+
+| Category (after ₹50,000 non-tax spends) | Up to |
+|---|---|
+| **Income tax and advance tax** | 10% |
+| **GST** | 10% |
+| **SmartPay bill payments** | 16.67% |
+| **PayZapp bill payments** | 16.67% |
+| **Flights and hotels on MMT MyBiz via SmartBuy BizDeals** | 16.67% |
+| **Business software on Nuclei via SmartBuy BizDeals** | 16.67% |
+| **Other retail spends** | 3.33% |
+
+Nuclei covers software such as Tally, Microsoft 365, AWS, Google and Azure, plus other platforms listed there.
+
+The new terms split 5X into **1X base + 4X bonus**. The bonus is capped at **7,500 RP per statement cycle**, shared by all the categories above. Base points carry on past that cap, up to the overall cap.
+
+| Category | Rate (base + bonus) | Spend that uses the whole bonus cap |
+|---|---|---|
+| **Income tax and GST** | 10% (2% + 8%) | ₹93,750 |
+| **Other 5X categories** | 16.67% (3.33% + 13.33%) | ₹56,250 |
+
+That assumes one category gets the whole 7,500 RP.
+
+## 4. What tax payments earn now
+
+With 5X unlocked and nothing else using the bonus cap:
+
+| Tax or GST paid | Points (base + bonus) | Effective rate |
+|---|---|---|
+| ₹10,000 | 1,000 (200 + 800) | 10% |
+| ₹25,000 | 2,500 (500 + 2,000) | 10% |
+| ₹50,000 | 5,000 (1,000 + 4,000) | 10% |
+| ₹75,000 | 7,500 (1,500 + 6,000) | 10% |
+| ₹1,00,000 | 9,500 (2,000 + 7,500) | 9.5% |
+| ₹2,00,000 | 11,500 (4,000 + 7,500) | 5.75% |
+| ₹5,00,000 | 17,500 (10,000 + 7,500) | 3.5% |
+| ₹10,00,000 | 27,500 (20,000 + 7,500) | 2.75% |
+
+Without 5X it's a flat 2% at any amount. All at ₹1 a point, before payment gateway charges and GST on them.
+
+## 5. Quarterly milestone: ₹4 lakh, without tax
+
+From **1 January 2027** the ₹5,000 voucher (Taj stay or SmartBuy flight) needs ₹4 lakh a quarter instead of ₹5 lakh.
+
+| Milestone | Now | From 1 Jan 2027 |
+|---|---|---|
+| **Spend a quarter** | ₹5 lakh | ₹4 lakh |
+| **Voucher** | ₹5,000 (1%) | ₹5,000 (1.25%) |
+| **Vouchers a quarter** | 1 | 1 |
+| **Max a year** | ₹20,000 | ₹20,000 |
+| **Spend for all four** | ₹20 lakh | ₹16 lakh |
+
+**Doesn't count:** income tax, GST, fuel, rent and EMI.
+
+Quarters are calendar quarters, not billing cycles: Q1 January to March, Q2 April to June, Q3 July to September, Q4 October to December, ₹4 lakh each. On ₹4 lakh of regular spends a quarter, base points plus the voucher come to about 4.58% (₹1 a point, voucher fully used).
+
+## 6. What earns no points
+
+- **No standard points:** fuel, wallet loading, rent, education and EMI. Regular spends stay at 5 RP per ₹150; tax and GST follow their own rate above.
+- **PayZapp, no 5X on:** clubs, housing payments, rent, hospitals, education, donations, mutual funds, loan repayments, credit card bill payments and wallet loading. The current list also names FASTag and municipal tax; the new list doesn't.
+
+## 7. Rules worth knowing
+
+- Only settled transactions earn points; the settlement or posting date decides which rules apply.
+- 5X bonus points are credited in the next billing cycle.
+- A refund or reversal that takes your non-tax spends below ₹50,000 can cost you the whole 5X bonus. Refunds after the statement can be reversed in the next cycle.
+- Upgrading or downgrading the card mid-cycle can lose 5X for that cycle. If you change your billing cycle, 5X is posted for the new cycle only.
+- Points on a purchase are reversed if you convert it to SmartEMI.
+- HDFC's document names **21 December 2026 to 20 January 2027** as the first cycle under the new rules.
+
+## 8. Category caps (not changed)
+
+| Category | Cap |
+|---|---|
+| **Insurance** | 5,000 RP a month |
+| **Grocery** | 2,000 RP a month |
+| **Utility (MCC 4900)** | 2,000 RP a calendar month |
+| **Telecom and cable (MCC 4812, 4814, 4899)** | 2,000 RP a calendar month |
+
+Existing MCC rules and transaction charges still apply.
+
+## 9. Point value (not changed)
+
+| Redeem for | 1 RP = |
+|---|---|
+| **SmartBuy flights and hotels** | ₹1 |
+| **Business rewards catalogue** | Up to ₹1 |
+| **Airline miles** | 1 mile, where applicable |
+| **Product catalogue** | Up to ₹0.50 |
+| **Statement cashback** | ₹0.30 |
+
+- Cashback needs at least 2,500 RP and is capped at 50,000 RP a calendar month.
+- Flight and hotel redemption is capped at 75,000 RP a calendar month.
+- Points expire three years after you earn them.
+
+## 10. Fees and other benefits (not changed)
+
+| Feature | Details |
+|---|---|
+| **Joining fee** | ₹10,000 + GST |
+| **Renewal fee** | ₹10,000 + GST |
+| **Joining fee waiver** | ₹1.5 lakh in the first 90 days |
+| **Renewal fee waiver** | ₹7.5 lakh a year |
+| **Regular rewards** | Up to 3.33% |
+| **Forex markup** | 2% + GST |
+| **DCC markup** | 1% + GST |
+| **Lounge and golf** | As per existing card terms |
+
+The ₹4 lakh milestone and the ₹50,000 rule for 5X are separate from the ₹7.5 lakh fee waiver.
+
+Not part of this change: cards set up from 15 September 2026 also get ALL Accor+ Explorer membership on ₹1.5 lakh of eligible spends in the first 90 days.
+
+## Who loses, who gains
+
+**Loses:**
+
+- Business owners who use BizBlack mainly for income tax and GST.
+- Anyone who can't put ₹50,000 of non-tax spends on it every cycle.
+- Anyone who reached the quarterly milestone with tax payments.
+- Anyone redeeming as statement cashback instead of travel.
+
+**Gains:**
+
+- Businesses with steady non-tax spends.
+- Anyone who struggled to hit ₹5 lakh a quarter.
+- Anyone already using the 5X business categories and travel redemptions.
+
+## My take
+
+BizBlack was worth holding because it paid on income tax and GST, where most cards give little or nothing. HDFC has cut that rate by 40% and made 5X much harder for anyone who mostly pays tax on it. The ₹4 lakh milestone looks better, but with tax excluded many existing cardholders won't reach it.
+
+It's still a good card if your business has real non-tax spends. If you hold it mainly to pay taxes, it's lost most of its point.
+
+**Verdict:** a big devaluation for tax-heavy users, a small gain for regular business spenders.
