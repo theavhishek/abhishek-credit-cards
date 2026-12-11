@@ -60,6 +60,65 @@ html[data-theme="dark"] {
 }
 .pv-status span:last-child { color: var(--muted); font-weight: 500; }
 
+/* Phone: the dot and first label sit in their own pill with a thin orange
+   light running round the border (same look as the homepage "New" pill);
+   the second label drops to its own line below with a return arrow, so the
+   two labels never wrap side by side. Reduced motion keeps the border still. */
+@property --pv-status-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes pv-status-spin { to { --pv-status-a: 360deg; } }
+@media (max-width: 560px) {
+  .pv-status {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .pv-status-dot {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    z-index: 1;
+  }
+  .pv-status span:nth-child(2) {
+    --pv-status-edge: var(--line-strong);
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 34px;
+    box-sizing: border-box;
+    padding: 0 15px 0 31px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      conic-gradient(from var(--pv-status-a), var(--pv-status-edge) 0deg, var(--pv-status-edge) 250deg, var(--rv-brand) 300deg, #ffd2b0 320deg, var(--pv-status-edge) 360deg) border-box;
+  }
+  .pv-status span:last-child {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    flex-basis: 100%;
+    margin-top: 9px;
+    padding-left: 4px;
+  }
+  .pv-status span:last-child::before {
+    content: "";
+    flex: none;
+    width: 13px;
+    height: 13px;
+    margin-top: 0.15em;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v7a4 4 0 0 0 4 4h12'/%3E%3Cpath d='m15 10 5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v7a4 4 0 0 0 4 4h12'/%3E%3Cpath d='m15 10 5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+@media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
+  .pv-status span:nth-child(2) { animation: pv-status-spin 4s linear infinite; }
+}
+
 .rv-hero-card .pv-art {
   display: block;
   width: 100%;
