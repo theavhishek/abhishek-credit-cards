@@ -617,7 +617,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
 
   const seoTitles = {
-    "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC BizBlack Devaluation 2026: Tax Rewards Cut by 40%",
+    "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC Biz Black (BizBlack) Devaluation: Tax Rewards Cut by 40%",
     "bobcard-credit-card-changes-january-2027": "BOBCARD Credit Card Changes Jan 2027 | Avhishek",
     "equitas-credit-card-devaluation-february-2027": "Equitas Credit Card Devaluation 2027: Revised Rewards & Benefits",
     "hsbc-apple-pay-india-2026": "HSBC Visa & Mastercard on Apple Pay India | Avhishek",
@@ -635,7 +635,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
   // Search-result descriptions that differ from the feed summary.
   const seoDescriptions = {
-    "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC BizBlack Metal Credit Card tax rewards reduced by 40% from 21 December 2026. Check revised 5X rewards, spending conditions and milestone benefits.",
+    "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC Biz Black Metal Credit Card devaluation from 21 December 2026: tax and GST rewards cut by 40%, revised 5X eligibility and quarterly milestones.",
   };
   if (item.category === "recap") seoTitles[item.slug] = `${recapMonth(item)} Credit Card Recap: All Changes | Avhishek`;
   const shortTitle = item.title.length <= 49 ? item.title : item.title.slice(0, 46).replace(/\s+\S*$/, "") + "…";
