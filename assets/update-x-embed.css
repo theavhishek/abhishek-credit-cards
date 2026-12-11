@@ -1,0 +1,53 @@
+.up-x-embed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  max-inline-size: 550px;
+}
+
+.up-x-widget > .twitter-tweet { margin-block: 0 !important; }
+/* Match X’s card radius so the iframe’s white canvas never shows at the corners. */
+.up-x-widget iframe { clip-path: inset(0 round 12px); }
+
+.up-x-transcript {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.up-x-transcript summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.up-x-transcript summary::-webkit-details-marker { display: none; }
+.up-x-transcript summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+.up-x-transcript[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.up-x-transcript summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: inherit; }
+
+.up-x-transcript blockquote {
+  margin: 0 14px;
+  padding-block: 13px 15px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(0.9375rem, 0.9rem + 0.22vw, 1rem);
+  line-height: 1.62;
+}
+
+.up-x-transcript p { margin: 0; }
+.up-x-transcript p + p { margin-block-start: 0.8em; }

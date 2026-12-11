@@ -452,7 +452,7 @@ function buildArticle(item) {
   const byline = `<strong>Abhishek Meena</strong><span class="rv-byline-meta"><time datetime="${core.isoDate(shown)}">${esc(reviewDate)}</time><span aria-hidden="true">·</span><span>${minutes} min read</span></span>`;
 
   const figure = item.image
-    ? `<figure class="up-article-figure${item.image.height > item.image.width ? " is-portrait" : ""}"><img src="${esc(item.image.src)}" alt="${esc(item.image.alt)}" width="${item.image.width}" height="${item.image.height}" fetchpriority="high"></figure>`
+    ? `<figure class="up-article-figure${item.image.height >= item.image.width ? " is-portrait" : ""}"><img src="${esc(item.image.src)}" alt="${esc(item.image.alt)}" width="${item.image.width}" height="${item.image.height}" fetchpriority="high"></figure>`
     : "";
 
   const onSite = [];
@@ -478,6 +478,9 @@ function buildArticle(item) {
           </ol>
         </section>` : "";
 
+  const hasXEmbed = item.bodyHtml.includes('class="up-x-embed"');
+  const xWidget = hasXEmbed
+    ? '  <script>for (const post of document.querySelectorAll(".twitter-tweet")) post.dataset.theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";</script>\n  <script src="https://platform.twitter.com/widgets.js" defer></script>\n' : "";
   const recapView = item.category === "recap" ? recapArticle(item) : null;
   const main = `<main id="article" class="rv up-article${recapView ? " rc-art" : ""}" tabindex="-1">
 ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [recapMonth(item)]]) : breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])}
@@ -568,6 +571,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     "axis-magnus-burgundy-atlas-changes-2027": "Axis Magnus Burgundy & Atlas Changes 2027 | Avhishek",
     "kotak-credit-card-changes-january-2027": "Kotak Credit Card Changes Jan 2027 | Avhishek",
     "equitas-savings-account-charges-january-2027": "Equitas Savings Charges from Jan 2027 | Avhishek",
+    "instinct-ai-whatsapp-india-december-14": "Instinct AI Leaves WhatsApp in India Dec 14 | Avhishek",
     "amazon-pay-gift-card-limits-raised-2026": "Amazon Pay Gift Card Limits 2026: ₹50K a Month | Avhishek",
     "hdfc-credit-cards-against-fixed-deposit-2026": "HDFC Credit Cards Against FD: 12 Cards | Avhishek",
     "bobcard-airport-lounge-list-33": "BOBCARD Lounge List 2026: 83 to 33 Lounges | Full List",
@@ -593,14 +597,14 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     articleMeta: `  <meta property="article:published_time" content="${articleDateTime(item.published)}">\n  <meta property="article:modified_time" content="${articleDateTime(modified)}">\n`,
     title: esc(title),
     jsonld: json(graph),
-    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=20261210c">\n  <link rel="stylesheet" href="/assets/follow.css?v=4">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n' + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : ""),
+    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=20261210c">\n  <link rel="stylesheet" href="/assets/follow.css?v=4">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n' + (hasXEmbed ? `  <link rel="stylesheet" href="/assets/update-x-embed.css?v=${hash(read("assets/update-x-embed.css"))}">\n` : "") + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : ""),
     cssVersion: assetVersions.css,
     bodyClass: "reviews-page up-page",
     skipTarget: "article",
     skipLabel: "Skip to article",
     main,
     coreVersion: assetVersions.core,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }

@@ -156,7 +156,9 @@ export function inline(text, problems) {
     if (!src.startsWith("/assets/")) { problems?.push(`Image "${src}" must be a file under /assets/.`); return ""; }
     if (!fs.existsSync(path.join(ROOT, src))) { problems?.push(`Image ${src} doesn't exist.`); return ""; }
     if (!alt.trim()) problems?.push(`Image ${src} needs alt text: ![What it shows](${src}).`);
-    return `<img class="up-inline-img" src="${src}" alt="${alt}" loading="lazy" decoding="async">`;
+    const badge = src === "/assets/badges/google-play-badge-en.png";
+    const layout = badge ? 'width="194" height="75"' : 'class="up-inline-img"';
+    return `<img ${layout} src="${src}" alt="${alt}" loading="lazy" decoding="async">`;
   });
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
     const raw = href.replace(/&amp;/g, "&");
@@ -204,6 +206,22 @@ function bodyFigure(alt, src, caption, problems) {
   return `<figure class="up-body-figure${shape}"><img src="${src}" alt="${esc(alt)}" width="${size.width}" height="${size.height}" loading="lazy" decoding="async">${cap}</figure>`;
 }
 
+function renderXPost([, author, href, handle, id], paragraphs) {
+  // X Snowflake IDs store milliseconds since the platform epoch above the lower 22 bits.
+  const published = new Date(Number((BigInt(id) >> 22n) + 1288834974657n));
+  const date = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric",
+    hour: "numeric", minute: "2-digit", hour12: true,
+  }).format(published);
+  const body = paragraphs.map((part) => '<p>' + esc(part.replaceAll("\n", " ")) + '</p>').join("");
+  return '<div class="up-x-embed"><div class="up-x-widget">' +
+    '<blockquote class="twitter-tweet up-quote" data-lang="en" data-dnt="true" data-conversation="none" cite="' + href + '">' +
+    '<p>' + esc(author) + ' (@' + handle + ') on X</p>' +
+    '<a href="' + href + '" target="_blank" rel="noopener noreferrer"><time datetime="' + published.toISOString() + '">' + esc(date) + ' IST</time></a>' +
+    '</blockquote></div><details class="up-x-transcript"><summary>Read the full quote</summary>' +
+    '<blockquote cite="' + href + '">' + body + '</blockquote></details></div>';
+}
+
 export function renderMarkdown(source, problems = []) {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const html = [];
@@ -229,7 +247,19 @@ export function renderMarkdown(source, problems = []) {
   };
   const flushPara = () => { if (para.length) { html.push(`<p>${inline(para.join(" "), problems)}</p>`); para = []; } };
   const flushList = () => { if (list) { html.push(`<${list.tag}>${list.items.map((t) => `<li>${inline(t, problems)}</li>`).join("")}</${list.tag}>`); list = null; } };
-  const flushQuote = () => { if (quote.length) { html.push(`<blockquote class="up-quote"><p>${inline(quote.join(" "), problems)}</p></blockquote>`); quote = []; } };
+  const flushQuote = () => {
+    if (!quote.length) return;
+    const paragraphs = quote.join("\n").trim().split(/\n{2,}/).filter(Boolean);
+    // A quote attributed to an X status starts with a link to its author’s post.
+    const xPost = paragraphs.length > 1 && /^\[([^\]\n]+)\]\((https:\/\/x\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d{1,20}))\)$/.exec(paragraphs[0]);
+    if (xPost) {
+      html.push(renderXPost(xPost, paragraphs.slice(1)));
+    } else if (paragraphs.length) {
+      const body = paragraphs.map((part) => '<p>' + inline(part.replaceAll("\n", " "), problems) + '</p>').join("");
+      html.push('<blockquote class="up-quote">' + body + '</blockquote>');
+    }
+    quote = [];
+  };
   const flushAll = () => { flushPara(); flushList(); flushQuote(); flushTable(); };
 
   for (const raw of lines) {

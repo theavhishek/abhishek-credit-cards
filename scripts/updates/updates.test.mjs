@@ -102,6 +102,22 @@ test("markdown escapes HTML and only allows safe links", () => {
   assert.equal(problems.length, 1);
 });
 
+test("markdown preserves paragraphs within a single blockquote", () => {
+  const { html } = renderMarkdown("> First line\n> continues.\n>\n> Second paragraph.");
+  assert.equal(html, '<blockquote class="up-quote"><p>First line continues.</p><p>Second paragraph.</p></blockquote>');
+});
+
+test("a quote attributed to an X status uses official embed markup and its timestamp", () => {
+  const status = "https://x.com/noahrshinn/status/2131117076299579729";
+  const { html } = renderMarkdown("> [Noah Shinn](" + status + ")\n>\n> First.\n>\n> Second.");
+  assert.match(html, /class="twitter-tweet up-quote"/);
+  assert.match(html, /data-dnt="true"/);
+  assert.ok(html.includes('<details class="up-x-transcript"><summary>Read the full quote</summary><blockquote cite="' + status + '"><p>First.</p><p>Second.</p>'));
+  assert.match(html, /Noah Shinn \(@noahrshinn\)/);
+  assert.ok(html.includes('<a href="' + status + '" target="_blank" rel="noopener noreferrer">'));
+  assert.match(html, /datetime="2026-12-10T20:01:19\.887Z"[^>]*>.*IST<\/time>/);
+});
+
 test("markdown allows tap-to-call phone links", () => {
   const problems = [];
   const { html } = renderMarkdown("Call [**02269445464**](tel:02269445464) or [x](tel:12ab)", problems);
