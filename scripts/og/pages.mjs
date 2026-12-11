@@ -123,6 +123,16 @@ export const PAGES = [
     visual: { photo: "/assets/reviews/eternal-sbi-card.jpg" },
   },
   {
+    file: "hdfc-pixel-times-rush-move-credit-card.jpg",
+    alt: "HDFC PIXEL Times Rush vs Move credit card review by Abhishek Meena: 10X or 5X on two brand packs, movie offers, lifetime free for now",
+    eyebrow: "Card review",
+    title: "HDFC PIXEL Times Rush vs Move",
+    subtitle: "Two brand packs at 10X or 5X, movie and ixigo offers. Lifetime free for now.",
+    stats: [["2.5%", "Rush on your brand packs"], ["₹350", "off BookMyShow, twice a month"], ["₹0", "fee on the launch offer"]],
+    glass: true,
+    visual: { photo: "/assets/reviews/hdfc-pixel-times-rush-move-credit-card.jpg" },
+  },
+  {
     file: "kotak-zepto-credit-card.jpg",
     alt: "Kotak × Zepto credit card review by Abhishek Meena: 10% on Zepto, 15% with Club, ₹1,500 cap on other cashback, ₹899 fee",
     eyebrow: "Card review",
