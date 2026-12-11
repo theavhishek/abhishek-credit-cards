@@ -54,7 +54,7 @@
  *   ] },
  */
 window.DAILY_DEALS = {
-  updated: "2026-12-11",
+  updated: "2026-12-12",
   drops: [
     // CRED Deal of the Day (gift cards), 1 Oct to 8 Dec 2026, discounts as first posted each day.
     // Source: daily CRED gift card posts on DesiDime, file Abhishek shared 8 Dec (no data for 6 Oct and 30 Oct).
@@ -747,6 +747,18 @@ window.DAILY_DEALS = {
       { brand: "Urban Company", discount: 4.5, value: 1000 },
       { brand: "Google Play", discount: 5, value: 1000 },
       { brand: "AJIO", discount: 7.5, value: 3000 },
+    ] },
+    // 12 Dec: from Abhishek's post in project chat.
+    { source: "cred", date: "2026-12-12", deals: [
+      { brand: "Flipkart", discount: 3.5, value: 3000 },
+      { brand: "Nykaa", discount: 6, value: 2000 },
+      { brand: "Blinkit", discount: 2.75, value: 2000 },
+      { brand: "District", discount: 4.5, value: 2000 },
+      { brand: "Cinépolis", discount: 27, value: 2000 },
+      { brand: "MakeMyTrip Hotel", discount: 18, value: 5000 },
+      { brand: "Amazon Shopping Voucher", discount: 3, value: 2500 },
+      { brand: "Domino's", discount: 15, value: 1000 },
+      { brand: "Amazon Pay", discount: 1, value: 3000 },
     ] },
 
     // slice Spark (cashback, weekly), 11 Sep to 10 Dec 2026, from the screenshots in DesiDime weekly posts
