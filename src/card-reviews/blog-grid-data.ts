@@ -9,6 +9,25 @@ export type BlogPost = {
 export const blogCategories = ["Cashback","Launched","Pre-launch","Guide"];
 export const blogPosts: BlogPost[] = [
   {
+    "id": "hdfc-pixel-times-rush-move-credit-card",
+    "title": "HDFC PIXEL Times Rush and Move Credit Cards",
+    "excerpt": "HDFC Bank’s entertainment card with Times Internet and Mastercard. You pick two brand packs for extra points, and get movie discounts, ixigo flight discounts, PUMA coupons, Times events and dining offers. Rush earns…",
+    "category": "Launched",
+    "date": "2026-12-12",
+    "readTime": 11,
+    "author": {
+      "name": "Abhishek Meena",
+      "role": "Independent card reviewer",
+      "avatar": "/assets/abhishek-face-96.jpg"
+    },
+    "image": {
+      "src": "/assets/reviews/hdfc-pixel-times-rush-move-credit-card.jpg",
+      "alt": "HDFC PIXEL Times Rush and Move Credit Cards credit card",
+      "srcset": "/assets/reviews/hdfc-pixel-times-rush-move-credit-card-800.webp 800w, /assets/reviews/hdfc-pixel-times-rush-move-credit-card-1200.webp 1200w, /assets/reviews/hdfc-pixel-times-rush-move-credit-card.jpg 1600w"
+    },
+    "featured": false
+  },
+  {
     "id": "sbi-debit-card-rewardz",
     "title": "SBI Rewardz on Debit Cards: 2026 Guide",
     "excerpt": "Turn your credit card bill payments into SBI Rewardz points using a physical or virtual SBI debit card. Earn 0.25% to 1.25% in value back through tier-based rewards, the ₹1 lakh monthly milestone and birthday-month…",
