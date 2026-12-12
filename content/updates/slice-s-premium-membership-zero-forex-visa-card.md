@@ -1,11 +1,11 @@
 ---
 type: news
 title: "slice S is coming: a premium membership with a zero forex Visa credit card"
-summary: slice has teased slice S, a premium membership with 115% of the RBI repo rate on money set aside in slice atom, a zero forex markup Visa credit card and 5x monies on travel bookings. Pricing and eligibility come at launch.
+summary: slice first teased slice S, a premium membership with 115% of the RBI repo rate on atom money, a zero forex Visa credit card and 5x monies on travel. It now costs ₹299 a month or ₹2,999 a year and is rolling out gradually.
 category: announcement
 confirmation: official
 published: 2026-11-24
-updated: 2026-12-10
+updated: 2026-12-12
 issuer: Slice
 link: /card-reviews/slice-business-credit-card
 related: [slice-s-membership-benefits-price, slice-business-credit-card-launch]
@@ -17,59 +17,50 @@ tile:
 image: /assets/updates/slice-s-premium-membership-official.jpg
 imageAlt: "slice S poster: a pink Visa Signature credit card with the slice S mascot, and the tagline Get more from your money with 115% repo on savings set aside, 0 forex Visa credit card and 5x monies on travel bookings"
 cta:
-  label: Notify me on slice
-  url: https://slice.bank.in/t?c=slice-s
+  label: See slice S on slice
+  url: https://slice.bank.in/slice-s
 sources:
+  - label: slice, slice S page (plans, FAQs)
+    url: https://slice.bank.in/slice-s
+    kind: official
   - label: slice, slice S coming soon page
     url: https://slice.bank.in/t?c=slice-s
     kind: official
 ---
-**Update, 10 December 2026:** slice has now shown the full slice S benefits and the price, ₹299 a month or ₹2,999 a year. [Read the update](/updates/slice-s-membership-benefits-price).
+**Update, 12 December 2026:** slice S is now rolling out. It costs ₹299 a month or ₹2,999 a year, GST included, and the card is confirmed as Visa Signature. [Read the full breakdown](/updates/slice-s-membership-benefits-price).
 
-slice has started teasing slice S, its upcoming premium membership. I asked slice support about it, and they confirmed it's launching soon. Here's what slice has said so far, and what it hasn't.
+slice started teasing slice S, its premium membership, in November. slice support confirmed it was launching soon. This is what the teaser said, with what we've learned since.
 
 ## What slice S offers
 
 | Benefit | What slice says |
 |---|---|
 | **Savings** | 115% of the RBI repo rate on money you set aside in your slice atom |
-| **Credit card** | A Visa credit card with zero forex markup on international spends |
-| **Travel** | 5x monies on travel bookings |
-| **More** | Further benefits will be revealed at launch |
+| **Credit card** | A Visa Signature credit card with zero forex markup on international spends |
+| **Travel** | 5x monies on flights and hotels booked in the slice app |
+| **More** | 3x monies on UPI autopay, Pay in 4, an atom-backed credit limit and more |
 
 ## The card
 
-The card in slice's poster is a pink card with **Visa Signature** printed on it, so it looks like a Visa Signature variant. It may be backed by a fixed deposit, but that's my guess, not something slice has confirmed.
-
-## Still unknown
-
-- Membership price
-- Who is eligible
-- The card's fees, limits and full reward terms
-- Launch date
-
-slice support says eligibility and pricing will be shared when slice S goes live.
+The card in slice's poster is pink with **Visa Signature** printed on it, and slice's slice S page now confirms it's a Visa Signature card. It shares one limit with your slice RuPay card. I had guessed it might be backed by a fixed deposit. What slice actually offers is an extra limit of up to 90% of your atom balance, and you can get the card on that limit even without a slice credit card.
 
 ## Common questions
 
 ### What is slice S?
-slice S is an upcoming premium membership from slice. slice says it brings 115% of the RBI repo rate on money you set aside in slice atom, a Visa credit card with zero forex markup and 5x monies on travel bookings.
+slice S is slice's paid membership. It brings 115% of the RBI repo rate on atom money, a zero forex Visa Signature card, 5x monies on flights and hotels, 3x on UPI autopay and an atom-backed credit limit.
 
 ### When will slice S launch?
-slice hasn't announced a launch date yet. slice support told me it's launching soon, and I'll update this post when the date is out.
+It's rolling out gradually to all slice customers. Check the slice S page in the slice app to see if you have it.
 
-### How much will the slice S membership cost?
-slice hasn't shared the price. slice support says pricing will be shared when slice S goes live.
+### How much does the slice S membership cost?
+₹299 a month or ₹2,999 a year, both including GST. The monthly plan can be cancelled only after 3 months.
 
 ### Who can get slice S?
-Eligibility isn't announced yet. slice says it will share it at launch.
+slice says it will be available to all slice customers. You don't need a slice credit card: slice S can give you a card limit backed by your atom balance.
 
 ### Is the slice S card a credit card or a debit card?
-A credit card. slice calls it a Visa credit card, and the card in its poster has Visa Signature printed on it.
-
-### How do I get notified when slice S launches?
-Tap "Notify me on slice" at the top of this post. It opens slice's own slice S page.
+A credit card. slice calls it a Visa Signature credit card.
 
 ## What I'd do
 
-If you spend abroad often, keep an eye on this one. A zero forex card with travel rewards could be worth it, but wait for the membership price before you plan around it. I'll update this post once slice announces the full details.
+Read the [full slice S breakdown](/updates/slice-s-membership-benefits-price) before you pay. It covers the atom withdrawal fees, tax and the balance you need for the interest alone to cover the fee.
