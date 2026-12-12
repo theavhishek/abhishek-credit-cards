@@ -749,14 +749,15 @@ window.DAILY_DEALS = {
       { brand: "AJIO", discount: 7.5, value: 3000 },
     ] },
     // 12 Dec: from Abhishek's post in project chat.
-    { source: "cred", date: "2026-12-12", deals: [
+    // Amazon Shopping Voucher: Abhishek said at 2:01 PM that CRED removed it; ended at 14:00.
+    { source: "cred", date: "2026-12-12", note: "CRED removed the Amazon Shopping Voucher deal during the day.", deals: [
       { brand: "Flipkart", discount: 3.5, value: 3000 },
       { brand: "Nykaa", discount: 6, value: 2000 },
       { brand: "Blinkit", discount: 2.75, value: 2000 },
       { brand: "District", discount: 4.5, value: 2000 },
       { brand: "Cinépolis", discount: 27, value: 2000 },
       { brand: "MakeMyTrip Hotel", discount: 18, value: 5000 },
-      { brand: "Amazon Shopping Voucher", discount: 3, value: 2500 },
+      { brand: "Amazon Shopping Voucher", discount: 3, value: 2500, ends: "14:00" },
       { brand: "Domino's", discount: 15, value: 1000 },
       { brand: "Amazon Pay", discount: 1, value: 3000 },
     ] },
