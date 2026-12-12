@@ -508,14 +508,11 @@ function buildArticle(item) {
     : "";
   // Banner under the image that sends readers to a newer post (readNext: in the frontmatter).
   const next = item.readNext && items.find((i) => i.slug === item.readNext.slug);
+  // Same card as the /updates feed (tile, badge, title, summary), minus the share button and id.
   const nextHtml = next ? `
-    <a class="up-next" href="${esc(core.itemHref(next) || `/updates#${next.slug}`)}">
-      <span class="up-next-copy">
-        <span class="up-next-label">${esc(item.readNext.label)}</span>
-        <span class="up-next-title">${esc(next.title)}</span>
-      </span>
-      <svg class="up-next-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>` : "";
+    <aside class="up-next" aria-label="${esc(item.readNext.label)}">${core.renderItem(next, { now: NOW, level: 2 })
+      .replace(/<button type="button" class="up-share"[\s\S]*?<\/button>/, "")
+      .replace(/ id="[^"]*"/, "")}</aside>` : "";
 
   const onSite = [];
   if (item.link && item.link.startsWith("/")) {
