@@ -46,7 +46,7 @@ rewardCalc:
   bonusCap: 7500
   totalCap: 150000
   voucher: 5000
-  note: "The 7,500-point bonus cap is shared by tax, GST and the other 5X spends. Points are worked out on each slider's total, before per-transaction rounding. The voucher row checks one calendar quarter of spend, the same every month, against ₹5 lakh till now and ₹4 lakh from 1 January. HDFC's existing milestone terms count ₹5 lakh per voucher over a calendar year, so the till-now column is a quarterly view. From 1 January tax and GST don't count. Category caps (insurance, grocery, utility, telecom) aren't included."
+  note: "The 7,500-point bonus cap is shared by tax, GST and the other 5X spends. Points are worked out on each slider's total, before per-transaction rounding. Milestone voucher: HDFC's existing terms give ₹5,000 for every ₹5 lakh of eligible spend (no EMI, rent or fuel) across the calendar year, January to December, so the till-now column isn't worked out from one cycle. From 1 January 2027 the voucher needs ₹4 lakh of eligible spend in a calendar quarter; the calculator counts the same spend every month for three months and leaves out income tax, GST, fuel, rent and EMI. Category caps (insurance, grocery, utility, telecom) aren't included."
   before:
     label: Till 20 Dec
     taxPoints: 5
@@ -55,8 +55,7 @@ rewardCalc:
     spendPer: 150
     multiplier: 5
     taxCountsForMin: true
-    milestone: 500000
-    taxCountsForMilestone: true
+    milestoneText: "₹5,000 per ₹5 lakh of eligible spend, tracked Jan–Dec"
   after:
     label: From 21 Dec
     taxPoints: 4
@@ -67,6 +66,7 @@ rewardCalc:
     taxCountsForMin: false
     milestone: 400000
     taxCountsForMilestone: false
+    milestoneNote: "From 1 Jan 2027: ₹5,000 at ₹4 lakh of eligible spend per calendar quarter"
   redemptions:
     - name: SmartBuy flights and hotels
       value: 1

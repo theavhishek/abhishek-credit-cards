@@ -39,7 +39,7 @@ const CONVERT_MARKER = "{{converter}}";
 const OFFERS_MARKER = "{{offers}}";
 const REWARD_KEYS = new Set(["title", "intro", "taxLabel", "taxMax", "taxValue", "accelLabel", "accelMax", "accelValue", "spendLabel", "spendMax", "spendValue", "step",
   "minSpend", "bonusCap", "totalCap", "voucher", "note", "before", "after", "redemptions"]);
-const REWARD_ERA_KEYS = new Set(["label", "taxPoints", "taxPer", "spendPoints", "spendPer", "multiplier", "taxCountsForMin", "milestone", "taxCountsForMilestone"]);
+const REWARD_ERA_KEYS = new Set(["label", "taxPoints", "taxPer", "spendPoints", "spendPer", "multiplier", "taxCountsForMin", "milestone", "taxCountsForMilestone", "milestoneText", "milestoneNote"]);
 const REWARD_MARKER = "{{rewards}}";
 const COMPARE_KEYS = new Set(["title", "beforeLabel", "before", "beforeAmount", "afterLabel", "after", "afterAmount", "note"]);
 const COMPARE_MARKER = "{{compare}}";
@@ -736,11 +736,17 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
           for (const k of Object.keys(e)) if (!REWARD_ERA_KEYS.has(k)) fail(`${at(name)}: unknown field "${k}".`);
           if (typeof e.label !== "string" || !e.label.trim()) fail(`${at(name)}.label is required.`);
           const out = { label: e.label };
-          for (const k of ["taxPoints", "taxPer", "spendPoints", "spendPer", "multiplier", "milestone"]) {
+          // milestoneText: a fixed line in the voucher row instead of the quarterly check.
+          for (const k of ["milestoneText", "milestoneNote"]) {
+            if (e[k] == null) continue;
+            if (typeof e[k] !== "string" || !e[k].trim()) fail(`${at(name)}.${k} must be text.`);
+            else out[k] = e[k].trim();
+          }
+          for (const k of ["taxPoints", "taxPer", "spendPoints", "spendPer", "multiplier", ...(out.milestoneText ? [] : ["milestone"])]) {
             out[k] = Number(e[k]);
             if (!(out[k] > 0)) fail(`${at(name)}.${k} must be a positive number.`);
           }
-          for (const k of ["taxCountsForMin", "taxCountsForMilestone"]) {
+          for (const k of ["taxCountsForMin", ...(out.milestoneText ? [] : ["taxCountsForMilestone"])]) {
             if (typeof e[k] !== "boolean") fail(`${at(name)}.${k} must be true or false.`);
             out[k] = !!e[k];
           }
