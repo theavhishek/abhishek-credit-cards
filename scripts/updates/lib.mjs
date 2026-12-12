@@ -323,6 +323,7 @@ export function renderMarkdown(source, problems = []) {
 const FAQ_HEADING = /^<h2 id="[^"]*">(common questions|questions people ask|faq)<\/h2>$/i;
 const FAQ_ICON_ATTRS = 'class="rv-faq-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const FAQ_ICONS = [
+  [/withdraw/i, '<path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/>'], // arrow-down-to-line
   [/forex|international|abroad|currency/i, '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'], // globe
   [/interest|repo|savings|\bfd\b|deposit/i, '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>'], // trending-up
   [/limit|\bcap\b|capped|maximum/i, '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'], // gauge
