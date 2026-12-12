@@ -4,7 +4,7 @@
    cycle) and a redemption choice; shows points before and after a reward
    change side by side: base points, the shared 4X bonus (with its cap and
    minimum-spend rule), the total, its value, the overall return and the
-   quarterly milestone voucher.
+   milestone voucher (a quarterly check, or a fixed line via milestoneText).
 
    Shared by the browser (window.UpdatesRewards) and the Node build
    (require), so the baked HTML and the live view use the same maths.
@@ -72,8 +72,10 @@
       return x.eligible ? yesNo(true, "Yes") : yesNo(false, "No, " + rupees(x.short) + " short");
     };
     var bonus = function (x) { return num.format(x.bonus) + (x.capped ? ' <span class="up-rwd-cap">cap</span>' : ""); };
-    var voucher = function (x) {
-      return x.voucher ? yesNo(true, "Yes, " + rupees(cfg.voucher)) : yesNo(false, "No, " + rupees(x.voucherShort) + " more a month");
+    var voucher = function (x, e) {
+      if (e.milestoneText) return '<span class="up-rwd-rule">' + esc(e.milestoneText) + "</span>";
+      var out = x.voucher ? yesNo(true, "Yes, " + rupees(cfg.voucher)) : yesNo(false, "No, " + rupees(x.voucherShort) + " more a month");
+      return e.milestoneNote ? out + '<span class="up-rwd-rule">' + esc(e.milestoneNote) + "</span>" : out;
     };
     var row = function (label, fb, fa, cls) {
       return "<tr" + (cls ? ' class="' + cls + '"' : "") + '><th scope="row">' + label + "</th><td>" + fb + "</td><td>" + fa + "</td></tr>";
@@ -93,7 +95,7 @@
       row("Total points", num.format(b.total), num.format(a.total), "up-rwd-total") +
       row("Worth", worth(b.total), worth(a.total)) +
       row("Return on all spends", rate(b), rate(a)) +
-      row("Quarterly voucher", voucher(b), voucher(a)) +
+      row("Milestone voucher", voucher(b, cfg.before), voucher(a, cfg.after)) +
       "</tbody></table>";
     return { summary: summary, table: table, diff: diff };
   }
