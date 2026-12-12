@@ -506,6 +506,13 @@ function buildArticle(item) {
   const figure = item.image
     ? `<figure class="up-article-figure${item.image.height >= item.image.width ? " is-portrait" : ""}"><img src="${esc(item.image.src)}" alt="${esc(item.image.alt)}" width="${item.image.width}" height="${item.image.height}" fetchpriority="high"></figure>`
     : "";
+  // Banner under the image that sends readers to a newer post (readNext: in the frontmatter).
+  const next = item.readNext && items.find((i) => i.slug === item.readNext.slug);
+  // Same card as the /updates feed (tile, badge, title, summary), minus the share button and id.
+  const nextHtml = next ? `
+    <aside class="up-next" aria-label="${esc(item.readNext.label)}">${core.renderItem(next, { now: NOW, level: 2 })
+      .replace(/<button type="button" class="up-share"[\s\S]*?<\/button>/, "")
+      .replace(/ id="[^"]*"/, "")}</aside>` : "";
 
   const onSite = [];
   if (item.link && item.link.startsWith("/")) {
@@ -555,7 +562,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
         </div>` : ""}
       </div>
     </header>
-    ${figure}
+    ${figure}${nextHtml}
 
     <div class="rv-body">${recapView ? recapView.toc : ""}
       <article class="rv-article">
