@@ -878,7 +878,7 @@ a.up-thumb { transition: opacity 150ms ease-out; }
 .up-offer[data-status="expired"] .up-thumb { filter: grayscale(1); opacity: 0.7; }
 /* Narrow cards (phones, and beside the sidebar on laptops): smaller tile
    beside the head only, with the rest of the card at full width. */
-.up-day-items > li { container-type: inline-size; }
+.up-day-items > li, .up-next { container-type: inline-size; }
 @container (max-width: 560px) {
   .up-item.has-thumb { --up-thumb: 104px; column-gap: 16px; grid-template-rows: auto; }
   .up-thumb { grid-row: 1; }
@@ -1037,6 +1037,10 @@ a.up-thumb { transition: opacity 150ms ease-out; }
 }
 .up-article-figure.is-portrait { max-width: 480px; }
 .up-article-figure figcaption { margin-block-start: 8px; font-size: 0.8125rem; color: var(--muted); }
+/* Feed card under the article image that points to a newer post (readNext: in the frontmatter) */
+.up-next { max-width: 860px; margin-block-start: 24px; border-block: 1px solid var(--line); }
+.up-next .up-item { box-shadow: none; }
+.up-next .up-item-top { padding-inline-end: 0; }
 /* Screenshots inside an article body: ![alt](/assets/... "Caption") on its own line */
 .up-prose .up-body-figure { margin: 24px 0; }
 .up-prose .up-body-figure img {

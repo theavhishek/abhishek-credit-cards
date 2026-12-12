@@ -21,7 +21,7 @@ const MIN_PAGE_WORDS = 150;
 
 const TOP_KEYS = new Set([
   "type", "title", "summary", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
-  "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "tile", "page", "archived", "draft", "offer",
+  "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer",
   "calculator", "limitChecker", "converter", "compare", "rewardCalc", "reviews", "offers",
 ]);
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
@@ -547,6 +547,13 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       else if (!isHttps(d.cta.url)) fail(`"cta.url" must be an https:// link.`);
       else cta = { label: d.cta.label.trim(), url: d.cta.url };
     }
+    // Optional banner under the article image pointing to a newer post (e.g. a teaser -> the full breakdown).
+    let readNext = null;
+    if (d.readNext != null) {
+      if (typeof d.readNext !== "object" || typeof d.readNext.slug !== "string" || !d.readNext.slug.trim()) fail(`"readNext" needs the slug of another update, like slice-s-membership-benefits-price.`);
+      else if (d.readNext.label != null && (typeof d.readNext.label !== "string" || !d.readNext.label.trim())) fail(`"readNext.label" must be text, like "New: price and benefits".`);
+      else readNext = { slug: d.readNext.slug.trim(), label: (d.readNext.label || "Read the latest").trim() };
+    }
     let image = null;
     if (d.image != null) {
       if (typeof d.image !== "string" || !d.image.startsWith("/assets/")) fail(`"image" must be a file under /assets/, like /assets/updates/my-image.webp.`);
@@ -802,6 +809,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       offers: Array.isArray(d.offers) ? d.offers : [],
       image,
       cta,
+      readNext,
       tile,
       page,
       archived: !!d.archived,
@@ -836,6 +844,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
   const slugs = new Set(items.map((i) => i.slug));
   for (const item of items) {
     for (const rel of item.related) if (!slugs.has(rel)) errors.push(`${item.file}: related "${rel}" doesn't match any published update.`);
+    if (item.readNext && (!slugs.has(item.readNext.slug) || item.readNext.slug === item.slug)) errors.push(`${item.file}: readNext "${item.readNext.slug}" doesn't match another published update.`);
   }
 
   return { items: core.sortItems(items), errors, warnings };
