@@ -125,10 +125,11 @@ html[data-theme="dark"] .hm-soon { --soon-bg: #111113; --soon-edge: #2a2a2e; box
   .hm-card-kind {
     display: inline-grid;
     overflow: hidden;
-    text-align: center;
+    text-align: start;
     vertical-align: top;
   }
-  .hm-card-kind > span { grid-area: 1 / 1; }
+  /* Each word keeps its own width so home.js can size the slot to the visible one. */
+  .hm-card-kind > span { grid-area: 1 / 1; justify-self: start; }
   .hm-card-kind-credit { animation: hm-card-credit 2.4s cubic-bezier(0.3, 0.1, 0.2, 1) 2.55s both; }
   .hm-card-kind-debit {
     display: block;
@@ -805,6 +806,8 @@ html[data-theme="dark"] .hm {
 }
 .hm-hero--wall .hm-hero-copy { position: relative; z-index: 2; display: grid; justify-items: center; }
 .hm-hero--wall .hm-search { width: min(540px, 100%); }
+/* Even line lengths, no one- or two-word last line. */
+.hm-hero--wall .hm-lead { text-wrap: balance; }
 .hm-hero--wall .hm-search-field { min-height: 54px; padding-inline: 18px 10px; gap: 10px; }
 .hm-hero--wall .hm-search-field input { height: 52px; font-size: 1rem; }
 .hm-hero--wall .hm-search-icon { width: 20px; height: 20px; }
@@ -819,8 +822,11 @@ html[data-theme="dark"] .hm {
   margin-inline: calc(var(--hm-gutter) * -1);
   overflow: hidden;
   perspective: 1400px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 45%, transparent 100%);
+  /* Fade all four edges so no card is cut on a hard line (tablet band). */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 74%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 74%, transparent 100%);
+  mask-composite: intersect;
 }
 .hm-wall-plane {
   position: absolute;
@@ -873,6 +879,8 @@ body.home-page { overflow-x: clip; }
   .hm-hero--wall .hm-hero-copy { justify-items: start; text-align: left; }
   .hm-hero--wall .hm-title { font-size: var(--type-hero); }
   .hm-hero--wall .hm-search { width: min(520px, 100%); }
+  /* Lead shares the search box's right edge and stays clear of the card wall. */
+  .hm-hero--wall .hm-lead { max-width: 520px; }
   .hm-wall {
     --cw: 170px;
     --gap: 24px;
@@ -887,6 +895,12 @@ body.home-page { overflow-x: clip; }
 }
 @media (min-width: 960px) and (max-width: 1199px) {
   .hm-wall { --cw: 136px; --gap: 20px; }
+  /* The wall is narrow here, so give its left edge a longer, eased fade:
+     a short ramp read as a hard vertical cut, most of all in dark mode. */
+  .hm-wall {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.18) 14%, #000 38%, #000 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.18) 14%, #000 38%, #000 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  }
 }
 @media (max-width: 640px) {
   .hm-hero--wall { min-height: 0; padding-block: 24px 0; }
