@@ -5,6 +5,34 @@
   new IntersectionObserver(([entry]) => wall.classList.toggle("is-paused", !entry.isIntersecting)).observe(wall);
 })();
 
+// Headline accent: "credit" rolls to "debit" and back once (CSS). The words differ in
+// width, so the slot follows the visible word and the orange pill resizes with it,
+// instead of leaving "debit" floating in a credit-sized gap.
+(() => {
+  const slot = document.querySelector(".hm-card-kind");
+  const credit = slot?.querySelector(".hm-card-kind-credit");
+  const debit = slot?.querySelector(".hm-card-kind-debit");
+  if (!credit || !debit || !slot.animate) return;
+  const sync = () => {
+    const roll = credit.getAnimations().find(a => a.animationName === "hm-card-credit");
+    if (!roll || roll.playState === "finished") return;
+    roll.ready.then(() => {
+    const c = `${credit.getBoundingClientRect().width}px`;
+    const d = `${debit.getBoundingClientRect().width}px`;
+    const ease = "cubic-bezier(0.3, 0.1, 0.2, 1)";
+    const size = slot.animate([
+      { offset: 0, width: c, easing: ease },
+      { offset: 0.18, width: d },
+      { offset: 0.64, width: d, easing: ease },
+      { offset: 0.82, width: c },
+      { offset: 1, width: c }
+    ], { duration: 2400, delay: 2550, fill: "backwards" });
+    size.startTime = roll.startTime;
+    });
+  };
+  (document.fonts?.ready || Promise.resolve()).then(() => requestAnimationFrame(sync));
+})();
+
 // Homepage: live counts and one search across banks, cards, reviews and tools.
 (() => {
   const cards = window.PORTFOLIO_DATA?.cards || [];

@@ -97,14 +97,22 @@ html[data-theme="dark"] .hm-soon { --soon-bg: #111113; --soon-edge: #2a2a2e; box
   position: relative;
   display: inline-block;
   margin-top: 0.12em;
-  padding: 0.075em 0.29em 0.13em;
-  border-radius: 0.46em 0.46em 0.14em 0.46em;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--hm-orange) 80%, #a6350c), #c2410c);
-  color: #fffaf6;
+  padding: 0.06em 0.26em 0.1em;
+  border-radius: 0.2em;
+  /* Tactile face like the "See deals" button: soft top sheen and a darker lip under it. */
+  background: linear-gradient(180deg, #e85a14, #cf4710);
+  color: #fff;
   white-space: nowrap;
   box-shadow:
-    inset 0 1px 0 rgb(255 231 215 / 0.6),
-    0 0.28em 0.45em -0.3em rgb(172 57 12 / 0.6);
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 0.07em 0 #8e2d08,
+    0 0.16em 0.3em -0.06em rgb(104 38 10 / 0.35);
+}
+html[data-theme="dark"] .hm-title-accent {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 0.07em 0 #702105,
+    0 0.18em 0.35em -0.06em rgb(0 0 0 / 0.6);
 }
 @media (forced-colors: active) {
   .hm-title-accent {
@@ -116,50 +124,19 @@ html[data-theme="dark"] .hm-soon { --soon-bg: #111113; --soon-edge: #2a2a2e; box
   }
 }
 
-@property --hm-edge-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: -60deg;
-}
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .hm-card-kind {
     display: inline-grid;
     overflow: hidden;
-    text-align: center;
+    text-align: start;
     vertical-align: top;
   }
-  .hm-card-kind > span { grid-area: 1 / 1; }
+  /* Each word keeps its own width so home.js can size the slot to the visible one. */
+  .hm-card-kind > span { grid-area: 1 / 1; justify-self: start; }
   .hm-card-kind-credit { animation: hm-card-credit 2.4s cubic-bezier(0.3, 0.1, 0.2, 1) 2.55s both; }
   .hm-card-kind-debit {
     display: block;
     animation: hm-card-debit 2.4s cubic-bezier(0.3, 0.1, 0.2, 1) 2.55s both;
-  }
-  .hm-title-accent::before,
-  .hm-title-accent::after {
-    content: "";
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .hm-title-accent::before {
-    /* Leave the middle clear so the moving light only touches the outside edge. */
-    inset: -3px;
-    padding: 2px;
-    border-radius: calc(0.46em + 3px) calc(0.46em + 3px) calc(0.14em + 3px) calc(0.46em + 3px);
-    background: conic-gradient(
-      from var(--hm-edge-angle),
-      transparent 0deg 288deg, #fc6e20 322deg, #ffe1c4 347deg, transparent 360deg
-    );
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    animation: hm-accent-edge 2.15s linear 0.85s both;
-  }
-  .hm-title-accent::after {
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: 0 0 0.22em 0.045em rgb(252 110 32 / 0.48),
-                0 0.06em 0.5em 0.09em rgb(252 110 32 / 0.28);
-    animation: hm-accent-halo 2.45s ease-in-out 0.65s both;
   }
 }
 @keyframes hm-card-credit {
@@ -171,15 +148,6 @@ html[data-theme="dark"] .hm-soon { --soon-bg: #111113; --soon-edge: #2a2a2e; box
   0% { opacity: 0; transform: translateY(100%); }
   18%, 64% { opacity: 1; transform: translateY(0); }
   82%, 100% { opacity: 0; transform: translateY(-100%); }
-}
-@keyframes hm-accent-edge {
-  from { --hm-edge-angle: -60deg; opacity: 0; }
-  20%, 62% { opacity: 0.9; }
-  to { --hm-edge-angle: 300deg; opacity: 0; }
-}
-@keyframes hm-accent-halo {
-  0%, 100% { opacity: 0; }
-  42% { opacity: 0.72; }
 }
 
 /* The opening words keep their stagger. The accent enters as one piece. */
@@ -805,6 +773,8 @@ html[data-theme="dark"] .hm {
 }
 .hm-hero--wall .hm-hero-copy { position: relative; z-index: 2; display: grid; justify-items: center; }
 .hm-hero--wall .hm-search { width: min(540px, 100%); }
+/* Even line lengths, no one- or two-word last line. */
+.hm-hero--wall .hm-lead { text-wrap: balance; }
 .hm-hero--wall .hm-search-field { min-height: 54px; padding-inline: 18px 10px; gap: 10px; }
 .hm-hero--wall .hm-search-field input { height: 52px; font-size: 1rem; }
 .hm-hero--wall .hm-search-icon { width: 20px; height: 20px; }
@@ -819,8 +789,11 @@ html[data-theme="dark"] .hm {
   margin-inline: calc(var(--hm-gutter) * -1);
   overflow: hidden;
   perspective: 1400px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 45%, transparent 100%);
+  /* Fade all four edges so no card is cut on a hard line (tablet band). */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 74%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 74%, transparent 100%);
+  mask-composite: intersect;
 }
 .hm-wall-plane {
   position: absolute;
@@ -873,6 +846,8 @@ body.home-page { overflow-x: clip; }
   .hm-hero--wall .hm-hero-copy { justify-items: start; text-align: left; }
   .hm-hero--wall .hm-title { font-size: var(--type-hero); }
   .hm-hero--wall .hm-search { width: min(520px, 100%); }
+  /* Lead shares the search box's right edge and stays clear of the card wall. */
+  .hm-hero--wall .hm-lead { max-width: 520px; }
   .hm-wall {
     --cw: 170px;
     --gap: 24px;
@@ -887,6 +862,12 @@ body.home-page { overflow-x: clip; }
 }
 @media (min-width: 960px) and (max-width: 1199px) {
   .hm-wall { --cw: 136px; --gap: 20px; }
+  /* The wall is narrow here, so give its left edge a longer, eased fade:
+     a short ramp read as a hard vertical cut, most of all in dark mode. */
+  .hm-wall {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.18) 14%, #000 38%, #000 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.18) 14%, #000 38%, #000 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  }
 }
 @media (max-width: 640px) {
   .hm-hero--wall { min-height: 0; padding-block: 24px 0; }
