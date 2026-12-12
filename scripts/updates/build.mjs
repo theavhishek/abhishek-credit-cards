@@ -506,6 +506,16 @@ function buildArticle(item) {
   const figure = item.image
     ? `<figure class="up-article-figure${item.image.height >= item.image.width ? " is-portrait" : ""}"><img src="${esc(item.image.src)}" alt="${esc(item.image.alt)}" width="${item.image.width}" height="${item.image.height}" fetchpriority="high"></figure>`
     : "";
+  // Banner under the image that sends readers to a newer post (readNext: in the frontmatter).
+  const next = item.readNext && items.find((i) => i.slug === item.readNext.slug);
+  const nextHtml = next ? `
+    <a class="up-next" href="${esc(core.itemHref(next) || `/updates#${next.slug}`)}">
+      <span class="up-next-copy">
+        <span class="up-next-label">${esc(item.readNext.label)}</span>
+        <span class="up-next-title">${esc(next.title)}</span>
+      </span>
+      <svg class="up-next-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>` : "";
 
   const onSite = [];
   if (item.link && item.link.startsWith("/")) {
@@ -555,7 +565,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
         </div>` : ""}
       </div>
     </header>
-    ${figure}
+    ${figure}${nextHtml}
 
     <div class="rv-body">${recapView ? recapView.toc : ""}
       <article class="rv-article">

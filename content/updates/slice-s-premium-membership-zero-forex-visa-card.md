@@ -16,6 +16,9 @@ tile:
   caption: forex markup
 image: /assets/updates/slice-s-premium-membership-official.jpg
 imageAlt: "slice S poster: a pink Visa Signature credit card with the slice S mascot, and the tagline Get more from your money with 115% repo on savings set aside, 0 forex Visa credit card and 5x monies on travel bookings"
+readNext:
+  slug: slice-s-membership-benefits-price
+  label: "New: price and benefits are out"
 cta:
   label: See slice S on slice
   url: https://slice.bank.in/slice-s
