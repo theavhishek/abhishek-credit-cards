@@ -36,7 +36,7 @@ sources:
     url: https://www.rbi.org.in/
     kind: official
 ---
-slice has published a slice S page, a slice S section in its credit card agreement and MITC, and 13 help-centre FAQs on slice S atoms. It's a paid membership, a lot like Kiwi Neon: you pay a fee and get better rewards, more interest and a second card. Everything below comes from those official sources, except the leaks at the end.
+slice has published a slice S page, a slice S section in its credit card agreement and MITC, and 13 help-centre FAQs on slice S atoms. It's a paid membership, a lot like Kiwi Neon: you pay a fee and get better rewards, more interest and a second card. Everything below comes from those official sources.
 
 ## What slice confirms
 
@@ -141,18 +141,9 @@ slice S doesn't change the card's normal rules:
 - **Surcharges:** 2% on fuel above ₹25,000 a cycle, 1% on utilities above ₹25,000, 1% on rent above ₹10,000, and 1% on education and wallet loads. All of these are plus GST, with a ₹10 minimum.
 - **If you cancel:** the slice S benefits and the Visa card switch off, but your RuPay card stays. Atom money backing unpaid dues stays locked until you pay.
 
-## Unconfirmed leaks
+## What I'd do
 
-None of this is in slice's app or documents. Treat it as rumour until slice says it.
-
-- First month at ₹49 + GST
-- 1 domestic lounge visit a quarter
-- BookMyShow buy one get one, up to ₹150 off the second ticket
-- 1.5x monies on spends above ₹25,000 and 2x above ₹50,000
-- 0.25x monies on fuel
-- 4x monies on groceries
-
-At ₹2,999 a year, I wouldn't be surprised if the Visa card turns out to be metal. That's my guess, not a leak.
+Simply avoid this if you don't want to waste your money. Get it if you're a slice paglu and have andha paisa.
 
 ## Common questions
 
@@ -176,7 +167,3 @@ Up to 90% of your atom balance, with your total limit capped at ₹20 lakh. It g
 
 ### Can I get slice S without a slice credit card?
 Yes. slice S then gives you a credit card limit backed by your atom balance, and the fee comes out of your savings account.
-
-## What I'd do
-
-On interest alone, slice S pays off only above about ₹3.3 lakh in atoms. The 5% on travel, 3% on autopay and the zero forex Visa card are what make it worth it for most people. If you were refused a normal card, the atom-backed Visa is a simple way to get one. I'd take the yearly plan: it's cheaper, and you can cancel it anytime.
