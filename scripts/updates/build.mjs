@@ -345,6 +345,66 @@ function withCompare(item, html) {
           </figure>`;
   return html.replace("<p>{{compare}}</p>", card);
 }
+// Charts from the table right after a {{chart}}, {{chart stack}} or {{stats}} line in the body.
+// The figures stay in the Markdown table; the build turns that table into a chart.
+// {{chart}}: Name | [Logo] | Before | After [| Tag]. One bar per row, sized by the last figure, with a faint
+//   mark at the earlier one and the % change. A Tag column (e.g. Private/Public) colours the bar.
+// {{chart stack}}: Label | Part A | Part B. Stacked bars with each row's total and the change from the row above.
+// {{stats}}: Label | Value | Change. Big number tiles.
+const CHART_RE = /<p>\{\{(chart(?: stack)?|stats)\}\}<\/p>\s*<div class="rv-table-wrap"[^>]*><table class="rv-table"><thead><tr>([\s\S]*?)<\/tr><\/thead><tbody>([\s\S]*?)<\/tbody><\/table><\/div>/g;
+const cellsOf = (row, tag) => [...row.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, "g"))].map((m) => m[1].trim());
+const cellText = (s) => s.replace(/<[^>]+>/g, "").trim();
+const amount = (s) => { const n = Number(cellText(s).replace(/[₹,\s]|cr$/g, "").replace("−", "-")); return Number.isFinite(n) && cellText(s) !== "" && cellText(s) !== "–" ? n : null; };
+const fmt = (n) => n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function pctChip(before, after) {
+  if (!(before > 0) || after == null) return `<span class="up-chart-chg is-new">New</span>`;
+  const p = (after - before) / before * 100;
+  const dir = p > 0 ? "up" : "down";
+  return `<span class="up-chart-chg is-${dir}">${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(1)}%</span>`;
+}
+function withCharts(html) {
+  return html.replace(CHART_RE, (all, kind, head, body) => {
+    const th = cellsOf(head, "th").map(cellText);
+    const rows = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => cellsOf(m[1], "td"));
+    if (kind === "stats") {
+      const tiles = rows.map(([label, value, change = ""]) => {
+        const c = cellText(change);
+        const dir = c.startsWith("+") ? "up" : c.startsWith("−") || c.startsWith("-") ? "down" : "";
+        return `<li class="up-stat"><span class="up-stat-label">${label}</span><b class="up-stat-value">${value}</b>${c ? `<span class="up-chart-chg is-${dir}">${c}</span>` : ""}</li>`;
+      });
+      return `<ul class="up-stats">${tiles.join("")}</ul>`;
+    }
+    if (kind === "chart stack") {
+      const parts = th.slice(1);
+      const totals = rows.map((r) => r.slice(1).reduce((s, c) => s + (amount(c) || 0), 0));
+      const top = Math.max(...totals);
+      const legend = parts.map((p, i) => `<span class="up-chart-key is-s${i}">${esc(p)}</span>`).join("");
+      const bars = rows.map((r, i) => {
+        const segs = r.slice(1).map((c, j) => `<i class="is-s${j}" style="width:${+((amount(c) || 0) / top * 100).toFixed(2)}%" title="${esc(parts[j])}: ₹${fmt(amount(c) || 0)} cr"></i>`).join("");
+        const label = r.slice(1).map((c, j) => `${parts[j]} ₹${fmt(amount(c) || 0)} crore`).join(", ");
+        return `<li class="up-chart-row"><span class="up-chart-name">${r[0]}</span><span class="up-chart-bar is-stack" role="img" aria-label="${esc(cellText(r[0]))}: ${esc(label)}">${segs}</span><span class="up-chart-val">₹${fmt(totals[i])} cr${i ? pctChip(totals[i - 1], totals[i]) : ""}</span></li>`;
+      });
+      return `<figure class="up-chart"><div class="up-chart-legend">${legend}</div><ol class="up-chart-rows">${bars.join("")}</ol></figure>`;
+    }
+    const logoCol = th.findIndex((h) => /^logo$/i.test(h));
+    const tagCol = th.findIndex((h) => /^(tag|sector|type)$/i.test(h));
+    const nums = th.map((_, i) => i).filter((i) => i > 0 && i !== logoCol && i !== tagCol);
+    const [bi, ai] = [nums[nums.length - 2], nums[nums.length - 1]];
+    const top = Math.max(...rows.flatMap((r) => [amount(r[ai]) || 0, amount(r[bi]) || 0]));
+    const tags = [...new Set(rows.map((r) => (tagCol >= 0 ? cellText(r[tagCol]) : "")).filter(Boolean))];
+    const legend = `<div class="up-chart-legend">${tags.map((t, i) => `<span class="up-chart-key is-s${i}">${esc(t)}</span>`).join("")}<span class="up-chart-key is-prev">${esc(th[bi])}</span><span class="up-chart-unit">${esc(th[ai])}, ₹ crore</span></div>`;
+    const items = rows.map((r) => {
+      const a = amount(r[ai]), b = amount(r[bi]);
+      const logo = logoCol >= 0 && cellText(r[logoCol]) ? `<img class="up-chart-logo" src="${esc(cellText(r[logoCol]))}" alt="" width="28" height="28" loading="lazy" decoding="async">` : `<span class="up-chart-logo is-blank" aria-hidden="true"></span>`;
+      const s = tagCol >= 0 ? tags.indexOf(cellText(r[tagCol])) : 0;
+      const name = r[0];
+      const prev = b != null ? `<b class="up-chart-prev" style="left:${+(b / top * 100).toFixed(2)}%"></b>` : "";
+      const aria = `${cellText(name)}: ${th[ai]} ₹${a != null ? fmt(a) : "not reported"} crore${b != null ? `, ${th[bi]} ₹${fmt(b)} crore` : ""}`;
+      return `<li class="up-chart-row has-logo">${logo}<span class="up-chart-name">${name}</span><span class="up-chart-bar" role="img" aria-label="${esc(aria)}"><i class="is-s${s}" style="width:${+((a || 0) / top * 100).toFixed(2)}%"></i>${prev}</span><span class="up-chart-val">${a != null ? fmt(a) : "–"}${a != null ? pctChip(b, a) : ""}</span></li>`;
+    });
+    return `<figure class="up-chart">${legend}<ol class="up-chart-rows">${items.join("")}</ol></figure>`;
+  });
+}
 function withLimitChecker(item, html) {
   if (!item.limitChecker) return html;
   return html.includes("<p>{{limit-checker}}</p>") ? html.replace("<p>{{limit-checker}}</p>", limitCheckerHtml(item)) : html + "\n" + limitCheckerHtml(item);
@@ -568,9 +628,9 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         ${recapView ? recapView.body : `<section class="rv-section up-prose">
-          ${withRewardCalc(item, withCompare(item, withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
+          ${withRewardCalc(item, withCompare(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml)))))}
+            : item.bodyHtml))))))}
         </section>`}
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>

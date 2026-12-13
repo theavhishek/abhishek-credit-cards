@@ -1242,3 +1242,52 @@ a.up-thumb { transition: opacity 150ms ease-out; }
   font-weight: 500;
 }
 @media (max-width: 640px) { .up-compare { padding: 18px; } }
+
+/* ---------- Charts baked from body tables ({{stats}}, {{chart}}, {{chart stack}} before a table) ---------- */
+.up-prose .up-stats { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 20px; padding: 0; }
+.up-prose .up-stat { display: grid; align-content: start; gap: 6px; margin: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.up-prose .up-stat:first-child { grid-column: 1 / -1; }
+.up-stat-label { color: var(--muted); font-size: .9rem; }
+.up-stat-value { font-size: clamp(1.1rem, 4.6vw, 1.75rem); white-space: nowrap; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.up-stat:first-child .up-stat-value { font-size: clamp(2rem, 7vw, 3rem); }
+.up-stat .up-chart-chg { justify-self: start; }
+
+.up-chart { margin: 18px 0 22px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.up-chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 16px; color: var(--muted); font-size: .85rem; }
+.up-chart-key { display: inline-flex; align-items: center; gap: 7px; }
+.up-chart-key::before { content: ""; inline-size: 10px; block-size: 10px; border-radius: 3px; background: var(--up-chart-c, var(--muted)); }
+.up-chart-key.is-prev::before { inline-size: 2px; block-size: 12px; border-radius: 1px; background: var(--text); opacity: .45; }
+.up-chart-unit { margin-inline-start: auto; }
+.up-chart .is-s0 { --up-chart-c: var(--up-brand); }
+.up-chart .is-s1 { --up-chart-c: var(--up-info); }
+.up-prose .up-chart-rows { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.up-prose .up-chart-row { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 4px 12px; margin: 0; }
+.up-prose .up-chart-row.has-logo { grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: "logo name val" "logo bar bar"; gap: 5px 12px; }
+.up-chart-logo { grid-area: logo; inline-size: 28px; block-size: 28px; object-fit: contain; border-radius: 7px; background: #fff; padding: 3px; box-shadow: 0 0 0 1px var(--line); }
+.up-chart-logo.is-blank { display: block; }
+.up-chart-name { font-size: .92rem; font-weight: 500; line-height: 1.25; min-inline-size: 0; }
+.has-logo .up-chart-name { grid-area: name; }
+.up-chart-val { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: .92rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.has-logo .up-chart-val { grid-area: val; }
+.up-chart-bar { position: relative; display: flex; block-size: 10px; border-radius: 999px; background: var(--up-fill); }
+.has-logo .up-chart-bar { grid-area: bar; }
+.up-chart-bar.is-stack { block-size: 22px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.up-chart-bar i { display: block; block-size: 100%; border-radius: inherit; background: var(--up-chart-c); transform-origin: left center; }
+.up-chart-bar.is-stack i { border-radius: 0; }
+.up-chart-prev { position: absolute; inset-block: -3px; inline-size: 2px; margin-inline-start: -1px; border-radius: 1px; background: var(--text); opacity: .45; }
+.up-chart-chg { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--muted); background: var(--up-fill-strong); }
+.up-chart-chg.is-up { color: var(--up-danger); background: color-mix(in srgb, var(--up-danger) 12%, transparent); }
+.up-chart-chg.is-down { color: var(--up-ok); background: color-mix(in srgb, var(--up-ok) 13%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .up-chart-bar i { animation: up-chart-grow .9s var(--up-ease) both; }
+  .up-chart-row:nth-child(n+6) .up-chart-bar i { animation-delay: .1s; }
+}
+@keyframes up-chart-grow { from { transform: scaleX(0); } }
+@media (max-width: 640px) {
+  .up-chart { padding: 16px; }
+  .up-prose .up-stats { gap: 10px; }
+  .up-prose .up-stat { padding: 14px 14px 16px; }
+  .up-chart-unit { margin-inline-start: 0; inline-size: 100%; }
+  .up-prose .up-chart-row:not(.has-logo) { grid-template-columns: 1fr auto; }
+  .up-prose .up-chart-row:not(.has-logo) .up-chart-bar { grid-column: 1 / -1; grid-row: 2; }
+}

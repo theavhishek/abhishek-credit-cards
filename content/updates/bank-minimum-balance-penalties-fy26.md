@@ -28,67 +28,66 @@ The Finance Ministry told the Rajya Sabha on 28 July 2026 how much banks charged
 
 ## FY26 at a glance
 
+{{stats}}
+
 | | FY26 | vs FY25 |
 |---|---|---|
-| **All banks** | ₹7,086.63 cr | +1.6% |
-| **Private banks** | ₹4,948.71 cr (70%) | +17.9% |
-| **Public banks** | ₹2,137.92 cr (30%) | −23.0% |
+| All banks | ₹7,086.63 cr | +1.6% |
+| Private banks (70%) | ₹4,948.71 cr | +17.9% |
+| Public banks (30%) | ₹2,137.92 cr | −23.0% |
 
 That's about ₹19 crore a day. HDFC Bank alone took a quarter of it.
 
 ## Four years: ₹26,170 crore
 
-| Year | All banks | Change |
+{{chart stack}}
+
+| Year | Private banks | Public banks |
 |---|---|---|
-| FY23 | ₹5,579.78 cr | |
-| FY24 | ₹6,529.17 cr | +17.0% |
-| FY25 | ₹6,974.79 cr | +6.8% |
-| FY26 | ₹7,086.63 cr | +1.6% |
+| FY23 | 3,171.96 | 2,407.82 |
+| FY24 | 3,620.07 | 2,909.10 |
+| FY25 | 4,198.88 | 2,775.91 |
+| FY26 | 4,948.71 | 2,137.92 |
 
-## Private banks (₹ crore)
+## All 31 banks, ranked
 
-| Bank | FY25 | FY26 |
-|---|---|---|
-| HDFC Bank | 1,518.92 | **1,798.14** |
-| Axis Bank | 1,001.29 | **1,081.33** |
-| ICICI Bank | 391.28 | 353.50 |
-| Kotak Mahindra Bank | 254.26 | 290.65 |
-| YES Bank | 119.89 | 195.05 |
-| IndusInd Bank | 170.60 | 177.92 |
-| IDBI Bank | 75.73 | 175.15 |
-| IDFC FIRST Bank | 119.18 | 163.81 |
-| Federal Bank | 132.42 | 147.43 |
-| South Indian Bank | 89.45 | 110.14 |
-| Karnataka Bank | – | 79.73 |
-| Bandhan Bank | 73.54 | 76.45 |
-| J&K Bank | 47.67 | 75.12 |
-| Karur Vysya Bank | 49.84 | 58.69 |
-| CSB Bank | 44.15 | 48.69 |
-| Tamilnad Mercantile Bank | 30.03 | 39.29 |
-| RBL Bank | 33.43 | 30.21 |
-| City Union Bank | 35.45 | 29.88 |
-| DCB Bank | 11.75 | 17.53 |
+{{chart}}
 
-Dhanlaxmi Bank and Nainital Bank show no figure. A dash means nothing was reported, not that nothing was charged. IDBI more than doubled (+131%) and YES Bank rose 63%.
+| Bank | Logo | Sector | FY25 | FY26 |
+|---|---|---|---|---|
+| HDFC Bank | /assets/bank-logos/hdfc.svg | Private | 1,518.92 | 1,798.14 |
+| Axis Bank | /assets/bank-logos/utib.svg | Private | 1,001.29 | 1,081.33 |
+| SBI (current accounts only) | /assets/bank-logos/sbin.svg | Public | 418.40 | 477.27 |
+| Bank of Baroda | /assets/bank-logos/barb.svg | Public | 441.35 | 394.10 |
+| ICICI Bank | /assets/bank-logos/icic.svg | Private | 391.28 | 353.50 |
+| Indian Bank | /assets/bank-logos/idib.svg | Public | 503.38 | 299.17 |
+| Kotak Mahindra Bank | /assets/bank-logos/kkbk.svg | Private | 254.26 | 290.65 |
+| Canara Bank | /assets/bank-logos/cnrb.svg | Public | 277.71 | 213.48 |
+| Punjab National Bank | /assets/bank-logos/punb.svg | Public | 417.67 | 206.68 |
+| YES Bank | /assets/bank-logos/yesb.svg | Private | 119.89 | 195.05 |
+| IndusInd Bank | /assets/bank-logos/indb.svg | Private | 170.60 | 177.92 |
+| IDBI Bank | /assets/bank-logos/ibkl.svg | Private | 75.73 | 175.15 |
+| IDFC FIRST Bank | /assets/bank-logos/idfb.svg | Private | 119.18 | 163.81 |
+| Federal Bank | /assets/bank-logos/fdrl.svg | Private | 132.42 | 147.43 |
+| Bank of India | /assets/bank-logos/bkid.svg | Public | 170.83 | 132.81 |
+| Bank of Maharashtra | /assets/bank-logos/mahb.svg | Public | 152.86 | 129.72 |
+| Union Bank of India | /assets/bank-logos/ubin.svg | Public | 178.84 | 120.22 |
+| South Indian Bank | /assets/bank-logos/sibl.svg | Private | 89.45 | 110.14 |
+| Karnataka Bank | /assets/bank-logos/karb.svg | Private | – | 79.73 |
+| Bandhan Bank | /assets/bank-logos/bdbl.svg | Private | 73.54 | 76.45 |
+| J&K Bank | /assets/bank-logos/jaka.svg | Private | 47.67 | 75.12 |
+| Punjab & Sind Bank | /assets/bank-logos/psib.svg | Public | 48.57 | 67.15 |
+| Karur Vysya Bank | /assets/bank-logos/kvbl.svg | Private | 49.84 | 58.69 |
+| UCO Bank | /assets/bank-logos/ucba.svg | Public | 53.56 | 49.05 |
+| CSB Bank | /assets/bank-logos/csbk.svg | Private | 44.15 | 48.69 |
+| Tamilnad Mercantile Bank | /assets/bank-logos/tmbl.svg | Private | 30.03 | 39.29 |
+| RBL Bank | /assets/bank-logos/ratn.svg | Private | 33.43 | 30.21 |
+| City Union Bank | /assets/bank-logos/ciub.svg | Private | 35.45 | 29.88 |
+| Central Bank of India | /assets/bank-logos/cbin.svg | Public | 97.19 | 27.87 |
+| Indian Overseas Bank | /assets/bank-logos/ioba.svg | Public | 15.55 | 20.40 |
+| DCB Bank | /assets/bank-logos/dcbl.svg | Private | 11.75 | 17.53 |
 
-## Public banks (₹ crore)
-
-| Bank | FY25 | FY26 |
-|---|---|---|
-| SBI (current accounts only) | 418.40 | **477.27** |
-| Bank of Baroda | 441.35 | 394.10 |
-| Indian Bank | 503.38 | 299.17 |
-| Canara Bank | 277.71 | 213.48 |
-| Punjab National Bank | 417.67 | 206.68 |
-| Bank of India | 170.83 | 132.81 |
-| Bank of Maharashtra | 152.86 | 129.72 |
-| Union Bank of India | 178.84 | 120.22 |
-| Punjab & Sind Bank | 48.57 | 67.15 |
-| UCO Bank | 53.56 | 49.05 |
-| Central Bank of India | 97.19 | 27.87 |
-| Indian Overseas Bank | 15.55 | 20.40 |
-
-The other banks' figures cover savings and current accounts.
+The faint line on each bar is FY25. Karnataka Bank reported nothing before FY26. Dhanlaxmi Bank and Nainital Bank reported no figure; that doesn't mean they charged nothing. Public banks' figures cover savings and current accounts.
 
 ## Why public banks fell
 
@@ -98,11 +97,13 @@ The other banks' figures cover savings and current accounts.
 
 ## Other charges public banks took in FY26
 
-| Charge | FY26 |
-|---|---|
-| Debit card annual fee | ₹7,563.75 cr (SBI: ₹3,117.03 cr) |
-| Current account maintenance fee (SBI only) | ₹232.91 cr |
-| ATM income, net of fees paid to other banks | −₹552.29 cr |
+{{stats}}
+
+| Charge | FY26 | |
+|---|---|---|
+| Debit card annual fee | ₹7,563.75 cr | SBI: ₹3,117.03 cr |
+| Current account fee (SBI only) | ₹232.91 cr | |
+| ATM income, net of fees paid to other banks | −₹552.29 cr | |
 
 RBI doesn't keep this split for private banks.
 
