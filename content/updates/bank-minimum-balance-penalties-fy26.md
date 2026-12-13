@@ -11,8 +11,8 @@ tile:
   figure: ₹7,087
   caption: crore in FY26
 sources:
-  - label: Rajya Sabha Unstarred Question 1027, answered 28 July 2026 (FY26 figures)
-    url: https://sansad.in/rs/questions/questions-and-answers
+  - label: Rajya Sabha Unstarred Question 1027, answered 28 July 2026 (copy)
+    url: https://avhishek.in/assets/updates/rajya-sabha-usq-1027-28-july-2026.pdf
     kind: official
   - label: Lok Sabha Starred Question 221, answered 9 March 2026 (FY23 to FY25 figures)
     url: https://sansad.in/getFile/loksabhaquestions/annex/187/AS221_ZITlzJ.pdf?source=pqals
@@ -24,7 +24,7 @@ sources:
     url: https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/MBLRDC201114.pdf
     kind: official
 ---
-The Finance Ministry told the Rajya Sabha on 28 July 2026 how much banks charged for not keeping the minimum balance in savings and current accounts. This is old data, but the numbers are worth knowing. FY26 figures are provisional, and this is money collected in charges, not profit.
+The Finance Ministry told the Rajya Sabha on 28 July 2026 how much banks charged for not keeping the minimum balance in savings and current accounts. This is old data, but the numbers are worth knowing. Private banks' FY26 figures are provisional, and this is money collected in charges, not profit.
 
 ## FY26 at a glance
 
@@ -101,7 +101,7 @@ The other banks' figures cover savings and current accounts.
 | Charge | FY26 |
 |---|---|
 | Debit card annual fee | ₹7,563.75 cr (SBI: ₹3,117.03 cr) |
-| Current account maintenance fee | ₹232.91 cr |
+| Current account maintenance fee (SBI only) | ₹232.91 cr |
 | ATM income, net of fees paid to other banks | −₹552.29 cr |
 
 RBI doesn't keep this split for private banks.
