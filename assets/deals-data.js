@@ -774,11 +774,12 @@ window.DAILY_DEALS = {
       { brand: "Amazon Shopping Voucher", discount: 3, value: 2500 },
     ] },
 
-    // 14 Dec: from Abhishek's post in project chat (no date given; posted 12:02 AM IST on 14 Dec).
+    // 14 Dec: from Abhishek's post in project chat (Goibibo Hotel added from his dated repost).
     { source: "cred", date: "2026-12-14", deals: [
       { brand: "Flipkart", discount: 3.5, value: 3000 },
       { brand: "Uber", discount: 5.5, value: 2000 },
       { brand: "Blinkit", discount: 2.75, value: 2500 },
+      { brand: "Goibibo Hotel", discount: 17, value: 3000 },
       { brand: "Lenskart", discount: 12, value: 1000 },
       { brand: "AJIO", discount: 7.75, value: 3000 },
       { brand: "MakeMyTrip", discount: 7.5, value: 5000 },
