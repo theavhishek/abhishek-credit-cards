@@ -297,3 +297,18 @@ channel, Telegram and X is still done by hand; nothing is posted automatically.
 The header and footer in `scripts/updates/templates/page.html` are a copy of the
 site's. When the nav or footer changes on the other pages, change it there too
 and rebuild.
+
+### Charts from tables
+
+Put `{{stats}}`, `{{chart}}` or `{{chart stack}}` on its own line right before a
+Markdown table, with a blank line between them. The build turns that table into
+a chart; the figures stay in the table.
+
+- `{{stats}}`: `Label | Value | Change` → number tiles (the first one is big).
+  A change starting with `+` shows red, `−` green, anything else grey.
+- `{{chart}}`: `Name | Logo | Sector | Before | After` → one bar per row with
+  the bank logo, sized by the last column, a faint mark at the earlier figure
+  and the % change. `Logo` (a path in `assets/bank-logos/`) and `Sector`
+  (colours the bar) are optional; `–` means no figure.
+- `{{chart stack}}`: `Label | Part A | Part B` → stacked bars with each row's
+  total and the change from the row above.
