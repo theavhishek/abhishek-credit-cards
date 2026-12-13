@@ -840,7 +840,7 @@ html[data-theme="dark"] .up-tile[data-cat="spend-offer"] { --up-tile-c: #1d4ed8;
 html[data-theme="dark"] .up-tile[data-cat="announcement"] { --up-tile-c: #7e22ce; }
 .up-tile-mark { display: flex; flex: none; align-items: center; height: 28cqi; margin-block-end: auto; }
 .up-tile-logo { width: auto; max-width: 100%; height: 100%; object-fit: contain; object-position: left center; }
-html[data-theme="dark"] .up-tile-logo[data-invert-dark] { filter: invert(1); }
+html[data-theme="dark"] .up-tile-logo[data-invert-dark] { filter: brightness(0) invert(1); }
 .up-tile-name {
   overflow: hidden;
   font-size: 14cqi;
