@@ -1,7 +1,9 @@
 ---
 type: news
 title: "HDFC Biz Black (BizBlack) Metal devaluation: tax rewards cut by 40% from 21 December 2026"
+seoTitle: "HDFC Biz Black (BizBlack) Devaluation: Tax Rewards Cut by 40%"
 summary: HDFC Biz Black (BizBlack) tax rewards cut by 40%, income tax and GST excluded from ₹50,000 accelerated reward eligibility, and the milestone moves to ₹4 lakh a calendar quarter with more exclusions.
+seoDescription: "HDFC Biz Black Metal Credit Card devaluation from 21 December 2026: tax and GST rewards cut by 40%, revised 5X eligibility and quarterly milestones."
 category: devaluation
 confirmation: official
 published: 2026-12-12

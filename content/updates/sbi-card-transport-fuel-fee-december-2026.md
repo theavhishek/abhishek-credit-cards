@@ -1,7 +1,9 @@
 ---
 type: news
 title: "SBI Card’s new transport and fuel fees from 1 December 2026"
+seoTitle: "SBI Card Transport and Fuel Fees from 1 Dec 2026 | Avhishek"
 summary: The 1% transport fee is assessed per transaction; the fuel fee depends on total fuel spending in a billing cycle.
+seoDescription: "From 1 Dec 2026, SBI Card charges 1% on transport transactions above ₹30,000 and on fuel when a cycle's fuel spend tops ₹50,000. How to check your fee."
 category: devaluation
 confirmation: official
 published: 2026-10-27

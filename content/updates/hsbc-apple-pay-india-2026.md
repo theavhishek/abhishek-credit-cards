@@ -1,7 +1,9 @@
 ---
 type: news
 title: "HSBC Visa and Mastercard credit cards get Apple Pay"
+seoTitle: "HSBC Visa & Mastercard on Apple Pay India | Avhishek"
 summary: Apple Pay is now available for eligible HSBC India Visa and Mastercard retail credit cards. Check which cards qualify, how to add yours to Apple Wallet, and where you can pay.
+seoDescription: "Apple Pay now works with eligible HSBC India Visa and Mastercard credit cards. Which cards qualify, how to add yours to Apple Wallet and where to pay."
 category: announcement
 confirmation: official
 published: 2026-12-02

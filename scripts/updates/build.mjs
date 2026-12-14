@@ -109,7 +109,7 @@ const indexVersion = hash(indexJson);
 
 /* ---------- Shared bits ---------- */
 
-const author = { "@type": "Person", name: "Abhishek Meena", url: `${SITE}/` };
+const author = { "@type": "Person", "@id": `${SITE}/#author`, name: "Abhishek Meena", url: `${SITE}/about` };
 const crumbs = (trail) => ({
   "@type": "BreadcrumbList",
   itemListElement: trail.map(([name, item], n) => ({ "@type": "ListItem", position: n + 1, name, item })),
@@ -683,36 +683,13 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     ],
   };
 
-  const seoTitles = {
-    "au-kosmo-kiwi-credit-card-reward-changes-january-2027": "AU KOSMO Rewards Increased to 1% from Jan 2027, With a Catch",
-    "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC Biz Black (BizBlack) Devaluation: Tax Rewards Cut by 40%",
-    "bobcard-credit-card-changes-january-2027": "BOBCARD Credit Card Changes Jan 2027 | Avhishek",
-    "equitas-credit-card-devaluation-february-2027": "Equitas Credit Card Devaluation 2027: Revised Rewards & Benefits",
-    "hsbc-apple-pay-india-2026": "HSBC Visa & Mastercard on Apple Pay India | Avhishek",
-    "axis-magnus-burgundy-atlas-changes-2027": "Axis Magnus Burgundy & Atlas Changes 2027 | Avhishek",
-    "kotak-credit-card-changes-january-2027": "Kotak Credit Card Changes Jan 2027 | Avhishek",
-    "equitas-savings-account-charges-january-2027": "Equitas Savings Charges from Jan 2027 | Avhishek",
-    "instinct-ai-whatsapp-india-december-14": "Instinct AI Leaves WhatsApp in India Dec 14 | Avhishek",
-    "amazon-pay-gift-card-limits-raised-2026": "Amazon Pay Gift Card Limits 2026: ₹50K a Month | Avhishek",
-    "hdfc-credit-cards-against-fixed-deposit-2026": "HDFC Credit Cards Against FD: 12 Cards | Avhishek",
-    "bobcard-airport-lounge-list-33": "BOBCARD Lounge List 2026: 83 to 33 Lounges | Full List",
-    "icici-credit-card-changes-december-2026": "ICICI Card Changes Dec 2026: INOX, Fees | Avhishek",
-    "hdfc-tata-neu-neucoins-manual-claim-november-2026": "Tata Neu NeuCoins: Manual Claims | Avhishek",
-    "pnb-credit-card-charges-revised-november-2026": "PNB Card Charges from Nov 2026 | Avhishek",
-    "pnb-navratri-dussehra-cashback-2026": "PNB Card Navratri Cashback | Avhishek",
-  };
-  // Search-result descriptions that differ from the feed summary.
-  const seoDescriptions = {
-    "au-kosmo-kiwi-credit-card-reward-changes-january-2027": "AU Bank KOSMO Kiwi Credit Card will offer 1% rewards on eligible online, POS and contactless transactions of ₹1,000 or more from 14 January 2027.",
-    "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC Biz Black Metal Credit Card devaluation from 21 December 2026: tax and GST rewards cut by 40%, revised 5X eligibility and quarterly milestones.",
-  };
-  if (item.category === "recap") seoTitles[item.slug] = `${recapMonth(item)} Credit Card Recap: All Changes | Avhishek`;
-  const shortTitle = item.title.length <= 49 ? item.title : item.title.slice(0, 46).replace(/\s+\S*$/, "") + "…";
-  const title = seoTitles[item.slug] || `${shortTitle} | Avhishek`;
+  // Search titles and descriptions are written by hand (seoTitle / seoDescription in the
+  // front matter); lib.mjs refuses a page whose plain title or summary would be cut off.
+  const title = item.seoTitle || (item.category === "recap" ? `${recapMonth(item)} Credit Card Recap: All Changes | Avhishek` : `${item.title} | Avhishek`);
   const html = fill(template, {
     source: item.file.replaceAll("\\", "/"),
     robots: "index, follow",
-    description: esc(seoDescriptions[item.slug] || item.summary),
+    description: esc(item.seoDescription || item.summary),
     ogType: "article",
     ogTitle: esc(item.title),
     canonical,

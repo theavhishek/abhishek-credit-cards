@@ -1,7 +1,9 @@
 ---
 type: news
 title: "Happy new year from Axis: fewer miles on Magnus for Burgundy and Atlas, higher fees"
+seoTitle: "Axis Magnus Burgundy & Atlas Changes 2027 | Avhishek"
 summary: From 1 January 2027, Magnus for Burgundy moves to 5:2 and 5:3 transfers with lower earn rates, and Atlas to 2:1 and 1:1, up to 75% fewer miles. From 1 July, Atlas costs ₹10,000 + GST and Magnus for Burgundy ₹40,000 + GST.
+seoDescription: "From 1 Jan 2027, Magnus for Burgundy moves to 5:2 and 5:3 transfers and Atlas to 2:1 and 1:1, up to 75% fewer miles. Fees rise from 1 July 2027."
 category: devaluation
 confirmation: official
 published: 2026-12-01

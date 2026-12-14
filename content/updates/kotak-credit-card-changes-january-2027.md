@@ -1,7 +1,9 @@
 ---
 type: news
 title: "Happy new year from Kotak: pay ₹99 to redeem your own reward points"
+seoTitle: "Kotak Credit Card Changes Jan 2027 | Avhishek"
 summary: Kotak's new year gifts from 10 January 2027 are a ₹99 + GST fee per redemption, 1% on railway and toll spends above ₹25,000 a cycle, and points taken back on purchases that got an instant discount. Ten spend types stop counting for fee waivers too.
+seoDescription: "From 10 Jan 2027, Kotak charges ₹99 + GST per redemption and 1% on railway and toll spends above ₹25,000 a cycle, and 10 spend types stop counting for waivers."
 category: devaluation
 confirmation: official
 published: 2026-12-01

@@ -1,7 +1,9 @@
 ---
 type: offer
 title: "ICICI Visa KING offer: ₹2 lakh gets you in, only the top 505 spenders win"
+seoTitle: "ICICI Visa KING Offer 2026: ₹2 Lakh Spend, Top 505 Win"
 summary: Register by missed call and spend at least ₹2 lakh on one eligible ICICI Bank Visa credit card from 1 to 30 November 2026. The top 5 spenders get to meet Bollywood stars; the next 500 get two red-carpet screening tickets each.
+seoDescription: "Spend ₹2 lakh on an ICICI Visa credit card from 1 to 30 Nov 2026. The top 5 spenders meet the stars; the next 500 get two red-carpet screening tickets."
 category: spend-offer
 published: 2026-10-27
 issuer: ICICI Bank

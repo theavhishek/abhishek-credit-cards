@@ -1,7 +1,9 @@
 ---
 type: news
 title: "RBL Bank revaluation: rent and utility bills now earn rewards, 1% fee goes"
+seoTitle: "RBL Credit Cards: Rent and Utility Earn Rewards from Dec 2026"
 summary: From 1 December 2026, utility (MCC 4900) and rent (MCC 6513) spends on RBL Bank credit cards earn reward points or cashback, count toward milestones, spend-based lounge access and fee waivers, and the 1% fee on them is dropped.
+seoDescription: "From 1 Dec 2026, rent and utility spends on RBL credit cards earn rewards and count for milestones, lounges and fee waivers, and the 1% fee on them is gone."
 category: revaluation
 confirmation: official
 published: 2026-11-23

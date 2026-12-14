@@ -1,6 +1,7 @@
 ---
 type: news
 title: Instinct AI Will Stop Working on WhatsApp in India From December 14
+seoTitle: "Instinct AI Leaves WhatsApp in India Dec 14 | Avhishek"
 summary: Instinct AI will stop working on WhatsApp in India and most other markets from December 14. Here is where users can continue using it.
 category: announcement
 confirmation: official

@@ -1,7 +1,9 @@
 ---
 type: news
 title: "Equitas SELFE devalued: top-tier points are now worth half"
+seoTitle: "Equitas SELFE Devaluation: Diamond Points Now Worth Half"
 summary: On the SELFE credit card, a Diamond-tier point now gets ₹0.50 on flights, hotels and vouchers, down from ₹1, and ₹0.30 as cashback, down from ₹0.50. That takes the top tier from about 10% valueback to 5%.
+seoDescription: "Equitas SELFE Diamond-tier points now get ₹0.50 on flights, hotels and vouchers (was ₹1) and ₹0.30 as cashback (was ₹0.50): about 10% valueback down to 5%."
 category: devaluation
 confirmation: official
 published: 2026-11-22

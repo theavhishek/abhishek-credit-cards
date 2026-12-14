@@ -4,6 +4,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.avhishek\\.in"
+        }
+      ],
+      "destination": "https://avhishek.in/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

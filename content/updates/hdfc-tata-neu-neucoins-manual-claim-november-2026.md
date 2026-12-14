@@ -1,7 +1,9 @@
 ---
 type: news
 title: HDFC Tata Neu credit cards: NeuCoins must be claimed by hand from 25 November 2026, or they expire
+seoTitle: "Tata Neu NeuCoins: Manual Claims | Avhishek"
 summary: From 25 November 2026, NeuCoins earned on Tata Neu HDFC Bank credit cards stop moving to Tata Neu automatically. Claim them in the Tata Neu app (minimum 100, up to 3 claims a day) within 12 months of the statement, or they expire.
+seoDescription: "From 25 Nov 2026, Tata Neu HDFC card NeuCoins must be claimed in the Tata Neu app within 12 months of the statement, or they expire. Minimum 100 a claim."
 category: devaluation
 confirmation: official
 published: 2026-10-23

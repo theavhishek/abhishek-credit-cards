@@ -1,7 +1,9 @@
 ---
 type: news
 title: "slice S price and benefits revealed: ₹299 a month for 6.9% on atom and a zero forex Visa card"
+seoTitle: "slice S Price and Benefits: ₹299 a Month, 6.9% on atom"
 summary: slice S costs ₹299 a month or ₹2,999 a year, GST included. It gives 6.9% on atom money, a zero forex Visa Signature card, 5x monies on travel, 3x on UPI autopay and an extra limit of up to 90% of your atom balance.
+seoDescription: "slice S costs ₹299 a month or ₹2,999 a year with GST. It gives 6.9% on atom money, a zero forex Visa Signature card and 5x monies on travel."
 category: announcement
 confirmation: official
 published: 2026-12-10

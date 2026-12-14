@@ -1,7 +1,9 @@
 ---
 type: news
 title: "Amazon raises gift card limits on cards: ₹50,000 a month, ₹6 lakh a year"
+seoTitle: "Amazon Pay Gift Card Limits 2026: ₹50K a Month | Avhishek"
 summary: Amazon has raised how much you can spend on Amazon Pay Gift Cards with a card. It's now ₹50,000 in 30 days (was ₹30,000), ₹1,00,000 in 60 days, ₹1,50,000 in 90 days and ₹6,00,000 in a year.
+seoDescription: "Amazon Pay Gift Card limits on cards are now ₹50,000 in 30 days (was ₹30,000), ₹1.5 lakh in 90 days and ₹6 lakh a year. The new limits, in one table."
 category: announcement
 confirmation: official
 published: 2026-11-13

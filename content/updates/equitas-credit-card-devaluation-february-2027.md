@@ -1,7 +1,9 @@
 ---
 type: news
 title: "Equitas backtracks: credit card devaluation pushed to 1 February 2027"
+seoTitle: "Equitas Credit Card Devaluation 2027: Revised Rewards & Benefits"
 summary: Equitas Bank has postponed its credit card reward devaluation to 1 February 2027 after customer complaints. Here are the revised redemption rates for SELFE, Tiga and PowerMiles, the reward caps, and the benefit cuts coming on 1 April 2027.
+seoDescription: "Equitas has pushed its credit card devaluation to 1 February 2027. Revised redemption rates for SELFE, Tiga and PowerMiles, caps and the April 2027 cuts."
 category: devaluation
 confirmation: official
 published: 2026-12-04
