@@ -18,6 +18,7 @@ import { CARDS as OFFER_CARDS } from "../offers/cards.mjs";
 import { banner as offerBanner } from "../offers/banner.mjs";
 import { createRequire } from "node:module";
 const REWARDS = createRequire(import.meta.url)("../../assets/updates-rewards.js");
+const lifecycle = createRequire(import.meta.url)("../../assets/lifecycle.js");
 
 const args = process.argv.slice(2);
 const CHECK = args.includes("--check");
@@ -73,6 +74,7 @@ const pages = items.filter((i) => i.page);
 const assetVersions = {
   css: hash(read("assets/updates.css")),
   core: hash(read("assets/updates-core.js")),
+  lifecycle: hash(read("assets/lifecycle.js")),
   js: hash(read("assets/updates.js")),
   article: hash(read("assets/updates-article.js")),
   calc: hash(read("assets/updates-calc.js")),
@@ -730,6 +732,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     skipLabel: "Skip to article",
     main,
     coreVersion: assetVersions.core,
+    lifecycleVersion: assetVersions.lifecycle,
     scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
@@ -784,6 +787,7 @@ ${breadcrumbHtml([["Updates", "/updates"], ["Archive"]])}
     skipLabel: "Skip to updates",
     main,
     coreVersion: assetVersions.core,
+    lifecycleVersion: assetVersions.lifecycle,
     scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n`,
   });
   return previewise(html);
@@ -1149,11 +1153,27 @@ function buildRecapHub() {
         ${recapStatsHtml(stats, "rc-stats", "        ")}
         <span class="rc-go">Read the ${esc(monthWord)} recap${ARROW_SVG}</span>
       </a>${coming.length && next ? `
-      <section class="rc-next" aria-labelledby="rc-next-title">
+      <section class="rc-next" aria-labelledby="rc-next-title">${(() => {
+        // Split by IST date at build time; assets/lifecycle.js moves items again as days pass.
+        const today = lifecycle.todayIST(NOW);
+        const rows = coming.map((r) => ({ ...r, iso: recapIso(r.date, latest) }));
+        const li = (r) => `          <li data-life data-life-on="${esc(r.iso)}"><span class="rc-next-date">${esc(r.date)}</span><span>${esc(r.text)}</span></li>`;
+        const open = rows.filter((r) => !r.iso || r.iso >= today);
+        const done = rows.filter((r) => r.iso && r.iso < today).reverse();
+        return `
+        <div data-life-open${open.length ? "" : " hidden"}>
         <h2 id="rc-next-title">Coming in ${esc(next.short)}</h2>
-        <ol>
-${coming.map((r) => `          <li><span class="rc-next-date">${esc(r.date)}</span><span>${esc(r.text)}</span></li>`).join("\n")}
+        <ol data-life-split="#rc-done-list">
+${open.map(li).join("\n")}
         </ol>
+        </div>
+        <div class="rc-done" data-life-done${done.length ? "" : " hidden"}>
+        <h3>Already happened</h3>
+        <ol id="rc-done-list">
+${done.map(li).join("\n")}
+        </ol>
+        </div>`;
+      })()}
       </section>` : ""}
     </div>
 
@@ -1215,6 +1235,7 @@ ${breadcrumbHtml([["Monthly recap"]])}
     skipLabel: "Skip to the recap",
     main,
     coreVersion: assetVersions.core,
+    lifecycleVersion: assetVersions.lifecycle,
     scripts: "",
   });
   return previewise(recapNav(html));
