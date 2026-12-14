@@ -13,8 +13,8 @@ tile:
   figure: 1%
   caption: on ₹1,000+ spends
   logo: /assets/bank-logos/aubl.svg
-image: /assets/updates/au-kosmo-kiwi-credit-card.jpg
-imageAlt: The green AU KOSMO RuPay credit card with an astronaut on it, next to a phone showing the Kiwi app
+image: /assets/updates/au-kosmo-credit-card.webp
+imageAlt: The green AU KOSMO RuPay credit card from AU Small Finance Bank, with a floating astronaut on it
 sources:
   - label: "AU Small Finance Bank, Credit Card Member Agreement dated 2 December 2026, section 22.8.13 (PDF, page 30)"
     url: https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=30
