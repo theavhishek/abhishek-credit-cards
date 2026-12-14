@@ -261,6 +261,17 @@
       "permanent": true
     },
     {
+      "source": "/calculator",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/tools",
+      "permanent": true
+    },
+    {
       "source": "/coming-soon",
       "destination": "/",
       "permanent": true
