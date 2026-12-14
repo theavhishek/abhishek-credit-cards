@@ -134,6 +134,8 @@ html[data-theme="dark"] .hm-title-accent {
   /* Each word keeps its own width so home.js can size the slot to the visible one. */
   .hm-card-kind > span { grid-area: 1 / 1; justify-self: start; }
   .hm-card-kind-credit { animation: hm-card-credit 2.4s cubic-bezier(0.3, 0.1, 0.2, 1) 2.55s both; }
+  /* The word comes from CSS so the h1's text reads "credit card", not "creditdebit card". */
+  .hm-card-kind-debit::before { content: attr(data-word); }
   .hm-card-kind-debit {
     display: block;
     animation: hm-card-debit 2.4s cubic-bezier(0.3, 0.1, 0.2, 1) 2.55s both;

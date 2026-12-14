@@ -22,7 +22,7 @@ export const PAGES = [
     eyebrow: "Reviews · Bank support · Tools",
     title: "There’s more to your credit card.",
     subtitle: "Firsthand card reviews, bank helplines and free tools for India.",
-    stats: [["51", "cards I hold"], ["26", "bank helplines"], ["Free", "no sign-up"]],
+    stats: [["53", "cards I hold"], ["26", "bank helplines"], ["Free", "no sign-up"]],
     visual: { cards: ["hdfc-infinia", "axis-atlas", "eternal-sbi-card"] },
   },
   {
