@@ -37,6 +37,8 @@ const pages = [
   { file: "portfolio.html", t: "My card collection", u: "https://cards.avhishek.in/", k: "page", w: "portfolio cards collection lifetime free rupay" },
   { file: "home.html", t: "Home", u: "/", k: "page", w: "avhishek home" },
   { file: "links.html", t: "Links", u: "/links", k: "page", w: "social instagram whatsapp channel telegram youtube x twitter follow" },
+  { file: "about.html", t: "About", u: "/about", k: "page", w: "about abhishek meena who contact corrections how reviews are made" },
+  { file: "privacy.html", t: "Privacy", u: "/privacy", k: "page", w: "privacy analytics cookies umami google newsletter email data" },
   { file: "disclaimer.html", t: "Disclaimer", u: "/disclaimer", k: "page", w: "affiliate disclosure privacy" },
 ];
 
