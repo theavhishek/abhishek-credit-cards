@@ -122,7 +122,7 @@
   <link rel="stylesheet" href="assets/ui.css?v=20261210">
   <link rel="stylesheet" href="assets/backdrop.css?v=10">
   <link rel="stylesheet" href="assets/header.css?v=10">
-  <link rel="stylesheet" href="assets/legal-page.css?v=20261210">
+  <link rel="stylesheet" href="assets/legal-page.css?v=20261214">
   <link rel="stylesheet" href="assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="assets/polish.css?v=5">
@@ -217,17 +217,21 @@
     </section>
 
     <div class="lg-body">
-      <aside class="lg-toc" aria-labelledby="lg-toc-title">
-        <h2 id="lg-toc-title" class="lg-toc-title">On this page</h2>
-        <ol>
-          <li><a href="#analytics">Analytics</a></li>
-          <li><a href="#newsletter">Email updates</a></li>
-          <li><a href="#browser">Saved in your browser</a></li>
-          <li><a href="#hosting">Hosting</a></li>
-          <li><a href="#others">Other websites</a></li>
-          <li><a href="#choices">Your choices</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ol>
+      <aside class="rv-toc lg-toc" aria-labelledby="toc-title">
+        <details class="rv-toc-box" open>
+          <summary id="toc-title">On this page</summary>
+          <nav aria-label="On this page">
+            <ol>
+              <li><a href="#analytics">Analytics</a></li>
+              <li><a href="#newsletter">Email updates</a></li>
+              <li><a href="#browser">Saved in your browser</a></li>
+              <li><a href="#hosting">Hosting</a></li>
+              <li><a href="#others">Other websites</a></li>
+              <li><a href="#choices">Your choices</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ol>
+          </nav>
+        </details>
       </aside>
       <article class="lg-article">
         <section id="analytics" class="lg-section">
@@ -371,5 +375,6 @@
   <script src="assets/motion.js?v=8" defer></script>
   <script src="assets/site-search.js?v=4" defer></script>
   <script src="assets/deals-bar.js?v=3" defer></script>
+  <script src="/assets/review-page.js?v=6" defer></script>
 </body>
 </html>
