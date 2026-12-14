@@ -561,7 +561,7 @@ function buildArticle(item) {
   // Same two-line byline as the card reviews: name, then last-update date · read time.
   const shown = lastChanged(item);
   const reviewDate = new Date(`${core.isoDate(shown)}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-  const byline = `<strong>Abhishek Meena</strong><span class="rv-byline-meta"><time datetime="${core.isoDate(shown)}">${esc(reviewDate)}</time><span aria-hidden="true">·</span><span>${minutes} min read</span></span>`;
+  const byline = `<a class="rv-byline-name" href="/about" rel="author">Abhishek Meena</a><span class="rv-byline-meta"><time datetime="${core.isoDate(shown)}">${esc(reviewDate)}</time><span aria-hidden="true">·</span><span>${minutes} min read</span></span>`;
 
   const figure = item.image
     ? `<figure class="up-article-figure${item.image.height >= item.image.width ? " is-portrait" : ""}"><img src="${esc(item.image.src)}" alt="${esc(item.image.alt)}" width="${item.image.width}" height="${item.image.height}" fetchpriority="high"></figure>`
@@ -723,7 +723,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     articleMeta: `  <meta property="article:published_time" content="${articleDateTime(item.published)}">\n  <meta property="article:modified_time" content="${articleDateTime(modified)}">\n`,
     title: esc(title),
     jsonld: json(graph),
-    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=20261210c">\n  <link rel="stylesheet" href="/assets/follow.css?v=4">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n' + (hasXEmbed ? `  <link rel="stylesheet" href="/assets/update-x-embed.css?v=${hash(read("assets/update-x-embed.css"))}">\n` : "") + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : ""),
+    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=20261214">\n  <link rel="stylesheet" href="/assets/follow.css?v=4">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">\n' + (hasXEmbed ? `  <link rel="stylesheet" href="/assets/update-x-embed.css?v=${hash(read("assets/update-x-embed.css"))}">\n` : "") + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : ""),
     cssVersion: assetVersions.css,
     bodyClass: "reviews-page up-page",
     skipTarget: "article",

@@ -99,6 +99,22 @@ export const PAGES = [
     visual: { tiles: "latest" },
   },
   {
+    file: "about.jpg",
+    alt: "About Abhishek Meena: 53 credit cards from 22 issuers, reviewed from real statements",
+    eyebrow: "About",
+    title: "Cards I hold, statements I read.",
+    subtitle: "Who writes avhishek.in, how reviews are made and how to reach me.",
+    stats: [["53", "cards I hold"], ["22", "issuers"]],
+    visual: { cards: ["amex-platinum-travel", "icici-emeralde-private", "hdfc-diners-black"] },
+  },
+  {
+    file: "privacy.jpg",
+    alt: "Privacy at avhishek.in: what the site collects and why",
+    eyebrow: "Privacy",
+    title: "What this site collects.",
+    subtitle: "Page-view analytics, your email only if you subscribe, and settings kept in your own browser.",
+  },
+  {
     file: "disclaimer.jpg",
     alt: "Disclaimer and affiliate disclosure for avhishek.in",
     eyebrow: "Disclaimer",

@@ -228,6 +228,28 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/about",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about#contact",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
       "source": "/coming-soon",
       "destination": "/",
       "permanent": true
