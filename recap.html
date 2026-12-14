@@ -54,13 +54,13 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/bricolage-grotesque-vf.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/geist-sans-vf-1.9.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/font.css?v=20261210e">
-  <link rel="stylesheet" href="/assets/site.css?v=20261210">
+  <link rel="stylesheet" href="/assets/site.css?v=20261214">
   <link rel="stylesheet" href="/assets/plane-switch-home.css?v=3">
   <link rel="stylesheet" href="/assets/footer.css?v=7">
   <link rel="stylesheet" href="/assets/brand-wordmark.css?v=2">
   <link rel="stylesheet" href="/assets/typography.css?v=1">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
-  <link rel="stylesheet" href="/assets/recap.css?v=47a89296">
+  <link rel="stylesheet" href="/assets/recap.css?v=9458d5f6">
   <link rel="stylesheet" href="/assets/backdrop.css?v=10">
   <link rel="stylesheet" href="/assets/header.css?v=10">
   <link rel="stylesheet" href="/assets/updates.css?v=94aa6797">
@@ -149,16 +149,23 @@
         <span class="rc-go">Read the November recap<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <section class="rc-next" aria-labelledby="rc-next-title">
+        <div data-life-open>
         <h2 id="rc-next-title">Coming in December</h2>
-        <ol>
-          <li><span class="rc-next-date">1 Dec</span><span>RBL rent and utility rewards start</span></li>
-          <li><span class="rc-next-date">1 Dec</span><span>SBI Card 1% fee on big transport and fuel spends</span></li>
-          <li><span class="rc-next-date">11 Dec</span><span>ICICI card replacement goes to ₹300 + GST</span></li>
-          <li><span class="rc-next-date">15 Dec</span><span>ICICI INOX and insurance perks end</span></li>
-          <li><span class="rc-next-date">15 Dec</span><span>Axis Vistara cards stop working for new spends</span></li>
-          <li><span class="rc-next-date">21 Dec</span><span>HDFC BizBlack reward changes start</span></li>
-          <li><span class="rc-next-date">31 Dec</span><span>PhonePe HDFC lifetime free offer ends (extended from 12 Dec)</span></li>
+        <ol data-life-split="#rc-done-list">
+          <li data-life data-life-on="2026-12-15"><span class="rc-next-date">15 Dec</span><span>ICICI INOX and insurance perks end</span></li>
+          <li data-life data-life-on="2026-12-15"><span class="rc-next-date">15 Dec</span><span>Axis Vistara cards stop working for new spends</span></li>
+          <li data-life data-life-on="2026-12-21"><span class="rc-next-date">21 Dec</span><span>HDFC BizBlack reward changes start</span></li>
+          <li data-life data-life-on="2026-12-31"><span class="rc-next-date">31 Dec</span><span>PhonePe HDFC lifetime free offer ends (extended from 12 Dec)</span></li>
         </ol>
+        </div>
+        <div class="rc-done" data-life-done>
+        <h3>Already happened</h3>
+        <ol id="rc-done-list">
+          <li data-life data-life-on="2026-12-11"><span class="rc-next-date">11 Dec</span><span>ICICI card replacement goes to ₹300 + GST</span></li>
+          <li data-life data-life-on="2026-12-01"><span class="rc-next-date">1 Dec</span><span>SBI Card 1% fee on big transport and fuel spends</span></li>
+          <li data-life data-life-on="2026-12-01"><span class="rc-next-date">1 Dec</span><span>RBL rent and utility rewards start</span></li>
+        </ol>
+        </div>
       </section>
     </div>
 
@@ -390,6 +397,7 @@
 
   <script src="/assets/card-reviews.js?v=4"></script>
   <script src="/assets/updates-core.js?v=aae3aaca" defer></script>
+  <script src="/assets/lifecycle.js?v=e331be34" defer></script>
   <script type="module" src="/assets/arc-tabs.js?v=7"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=8" defer></script>

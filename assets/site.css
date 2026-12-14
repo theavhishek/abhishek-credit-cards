@@ -244,3 +244,6 @@ html[data-theme="dark"] .disclaimer-link{color:#60a5fa}
   opacity: .42;
   transform: none;
 }
+
+/* Dated content (assets/lifecycle.js): a hidden state must stay hidden whatever display the component sets. */
+[data-life-show][hidden], [data-life-open][hidden], [data-life-done][hidden] { display: none !important; }
