@@ -219,6 +219,49 @@ converter:
 The result is rounded down to whole points. Take every ratio and limit from the
 partner's or the bank's own page.
 
+### Yearly value calculator
+
+A card launch or revamp can carry a calculator that adds up a year: monthly
+spend sliders that earn points (one can carry a % fee, like a rent fee), perks
+counted in uses a year (a capped BOGO, a capped monthly cashback) and the annual
+fee, waived or charged. Add a `valueCalc:` block and put `{{value}}` on its own
+line in the body. Maths in `assets/updates-value.js`, shared by the build and
+the browser.
+
+```yaml
+valueCalc:
+  title: Work out a year on Simply Cash   # optional
+  intro: Slide to what you spend in a month.   # optional
+  per: 150                              # ₹ per block of points
+  pointValue: 0.5                       # ₹ a point
+  gst: 18                               # on fees
+  spends:
+    - label: Regular spends
+      points: 5                         # points per block
+      max: 200000
+      step: 5000
+      value: 50000
+    - label: Rent, MCC 6513
+      points: 1
+      max: 100000
+      fee: 1                            # optional % fee on this spend (+ GST)
+      feeLabel: 1% rent fee
+  perks:
+    - label: Months you use the BOGO
+      each: 500                         # ₹ per use
+      max: 12
+      value: 12
+      unit: months
+  fee:
+    label: Annual fee
+    amount: 2500
+    waivedLabel: Waived
+    chargedLabel: Charged
+  note: How the numbers are worked out.  # optional
+```
+
+Take every rate, cap and fee from the official terms.
+
 ## How offer status works
 
 Status is worked out in Indian Standard Time, in the visitor's browser, every

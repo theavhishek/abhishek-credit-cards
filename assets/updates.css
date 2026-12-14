@@ -1206,6 +1206,11 @@ a.up-thumb { transition: opacity 150ms ease-out; }
 .up-rwd-yes + .up-rwd-rule, .up-rwd-no + .up-rwd-rule { margin-block-start: 2px; font-size: 0.75rem; }
 .up-rwd-cap { display: inline-block; margin-inline-start: 4px; padding: 0 6px; border-radius: 999px; background: var(--up-fill-strong); font-size: 0.75rem; font-weight: 600; color: var(--muted); }
 
+/* Yearly value calculator ({{value}} in the body, `valueCalc:` frontmatter); reuses the rewards calculator styles. */
+.up-val .up-rwd-slider .rv-calc-input output { font-size: 1.375rem; }
+.up-val-table td:nth-child(2) { font-weight: 500; color: var(--muted); }
+.up-val-table td.up-rwd-no { color: var(--up-danger); }
+
 /* ---------- Small images inside update tables (card thumbnails) ---------- */
 .up-prose .up-inline-img { display: block; inline-size: 72px; block-size: auto; aspect-ratio: 1.586; object-fit: contain; margin-block-end: 8px; border-radius: 5px; }
 .up-prose .rv-table td em { display: block; margin-block-start: 2px; font-style: normal; font-size: var(--rv-fs-small, 0.875rem); line-height: 1.4; color: var(--muted); }

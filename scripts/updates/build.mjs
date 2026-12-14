@@ -18,6 +18,7 @@ import { CARDS as OFFER_CARDS } from "../offers/cards.mjs";
 import { banner as offerBanner } from "../offers/banner.mjs";
 import { createRequire } from "node:module";
 const REWARDS = createRequire(import.meta.url)("../../assets/updates-rewards.js");
+const VALUE = createRequire(import.meta.url)("../../assets/updates-value.js");
 const lifecycle = createRequire(import.meta.url)("../../assets/lifecycle.js");
 
 const args = process.argv.slice(2);
@@ -81,6 +82,7 @@ const assetVersions = {
   limit: hash(read("assets/updates-limit.js")),
   convert: hash(read("assets/updates-convert.js")),
   rewards: hash(read("assets/updates-rewards.js")),
+  value: hash(read("assets/updates-value.js")),
 };
 
 const lastChanged = (item) => item.updated || item.published;
@@ -548,6 +550,52 @@ function rewardCalcHtml(item) {
         </section>`;
 }
 
+/* ---------- Yearly value calculator (valueCalc: in the frontmatter) ---------- */
+// assets/updates-value.js does the maths for both the baked HTML and the live view.
+function withValueCalc(item, html) {
+  if (!item.valueCalc) return html;
+  return html.replace("<p>{{value}}</p>", valueCalcHtml(item));
+}
+function valueCalcHtml(item) {
+  const c = item.valueCalc;
+  const out = VALUE.results(c, c.spends.map((s) => s.value), c.perks.map((p) => p.value), false);
+  const pct = (v, max) => `${+(v / max * 100).toFixed(3)}%`;
+  const count = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+  const slider = (id, label, v, max, step, attr, shown, ends) => `<div class="up-rwd-slider">
+              <div class="rv-calc-input">
+                <label for="${id}">${esc(label)}</label>
+                <output for="${id}">${esc(shown)}</output>
+              </div>
+              <div class="rv-meter">
+                <div class="rv-meter-rail">
+                  <div class="rv-meter-track" aria-hidden="true">
+                    <span class="rv-meter-earn up-calc-fill" style="inline-size:${pct(v, max)}"></span>
+                  </div>
+                  <input id="${id}" type="range" min="0" max="${max}" step="${step}" value="${v}" ${attr} aria-valuetext="${esc(shown)}">
+                </div>
+                <div class="rv-meter-scale" aria-hidden="true"><span>${esc(ends[0])}</span><span>${esc(ends[1])}</span></div>
+              </div>
+            </div>`;
+  const spends = c.spends.map((s, i) => slider(`val-spend-${i + 1}`, s.label, s.value, s.max, s.step, "data-spend", `${rupees(s.value)} a month`, ["₹0", rupees(s.max)]));
+  const perks = c.perks.map((p, i) => slider(`val-perk-${i + 1}`, p.label, p.value, p.max, 1, `data-perk data-unit="${esc(p.unit)}"`, `${count.format(p.value)} ${p.unit}`, ["0", count.format(p.max)]));
+  const fee = c.fee ? `
+            <fieldset class="up-rwd-opts">
+              <legend>${esc(c.fee.label)}</legend>
+              <label class="up-rwd-opt"><input type="radio" name="val-fee" value="waived" checked><span>${esc(c.fee.waivedLabel)}</span><b>₹0</b></label>
+              <label class="up-rwd-opt"><input type="radio" name="val-fee" value="charged"><span>${esc(c.fee.chargedLabel)}</span><b>${rupees(c.fee.amount * (1 + c.gst / 100))} with GST</b></label>
+            </fieldset>` : "";
+  return `<section class="rv-calc up-calc up-rwd up-val" data-val="${esc(JSON.stringify(c))}" id="value-calculator" aria-labelledby="val-title">
+          <div class="rv-calc-intro">
+            <h2 id="val-title">${esc(c.title)}</h2>${c.intro ? `\n            <p>${esc(c.intro)}</p>` : ""}
+          </div>
+          <div class="up-rwd-body">
+            ${[...spends, ...perks].join("\n            ")}${fee}
+            <p class="up-rwd-summary" role="status">${out.summary}</p>
+            <div class="up-rwd-results">${out.table}</div>${c.note ? `\n            <p class="up-conv-note">${esc(c.note)}</p>` : ""}
+          </div>
+        </section>`;
+}
+
 // A post's own 1200×630 card when one has been rendered, else its poster, else the hub image.
 function ogImage(item) {
   const file = `updates/${item.slug}.jpg`;
@@ -639,9 +687,9 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         ${recapView ? recapView.body : `<section class="rv-section up-prose">
-          ${withRewardCalc(item, withCompare(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
+          ${withValueCalc(item, withRewardCalc(item, withCompare(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml))))))}
+            : item.bodyHtml)))))))}
         </section>`}
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>
@@ -719,7 +767,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     main,
     coreVersion: assetVersions.core,
     lifecycleVersion: assetVersions.lifecycle,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }
