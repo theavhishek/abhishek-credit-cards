@@ -1,7 +1,9 @@
 ---
 type: news
 title: Amex Membership Rewards points now transfer to Air India Maharaja Club
+seoTitle: "Amex Points to Air India Maharaja Club: 5:2 or 3:1 | Avhishek"
 summary: American Express India cardholders can move Membership Rewards points to Air India Maharaja Club. Platinum, Centurion and Platinum Corporate cards get 5:2; every other Amex card gets 3:1.
+seoDescription: "Amex Membership Rewards now transfer to Air India Maharaja Club: 5:2 on Platinum, Centurion and Platinum Corporate, 3:1 on every other Amex card."
 category: announcement
 confirmation: official
 published: 2026-12-08

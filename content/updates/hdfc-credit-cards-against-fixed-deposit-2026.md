@@ -1,7 +1,9 @@
 ---
 type: news
 title: "HDFC Bank now gives credit cards against an FD, Regalia Gold and Marriott Bonvoy included"
+seoTitle: "HDFC Credit Cards Against FD: 12 Cards | Avhishek"
 summary: HDFC's FD credit card page lists 12 cards, from Pixel Go and Freedom on an ₹11,111 FD up to Regalia Gold and Marriott Bonvoy on ₹3,33,333. You get 90% of the FD as your limit, and you need an HDFC Bank account.
+seoDescription: "HDFC lists 12 credit cards against an FD, from Pixel Go on ₹11,111 to Regalia Gold and Marriott Bonvoy on ₹3,33,333. Limit is 90% of the FD."
 category: announcement
 confirmation: official
 published: 2026-11-11

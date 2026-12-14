@@ -1,7 +1,9 @@
 ---
 type: news
 title: "Banks took ₹7,087 crore in minimum balance charges in FY26"
+seoTitle: "Minimum Balance Charges FY26: Banks Took ₹7,087 Crore"
 summary: "Indian banks collected ₹7,086.63 crore for low balances in FY26 and ₹26,170 crore over four years, Parliament was told. Private banks took 70%, led by HDFC Bank at ₹1,798 crore, while public banks fell 23% after waiving savings account charges."
+seoDescription: "Indian banks collected ₹7,086.63 crore in minimum balance charges in FY26 and ₹26,170 crore over four years. HDFC Bank led at ₹1,798 crore."
 category: banking
 confirmation: official
 published: 2026-12-14

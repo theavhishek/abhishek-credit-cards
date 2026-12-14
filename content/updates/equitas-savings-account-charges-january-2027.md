@@ -1,7 +1,9 @@
 ---
 type: news
 title: "Happy new year from Equitas: a ₹500 low-balance fee on savings accounts"
+seoTitle: "Equitas Savings Charges from Jan 2027 | Avhishek"
 summary: From 1 January 2027, most Equitas savings accounts move to an Average Quarterly Balance of up to ₹20,000 (₹50,000 on WINGS), and missing it costs 5% of the shortfall, up to ₹500 plus GST. Today there's no fee. Cash deposits get a ₹100 minimum charge too.
+seoDescription: "From 1 January 2027, most Equitas savings accounts need up to ₹20,000 AQB. Missing it costs 5% of the shortfall, capped at ₹500 + GST."
 category: devaluation
 confirmation: official
 published: 2026-11-30

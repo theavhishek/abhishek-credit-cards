@@ -53,6 +53,8 @@ Markdown file but forgot to rebuild.
 type: news                      # news or offer
 title: HDFC Infinia caps SmartBuy rewards at 15,000 points
 summary: One or two sentences (under 260 characters). Shown in the feed, search results and link previews.
+seoTitle: "HDFC Infinia SmartBuy Cap: 15,000 Points | Avhishek"   # needed when "<title> | Avhishek" is over 65 characters
+seoDescription: "…"   # 120 to 160 characters; needed when the summary is over 160. Put the key figure in the first 100.
 category: devaluation           # see the list below
 published: 2026-10-14 18:30     # IST; the time is optional
 updated: 2026-10-15             # optional; set it when you correct or add something

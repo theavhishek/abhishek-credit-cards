@@ -1,7 +1,9 @@
 ---
 type: offer
 title: "Amazon Prime members get free Fast Forward on IndiGo flights"
+seoTitle: "IndiGo Fast Forward Free for Amazon Prime Members | Avhishek"
 summary: Book on IndiGo's website or app, log in with Amazon, and full Prime members get priority check-in and anytime boarding at no cost on Saver and Regular fares. Prime Lite and Prime Shopping Edition don't qualify.
+seoDescription: "Full Amazon Prime members get IndiGo Fast Forward (priority check-in, anytime boarding) free on Saver and Regular fares when they log in with Amazon."
 category: travel
 published: 2026-12-14
 merchant: IndiGo

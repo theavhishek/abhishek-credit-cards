@@ -1,7 +1,9 @@
 ---
 type: offer
 title: PNB credit cards give up to ₹1,500 cashback for Navratri and Dussehra
+seoTitle: "PNB Card Navratri Cashback | Avhishek"
 summary: Make at least 3 transactions of ₹9,999 on a PNB credit card between 11 and 20 October 2026 to get cashback of up to ₹1,500, once per card. Co-branded cards are excluded.
+seoDescription: "Make 3 transactions of ₹9,999 on a PNB credit card from 11 to 20 October 2026 for up to ₹1,500 cashback, once per card. Co-branded cards are excluded."
 category: cashback
 published: 2026-10-14
 issuer: Punjab National Bank

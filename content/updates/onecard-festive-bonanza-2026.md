@@ -1,7 +1,9 @@
 ---
 type: offer
 title: OneCard Festive Bonanza gives extra 2.5% valueback on spends
+seoTitle: "OneCard Festive Bonanza 2026: Extra 2.5% Valueback | Avhishek"
 summary: Selected OneCard users get an extra 2.5% valueback on total eligible spends from 25 to 31 October 2026 after a personalised spend target (₹50,000 here). Capped at 15,000 points (₹1,500), credited on 15 December 2026.
+seoDescription: "Selected OneCard users got an extra 2.5% valueback on spends from 25 to 31 Oct 2026 after a spend target, capped at ₹1,500 and credited on 15 Dec 2026."
 category: spend-offer
 published: 2026-10-26
 updated: 2026-10-29
