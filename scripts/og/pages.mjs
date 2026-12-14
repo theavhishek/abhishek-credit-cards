@@ -99,6 +99,13 @@ export const PAGES = [
     visual: { tiles: "latest" },
   },
   {
+    file: "tools.jpg",
+    alt: "Free credit card tools: EMI calculators, UPI ID generator, movie offers and bank support",
+    eyebrow: "Free tools",
+    title: "Free credit card tools.",
+    subtitle: "EMI calculators, a card bill UPI ID generator, movie offers and bank support for India.",
+  },
+  {
     file: "about.jpg",
     alt: "About Abhishek Meena: 53 credit cards from 22 issuers, reviewed from real statements",
     eyebrow: "About",
