@@ -123,7 +123,8 @@ const shortName = (p) => ({
   "phonepe-hdfc-ultimo-uno-credit-card":"PhonePe HDFC Ultimo and Uno",
   "unity-bank-vibe-zero-credit-card":"Unity Bank Vibe and Zero",
   "idfc-first-hello-cashback-credit-card":"IDFC FIRST Hello Cashback",
-  "hdfc-pixel-times-rush-move-credit-card":"HDFC PIXEL Times Rush and Move"
+  "hdfc-pixel-times-rush-move-credit-card":"HDFC PIXEL Times Rush and Move",
+  "standard-chartered-simply-cash-credit-card":"Standard Chartered Simply Cash"
 }[p.id] || p.title.replace(/ Credit Card$/," Card"));
 const footer = '          <div class="gf-column gf-column-latest">\n' +
   '            <h2 class="gf-heading">Latest reviews</h2>\n            <ul>\n' +

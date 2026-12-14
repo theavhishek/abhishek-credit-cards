@@ -8,6 +8,9 @@ category: launch
 confirmation: official
 published: 2026-12-14
 issuer: Standard Chartered
+updated: 2026-12-14
+link: /card-reviews/standard-chartered-simply-cash-credit-card
+reviews: [standard-chartered-simply-cash-credit-card]
 cards: [Standard Chartered Simply Cash Credit Card, Standard Chartered Simply Cash Enhanced Credit Card]
 tags: [standard chartered, sc, stanchart, simply cash, simplycash, simply cash enhanced, standard chartered simply cash credit card, simply cash revamp, sc federal bank migration, federal bank, credit card portfolio sale, priority banking, premium banking, fum, lounge access, priority pass, bookmyshow, bogo, duty free, golf, mcc 6513, rent fee, fee waiver]
 tile:

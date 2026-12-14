@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://avhishek.in/card-reviews</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -154,6 +154,15 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://avhishek.in/assets/reviews/hdfc-pixel-times-rush-move-credit-card.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://avhishek.in/card-reviews/standard-chartered-simply-cash-credit-card</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://avhishek.in/assets/reviews/standard-chartered-simply-cash-credit-card.jpg</image:loc>
     </image:image>
   </url>
   <url>
