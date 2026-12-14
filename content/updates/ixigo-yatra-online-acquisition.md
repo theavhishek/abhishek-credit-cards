@@ -10,8 +10,8 @@ published: 2026-12-15
 issuer: ixigo
 merchant: Yatra
 tags: [ixigo, yatra, yatra online, le travenues, le travenues technology, acquisition, open offer, online travel, ota, travel, hotels, corporate travel, confirmtkt, abhibus, travelguru, mice]
-image: /assets/updates/ixigo-yatra-acquisition.jpg
-imageAlt: "The ixigo logo with an arrow marked 55.59% pointing to the Yatra logo. Headline: ixigo is going on a Yatra. Controlling stake at ₹110 a share, deal worth up to ₹1,408 crore."
+image: /assets/updates/ixigo-yatra-acquisition.webp
+imageAlt: "Travel poster: the ixigo logo with an arrow to the Yatra logo and the headline ixigo is going on a Yatra, 55.59% controlling stake, deal worth up to ₹1,408 crore, beside a Vande Bharat style train, a plane and Jaipur's Hawa Mahal at sunset."
 tile:
   figure: ₹1,408
   caption: crore, at most
