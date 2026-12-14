@@ -9,6 +9,25 @@ export type BlogPost = {
 export const blogCategories = ["Cashback","Launched","Pre-launch","Guide"];
 export const blogPosts: BlogPost[] = [
   {
+    "id": "standard-chartered-simply-cash-credit-card",
+    "title": "Standard Chartered Simply Cash Credit Card",
+    "excerpt": "Simply Cash is back as a card for Standard Chartered banking clients: 1.67% back on most spends, 16 lounge visits a year and a BookMyShow buy 1 get 1. Enhanced adds duty-free cashback and golf. The ₹2,500 fee goes…",
+    "category": "Launched",
+    "date": "2026-12-14",
+    "readTime": 8,
+    "author": {
+      "name": "Abhishek Meena",
+      "role": "Independent card reviewer",
+      "avatar": "/assets/abhishek-face-96.jpg"
+    },
+    "image": {
+      "src": "/assets/reviews/standard-chartered-simply-cash-credit-card.jpg?v=1",
+      "alt": "Standard Chartered Simply Cash credit card",
+      "srcset": "/assets/reviews/standard-chartered-simply-cash-credit-card-800.webp?v=1 800w, /assets/reviews/standard-chartered-simply-cash-credit-card-1200.webp?v=1 1200w, /assets/reviews/standard-chartered-simply-cash-credit-card.jpg?v=1 1600w"
+    },
+    "featured": false
+  },
+  {
     "id": "hdfc-pixel-times-rush-move-credit-card",
     "title": "HDFC PIXEL Times Rush and Move Credit Cards",
     "excerpt": "HDFC Bank’s entertainment card with Times Internet and Mastercard. You pick two brand packs for extra points, and get movie discounts, ixigo flight discounts, PUMA coupons, Times events and dining offers. Rush earns…",

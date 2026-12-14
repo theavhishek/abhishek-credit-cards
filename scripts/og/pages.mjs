@@ -146,6 +146,16 @@ export const PAGES = [
     visual: { photo: "/assets/reviews/eternal-sbi-card.jpg" },
   },
   {
+    file: "standard-chartered-simply-cash-credit-card.jpg",
+    alt: "Standard Chartered Simply Cash and Simply Cash Enhanced credit card review by Abhishek Meena: 1.67% back, 8 + 8 lounge visits, BookMyShow BOGO, ₹2,500 fee",
+    eyebrow: "Card review",
+    title: "Standard Chartered Simply Cash",
+    subtitle: "1.67% back, 16 lounge visits and a BookMyShow BOGO, for SC banking clients.",
+    stats: [["1.67%", "on most spends"], ["8 + 8", "lounge visits a year"], ["₹2,500", "+ GST, waivable"]],
+    glass: true,
+    visual: { photo: "/assets/reviews/standard-chartered-simply-cash-credit-card.jpg" },
+  },
+  {
     file: "hdfc-pixel-times-rush-move-credit-card.jpg",
     alt: "HDFC PIXEL Times Rush vs Move credit card review by Abhishek Meena: 10X or 5X on two brand packs, movie offers, lifetime free for now",
     eyebrow: "Card review",
