@@ -97,7 +97,7 @@
     return `<li class="py-method py-kind-${esc(m.kind)}${hit ? " is-match" : ""}">
       <div class="py-method-head">
         <span class="py-kind" aria-hidden="true">${kindIcon[m.kind] || kindIcon.other}</span>
-        <h3 class="py-method-title">${esc(m.title)}</h3>
+        <h3 class="py-method-title"><span class="sr-only">${esc(bank)}: </span>${esc(m.title)}</h3>
         ${timeChip(m)}
       </div>
       ${m.how ? `<p class="py-how">${esc(m.how)}</p>` : ""}
@@ -105,11 +105,11 @@
     </li>`;
   }
 
-  function way(m, hit) {
+  function way(m, bank, hit) {
     return `<li class="py-way py-kind-${esc(m.kind)}${hit ? " is-match" : ""}">
       <span class="py-kind" aria-hidden="true">${kindIcon[m.kind] || kindIcon.other}</span>
       <div class="py-way-main">
-        <h3 class="py-method-title">${esc(m.title)}</h3>
+        <h3 class="py-method-title"><span class="sr-only">${esc(bank)}: </span>${esc(m.title)}</h3>
         ${m.how ? `<p class="py-how">${esc(m.how)}</p>` : ""}
         ${extras(m)}
       </div>
@@ -161,7 +161,7 @@
     const ordered = [...(e.methods || [])].sort((x, y) => hit(y) - hit(x));
     const detail = ordered.filter(hasFields), ways = ordered.filter(m => !hasFields(m));
     const list = (detail.length ? `<ul class="py-methods">${detail.map(m => method(m, bank, hit(m))).join("")}</ul>` : "")
-      + (ways.length ? `<ul class="py-ways">${ways.map(m => way(m, hit(m))).join("")}</ul>` : "");
+      + (ways.length ? `<ul class="py-ways">${ways.map(m => way(m, bank, hit(m))).join("")}</ul>` : "");
     const line = kinds.length ? preview(e, kinds[0]) : "";
     return `<details class="sp-bank py-bank" id="${slug(bank)}" data-bank="${esc(bank)}">
       <summary class="sp-bank-summary">

@@ -4,6 +4,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.avhishek\\.in"
+        }
+      ],
+      "destination": "https://avhishek.in/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -225,6 +236,39 @@
         }
       ],
       "destination": "https://avhishek.in/disclaimer",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/about",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about#contact",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/calculator",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/tools",
       "permanent": true
     },
     {

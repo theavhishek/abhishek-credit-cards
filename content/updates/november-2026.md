@@ -2,6 +2,7 @@
 type: news
 title: "November 2026 credit card recap: every change, launch and offer in one place"
 summary: "Everything that moved in Indian credit cards in November 2026: Amex's points clawback and U-turn, the Equitas and BOBCARD cuts, RBL's revaluation, new cards from YES BANK novio and Kotak, and what changes in December."
+seoDescription: "Every Indian credit card change in November 2026: Amex's points clawback and U-turn, Equitas and BOBCARD cuts, RBL's revaluation and new cards, in one place."
 category: recap
 confirmation: reported
 published: 2026-11-30

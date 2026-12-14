@@ -1,7 +1,9 @@
 ---
 type: news
 title: PNB credit card charges rise from 1 November 2026: utility fee, ₹99 redemption fee, higher late fees
+seoTitle: "PNB Card Charges from Nov 2026 | Avhishek"
 summary: From 1 November 2026, PNB charges 1% on utility payments above ₹50,000 a cycle, ₹99 + GST per reward redemption, and late fees of up to ₹1,200 (was ₹750). Applies to PNB Visa and RuPay cards.
+seoDescription: "From 1 Nov 2026, PNB charges 1% on utility payments above ₹50,000 a cycle, ₹99 + GST per reward redemption, and late fees of up to ₹1,200 (was ₹750)."
 category: devaluation
 confirmation: official
 published: 2026-10-22

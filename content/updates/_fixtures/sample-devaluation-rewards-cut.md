@@ -1,6 +1,7 @@
 ---
 type: news
 title: Example Bank Platinum cuts rewards on rent and wallet loads
+seoTitle: "Example Bank Platinum Rewards Cut on Rent | Avhishek"
 summary: From next month, rent payments and wallet loads on the Example Bank Platinum card earn no reward points, and the monthly points cap on groceries drops to 1,000.
 category: devaluation
 confirmation: official

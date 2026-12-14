@@ -1,6 +1,7 @@
 ---
 type: news
 title: BOBCARD’s airport lounge list drops from 83 to 33
+seoTitle: "BOBCARD Lounge List 2026: 83 to 33 Lounges | Full List"
 summary: BOBCARD's airport lounge list now has 33 domestic lounges. Reports say it had 83 before. The full list by city and terminal is below.
 category: devaluation
 confirmation: reported

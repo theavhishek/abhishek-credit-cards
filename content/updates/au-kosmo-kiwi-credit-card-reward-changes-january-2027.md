@@ -1,7 +1,9 @@
 ---
 type: news
 title: "AU KOSMO Credit Card Rewards Increased to 1% from January 2027, With a Catch"
+seoTitle: "AU KOSMO Rewards Increased to 1% from Jan 2027, With a Catch"
 summary: From 14 January 2027, the AU KOSMO (Kiwi) RuPay credit card earns 1% rewards on eligible POS, online and contactless spends of ₹1,000 or more, up from 0.5%. AU hasn't said what happens to smaller spends.
+seoDescription: "AU Bank KOSMO Kiwi Credit Card will offer 1% rewards on eligible online, POS and contactless transactions of ₹1,000 or more from 14 January 2027."
 category: revaluation
 confirmation: official
 published: 2026-12-14

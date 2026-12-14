@@ -1,7 +1,9 @@
 ---
 type: news
 title: "Happy new year from BOBCARD: fewer points and new fees from 5 January 2027"
+seoTitle: "BOBCARD Credit Card Changes Jan 2027 | Avhishek"
 summary: From 5 January 2027, BOBCARD rounds reward spends down to ₹100, charges ₹99 + GST to redeem points as cashback, adds a 1% to 3.5% DCC fee, doubles the minimum redemption and takes points back on EMI. Eterna's milestone jumps from ₹5 lakh to ₹8 lakh.
+seoDescription: "From 5 Jan 2027, BOBCARD rounds reward spends down to ₹100, charges ₹99 + GST for cashback redemption, adds a DCC fee and lifts Eterna's milestone to ₹8 lakh."
 category: devaluation
 confirmation: official
 published: 2026-12-04

@@ -1,7 +1,9 @@
 ---
 type: offer
 title: IDFC FIRST Bank gives zero balance and 5% debit card cashback for moving your salary
+seoTitle: "IDFC FIRST Smart Salary Account: 5% Debit Card Cashback"
 summary: Invite-only for existing IDFC FIRST savings customers. Get a ₹50,000+ salary into the account for a zero balance requirement, plus 5% debit card cashback on groceries, dining, fuel and apparel, up to ₹500 a month for 6 months.
+seoDescription: "Invite-only: move a ₹50,000+ salary to IDFC FIRST for zero balance and 5% debit card cashback on groceries, dining, fuel and apparel, up to ₹500 a month."
 category: cashback
 published: 2026-12-06
 issuer: IDFC FIRST Bank

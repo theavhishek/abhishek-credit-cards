@@ -20,8 +20,8 @@ const RESERVED_SLUGS = new Set(["archive", "feed", "index"]);
 const MIN_PAGE_WORDS = 150;
 
 const TOP_KEYS = new Set([
-  "type", "title", "summary", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
-  "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer",
+  "type", "title", "seoTitle", "summary", "seoDescription", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
+  "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer", "section",
   "calculator", "limitChecker", "converter", "compare", "rewardCalc", "reviews", "offers",
 ]);
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
@@ -464,7 +464,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     const cat = core.CATEGORIES[d.category];
     if (d.category && !cat) fail(`Unknown category "${d.category}". Use one of: ${Object.keys(core.CATEGORIES).join(", ")}.`);
     if (cat && d.type && cat.type !== d.type) fail(`Category "${d.category}" is for ${cat.type} items, but type is ${d.type}.`);
-    for (const key of ["title", "summary", "issuer", "merchant", "imageAlt", "link"]) {
+    for (const key of ["title", "seoTitle", "summary", "seoDescription", "issuer", "merchant", "imageAlt", "link"]) {
       if (d[key] != null && typeof d[key] !== "string") fail(`"${key}" must be text.`);
     }
     if (typeof d.title === "string" && d.title.length > 110) fail(`"title" is ${d.title.length} characters; keep it under 110.`);
@@ -472,6 +472,9 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       if (d.summary.length > 260) fail(`"summary" is ${d.summary.length} characters; keep it under 260.`);
       if (d.summary.length < 40) warn(`"summary" is very short (${d.summary.length} characters).`);
     }
+    // Search results cut titles at about 60 characters and descriptions at about 160.
+    if (typeof d.seoTitle === "string" && d.seoTitle.length > 65) fail(`"seoTitle" is ${d.seoTitle.length} characters; keep it to 65 or fewer.`);
+    if (typeof d.seoDescription === "string" && (d.seoDescription.length > 160 || d.seoDescription.length < 70)) fail(`"seoDescription" is ${d.seoDescription.length} characters; aim for 120 to 160.`);
     for (const key of ["published", "updated"]) {
       if (d[key] != null && !core.isValidDate(d[key])) fail(`"${key}" must look like 2026-10-14 or 2026-10-14 18:30 (IST).`);
     }
@@ -485,6 +488,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     if (Array.isArray(d.reviews)) for (const rv of d.reviews) {
       if (typeof rv === "string" && !fs.existsSync(path.join(ROOT, "card-reviews", `${rv}.html`))) fail(`reviews "${rv}" doesn't match a page in card-reviews/.`);
     }
+    if (d.section != null && d.section !== "tech") fail(`"section" can only be tech (for posts off the card beat), or left out.`);
     for (const key of ["page", "archived", "draft"]) {
       if (d[key] != null && typeof d[key] !== "boolean") fail(`"${key}" must be true or false.`);
     }
@@ -786,6 +790,8 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     const words = body ? wordCount(body) + (calcText ? wordCount(calcText) : 0) + (limitText ? wordCount(limitText) : 0) : 0;
     const page = d.page == null ? words >= MIN_PAGE_WORDS : d.page;
     if (d.page === true && words < MIN_PAGE_WORDS) fail(`"page: true" needs a body of at least ${MIN_PAGE_WORDS} words (has ${words}); short items stay in the feed.`);
+    if (page && d.category !== "recap" && !d.seoTitle && typeof d.title === "string" && (d.title + " | Avhishek").length > 65) fail(`The page title "${d.title} | Avhishek" would be cut off in search results; add a seoTitle of 65 characters or fewer.`);
+    if (page && !d.seoDescription && typeof d.summary === "string" && d.summary.length > 160) fail(`"summary" is ${d.summary.length} characters, longer than search results show; add a seoDescription of 120 to 160 characters.`);
     if (body && !page) warn(`Has a body of ${words} words but no page of its own; only the summary is shown.`);
 
     if (errors.length > before) continue;
@@ -799,7 +805,9 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       draft: !!d.draft,
       type: d.type,
       title: d.title,
+      seoTitle: d.seoTitle || null,
       summary: d.summary,
+      seoDescription: d.seoDescription || null,
       category: d.category,
       published: d.published,
       updated: d.updated || null,
@@ -819,6 +827,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       tile,
       page,
       archived: !!d.archived,
+      section: d.section || null,
       offer,
       calculator,
       limitChecker,

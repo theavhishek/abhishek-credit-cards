@@ -1,7 +1,9 @@
 ---
 type: news
 title: "ICICI drops INOX and insurance perks, card replacement now costs ₹300"
+seoTitle: "ICICI Card Changes Dec 2026: INOX, Fees | Avhishek"
 summary: ICICI is taking away INOX movie offers and free insurance on several cards, and losing your card or Priority Pass will now cost ₹300 + GST. The changes kick in between 25 November and 15 December 2026.
+seoDescription: "ICICI removes INOX movie offers and free insurance on several cards, and card or Priority Pass replacement now costs ₹300 + GST, 25 Nov to 15 Dec 2026."
 category: devaluation
 confirmation: official
 published: 2026-11-11

@@ -112,6 +112,9 @@ html { scroll-padding-top: 112px; }
 }
 .rv-byline-copy { display: grid; gap: 2px; min-width: 0; }
 .rv-byline strong { color: var(--text); font-size: 1rem; font-weight: 650; line-height: 1.3; }
+.rv-byline .rv-byline-name { width: fit-content; color: var(--text); font-size: 1rem; font-weight: 650; line-height: 1.3; text-decoration: none; }
+@media (hover: hover) { .rv-byline .rv-byline-name:hover { text-decoration: underline; text-decoration-color: #fc6e20; text-decoration-thickness: 1.5px; text-underline-offset: 3px; } }
+.rv-byline .rv-byline-name:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .rv-byline-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; font-size: 0.875rem; line-height: 1.45; }
 .rv-actions {
   display: flex;

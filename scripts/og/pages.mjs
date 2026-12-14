@@ -22,7 +22,7 @@ export const PAGES = [
     eyebrow: "Reviews · Bank support · Tools",
     title: "There’s more to your credit card.",
     subtitle: "Firsthand card reviews, bank helplines and free tools for India.",
-    stats: [["51", "cards I hold"], ["26", "bank helplines"], ["Free", "no sign-up"]],
+    stats: [["53", "cards I hold"], ["26", "bank helplines"], ["Free", "no sign-up"]],
     visual: { cards: ["hdfc-infinia", "axis-atlas", "eternal-sbi-card"] },
   },
   {
@@ -97,6 +97,29 @@ export const PAGES = [
     subtitle: "Credit card news, devaluations and offers, each linked to its source.",
     glass: true,
     visual: { tiles: "latest" },
+  },
+  {
+    file: "tools.jpg",
+    alt: "Free credit card tools: EMI calculators, UPI ID generator, movie offers and bank support",
+    eyebrow: "Free tools",
+    title: "Free credit card tools.",
+    subtitle: "EMI calculators, a card bill UPI ID generator, movie offers and bank support for India.",
+  },
+  {
+    file: "about.jpg",
+    alt: "About Abhishek Meena: 53 credit cards from 22 issuers, reviewed from real statements",
+    eyebrow: "About",
+    title: "Cards I hold, statements I read.",
+    subtitle: "Who writes avhishek.in, how reviews are made and how to reach me.",
+    stats: [["53", "cards I hold"], ["22", "issuers"]],
+    visual: { cards: ["amex-platinum-travel", "icici-emeralde-private", "hdfc-diners-black"] },
+  },
+  {
+    file: "privacy.jpg",
+    alt: "Privacy at avhishek.in: what the site collects and why",
+    eyebrow: "Privacy",
+    title: "What this site collects.",
+    subtitle: "Page-view analytics, your email only if you subscribe, and settings kept in your own browser.",
   },
   {
     file: "disclaimer.jpg",

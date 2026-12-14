@@ -1,7 +1,9 @@
 ---
 type: news
 title: "slice S is coming: a premium membership with a zero forex Visa credit card"
+seoTitle: "slice S Premium Membership Teaser: Zero Forex Visa Card"
 summary: slice first teased slice S, a premium membership with 115% of the RBI repo rate on atom money, a zero forex Visa credit card and 5x monies on travel. It now costs ₹299 a month or ₹2,999 a year and is rolling out gradually.
+seoDescription: "slice's first teaser of slice S: 115% of the repo rate on atom money, a zero forex Visa credit card and 5x travel monies. Now ₹299 a month, rolling out."
 category: announcement
 confirmation: official
 published: 2026-11-24
