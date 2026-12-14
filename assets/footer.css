@@ -205,12 +205,15 @@ html[data-theme="dark"] .gf-mark { color: color-mix(in srgb, var(--text) 9%, tra
 /* ---------- Wider layouts ---------- */
 @media (min-width: 640px) {
   .gf-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 840px) {
+  .gf-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gf-column-latest { grid-column: auto; }
 }
 @media (min-width: 960px) {
   .gf-inner { padding-block: 72px 32px; }
   .gf-top {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 2fr);
     align-items: start;
     gap: 64px;
   }
