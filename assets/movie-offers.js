@@ -45,7 +45,10 @@
     return `on ${data.issuers[o.issuer].name}’s site`;
   }
 
+  // The "terms on X, opens in a new tab" note is a description of the link, kept out of the heading text.
+  let descCount = 0;
   function itemHTML(o, data, today) {
+    const descId = `mo-src-${++descCount}`;
     const iss = data.issuers[o.issuer];
     const p = data.platforms[o.platform];
     const st = C.effectiveStatus(o, today);
@@ -82,7 +85,8 @@
         <header class="mo-head">
           ${logoHTML(iss)}
           <div class="mo-head-text">
-            <h3 class="mo-card"><a class="mo-offer-link" href="${esc(o.source.url)}" target="_blank" rel="noopener noreferrer"><span class="mo-bank">${esc(iss.name)}</span> ${esc(o.cards.join(", "))}<span class="sr-only"> (${esc(`terms ${o.source.type === "app" ? `on ${p.name}` : sourceText(o, data)}`)}, opens in a new tab)</span></a></h3>
+            <h3 class="mo-card"><a class="mo-offer-link" href="${esc(o.source.url)}" target="_blank" rel="noopener noreferrer" aria-describedby="${descId}"><span class="mo-bank">${esc(iss.name)}</span> ${esc(o.cards.join(", "))}</a></h3>
+            <span class="sr-only" id="${descId}">${esc(`Terms ${o.source.type === "app" ? `on ${p.name}` : sourceText(o, data)}`)}, opens in a new tab</span>
             <p class="mo-meta">${esc(sub)}</p>
           </div>
           <span class="mo-pill mo-pill--${st}">${esc(pill)}</span>
