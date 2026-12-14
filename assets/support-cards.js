@@ -114,13 +114,13 @@
       if (arr(entry.l5Email).length) steps.push(step(steps.length + 1, esc(level5Labels[bank] || "Senior escalation"), rows(entry.l5Email, "email")));
       const rbiN = steps.length + 1;
       steps.push(step(rbiN, "RBI Ombudsman",
-        `<p class="sp-step-note">If ${esc(shortNames[bank] || bank)} doesn’t reply within 30 days, or you’re not happy with its reply. File within 90 days.</p>
+        `<p class="sp-step-note">If ${esc(shortNames[bank] || bank)} doesn’t reply within 30 days, or rejects or only partly fixes your complaint. File within 90 days of its reply, or of the 30 days running out.</p>
          <a class="sp-rbi-link" href="https://cms.rbi.org.in" target="_blank" rel="noopener noreferrer">File on cms.rbi.org.in${icons.external}<span class="sr-only"> (opens in a new tab)</span></a>`, " sp-step-rbi"));
       body = `<section class="sp-call" aria-label="Phone numbers for ${esc(bank)}">
-          <h3 class="sp-col-title">Call</h3>${call || notPublished}
+          <h3 class="sp-col-title"><span class="sr-only">${esc(bank)}: </span>Call</h3>${call || notPublished}
         </section>
         <section class="sp-write" aria-label="Complaint emails for ${esc(bank)}">
-          <h3 class="sp-col-title">Write, in this order</h3>
+          <h3 class="sp-col-title"><span class="sr-only">${esc(bank)}: </span>Write, in this order</h3>
           <ol class="sp-steps">${steps.join("")}</ol>
         </section>
         <p class="sp-paylink"><a href="/pay-credit-card-bill#${slug(bank)}">Ways to pay your ${esc(shortNames[bank] || bank)} card bill</a></p>`;
