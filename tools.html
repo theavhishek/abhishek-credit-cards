@@ -170,6 +170,7 @@
   <link rel="stylesheet" href="assets/backdrop.css?v=10">
   <link rel="stylesheet" href="assets/header.css?v=10">
   <link rel="stylesheet" href="assets/legal-page.css?v=20261214">
+  <link rel="stylesheet" href="assets/rich-pages.css?v=1">
   <link rel="stylesheet" href="assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="assets/polish.css?v=5">
@@ -261,62 +262,199 @@
           </nav>
         </details>
       </aside>
-      <article class="lg-article">
+      <article class="lg-article rp-wide">
         <section id="calculators" class="lg-section">
           <h2>Calculators</h2>
-          <ul class="lg-list">
-            <li><a href="/calculator/loan-emi">Loan EMI calculator</a>: EMI, total interest and the real APR, with flat vs reducing rates, prepayments and three offers side by side.</li>
-            <li><a href="/calculator/no-cost-emi">No-cost EMI calculator</a>: What a “no-cost” EMI really costs once GST on interest and processing fees are added.</li>
+          <p class="rp-lead">Work out what a loan or a “no-cost” EMI really costs before you sign up.</p>
+          <ul class="rp-tiles">
+            <li>
+              <a class="rp-tile" href="/calculator/loan-emi" style="--tile:#7c3aed">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h.01M15 17h.01"/></svg></span><span class="rp-title">Loan EMI calculator</span><span class="rp-text">EMI, total interest and the real APR, with flat vs reducing rates, prepayments and three offers side by side.</span></span>
+                <span class="rp-mock" aria-hidden="true"><span class="rp-mock-head">₹10 lakh · 10.5% · 5 years</span><span class="rp-mock-row"><span>EMI</span><b>₹21,494</b></span><span class="rp-mock-row"><span>Cost with 1% fee</span><b>11.02% APR</b></span></span>
+                <span class="rp-go">Work out your EMI<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-tile" href="/calculator/no-cost-emi" style="--tile:#0d9488">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="M3 10h17M16 19l5-5M16 14h.01M21 19h.01"/></svg></span><span class="rp-title">No-cost EMI calculator</span><span class="rp-text">What a “no-cost” EMI really costs once GST on interest and processing fees are added.</span></span>
+                <span class="rp-mock" aria-hidden="true"><span class="rp-mock-head">₹60,000 phone · 6 months</span><span class="rp-mock-row"><span>Price</span><b>₹60,000</b></span><span class="rp-mock-row"><span>You end up paying</span><b>₹60,721</b></span></span>
+                <span class="rp-go">Check your offer<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
           </ul>
         </section>
 
         <section id="pay" class="lg-section">
           <h2>Paying your card bill</h2>
-          <ul class="lg-list">
-            <li><a href="/credit-card-upi-id">Credit card UPI ID generator</a>: Make the bill payment UPI ID and QR code for 7 banks, in your browser.</li>
-            <li><a href="/pay-credit-card-bill">How to pay your credit card bill</a>: Each bank’s official ways to pay, with IFSC and UPI formats, Bharat Connect and posting times.</li>
+          <ul class="rp-tiles">
+            <li>
+              <a class="rp-tile" href="/credit-card-upi-id" style="--tile:#db2777">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg></span><span class="rp-title">Credit card UPI ID generator</span><span class="rp-text">Make the bill payment UPI ID and QR code for 7 banks, in your browser.</span></span>
+                <span class="rp-mock" aria-hidden="true"><span class="rp-mock-head"><img src="/assets/bank-logos/icic.svg" alt="" width="20" height="20" loading="lazy">ICICI · UPI</span><span class="rp-mock-row"><span>UPI ID</span><b>ccpay.<i>mobile</i><i>last 4</i>@icici</b></span></span>
+                <span class="rp-go">Get your UPI ID<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-tile" href="/pay-credit-card-bill" style="--tile:#16a34a">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3M9 13c6.667 0 6.667-10 0-10"/></svg></span><span class="rp-title">How to pay your credit card bill</span><span class="rp-text">Each bank’s official ways to pay, with IFSC and UPI formats, Bharat Connect and posting times.</span></span>
+                <span class="rp-mock" aria-hidden="true"><span class="rp-mock-head"><img src="/assets/bank-logos/sbin.svg" alt="" width="20" height="20" loading="lazy">SBI Card · IMPS<span class="rp-mock-pill">Instant</span></span><span class="rp-mock-row"><span>IFSC</span><b>SBIN00CARDS</b></span><span class="rp-mock-row"><span>Account</span><b>91 <i>mobile</i> <i>last 4</i></b></span></span>
+                <span class="rp-go">Find how to pay<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
           </ul>
         </section>
 
         <section id="offers" class="lg-section">
           <h2>Offers and deals</h2>
-          <ul class="lg-list">
-            <li><a href="/movie-offers">Movie ticket offers</a>: Card offers on BookMyShow, District and PVR INOX, with a savings calculator and the terms checked.</li>
-            <li><a href="/cred-slice-deals">CRED and slice deals</a>: CRED Deal of the Day and slice Spark, with countdowns and past deals.</li>
+          <ul class="rp-tiles">
+            <li>
+              <a class="rp-tile" href="/movie-offers" style="--tile:#e11d48">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg></span><span class="rp-title">Movie ticket offers</span><span class="rp-text">Card offers on BookMyShow, District and PVR INOX, with a savings calculator and the terms checked.</span></span>
+                <span class="rp-logos" aria-hidden="true"><img src="/assets/brands/bookmyshow.webp" alt="" width="40" height="40" loading="lazy"><img src="/assets/brands/district.webp" alt="" width="40" height="40" loading="lazy"><img src="/assets/brands/pvr-inox.webp" alt="" width="40" height="40" loading="lazy"></span>
+                <span class="rp-go">See movie offers<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-tile" href="/cred-slice-deals" style="--tile:#4f46e5">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="rp-title">CRED and slice deals</span><span class="rp-text">CRED Deal of the Day and slice Spark, with countdowns and past deals.</span></span>
+                <span class="rp-logos" aria-hidden="true"><img src="/assets/brands/cred.webp" alt="" width="40" height="40" loading="lazy"><img src="/assets/brands/slice.webp" alt="" width="40" height="40" loading="lazy"></span>
+                <span class="rp-go">See today’s deals<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
           </ul>
         </section>
 
         <section id="help" class="lg-section">
           <h2>Help with your bank</h2>
-          <ul class="lg-list">
-            <li><a href="/bank-support">Bank support directory</a>: Customer care, nodal and principal nodal officer contacts for 26 banks, in the order to use them.</li>
+          <ul class="rp-tiles">
+            <li>
+              <a class="rp-tile" href="/bank-support" style="--tile:#0a84ff">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><span class="rp-title">Bank support directory</span><span class="rp-text">Customer care, nodal and principal nodal officer contacts for 26 banks, in the order to use them.</span></span>
+                <span class="rp-logos" aria-hidden="true"><img src="/assets/bank-logos/hdfc.svg" alt="" width="40" height="40" loading="lazy"><img src="/assets/bank-logos/sbin.svg" alt="" width="40" height="40" loading="lazy"><img src="/assets/bank-logos/icic.svg" alt="" width="40" height="40" loading="lazy"><img src="/assets/bank-logos/utib.svg" alt="" width="40" height="40" loading="lazy"><img src="/assets/bank-logos/kkbk.svg" alt="" width="40" height="40" loading="lazy"><span class="rp-logos-more">+21</span></span>
+                <span class="rp-go">Find your bank<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-tile" href="/bank-support#how-to-escalate" style="--tile:#fc6e20">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></span><span class="rp-title">How to escalate a complaint</span><span class="rp-text">Bank not listening? Who to write to next, and when, all the way to the RBI Ombudsman.</span></span>
+                <span class="rp-ladder" aria-hidden="true"><span><b>1</b>Customer care</span><span><b>2</b>Nodal officer</span><span><b>3</b>Principal nodal officer</span><span class="is-last"><b>4</b>RBI Ombudsman</span></span>
+                <span class="rp-go">See the steps<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
           </ul>
         </section>
 
         <section id="points" class="lg-section">
           <h2>Points and fee checkers</h2>
-          <ul class="lg-list">
-            <li><a href="/updates/amex-membership-rewards-air-india-maharaja-club#points-converter">Amex to Air India points converter</a>: Membership Rewards to Maharaja Points at 5:2 or 3:1, by card.</li>
-            <li><a href="/card-reviews/sbi-debit-card-rewardz#calculator">SBI Rewardz points calculator</a>: Points on card bills paid with an SBI debit card, by tier.</li>
-            <li><a href="/updates/hdfc-credit-cards-against-fixed-deposit-2026#limit-checker">HDFC FD credit card limit</a>: Your limit from your FD amount, at 90%.</li>
-            <li><a href="/updates/sbi-card-transport-fuel-fee-december-2026#fee-calculator">SBI Card transport and fuel fee</a>: What the 1% fee costs on your spend.</li>
-            <li><a href="/updates/hdfc-bizblack-credit-card-devaluation-december-2026#rewards-calculator">HDFC BizBlack rewards, before and after</a>: Your points now and from 21 December 2026.</li>
+          <p class="rp-lead">Small calculators inside news posts, for one rule change each.</p>
+          <ul class="rp-tiles">
+            <li>
+              <a class="rp-tile has-fig" href="/updates/amex-membership-rewards-air-india-maharaja-club#points-converter" style="--tile:#c2410c">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="rp-title">Amex to Air India points converter</span><span class="rp-text">Membership Rewards to Maharaja Points, by card.</span></span><span class="rp-fig" aria-hidden="true">5:2<small>or 3:1</small></span>
+                <span class="rp-go">Convert points<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-tile has-fig" href="/card-reviews/sbi-debit-card-rewardz#calculator" style="--tile:#1d4ed8">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.9a.6.6 0 0 1 1 0l2.3 4.7a2 2 0 0 0 1.5 1.1l5.2.8a.6.6 0 0 1 .3 1l-3.7 3.7a2 2 0 0 0-.6 1.8l.9 5.1a.6.6 0 0 1-.8.6l-4.6-2.4a2 2 0 0 0-1.9 0L4.5 21.7a.6.6 0 0 1-.8-.6l.9-5.1a2 2 0 0 0-.6-1.8L.3 10.5a.6.6 0 0 1 .3-1l5.2-.8a2 2 0 0 0 1.5-1.1z"/></svg></span><span class="rp-title">SBI Rewardz points calculator</span><span class="rp-text">Points on card bills paid with an SBI debit card, by tier.</span></span><span class="rp-fig" aria-hidden="true">0.25–<br>1.25%</span>
+                <span class="rp-go">Count your points<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-tile has-fig" href="/updates/hdfc-credit-cards-against-fixed-deposit-2026#limit-checker" style="--tile:#0891b2">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="rp-title">HDFC FD credit card limit</span><span class="rp-text">Your limit from your FD amount.</span></span><span class="rp-fig" aria-hidden="true">90%<small>of FD</small></span>
+                <span class="rp-go">Check your limit<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-tile has-fig" href="/updates/sbi-card-transport-fuel-fee-december-2026#fee-calculator" style="--tile:#dc2626">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.8a2 2 0 0 0-.6-1.4L18 5"/></svg></span><span class="rp-title">SBI Card transport and fuel fee</span><span class="rp-text">What the 1% fee costs on your spend.</span></span><span class="rp-fig" aria-hidden="true">1%<small>fee</small></span>
+                <span class="rp-go">Check the fee<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-tile has-fig" href="/updates/hdfc-bizblack-credit-card-devaluation-december-2026#rewards-calculator" style="--tile:#dc2626">
+                <span class="rp-tile-copy"><span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></span><span class="rp-title">HDFC BizBlack rewards, before and after</span><span class="rp-text">Your points now and from 21 December 2026.</span></span><span class="rp-fig" aria-hidden="true">21 Dec<small>2026</small></span>
+                <span class="rp-go">Compare your points<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
           </ul>
         </section>
 
         <section id="cards" class="lg-section">
           <h2>Card calculators in reviews</h2>
-          <ul class="lg-list">
-            <li><a href="/card-reviews/hsbc-live-plus#calculator">HSBC Live+</a>: Where the ₹1,200 cashback cap kicks in.</li>
-            <li><a href="/card-reviews/phonepe-hdfc-ultimo-uno-credit-card#calculator">PhonePe HDFC Ultimo vs Uno</a>: What each card earns on your spend.</li>
-            <li><a href="/card-reviews/hdfc-pixel-times-rush-move-credit-card#calculator">HDFC PIXEL Times Rush vs Move</a>: Which variant pays you more.</li>
-            <li><a href="/card-reviews/swiggy-hdfc-ornge-blck-credit-card#calculator">Swiggy HDFC Ornge vs BLCK</a>: Which card pays you more.</li>
-            <li><a href="/card-reviews/idfc-first-hello-cashback-credit-card#calculator">IDFC FIRST Hello Cashback</a>: What the card pays you each cycle.</li>
-            <li><a href="/card-reviews/kotak-zepto-credit-card#calculator">Kotak × Zepto</a>: What the card pays you.</li>
-            <li><a href="/card-reviews/eternal-sbi-card#calculator">Eternal SBI Card</a>: Cashback by category, with the caps.</li>
-            <li><a href="/card-reviews/rbl-jalsa-credit-card#calculator">RBL Jalsa</a>: Whether the ₹999 fee pays for itself.</li>
-            <li><a href="/card-reviews/unity-bank-vibe-zero-credit-card#calculator">Unity Bank Vibe vs Zero</a>: Which card and Vibe plan fits you.</li>
-            <li><a href="/card-reviews/boi-rupay-select-debit-card#calculator">BOI RuPay Select Debit</a>: Star Points on card bill payments.</li>
+          <p class="rp-lead">Each review with a calculator lets you put in your own spend.</p>
+          <ul class="rp-reviews">
+            <li>
+              <a class="rp-review" href="/card-reviews/hsbc-live-plus#calculator">
+                <img src="/assets/reviews/hsbc-live-plus.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">HSBC Live+</span>
+                <span class="rp-review-text">Where the ₹1,200 cashback cap kicks in.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/phonepe-hdfc-ultimo-uno-credit-card#calculator">
+                <img src="/assets/reviews/phonepe-hdfc-ultimo-uno-credit-card-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">PhonePe HDFC Ultimo vs Uno</span>
+                <span class="rp-review-text">What each card earns on your spend.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/hdfc-pixel-times-rush-move-credit-card#calculator">
+                <img src="/assets/reviews/hdfc-pixel-times-rush-move-credit-card-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">HDFC PIXEL Times Rush vs Move</span>
+                <span class="rp-review-text">Which variant pays you more.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/swiggy-hdfc-ornge-blck-credit-card#calculator">
+                <img src="/assets/reviews/swiggy-hdfc-ornge-blck-credit-card-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">Swiggy HDFC Ornge vs BLCK</span>
+                <span class="rp-review-text">Which card pays you more.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/idfc-first-hello-cashback-credit-card#calculator">
+                <img src="/assets/reviews/idfc-first-hello-cashback-credit-card-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">IDFC FIRST Hello Cashback</span>
+                <span class="rp-review-text">What the card pays you each cycle.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/kotak-zepto-credit-card#calculator">
+                <img src="/assets/reviews/kotak-zepto-credit-card-800.webp?v=2" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">Kotak × Zepto</span>
+                <span class="rp-review-text">What the card pays you.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/eternal-sbi-card#calculator">
+                <img src="/assets/reviews/eternal-sbi-card-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">Eternal SBI Card</span>
+                <span class="rp-review-text">Cashback by category, with the caps.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/rbl-jalsa-credit-card#calculator">
+                <img src="/assets/reviews/rbl-jalsa-credit-card-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">RBL Jalsa</span>
+                <span class="rp-review-text">Whether the ₹999 fee pays for itself.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/unity-bank-vibe-zero-credit-card#calculator">
+                <img src="/assets/reviews/unity-bank-vibe-zero-credit-card-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">Unity Bank Vibe vs Zero</span>
+                <span class="rp-review-text">Which card and Vibe plan fits you.</span>
+              </a>
+            </li>
+            <li>
+              <a class="rp-review" href="/card-reviews/boi-rupay-select-debit-card#calculator">
+                <img src="/assets/reviews/boi-rupay-select-debit-card-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                <span class="rp-review-title">BOI RuPay Select Debit</span>
+                <span class="rp-review-text">Star Points on card bill payments.</span>
+              </a>
+            </li>
           </ul>
         </section>
       </article>
