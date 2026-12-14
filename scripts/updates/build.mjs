@@ -99,6 +99,7 @@ const publicItem = (item) => {
     published: item.published, updated: item.updated, issuer: item.issuer, merchant: item.merchant,
     cards: item.cards, tags: item.tags, confirmation: item.confirmation, image: item.image, tile: item.tile,
     sources: item.sources, link: item.link, page: item.page, archived: item.archived, offer: item.offer,
+    section: item.section,
   };
   if (item.fixture) out.fixture = true;
   Object.keys(out).forEach((k) => (out[k] == null || (Array.isArray(out[k]) && !out[k].length) || out[k] === false) && delete out[k]);
@@ -133,7 +134,7 @@ const EMPTY_FEED = `<div class="up-empty">
 /* ---------- Hub: updates.html ---------- */
 
 function buildHub() {
-  const current = items.filter((i) => core.isCurrent(i, NOW));
+  const current = items.filter((i) => core.isCurrent(i, NOW) && !core.isTech(i));
   const feed = current.length ? core.renderFeed(current.slice(0, FEED_PAGE_SIZE), { now: NOW }) : EMPTY_FEED;
   const graph = {
     "@context": "https://schema.org",
@@ -162,6 +163,14 @@ function buildHub() {
   html = replaceBetween(html, "updates:feed", `\n          ${feed}\n          `, "updates.html");
   html = html.replace(/(content="https:\/\/avhishek\.in)\/assets\/og\/updates\.jpg(?:\?v=[^"]*)?"/g, `$1${DEFAULT_OG.src}"`);
   html = html.replace(/(<meta (?:property|name)="(?:og|twitter):image:alt" content=")[^"]*"/g, `$1${esc(DEFAULT_OG.alt)}"`);
+  const tech = items.filter((i) => core.isTech(i) && !i.fixture);
+  html = replaceBetween(html, "updates:tech", tech.length ? `
+        <section class="up-tech" aria-labelledby="up-tech-title">
+          <h2 id="up-tech-title" class="up-tech-title">Tech, off the card beat</h2>
+          <p class="up-tech-dek">News about apps and tech, kept apart from the card news above.</p>
+          <ol class="up-day-items">${tech.map((i) => `<li>${core.renderItem(i, { now: NOW })}</li>`).join("")}</ol>
+        </section>
+        ` : "", "updates.html");
   html = replaceBetween(html, "updates:jsonld", `<script type="application/ld+json">${json(graph)}</script>`, "updates.html");
   html = html
     .replace(/data-index="[^"]*"/, `data-index="/assets/updates-index.json?v=${indexVersion}"`)
@@ -812,7 +821,7 @@ function buildSitemap() {
 }
 
 function buildHome() {
-  const latest = items.filter((i) => core.isCurrent(i, NOW)).slice(0, HOME_COUNT);
+  const latest = items.filter((i) => core.isCurrent(i, NOW) && !core.isTech(i)).slice(0, HOME_COUNT);
   if (!latest.length) return replaceBetween(read("home.html"), "updates:latest", "", "home.html");
   const moreArrow = '<svg data-la="arrow-r" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="la-s" d="M5 12h14"/><path class="la-h" d="M13 6l6 6-6 6"/></svg>';
   const rows = latest.map((i) => {

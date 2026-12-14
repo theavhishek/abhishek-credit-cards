@@ -486,7 +486,7 @@
   fetch(root.dataset.index)
     .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
     .then((data) => {
-      items = data.items || [];
+      items = (data.items || []).filter((item) => !core.isTech(item));
       fillBanks();
       // A shared link to an item that is no longer current: widen the view so it shows.
       const slug = decodeURIComponent(location.hash.slice(1));
