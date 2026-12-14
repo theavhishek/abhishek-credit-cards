@@ -22,7 +22,7 @@ const MIN_PAGE_WORDS = 150;
 const TOP_KEYS = new Set([
   "type", "title", "seoTitle", "summary", "seoDescription", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer", "section",
-  "calculator", "limitChecker", "converter", "compare", "rewardCalc", "reviews", "offers",
+  "calculator", "limitChecker", "converter", "compare", "rewardCalc", "valueCalc", "reviews", "offers",
 ]);
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
 const SOURCE_KEYS = new Set(["label", "url", "kind"]);
@@ -41,6 +41,10 @@ const REWARD_KEYS = new Set(["title", "intro", "taxLabel", "taxMax", "taxValue",
   "minSpend", "bonusCap", "totalCap", "voucher", "note", "before", "after", "redemptions"]);
 const REWARD_ERA_KEYS = new Set(["label", "taxPoints", "taxPer", "spendPoints", "spendPer", "multiplier", "taxCountsForMin", "milestone", "taxCountsForMilestone", "milestoneText", "milestoneNote"]);
 const REWARD_MARKER = "{{rewards}}";
+const VALUE_KEYS = new Set(["title", "intro", "note", "per", "pointValue", "gst", "spends", "perks", "fee"]);
+const VALUE_SPEND_KEYS = new Set(["label", "points", "max", "step", "value", "fee", "feeLabel"]);
+const VALUE_PERK_KEYS = new Set(["label", "each", "max", "value", "unit"]);
+const VALUE_MARKER = "{{value}}";
 const COMPARE_KEYS = new Set(["title", "beforeLabel", "before", "beforeAmount", "afterLabel", "after", "afterAmount", "note"]);
 const COMPARE_MARKER = "{{compare}}";
 const TILE_FIGURE_MAX = 6;
@@ -768,6 +772,49 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     }
     if (parsed.body.includes(REWARD_MARKER) && d.rewardCalc == null) fail(`The body has ${REWARD_MARKER} but there's no "rewardCalc" block.`);
     if (d.rewardCalc != null && !parsed.body.includes(REWARD_MARKER)) fail(`"rewardCalc" is set but the body has no ${REWARD_MARKER} line to place it.`);
+    // Yearly value calculator: monthly spend sliders (points per ₹X, optional % fee), perks counted in uses a year, fee waived or charged.
+    let valueCalc = null;
+    if (d.valueCalc != null) {
+      const c = d.valueCalc;
+      const at = (k) => `valueCalc.${k}`;
+      if (typeof c !== "object" || Array.isArray(c)) fail(`"valueCalc" must be a block with spends.`);
+      else {
+        for (const k of Object.keys(c)) if (!VALUE_KEYS.has(k)) fail(`valueCalc: unknown field "${k}".`);
+        const per = Number(c.per), pointValue = Number(c.pointValue), gst = c.gst == null ? 0 : Number(c.gst);
+        if (!(per > 0)) fail(`${at("per")} must be a positive number (₹ per points block).`);
+        if (!(pointValue > 0)) fail(`${at("pointValue")} must be a positive number (₹ a point).`);
+        if (!Number.isFinite(gst) || gst < 0) fail(`${at("gst")} must be a number.`);
+        if (!Array.isArray(c.spends) || !c.spends.length) fail(`${at("spends")} needs at least one slider.`);
+        const spends = (Array.isArray(c.spends) ? c.spends : []).map((s, i) => {
+          const where = `${at("spends")}[${i + 1}]`;
+          for (const k of Object.keys(s)) if (!VALUE_SPEND_KEYS.has(k)) fail(`${where}: unknown field "${k}".`);
+          if (typeof s.label !== "string" || !s.label.trim()) fail(`${where}.label is required.`);
+          const out = { label: s.label, points: Number(s.points), max: Number(s.max), step: Number(s.step || 1000), value: Number(s.value || 0), fee: s.fee == null ? 0 : Number(s.fee), feeLabel: s.feeLabel || "" };
+          if (!Number.isFinite(out.points) || out.points < 0) fail(`${where}.points must be 0 or more.`);
+          if (!(out.max > 0) || !(out.step > 0)) fail(`${where}.max and .step must be positive numbers.`);
+          if (out.value < 0 || out.value > out.max) fail(`${where}.value must be between 0 and max.`);
+          if (!Number.isFinite(out.fee) || out.fee < 0) fail(`${where}.fee must be a percentage.`);
+          return out;
+        });
+        const perks = (Array.isArray(c.perks) ? c.perks : []).map((p, i) => {
+          const where = `${at("perks")}[${i + 1}]`;
+          for (const k of Object.keys(p)) if (!VALUE_PERK_KEYS.has(k)) fail(`${where}: unknown field "${k}".`);
+          if (typeof p.label !== "string" || !p.label.trim()) fail(`${where}.label is required.`);
+          const out = { label: p.label, each: Number(p.each), max: Number(p.max), value: Number(p.value || 0), unit: p.unit || "a year" };
+          if (!(out.each > 0) || !(out.max > 0)) fail(`${where}.each and .max must be positive numbers.`);
+          if (out.value < 0 || out.value > out.max) fail(`${where}.value must be between 0 and max.`);
+          return out;
+        });
+        let fee = null;
+        if (c.fee != null) {
+          if (typeof c.fee !== "object" || !(Number(c.fee.amount) > 0) || typeof c.fee.label !== "string") fail(`${at("fee")} needs a label and a positive amount.`);
+          else fee = { label: c.fee.label, amount: Number(c.fee.amount), waivedLabel: c.fee.waivedLabel || "Fee waived", chargedLabel: c.fee.chargedLabel || "Fee charged" };
+        }
+        valueCalc = { title: c.title || "Work out a year's value", intro: c.intro || "", note: c.note || "", per, pointValue, gst, spends, perks, fee };
+      }
+    }
+    if (parsed.body.includes(VALUE_MARKER) && d.valueCalc == null) fail(`The body has ${VALUE_MARKER} but there's no "valueCalc" block.`);
+    if (d.valueCalc != null && !parsed.body.includes(VALUE_MARKER)) fail(`"valueCalc" is set but the body has no ${VALUE_MARKER} line to place it.`);
     if (parsed.body.includes(COMPARE_MARKER) && d.compare == null) fail(`The body has ${COMPARE_MARKER} but there's no "compare" block.`);
     if (d.compare != null && !parsed.body.includes(COMPARE_MARKER)) fail(`"compare" is set but the body has no ${COMPARE_MARKER} line to place it.`);
     // Affiliate offer banners (names from scripts/offers/cards.mjs), placed where the body has {{offers}}.
@@ -786,7 +833,8 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     const calcText = calculator ? [calculator.title, calculator.intro, ...calculator.sliders.flatMap((sl) => [sl.label, sl.chargedOn])].join(" ") : "";
     const limitText = [limitChecker ? [limitChecker.title, limitChecker.intro].join(" ") : "", compare ? [compare.title, compare.note].join(" ") : "",
       converter ? [converter.title, converter.intro, converter.note].join(" ") : "",
-      rewardCalc ? [rewardCalc.title, rewardCalc.intro, rewardCalc.note].join(" ") : ""].join(" ").trim();
+      rewardCalc ? [rewardCalc.title, rewardCalc.intro, rewardCalc.note].join(" ") : "",
+      valueCalc ? [valueCalc.title, valueCalc.intro, valueCalc.note].join(" ") : ""].join(" ").trim();
     const words = body ? wordCount(body) + (calcText ? wordCount(calcText) : 0) + (limitText ? wordCount(limitText) : 0) : 0;
     const page = d.page == null ? words >= MIN_PAGE_WORDS : d.page;
     if (d.page === true && words < MIN_PAGE_WORDS) fail(`"page: true" needs a body of at least ${MIN_PAGE_WORDS} words (has ${words}); short items stay in the feed.`);
@@ -834,6 +882,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       converter,
       compare,
       rewardCalc,
+      valueCalc,
       words,
       bodyHtml: rendered.html,
       headings: rendered.headings,
