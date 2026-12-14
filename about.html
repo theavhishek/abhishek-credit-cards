@@ -142,7 +142,7 @@
   <link rel="stylesheet" href="assets/ui.css?v=20261210">
   <link rel="stylesheet" href="assets/backdrop.css?v=10">
   <link rel="stylesheet" href="assets/header.css?v=10">
-  <link rel="stylesheet" href="assets/legal-page.css?v=20261210">
+  <link rel="stylesheet" href="assets/legal-page.css?v=20261214">
   <link rel="stylesheet" href="assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="assets/polish.css?v=5">
@@ -237,16 +237,20 @@
     </section>
 
     <div class="lg-body">
-      <aside class="lg-toc" aria-labelledby="lg-toc-title">
-        <h2 id="lg-toc-title" class="lg-toc-title">On this page</h2>
-        <ol>
-          <li><a href="#who">Who I am</a></li>
-          <li><a href="#different">What’s different here</a></li>
-          <li><a href="#method">How a review is made</a></li>
-          <li><a href="#money">How the site makes money</a></li>
-          <li><a href="#not">What this site doesn’t do</a></li>
-          <li><a href="#contact">Contact and corrections</a></li>
-        </ol>
+      <aside class="rv-toc lg-toc" aria-labelledby="toc-title">
+        <details class="rv-toc-box" open>
+          <summary id="toc-title">On this page</summary>
+          <nav aria-label="On this page">
+            <ol>
+              <li><a href="#who">Who I am</a></li>
+              <li><a href="#different">What’s different here</a></li>
+              <li><a href="#method">How a review is made</a></li>
+              <li><a href="#money">How the site makes money</a></li>
+              <li><a href="#not">What this site doesn’t do</a></li>
+              <li><a href="#contact">Contact and corrections</a></li>
+            </ol>
+          </nav>
+        </details>
       </aside>
       <article class="lg-article">
         <section id="who" class="lg-section">
@@ -386,5 +390,6 @@
   <script src="assets/motion.js?v=8" defer></script>
   <script src="assets/site-search.js?v=4" defer></script>
   <script src="assets/deals-bar.js?v=3" defer></script>
+  <script src="/assets/review-page.js?v=6" defer></script>
 </body>
 </html>

@@ -169,7 +169,7 @@
   <link rel="stylesheet" href="assets/ui.css?v=20261210">
   <link rel="stylesheet" href="assets/backdrop.css?v=10">
   <link rel="stylesheet" href="assets/header.css?v=10">
-  <link rel="stylesheet" href="assets/legal-page.css?v=20261210">
+  <link rel="stylesheet" href="assets/legal-page.css?v=20261214">
   <link rel="stylesheet" href="assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="assets/polish.css?v=5">
@@ -246,16 +246,20 @@
     </header>
 
     <div class="lg-body">
-      <aside class="lg-toc" aria-labelledby="lg-toc-title">
-        <h2 id="lg-toc-title" class="lg-toc-title">On this page</h2>
-        <ol>
-          <li><a href="#calculators">Calculators</a></li>
-          <li><a href="#pay">Paying your card bill</a></li>
-          <li><a href="#offers">Offers and deals</a></li>
-          <li><a href="#help">Help with your bank</a></li>
-          <li><a href="#points">Points and fee checkers</a></li>
-          <li><a href="#cards">Card calculators in reviews</a></li>
-        </ol>
+      <aside class="rv-toc lg-toc" aria-labelledby="toc-title">
+        <details class="rv-toc-box" open>
+          <summary id="toc-title">On this page</summary>
+          <nav aria-label="On this page">
+            <ol>
+              <li><a href="#calculators">Calculators</a></li>
+              <li><a href="#pay">Paying your card bill</a></li>
+              <li><a href="#offers">Offers and deals</a></li>
+              <li><a href="#help">Help with your bank</a></li>
+              <li><a href="#points">Points and fee checkers</a></li>
+              <li><a href="#cards">Card calculators in reviews</a></li>
+            </ol>
+          </nav>
+        </details>
       </aside>
       <article class="lg-article">
         <section id="calculators" class="lg-section">
@@ -403,5 +407,6 @@
   <script src="assets/motion.js?v=8" defer></script>
   <script src="assets/site-search.js?v=4" defer></script>
   <script src="assets/deals-bar.js?v=3" defer></script>
+  <script src="/assets/review-page.js?v=6" defer></script>
 </body>
 </html>

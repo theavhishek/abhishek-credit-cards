@@ -80,28 +80,29 @@ html[data-theme="dark"] .lg-point-icon-accent { color: #ff9a5c; }
 
 /* ---------- Body: contents + article ---------- */
 .lg-body { display: grid; gap: 32px; margin-top: 56px; }
-.lg-toc-title {
-  margin-bottom: 8px !important;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
+/* Contents: same "On this page" design as the card reviews (review-page.css .rv-toc;
+   behaviour and the desktop bounce dot come from review-page.js). */
+.rv-toc-box { border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.rv-toc-box summary {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 48px; padding-inline: 16px;
+  font-size: 0.875rem; font-weight: 600; cursor: pointer; list-style: none;
 }
-.lg-toc ol { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
-.lg-toc a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding-inline: 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
+.rv-toc-box summary::-webkit-details-marker { display: none; }
+.rv-toc-box summary::after {
+  content: ""; width: 8px; height: 8px;
+  border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor;
+  rotate: 45deg; translate: 0 -2px;
 }
-@media (hover: hover) { .lg-toc a:hover { border-color: var(--line-strong); } }
-.lg-toc a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rv-toc-box[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.rv-toc ol { display: grid; gap: 2px; padding: 0 8px 10px; list-style: none; }
+.rv-toc a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  font-size: 0.875rem; line-height: 1.35; color: var(--muted); text-decoration: none;
+  border-inline-start: 2px solid transparent;
+}
+.rv-toc a[aria-current="true"] { color: var(--text); font-weight: 600; border-inline-start-color: #fc6e20; border-radius: 0 8px 8px 0; }
+@media (hover: hover) { .rv-toc a:hover { color: var(--text); background: var(--surface-soft); } }
 
 .lg-article { min-width: 0; max-width: 68ch; }
 .lg-section + .lg-section { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
@@ -176,18 +177,32 @@ html[data-theme="dark"] .lg-point-icon-accent { color: #ff9a5c; }
 @media (min-width: 960px) {
   .lg { padding-block: 56px 112px; }
   .lg-body { grid-template-columns: 220px minmax(0, 1fr); gap: 64px; margin-top: 72px; }
-  .lg-toc { position: sticky; top: 100px; align-self: start; }
-  .lg-toc ol { display: grid; gap: 2px; margin-inline: -10px; }
-  .lg-toc a {
-    min-height: 34px;
-    padding-inline: 10px;
-    border: 0;
-    border-radius: 8px;
-    background: none;
-    color: var(--muted);
+  .rv-toc { position: sticky; top: 112px; align-self: start; }
+  .rv-toc-box { border: 0; background: transparent; }
+  .rv-toc-box summary { min-height: 0; padding: 0 10px 10px; font-size: 0.8125rem; color: var(--muted); cursor: default; pointer-events: none; }
+  .rv-toc-box summary::after { display: none; }
+  .rv-toc ol { padding: 0; }
+  .rv-toc.has-dot ol { position: relative; }
+  .rv-toc.has-dot a { position: relative; z-index: 1; width: fit-content; max-width: 100%; padding-inline: 26px 14px; border-inline-start: 0; }
+  .rv-toc.has-dot a[aria-current="true"] { border-radius: 8px; }
+  .rv-toc-frame {
+    position: absolute; top: 0; left: 0; width: 0; height: 0;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s var(--ease, ease);
   }
-  @media (hover: hover) { .lg-toc a:hover { color: var(--text); background: var(--surface-muted); } }
+  .rv-toc-dot {
+    position: absolute; z-index: 2; top: 0; left: 11px; width: 6px; height: 6px;
+    border-radius: 50%; background: #fc6e20; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s var(--ease, ease);
+  }
+  .rv-toc-dot.is-on, .rv-toc-frame.is-on { opacity: 1; }
+  .rv-toc-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fc6e20; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rv-toc-dot::after { animation: lg-toc-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  }
+  @keyframes lg-toc-ping { 0% { transform: scale(1); opacity: 0.55; } 75%, 100% { transform: scale(3.2); opacity: 0; } }
 }
+@media (max-width: 959.98px) { .rv-toc-dot, .rv-toc-frame { display: none; } }
 @media print {
   .lg-toc { display: none; }
 }
