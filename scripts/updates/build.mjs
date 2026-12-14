@@ -684,6 +684,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
 
   const seoTitles = {
+    "au-kosmo-kiwi-credit-card-reward-changes-january-2027": "AU KOSMO Rewards Increased to 1% from Jan 2027, With a Catch",
     "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC Biz Black (BizBlack) Devaluation: Tax Rewards Cut by 40%",
     "bobcard-credit-card-changes-january-2027": "BOBCARD Credit Card Changes Jan 2027 | Avhishek",
     "equitas-credit-card-devaluation-february-2027": "Equitas Credit Card Devaluation 2027: Revised Rewards & Benefits",
@@ -702,6 +703,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
   };
   // Search-result descriptions that differ from the feed summary.
   const seoDescriptions = {
+    "au-kosmo-kiwi-credit-card-reward-changes-january-2027": "AU Bank KOSMO Kiwi Credit Card will offer 1% rewards on eligible online, POS and contactless transactions of ₹1,000 or more from 14 January 2027.",
     "hdfc-bizblack-credit-card-devaluation-december-2026": "HDFC Biz Black Metal Credit Card devaluation from 21 December 2026: tax and GST rewards cut by 40%, revised 5X eligibility and quarterly milestones.",
   };
   if (item.category === "recap") seoTitles[item.slug] = `${recapMonth(item)} Credit Card Recap: All Changes | Avhishek`;
