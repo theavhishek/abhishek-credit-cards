@@ -48,7 +48,7 @@ November had a bit of everything: one big U-turn, two cuts I'd already written a
 | 11 Nov | **HDFC Bank**: 12 credit cards now available against an FD, Regalia Gold and Marriott Bonvoy included. [My post](/updates/hdfc-credit-cards-against-fixed-deposit-2026) | Announcement |
 | 11 Nov | **ICICI**: INOX and insurance perks go, card replacement goes to ₹300. [My post](/updates/icici-credit-card-changes-december-2026) | Devaluation |
 | 13 Nov | **Amazon Pay**: gift card limit on cards up to ₹50,000 a month and ₹6 lakh a year. [My post](/updates/amazon-pay-gift-card-limits-raised-2026) | Announcement |
-| 13 Nov | **PhonePe HDFC Uno and Ultimo**: lifetime free till 12 Dec. [My review](/card-reviews/phonepe-hdfc-ultimo-uno-credit-card) | Offer |
+| 13 Nov | **PhonePe HDFC Uno and Ultimo**: lifetime free till 31 Dec (extended from 12 Dec). [My review](/card-reviews/phonepe-hdfc-ultimo-uno-credit-card) | Offer |
 | 15 Nov | **Amex**: points no longer pooled, each basic card gets its own balance. | Devaluation |
 | 15 Nov | **Axis Bank**: Priority Pass and hotel memberships renew only if you say yes. | Change |
 | 17 Nov | **HDFC BizBlack**: rewards, 5X and milestones cut from 21 Dec. | Devaluation |
@@ -85,7 +85,7 @@ November had a bit of everything: one big U-turn, two cuts I'd already written a
 | 1 Dec | [RBL](/updates/rbl-credit-card-utility-rent-rewards-december-2026) rent and utility rewards start |
 | 1 Dec | [SBI Card](/updates/sbi-card-transport-fuel-fee-december-2026) 1% fee on big transport and fuel spends |
 | 11 Dec | [ICICI](/updates/icici-credit-card-changes-december-2026) card replacement goes to ₹300 + GST |
-| 12 Dec | [PhonePe HDFC](/card-reviews/phonepe-hdfc-ultimo-uno-credit-card) lifetime free offer ends |
 | 15 Dec | [ICICI](/updates/icici-credit-card-changes-december-2026) INOX and insurance perks end |
 | 15 Dec | Axis Vistara cards stop working for new spends |
 | 21 Dec | HDFC BizBlack reward changes start |
+| 31 Dec | [PhonePe HDFC](/card-reviews/phonepe-hdfc-ultimo-uno-credit-card) lifetime free offer ends (extended from 12 Dec) |
