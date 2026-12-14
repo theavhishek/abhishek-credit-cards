@@ -1291,3 +1291,13 @@ a.up-thumb { transition: opacity 150ms ease-out; }
   .up-prose .up-chart-row:not(.has-logo) { grid-template-columns: 1fr auto; }
   .up-prose .up-chart-row:not(.has-logo) .up-chart-bar { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Tech posts (section: tech): their own block under the card feed */
+.up-tech { margin-block-start: 56px; padding-block-start: 32px; border-block-start: 1px solid var(--line); }
+.up-tech-title {
+  font-size: var(--type-section, 1.5rem);
+  font-weight: var(--type-section-weight, 650);
+  line-height: var(--type-section-leading, 1.2);
+  letter-spacing: var(--type-section-tracking, 0);
+}
+.up-tech-dek { margin-block: 6px 12px; color: var(--muted); font-size: 0.9375rem; line-height: 1.55; }

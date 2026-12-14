@@ -357,7 +357,11 @@
     return item._hay;
   }
 
+  // Tech posts (section: tech) sit in their own block on /updates, outside the card feed.
+  function isTech(item) { return item.section === "tech"; }
+
   function matches(item, state, now) {
+    if (isTech(item)) return false;
     if (state.view === "news" && item.type !== "news") return false;
     if (state.view === "offers" && item.type !== "offer") return false;
     if (state.view === "devaluations" && item.category !== "devaluation") return false;
@@ -407,6 +411,7 @@
     esc: esc,
     isExternal: isExternal,
     categoryLabel: categoryLabel,
+    isTech: isTech,
     pagePath: pagePath,
     itemUrl: itemUrl,
     itemHref: itemHref,

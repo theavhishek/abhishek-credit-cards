@@ -92,7 +92,7 @@
   fetch("/assets/updates-index.json", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((data) => {
-      const items = (data.items || []).filter((i) => i.published && i.title)
+      const items = (data.items || []).filter((i) => i.published && i.title && i.section !== "tech")
         .sort((a, b) => (a.published < b.published ? 1 : -1));
       if (!items.length) return;
       buildList(items.slice(0, 8));

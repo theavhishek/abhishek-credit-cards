@@ -21,7 +21,7 @@ const MIN_PAGE_WORDS = 150;
 
 const TOP_KEYS = new Set([
   "type", "title", "seoTitle", "summary", "seoDescription", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
-  "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer",
+  "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer", "section",
   "calculator", "limitChecker", "converter", "compare", "rewardCalc", "reviews", "offers",
 ]);
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
@@ -488,6 +488,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     if (Array.isArray(d.reviews)) for (const rv of d.reviews) {
       if (typeof rv === "string" && !fs.existsSync(path.join(ROOT, "card-reviews", `${rv}.html`))) fail(`reviews "${rv}" doesn't match a page in card-reviews/.`);
     }
+    if (d.section != null && d.section !== "tech") fail(`"section" can only be tech (for posts off the card beat), or left out.`);
     for (const key of ["page", "archived", "draft"]) {
       if (d[key] != null && typeof d[key] !== "boolean") fail(`"${key}" must be true or false.`);
     }
@@ -826,6 +827,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       tile,
       page,
       archived: !!d.archived,
+      section: d.section || null,
       offer,
       calculator,
       limitChecker,
