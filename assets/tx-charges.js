@@ -61,6 +61,7 @@
   var WHY = {
     not_listed: ["Not listed", "The bank’s fee schedule lists no fee for this. That isn’t the same as no fee."],
     unclear: ["Can’t estimate", "The terms leave out how the fee is worked out, so there’s no number here."],
+    needs_list: ["Can’t estimate", "The fee is worked out on each of the month’s payments after the month ends, so it needs your full list of payments. There’s no number here."],
     conflict: ["Can’t estimate", "The bank’s own documents disagree, so there’s no number until that’s settled."],
     upcoming: ["Not started yet", "This rule hasn’t started yet."],
     needs_limit: ["Can’t estimate", "The limit depends on your credit limit."],

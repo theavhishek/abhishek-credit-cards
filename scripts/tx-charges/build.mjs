@@ -40,7 +40,7 @@ for (const id of Object.keys(config.public_notes)) if (!ids.has(id)) problems.pu
 /* ---------- Compile ---------- */
 const alias = (name) => config.card_aliases[name] || name.replace(/\s*\([^)]*\)\s*$/, "").trim();
 const launch = new Set(config.launch_categories);
-const KEEP = ["id", "issuer", "card_scope", "category", "status", "rate_pct", "gst_pct", "period", "trigger_operator", "threshold_inr", "fee_basis", "minimum_fee_inr", "maximum_fee_inr", "maximum_fee_scope", "fixed_fee_inr", "mccs", "effective_from", "last_verified", "sources", "calculator_enabled", "conditions", "condition_join"];
+const KEEP = ["id", "issuer", "card_scope", "category", "status", "rate_pct", "gst_pct", "period", "trigger_operator", "threshold_inr", "fee_basis", "minimum_fee_inr", "maximum_fee_inr", "maximum_fee_scope", "fixed_fee_inr", "mccs", "effective_from", "last_verified", "sources", "calculator_enabled", "conditions", "condition_join", "calculator_requirements"];
 const rules = {};
 for (const r of data.rules) {
   if (!launch.has(r.category)) continue;

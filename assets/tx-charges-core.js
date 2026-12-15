@@ -72,6 +72,7 @@
     if (rule.status === "explicit_no_fee") return null;
     if (NO_NUMBER[rule.status]) return NO_NUMBER[rule.status];
     if (rule.effective_from && today && rule.effective_from > today) return "upcoming";
+    if (prevMonth(rule)) return "needs_list";
     if (!rule.calculator_enabled) return "unclear";
     if (rule.period === "hybrid" || rule.period === "unknown") return "unclear";
     var ok = { full_transaction: 1, full_aggregate: 1, excess: 1, fixed_transaction: 1 };
@@ -175,6 +176,11 @@
     return (+rule.rate_pct) + "%";
   }
 
+  /* YES Bank style: a completed calendar month's total decides the fee on that month's payments. */
+  function prevMonth(rule) {
+    return (rule.calculator_requirements || []).indexOf("transaction_amounts_in_previous_calendar_month") !== -1;
+  }
+
   /* Short "when" line, e.g. "Over ₹10,000 a billing cycle". */
   function whenText(rule) {
     if (rule.status === "explicit_no_fee") return "Never";
@@ -182,6 +188,7 @@
     if (!rule.trigger_operator || rule.threshold_inr == null) return "Not stated";
     var lead = rule.trigger_operator === "gte" ? short(rule.threshold_inr) + " or more" : "Over " + short(rule.threshold_inr);
     if (rule.period === "transaction") return lead + " in one payment";
+    if (prevMonth(rule)) return lead + " in the previous calendar month";
     if (periodWord[rule.period]) return lead + " a " + periodWord[rule.period];
     if (rule.conditions && rule.conditions.length) {
       return rule.conditions.map(function (c) {
@@ -198,7 +205,7 @@
       case "fixed_transaction": return "Each payment";
       case "full_aggregate": return "Everything in the period";
       case "excess": return "Only the part above the limit";
-      case "full_aggregate_per_transaction_cap": return "Every payment that month";
+      case "full_aggregate_per_transaction_cap": return "Each payment in that month";
       case "none": return "—";
       default: return "Not stated";
     }
@@ -231,6 +238,7 @@
     } else if (periodWord[rule.period]) {
       var pw = periodWord[rule.period];
       if (rule.fee_basis === "excess") s = rate + " on the part above " + short(t) + " once your " + plural + " in a " + pw + " add up to " + gt + ".";
+      else if (rule.fee_basis === "full_aggregate_per_transaction_cap") s = rate + " on each of a calendar month’s " + plural + " once that month’s total is " + gt + ". The fee is worked out after the month ends.";
       else if (rule.fee_basis === "full_aggregate") s = rate + " on all your " + plural + " in the " + pw + " once they add up to " + gt + ", not just the part above it.";
       else s = rate + " once your " + plural + " in a " + pw + " add up to " + gt + ".";
     } else {
@@ -242,6 +250,7 @@
   var REASONS = {
     not_listed: "Not listed",
     unclear: "Can’t estimate",
+    needs_list: "Can’t estimate",
     conflict: "Sources disagree",
     upcoming: "Not started yet",
     needs_limit: "Needs your credit limit",
