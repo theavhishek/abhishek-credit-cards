@@ -162,6 +162,12 @@
       "permanent": true
     },
     {
+      "source": "/tools/:path*",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/tools/:path*",
+      "permanent": true
+    },
+    {
       "source": "/cred-slice-deals",
       "has": [
         {

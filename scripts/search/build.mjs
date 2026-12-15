@@ -30,6 +30,7 @@ const pages = [
   { file: "cred-slice-deals.html", t: "Daily deals", u: "/cred-slice-deals", k: "tool", w: "cred deal of the day dod slice spark daily deals gift card vouchers cashback today" },
   { file: "calculator/loan-emi.html", t: "Loan EMI calculator", u: "/calculator/loan-emi", k: "tool", w: "emi loan interest prepayment amortization calculator" },
   { file: "calculator/no-cost-emi.html", t: "No-Cost EMI calculator", u: "/calculator/no-cost-emi", k: "tool", w: "no cost emi interest gst processing fee calculator" },
+  { file: "tools/transaction-charges.html", t: "Transaction charges", u: "/tools/transaction-charges", k: "tool", w: "wallet load utility bill fee surcharge charges 1% gst paytm electricity mcc 6540 4900 calculator" },
   { file: "support.html", t: "Bank support", u: "/bank-support", k: "page", w: "customer care helpline phone number email complaint nodal officer ombudsman" },
   { file: "card-reviews.html", t: "Card reviews", u: "/card-reviews", k: "page", w: "reviews cashback rewards fees" },
   { file: "updates.html", t: "Updates", u: "/updates", k: "page", w: "news offers devaluations launches" },

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Transaction charges tool (/tools/transaction-charges)
+   Builds on emi-calc.css (panels, fields, segments, tables, FAQ, badges) and
+   support-page.css (hero, section heads), like the UPI ID tool.
+   ========================================================================== */
+
+.tx { --tx-bar: color-mix(in srgb, var(--text) 10%, transparent); }
+
+@media (min-width: 1000px) {
+  .tx-calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ---------- Bank picker (same look as the UPI ID tool) ---------- */
+.tx-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.tx-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--page);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.tx-pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tx-logo, .tx-slip-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.tx-logo img { inline-size: 24px; block-size: 24px; object-fit: contain; }
+@media (hover: hover) { .tx-pick:hover { border-color: color-mix(in srgb, var(--text) 30%, transparent); } }
+.tx-pick:has(input:checked) { border-color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--text); }
+.tx-pick:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Result ---------- */
+.tx-slip { display: grid; gap: 18px; }
+.tx-slip-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.tx-slip-logo { inline-size: 44px; block-size: 44px; border-radius: 12px; }
+.tx-slip-logo img { inline-size: 30px; block-size: 30px; object-fit: contain; }
+.tx-slip-title { margin: 0; font-size: 0.8125rem; font-weight: 500; color: var(--muted); line-height: 1.3; }
+.tx-slip-who { margin: 2px 0 0; font-size: 1rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; text-wrap: pretty; }
+.tx-slip-head .ce-badge { align-self: start; }
+
+.tx-answer { display: grid; gap: 6px; }
+.tx-answer .ce-big { margin: 0; }
+.tx-answer-sub { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; text-wrap: pretty; }
+.tx-slip[data-kind="free"] .ce-big, .tx-slip[data-kind="exempt"] .ce-big { color: var(--ce-ok); }
+.tx-slip:is([data-kind="not_listed"], [data-kind="unclear"], [data-kind="conflict"], [data-kind="upcoming"], [data-kind="needs_limit"], [data-kind="unmapped"]) .ce-big {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  color: var(--muted);
+}
+.tx-slip .ce-list { margin-top: 0; }
+
+/* Limit meter: the bar is spend, the tick is the bank's limit. */
+.tx-meter { display: grid; gap: 8px; }
+.tx-meter-bar { position: relative; block-size: 8px; border-radius: 999px; background: var(--tx-bar); }
+.tx-meter-bar span {
+  position: absolute; inset-block: 0; inset-inline-start: 0;
+  border-radius: inherit;
+  background: var(--ce-ok);
+  transition: width 240ms var(--ease, ease), background-color 200ms ease;
+}
+.tx-meter[data-over="1"] .tx-meter-bar span { background: var(--ce-accent); }
+.tx-meter-bar i {
+  position: absolute; inset-block: -4px;
+  inline-size: 2px; margin-inline-start: -1px;
+  border-radius: 2px;
+  background: var(--text);
+}
+.tx-meter-text { margin: 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
+.tx-meter-text b { color: var(--text); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .tx-meter-bar span { transition: none; } }
+
+.tx-how h3, .tx-sources h3 { margin: 0 0 6px; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.tx-how p { margin: 0; font-size: 0.9375rem; line-height: 1.55; text-wrap: pretty; }
+.tx-how .tx-meta { margin-top: 8px; color: var(--muted); font-size: 0.75rem; line-height: 1.5; }
+.tx-slip .ce-note { margin: 0; }
+.tx-sources ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tx-sources li { display: grid; gap: 2px; font-size: 0.8125rem; line-height: 1.4; }
+.tx-sources a { color: var(--text); text-decoration: underline; text-decoration-color: var(--ce-accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.tx-sources small { color: var(--muted); font-size: 0.75rem; }
+
+/* ---------- Comparison ---------- */
+.tx-lead { max-inline-size: 70ch; margin: 0 0 16px; color: var(--muted); font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
+.tx-tools { align-items: end; }
+.tx-amount-inline { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.875rem; }
+.tx-amount-inline .ce-input { inline-size: 150px; }
+.tx-table-wrap { max-block-size: none; }
+.tx-table td, .tx-table th { vertical-align: top; }
+.tx-table td { text-align: start; white-space: normal; }
+.tx-table td:nth-of-type(1) { white-space: nowrap; }
+.tx-table thead th { text-align: start; white-space: nowrap; }
+.tx-table tbody th { position: relative; min-inline-size: 230px; white-space: normal; }
+.tx-bank { display: flex; align-items: flex-start; gap: 10px; }
+.tx-bank img { flex: none; margin-top: 1px; padding: 2px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+.tx-bank > span { display: grid; gap: 2px; }
+.tx-bank b { font-weight: 600; }
+.tx-bank small { color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+.tx-more { white-space: nowrap; }
+.tx-fee { font-weight: 650; white-space: nowrap; }
+.tx-fee.is-zero { color: var(--ce-ok); }
+.tx-fee.is-na { color: var(--muted); font-weight: 500; font-size: 0.8125rem; white-space: normal; }
+.tx-src a { color: var(--text); font-size: 0.8125rem; text-decoration: underline; text-decoration-color: var(--ce-accent); text-underline-offset: 3px; white-space: nowrap; }
+.tx-src a + a { margin-inline-start: 6px; }
+.tx-row-go { position: absolute; inset: 0; z-index: 0; border: 0; background: none; cursor: pointer; }
+.tx-row-go:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 8px; }
+.tx-bank { position: relative; z-index: 1; pointer-events: none; }
+@media (hover: hover) { .tx-table tbody tr:has(.tx-row-go:hover) > * { background: var(--surface-soft); } }
+
+/* Phones: each rule becomes a small card. */
+@media (max-width: 720px) {
+  .tx-amount-inline { inline-size: 100%; justify-content: space-between; }
+  .tx-table-wrap { overflow: visible; border: 0; background: none; box-shadow: none; }
+  .tx-table, .tx-table tbody, .tx-table tr, .tx-table th, .tx-table td { display: block; }
+  .tx-table thead { display: none; }
+  .tx-table caption { display: block; padding: 8px 0 0; }
+  .tx-table tbody { display: grid; gap: 10px; }
+  .tx-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .tx-table tbody th { grid-column: 1 / -1; min-inline-size: 0; padding: 0; border: 0; position: static; }
+  .tx-table tbody tr { position: relative; }
+  .tx-table td { padding: 0; border: 0; font-size: 0.875rem; }
+  .tx-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.6875rem; font-weight: 600; margin-bottom: 2px; }
+  .tx-table td.tx-feecell::before { content: "Fee + GST"; }
+  .tx-table td.is-empty { display: none; }
+  .tx-table td[data-label="Fee"] { order: 1; }
+  .tx-table td.tx-feecell { order: 2; }
+  .tx-table td[data-label="Status"] { order: 3; }
+  .tx-table td[data-label="When"] { order: 4; grid-column: span 2; }
+  .tx-table td[data-label="Min / cap"] { order: 5; }
+  .tx-table td[data-label="Charged on"] { order: 6; grid-column: 1 / -1; }
+  .tx-table td.tx-src { order: 7; grid-column: 1 / -1; }
+}
+
+/* ---------- Explainers ---------- */
+.tx-rules { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: tx-step; }
+@media (min-width: 760px) { .tx-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tx-rules li {
+  display: grid; gap: 6px; align-content: start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  counter-increment: tx-step;
+}
+.tx-rules li::before {
+  content: counter(tx-step);
+  display: grid; place-items: center;
+  inline-size: 28px; block-size: 28px; margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--text); color: var(--page);
+  font-size: 0.8125rem; font-weight: 650;
+}
+.tx-rules b { font-size: 1rem; font-weight: 650; }
+.tx-rules span { color: var(--muted); font-size: 0.875rem; line-height: 1.55; text-wrap: pretty; }
+
+.tx-watch { display: grid; gap: 10px; max-inline-size: 78ch; margin: 0; padding: 0; list-style: none; }
+.tx-watch li { padding-inline-start: 18px; position: relative; color: var(--muted); font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
+.tx-watch li::before { content: ""; position: absolute; inset-inline-start: 2px; top: 0.62em; inline-size: 6px; block-size: 6px; border-radius: 1px; background: var(--ce-accent); }
+.tx-watch b { color: var(--text); font-weight: 600; }

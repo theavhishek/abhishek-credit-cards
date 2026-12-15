@@ -90,6 +90,15 @@ export const PAGES = [
     visual: { donut: ["Price", "Interest + GST"] },
   },
   {
+    file: "transaction-charges.jpg",
+    alt: "Credit card transaction charges on avhishek.in: wallet load and utility fees by bank",
+    eyebrow: "Calculators",
+    title: "What will my card charge?",
+    subtitle: "Wallet load and utility bill fees from 14 banks, worked out with GST before you pay.",
+    stats: [["14", "banks"], ["47", "rules checked"]],
+    visual: { logos: ["icic.svg", "hdfc.svg", "sbin.svg", "utib.svg", "kkbk.svg", "idfb.svg", "yesb.svg", "indb.svg", "aubl.svg"] },
+  },
+  {
     file: "updates.jpg",
     alt: "Credit card news, devaluations and offers in India by Abhishek Meena",
     eyebrow: "Updates",
