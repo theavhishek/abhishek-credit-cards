@@ -711,6 +711,42 @@ window.SUPPORT_CONTACTS = {
     contacts["RBL Bank"].care = [...(contacts["RBL Bank"].care || []), "1800-102-6222"];
   }
 
+  /* 16 Dec 2026: WhatsApp Banking numbers verified by Abhishek.
+     number = what the page shows and copies; wa = digits for https://wa.me/<wa>?text=Hi.
+     Canara's toll-free 1800 1030 is on canarabank.bank.in with a WhatsApp icon;
+     wa.me/9118001030 opens the "Canara Bank" business chat (checked 16 Dec 2026).
+     No entry for OneCard, American Express, SBM, Standard Chartered or DBS:
+     their WhatsApp numbers could not be verified. */
+  const whatsapp = {
+    "Axis Bank": "+91 7036165000",
+    "Kotak Mahindra Bank": "+91 22 66006022",
+    "SBI Card": "+91 9004022022",
+    "IDFC FIRST Bank": "+91 9555555555",
+    "ICICI Bank": "+91 8640086400",
+    "BOBCARD": "+91 7208476628",
+    "YES BANK": "+91 8291201200",
+    "HDFC Bank": "+91 7070022222",
+    "Punjab National Bank": "+91 9264092640",
+    "Indian Bank": "+91 8754424242",
+    "Bank of India": "+91 7997987601",
+    "Canara Bank": { number: "1800 1030", wa: "9118001030" },
+    "RBL Bank": "+91 8433598888",
+    "IndusInd Bank": "+91 22 44066666",
+    "Equitas Small Finance Bank": "+91 8122483766",
+    "AU Small Finance Bank": "+91 8383838399",
+    "HSBC India": { number: "+91 8655858111", note: "General enquiries only" },
+    "Unity Small Finance Bank": "+91 7669300225",
+    "CSB Bank": "+91 9702988880",
+    "Federal Bank": "+91 9633700800",
+    "Union Bank of India": "+91 9666606060"
+  };
+  Object.entries(whatsapp).forEach(([bank, value]) => {
+    if (!contacts[bank]) return;
+    const item = typeof value === "string" ? { number: value } : { ...value };
+    item.wa = item.wa || item.number.replace(/\D/g, "");
+    contacts[bank].whatsapp = item;
+  });
+
 
   /* ==========================================================================
      Bank support page: logo picker, search, and one card per bank.

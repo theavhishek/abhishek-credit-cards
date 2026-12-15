@@ -418,6 +418,9 @@ html[data-theme="dark"] .sp-title-foil { background-image: linear-gradient(180de
 .sp-subgroup { margin-top: 12px; }
 .sp-sublabel { margin-bottom: 6px !important; color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
 .sp-missing { color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+/* WhatsApp Banking row: official glyph in WhatsApp green, note sits under the row. */
+.sp-row-icon-wa { color: #25d366; }
+.sp-wa-note { margin-top: 6px !important; font-size: 0.8125rem; }
 
 /* Email steps inside a bank */
 .sp-steps { display: grid; }

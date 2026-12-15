@@ -53,6 +53,7 @@
   const icons = {
     phone: '<svg class="sp-row-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>',
     mail: '<svg class="sp-row-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
+    whatsapp: '<svg class="sp-row-icon sp-row-icon-wa" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>',
     copy: '<span class="sp-copy-icons" aria-hidden="true"><svg class="sp-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="13" height="13" x="8" y="8" rx="2.5"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></svg><svg class="sp-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>',
     chevron: '<svg class="sp-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
     external: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>'
@@ -84,6 +85,16 @@
       <button class="sp-copy" type="button" data-copy="${esc(value)}" aria-label="Copy ${noun} ${esc(value)}">${icons.copy}</button>
     </li>`;
   }
+  /* WhatsApp Banking: the number opens a chat with "Hi" typed (not sent); the copy button copies it. */
+  function whatsappGroup(entry) {
+    const item = entry.whatsapp;
+    if (!item || !item.number || !item.wa) return "";
+    const href = `https://wa.me/${String(item.wa).replace(/\D/g, "")}?text=Hi`;
+    return `<div class="sp-subgroup"><p class="sp-sublabel">WhatsApp Banking</p><ul class="sp-rows"><li class="sp-row">
+      <a class="sp-row-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${icons.whatsapp}<span class="sp-row-value">${esc(item.number)}</span><span class="sr-only"> (opens a WhatsApp chat)</span></a>
+      <button class="sp-copy" type="button" data-copy="${esc(item.number)}" aria-label="Copy WhatsApp number ${esc(item.number)}">${icons.copy}</button>
+    </li></ul>${item.note ? `<p class="sp-missing sp-wa-note">${esc(item.note)}</p>` : ""}</div>`;
+  }
   const rows = (values, kind) => arr(values).length ? `<ul class="sp-rows">${arr(values).map(value => row(value, kind)).join("")}</ul>` : "";
   const labelled = (label, values, kind) => arr(values).length
     ? `<div class="sp-subgroup"><p class="sp-sublabel">${esc(extraLabels[label] || label)}</p>${rows(values, kind)}</div>` : "";
@@ -102,7 +113,7 @@
     if (!numbers && !emails) {
       body = '<p class="sp-missing">Details are being verified. Check back soon.</p>';
     } else {
-      const call = [rows(entry.care, "phone"), ...arr(entry.helplineExtras).map(item => labelled(item.label, item.values, "phone"))].join("");
+      const call = [rows(entry.care, "phone"), ...arr(entry.helplineExtras).map(item => labelled(item.label, item.values, "phone")), whatsappGroup(entry)].join("");
       const level3Extras = arr(entry.extras).filter(item => item.label !== "L4");
       const level4 = [...arr(entry.l4Email), ...arr(entry.extras).filter(item => item.label === "L4").flatMap(item => arr(item.emails))];
       const steps = [
