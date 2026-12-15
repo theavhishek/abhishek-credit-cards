@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="/assets/header.css?v=10">
   <link rel="stylesheet" href="/assets/support-page.css?v=20261210a">
   <link rel="stylesheet" href="/assets/emi-calc.css?v=5">
-  <link rel="stylesheet" href="/assets/tx-charges.css?v=1">
+  <link rel="stylesheet" href="/assets/tx-charges.css?v=2">
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
@@ -142,7 +142,7 @@
 
     <section class="sp-hero ce-hero tx-hero" aria-labelledby="page-title">
       <div class="sp-hero-copy">
-        <p class="sp-verified"><span class="sp-verified-dot" aria-hidden="true"></span>Checked against each bank’s MITC, fee schedule and notices on <time datetime="2026-12-16">16 Dec 2026</time></p>
+        <p class="sp-verified"><span class="sp-verified-dot" aria-hidden="true"></span><span>Checked against each bank’s MITC, fee schedule and notices on <time datetime="2026-12-16">16 Dec 2026</time></span></p>
         <h1 id="page-title" class="sp-title"><span class="sp-title-ink">Transaction</span> <span class="sp-title-foil">charges.</span></h1>
         <p class="sp-lead">What your credit card charges for wallet loads and utility bills, before you pay. Pick your card and the amount to see the fee with GST, how close you are to the limit, and the bank document it comes from.</p>
         <ul class="ce-hero-notes">
@@ -241,7 +241,7 @@
       <div class="sp-guide-head">
         <h2 id="compare-title">Every bank side by side</h2>
       </div>
-      <p class="tx-lead">Each row is one rule from the bank’s own terms. The fee column works out one payment of the amount you choose, as if it’s your only one that month or cycle.</p>
+      <p class="tx-lead">Each row is one rule from the bank’s own terms. The last column works out one payment of the amount you choose, as if it’s your only one that month or cycle. Tap a row to open it in the calculator.</p>
       <div class="ce-table-tools tx-tools">
         <div class="ce-seg" id="txCompareType" role="radiogroup" aria-label="Payment type">
           <label><input type="radio" name="txCompareType" value="wallet" checked><span>Wallet loads</span></label>
@@ -251,500 +251,490 @@
       </div>
       <div class="ce-table-wrap tx-table-wrap" tabindex="0" role="region" aria-label="Wallet load charges by bank" data-tx-table="wallet"><!-- tx:table:wallet -->
         <table class="ce-table tx-table">
-          <caption>Wallet load charges, 21 rules. Rates exclude 18% GST; the fee column adds it. * third-party copy of a bank document.</caption>
+          <caption>Wallet load charges: 21 rules from 14 banks. Every rule is checked against the bank’s own document unless it’s tagged. Rates exclude GST; the last column adds 18% GST.</caption>
+          <colgroup><col class="tx-col-card"><col class="tx-col-rate"><col class="tx-col-when"><col class="tx-col-basis"><col class="tx-col-cap"><col class="tx-col-fee"></colgroup>
           <thead>
-            <tr><th scope="col">Bank and cards</th><th scope="col">Fee</th><th scope="col">When</th><th scope="col">Charged on</th><th scope="col">Min / cap</th><th scope="col" class="tx-feehead">On <span data-tx-amount>₹10,000</span></th><th scope="col">Status</th><th scope="col">Source</th></tr>
+            <tr><th scope="col">Card</th><th scope="col">Fee</th><th scope="col">When it applies</th><th scope="col">Charged on</th><th scope="col">Cap</th><th scope="col" class="tx-feehead">On <span data-tx-amount>₹10,000</span> <small>with GST</small></th></tr>
           </thead>
           <tbody>
+          <tr class="tx-grp" data-issuer="icici">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/icic.svg" alt="" width="22" height="22" loading="lazy" decoding="async">ICICI Bank</span></th>
+          </tr>
           <tr data-rule="r001" data-issuer="icici">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/icic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>ICICI Bank</b><small>ICICI Bank cards (incl. Amazon Pay ICICI)</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">ICICI Bank cards (incl. Amazon Pay ICICI)</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">₹5,000 or more in one payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.icici.bank.in/managed-assets/docs/personal/cards/mitc_cc.pdf" target="_blank" rel="noopener noreferrer" title="ICICI retail MITC, 11 Dec 2026">MITC</a> <a href="https://cdn1.mpbreakingnews.in/wp-content/uploads/2025/12/MpBreakingNews57043714.pdf" target="_blank" rel="noopener noreferrer" title="ICICI January 2026 revision notice (bank document mirrored by third party) (third-party copy)">Notice*</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="hdfc">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/hdfc.svg" alt="" width="22" height="22" loading="lazy" decoding="async">HDFC Bank</span></th>
           </tr>
           <tr data-rule="r003" data-issuer="hdfc">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/hdfc.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>HDFC Bank</b><small>Personal HDFC Bank cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Personal HDFC Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹10,000 a calendar month</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap">Max ₹4,999 a month</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap">Max ₹4,999 a month</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf" target="_blank" rel="noopener noreferrer" title="HDFC personal MITC">MITC</a> <a href="https://v.hdfc.bank.in/htdocs/common/sms-communication.html" target="_blank" rel="noopener noreferrer" title="HDFC July 2025 revision communication">Notice</a></td>
           </tr>
           <tr data-rule="r125" data-issuer="hdfc">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/hdfc.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>HDFC Bank</b><small>Business card</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Business card</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹10,000 a calendar month</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap">Max ₹4,999 a month</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap">Max ₹4,999 a month</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/commercial-credit-cards/business-regalia-first-credit-card/business-regalia-first-credit-card-fees-and-charges.pdf" target="_blank" rel="noopener noreferrer" title="HDFC business MITC (Biz Regalia First)">MITC</a> <a href="https://v.hdfc.bank.in/htdocs/common/sms-communication.html" target="_blank" rel="noopener noreferrer" title="HDFC July 2025 revision communication">Notice</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="sbi">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/sbin.svg" alt="" width="22" height="22" loading="lazy" decoding="async">SBI Card</span></th>
           </tr>
           <tr data-rule="r006" data-issuer="sbi">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/sbin.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>SBI Card</b><small>SBI Card cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">SBI Card cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹1,000 in one payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933" target="_blank" rel="noopener noreferrer" title="SBI Card common MITC, Sep 2026 version">MITC</a> <a href="https://www.sbicard.com/en/customer-notices.page" target="_blank" rel="noopener noreferrer" title="SBI Card customer notices">Notice</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="axis">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/utib.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Axis Bank</span></th>
           </tr>
           <tr data-rule="r008" data-issuer="axis">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/utib.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Axis Bank</b><small>Axis Bank cards (not Scapia)</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Axis Bank cards (not Scapia)</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">₹10,000 or more a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://cug.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf" target="_blank" rel="noopener noreferrer" title="Axis Bank general credit card MITC, Nov 2026 retrieved version">MITC</a></td>
           </tr>
           <tr data-rule="r010" data-issuer="axis">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/utib.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Axis Bank</b><small>Scapia</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Scapia</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">₹10,000 or more a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card" target="_blank" rel="noopener noreferrer" title="Axis Bank Scapia card fee table">Fee table</a> <a href="https://cug.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf" target="_blank" rel="noopener noreferrer" title="Axis Bank general credit card MITC, Nov 2026 retrieved version">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="yes">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/yesb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">YES Bank</span></th>
           </tr>
           <tr data-rule="r012" data-issuer="yes">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/yesb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>YES Bank</b><small>YES Bank cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">YES Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹2,000 in one payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap">Max ₹5,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap">Max ₹5,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT07A77C257C7A4BDD85DB97E51D2B5B8F/native/yesbank_key_fact_statement.pdf" target="_blank" rel="noopener noreferrer" title="YES Bank Key Fact Statement, Dec 2026">KFS</a> <a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT00561FC890BF43B9994F085BBE92F778/native/mccfee.pdf" target="_blank" rel="noopener noreferrer" title="YES bank 1 Apr 2026 fee revision">Notice</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="federal">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/fdrl.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Federal Bank</span></th>
           </tr>
           <tr data-rule="r018" data-issuer="federal">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/fdrl.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Federal Bank</b><small>Federal Bank cards (Celesta, Imperio, Signet)</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Federal Bank cards (Celesta, Imperio, Signet)</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Every payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.federal.bank.in/documents/d/guest/organic-card-mitc-07-09-2026" target="_blank" rel="noopener noreferrer" title="Federal Bank organic card MITC, 07 Sep 2026">MITC</a> <a href="https://www.federal.bank.in/wallet-loading-charges" target="_blank" rel="noopener noreferrer" title="Federal Bank wallet load notice">Notice</a></td>
           </tr>
           <tr data-rule="r016" data-issuer="federal">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/fdrl.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Federal Bank</b><small>Scapia</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Scapia</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Every payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap">Max ₹3,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap">Max ₹3,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.federal.bank.in/documents/d/guest/mitc-v10-27_02_26" target="_blank" rel="noopener noreferrer" title="Federal Scapia MITC v10 (27 Feb 2026)">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="csb">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/csbk.svg" alt="" width="22" height="22" loading="lazy" decoding="async">CSB Bank (Jupiter)</span></th>
           </tr>
           <tr data-rule="r020" data-issuer="csb">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/csbk.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>CSB Bank (Jupiter)</b><small>Jupiter Edge / Edge+ (RuPay and Mastercard)</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Jupiter Edge / Edge+ (RuPay and Mastercard)</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Every payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://jupiter.money/edge-csb-card-kfs/" target="_blank" rel="noopener noreferrer" title="Jupiter Edge/Edge+ CSB KFS updated 25 Aug 2026; effective 7 Sep 2026">KFS</a> <a href="https://jupiter.money/edge-csb-credit-card-mitc/" target="_blank" rel="noopener noreferrer" title="CSB Edge/Edge+ MITC">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="kotak">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/kkbk.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Kotak Bank</span></th>
           </tr>
           <tr data-rule="r022" data-issuer="kotak">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/kkbk.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Kotak Bank</b><small>Kotak cards except the five premium ones</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Kotak cards except the five premium ones</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹10,000 a billing cycle</td>
-            <td data-label="Charged on">Only the part above the limit</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Only the part above the limit</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/others/mitc-wealth-and-white-reserve.pdf" target="_blank" rel="noopener noreferrer" title="Kotak MITC (wealth and White Reserve), 2 Dec 2026 edition">MITC</a> <a href="https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf" target="_blank" rel="noopener noreferrer" title="Kotak retail MITC (English), 2 Dec 2026 edition">MITC 2</a></td>
           </tr>
           <tr data-rule="r023" data-issuer="kotak">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/kkbk.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Kotak Bank</b><small>Kotak Private, Kotak Solitaire, White Reserve <span class="tx-more">+2 more</span></small></span></span></th>
-            <td data-label="Fee">No fee</td>
+            <th scope="row"><span class="tx-card"><span title="Kotak Private, Kotak Solitaire, White Reserve, Kotak Infinite, Kotak Signature">Kotak Private, Kotak Solitaire, White Reserve <span class="tx-more">+2 more</span></span></span></th>
+            <td data-label="Fee" class="tx-rate is-zero">No fee</td>
             <td data-label="When">Never</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">No fee</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/others/mitc-wealth-and-white-reserve.pdf" target="_blank" rel="noopener noreferrer" title="Kotak MITC (wealth and White Reserve), 2 Dec 2026 edition">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="idfc">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/idfb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">IDFC FIRST Bank</span></th>
           </tr>
           <tr data-rule="r028" data-issuer="idfc">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/idfb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>IDFC FIRST Bank</b><small>IDFC FIRST cards (not Gaj or FIRST Private)</small></span></span></th>
-            <td data-label="Fee">Not listed</td>
-            <td data-label="When" class="is-empty">—</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <th scope="row"><span class="tx-card">IDFC FIRST cards (not Gaj or FIRST Private)</span></th>
+            <td data-label="Fee" class="tx-rate is-na">Not listed</td>
+            <td data-label="When" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Not listed</span></td>
-            <td data-label="Status"><span class="ce-badge ">Not listed</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf" target="_blank" rel="noopener noreferrer" title="IDFC FIRST current MITC, Nov 2026 retrieved version">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="au">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/aubl.svg" alt="" width="22" height="22" loading="lazy" decoding="async">AU Bank</span></th>
           </tr>
           <tr data-rule="r032" data-issuer="au">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/aubl.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>AU Bank</b><small>AU Bank cards</small></span></span></th>
-            <td data-label="Fee">Not listed</td>
-            <td data-label="When" class="is-empty">—</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <th scope="row"><span class="tx-card">AU Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate is-na">Not listed</td>
+            <td data-label="When" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Not listed</span></td>
-            <td data-label="Status"><span class="ce-badge ">Not listed</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.au.bank.in/bn/content/dam/aubank/in/en/credit-cards/mitc%28with-schedule-of-charges%29.pdf" target="_blank" rel="noopener noreferrer" title="AU MITC v2.23, 1 Dec 2026">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="bobcard">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">BOBCARD</span></th>
           </tr>
           <tr data-rule="r034" data-issuer="bobcard">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>BOBCARD</b><small>Standard BOBCARD cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Standard BOBCARD cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Every payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://media.bobcard.co.in/media/0shn4l2e/etihad-mitc-kfs-22062026.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Etihad MITC Jun 2026">MITC</a> <a href="https://media.bobcard.co.in/media/ubrjdwhm/bob_svanidhi-mitckfc_a4-booklet_20_24102026.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD PM SVANidhi MITC Oct 2026">MITC 2</a></td>
           </tr>
           <tr data-rule="r036" data-issuer="bobcard">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>BOBCARD</b><small>Etihad</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Etihad</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Every payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://media.bobcard.co.in/media/0shn4l2e/etihad-mitc-kfs-22062026.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Etihad MITC Jun 2026">MITC</a></td>
           </tr>
           <tr data-rule="r038" data-issuer="bobcard">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>BOBCARD</b><small>Scapia</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Scapia</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Every payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap">Max ₹3,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap">Max ₹3,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://media.bobcard.co.in/media/wldj0y5t/bobcard-scapia-mitc-1.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Scapia MITC">MITC</a></td>
           </tr>
           <tr data-rule="r040" data-issuer="bobcard">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>BOBCARD</b><small>Uni GoldX</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Uni GoldX</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Every payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹118</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://webcdn.uni.club/nxwave/docs/CC_BOB_MITC.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Uni GoldX MITC (copy hosted by Uni)">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="rbl">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/ratn.svg" alt="" width="22" height="22" loading="lazy" decoding="async">RBL Bank</span></th>
           </tr>
           <tr data-rule="r042" data-issuer="rbl">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/ratn.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>RBL Bank</b><small>RBL Bank cards</small></span></span></th>
-            <td data-label="Fee">Not listed</td>
-            <td data-label="When" class="is-empty">—</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <th scope="row"><span class="tx-card">RBL Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate is-na">Not listed</td>
+            <td data-label="When" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Not listed</span></td>
-            <td data-label="Status"><span class="ce-badge ">Not listed</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://webassets.rbl.bank.in/document/Credit%20Cards/RBL-MITC-final.pdf" target="_blank" rel="noopener noreferrer" title="RBL Bank MITC, 12 Nov 2026 edition">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="equitas">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/esfb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Equitas Bank</span></th>
           </tr>
           <tr data-rule="r044" data-issuer="equitas">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/esfb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Equitas Bank</b><small>Equitas Bank cards</small></span></span></th>
-            <td data-label="Fee">2.5%</td>
+            <th scope="row"><span class="tx-card">Equitas Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate">2.5%</td>
             <td data-label="When">Every payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee">₹295</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://equitas.bank.in/strapi-dev/uploads/CC_SOC_1c5ebff2dd.pdf" target="_blank" rel="noopener noreferrer" title="Equitas card schedule of charges effective 31 Mar 2025">Fee table</a> <a href="https://equitas.bank.in/strapi-dev/uploads/MITC_Updated_27_11_2024_1_5dc0385097.pdf" target="_blank" rel="noopener noreferrer" title="Equitas credit card MITC updated 27 Nov 2024">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="indusind">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/indb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">IndusInd Bank</span></th>
           </tr>
           <tr data-rule="r046" data-issuer="indusind">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/indb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>IndusInd Bank</b><small>IndusInd Bank cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">IndusInd Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹20,000 a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://bank.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf" target="_blank" rel="noopener noreferrer" title="IndusInd consolidated MITC 13 Oct 2026">MITC</a> <a href="https://www.indusind.bank.in/in/en/personal/offer-tnc/1perc-fee-on-utility-and-wallet-loading-tnc.html" target="_blank" rel="noopener noreferrer" title="IndusInd wallet and utility notice">Notice</a></td>
           </tr>
           </tbody>
         </table>
         <!-- /tx:table:wallet --></div>
       <div class="ce-table-wrap tx-table-wrap" tabindex="0" role="region" aria-label="Utility payment charges by bank" data-tx-table="utility" hidden><!-- tx:table:utility -->
         <table class="ce-table tx-table">
-          <caption>Utility bill charges, 27 rules. Rates exclude 18% GST; the fee column adds it. * third-party copy of a bank document.</caption>
+          <caption>Utility bill charges: 27 rules from 14 banks. Every rule is checked against the bank’s own document unless it’s tagged. Rates exclude GST; the last column adds 18% GST.</caption>
+          <colgroup><col class="tx-col-card"><col class="tx-col-rate"><col class="tx-col-when"><col class="tx-col-basis"><col class="tx-col-cap"><col class="tx-col-fee"></colgroup>
           <thead>
-            <tr><th scope="col">Bank and cards</th><th scope="col">Fee</th><th scope="col">When</th><th scope="col">Charged on</th><th scope="col">Min / cap</th><th scope="col" class="tx-feehead">On <span data-tx-amount>₹10,000</span></th><th scope="col">Status</th><th scope="col">Source</th></tr>
+            <tr><th scope="col">Card</th><th scope="col">Fee</th><th scope="col">When it applies</th><th scope="col">Charged on</th><th scope="col">Cap</th><th scope="col" class="tx-feehead">On <span data-tx-amount>₹10,000</span> <small>with GST</small></th></tr>
           </thead>
           <tbody>
+          <tr class="tx-grp" data-issuer="icici">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/icic.svg" alt="" width="22" height="22" loading="lazy" decoding="async">ICICI Bank</span></th>
+          </tr>
           <tr data-rule="r002" data-issuer="icici">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/icic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>ICICI Bank</b><small>ICICI Bank cards (incl. Amazon Pay ICICI)</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">ICICI Bank cards (incl. Amazon Pay ICICI)</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 in one payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.icici.bank.in/managed-assets/docs/personal/cards/mitc_cc.pdf" target="_blank" rel="noopener noreferrer" title="ICICI retail MITC, 11 Dec 2026">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="hdfc">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/hdfc.svg" alt="" width="22" height="22" loading="lazy" decoding="async">HDFC Bank</span></th>
           </tr>
           <tr data-rule="r004" data-issuer="hdfc">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/hdfc.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>HDFC Bank</b><small>Personal HDFC Bank cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Personal HDFC Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 a calendar month</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap">Max ₹4,999 a month</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap">Max ₹4,999 a month</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf" target="_blank" rel="noopener noreferrer" title="HDFC personal MITC">MITC</a> <a href="https://v.hdfc.bank.in/htdocs/common/sms-communication.html" target="_blank" rel="noopener noreferrer" title="HDFC July 2025 revision communication">Notice</a> <a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/commercial-credit-cards/business-regalia-first-credit-card/business-regalia-first-credit-card-fees-and-charges.pdf" target="_blank" rel="noopener noreferrer" title="HDFC business MITC (Biz Regalia First)">MITC 2</a></td>
           </tr>
           <tr data-rule="r005" data-issuer="hdfc">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/hdfc.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>HDFC Bank</b><small>Business card</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Business card</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹75,000 a calendar month</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap">Max ₹4,999 a month</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap">Max ₹4,999 a month</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf" target="_blank" rel="noopener noreferrer" title="HDFC personal MITC">MITC</a> <a href="https://v.hdfc.bank.in/htdocs/common/sms-communication.html" target="_blank" rel="noopener noreferrer" title="HDFC July 2025 revision communication">Notice</a> <a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/commercial-credit-cards/business-regalia-first-credit-card/business-regalia-first-credit-card-fees-and-charges.pdf" target="_blank" rel="noopener noreferrer" title="HDFC business MITC (Biz Regalia First)">MITC 2</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="sbi">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/sbin.svg" alt="" width="22" height="22" loading="lazy" decoding="async">SBI Card</span></th>
           </tr>
           <tr data-rule="r007" data-issuer="sbi">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/sbin.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>SBI Card</b><small>SBI Card cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">SBI Card cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933" target="_blank" rel="noopener noreferrer" title="SBI Card common MITC, Sep 2026 version">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="axis">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/utib.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Axis Bank</span></th>
           </tr>
           <tr data-rule="r009" data-issuer="axis">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/utib.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Axis Bank</b><small>Axis Bank cards (not Scapia)</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Axis Bank cards (not Scapia)</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">₹25,000 or more a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://cug.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf" target="_blank" rel="noopener noreferrer" title="Axis Bank general credit card MITC, Nov 2026 retrieved version">MITC</a></td>
           </tr>
           <tr data-rule="r011" data-issuer="axis">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/utib.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Axis Bank</b><small>Scapia</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Scapia</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">₹25,000 or more a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card" target="_blank" rel="noopener noreferrer" title="Axis Bank Scapia card fee table">Fee table</a> <a href="https://cug.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf" target="_blank" rel="noopener noreferrer" title="Axis Bank general credit card MITC, Nov 2026 retrieved version">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="yes">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/yesb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">YES Bank</span></th>
           </tr>
           <tr data-rule="r015" data-issuer="yes">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/yesb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>YES Bank</b><small>YES Bank cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">YES Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹25,000 in the previous calendar month</td>
-            <td data-label="Charged on">Each payment in that month</td>
-            <td data-label="Min / cap">Max ₹5,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">Each payment in that month</td>
+            <td data-label="Cap">Max ₹5,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Can’t estimate</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT07A77C257C7A4BDD85DB97E51D2B5B8F/native/yesbank_key_fact_statement.pdf" target="_blank" rel="noopener noreferrer" title="YES Bank Key Fact Statement, Dec 2026">KFS</a> <a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT00561FC890BF43B9994F085BBE92F778/native/mccfee.pdf" target="_blank" rel="noopener noreferrer" title="YES bank 1 Apr 2026 fee revision">Notice</a></td>
           </tr>
           <tr data-rule="r013" data-issuer="yes">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/yesb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>YES Bank</b><small>YES Private</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">YES Private</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹1 lakh in the previous calendar month</td>
-            <td data-label="Charged on">Each payment in that month</td>
-            <td data-label="Min / cap">Max ₹5,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">Each payment in that month</td>
+            <td data-label="Cap">Max ₹5,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Can’t estimate</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT07A77C257C7A4BDD85DB97E51D2B5B8F/native/yesbank_key_fact_statement.pdf" target="_blank" rel="noopener noreferrer" title="YES Bank Key Fact Statement, Dec 2026">KFS</a> <a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT00561FC890BF43B9994F085BBE92F778/native/mccfee.pdf" target="_blank" rel="noopener noreferrer" title="YES bank 1 Apr 2026 fee revision">Notice</a></td>
           </tr>
           <tr data-rule="r014" data-issuer="yes">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/yesb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>YES Bank</b><small>MARQUEE, RESERV, UNI <span class="tx-more">+4 more</span></small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card"><span title="MARQUEE, RESERV, UNI, UNI RuPay Virtual, AI Inside, AI Inside RuPay Virtual, Niyo">MARQUEE, RESERV, UNI <span class="tx-more">+4 more</span></span></span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 in the previous calendar month</td>
-            <td data-label="Charged on">Each payment in that month</td>
-            <td data-label="Min / cap">Max ₹5,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">Each payment in that month</td>
+            <td data-label="Cap">Max ₹5,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Can’t estimate</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT07A77C257C7A4BDD85DB97E51D2B5B8F/native/yesbank_key_fact_statement.pdf" target="_blank" rel="noopener noreferrer" title="YES Bank Key Fact Statement, Dec 2026">KFS</a> <a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT00561FC890BF43B9994F085BBE92F778/native/mccfee.pdf" target="_blank" rel="noopener noreferrer" title="YES bank 1 Apr 2026 fee revision">Notice</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="federal">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/fdrl.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Federal Bank</span></th>
           </tr>
           <tr data-rule="r019" data-issuer="federal">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/fdrl.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Federal Bank</b><small>Federal Bank cards (Celesta, Imperio, Signet)</small></span></span></th>
-            <td data-label="Fee">Not listed</td>
-            <td data-label="When" class="is-empty">—</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <th scope="row"><span class="tx-card">Federal Bank cards (Celesta, Imperio, Signet)</span></th>
+            <td data-label="Fee" class="tx-rate is-na">Not listed</td>
+            <td data-label="When" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Not listed</span></td>
-            <td data-label="Status"><span class="ce-badge ">Not listed</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.federal.bank.in/documents/d/guest/organic-card-mitc-07-09-2026" target="_blank" rel="noopener noreferrer" title="Federal Bank organic card MITC, 07 Sep 2026">MITC</a></td>
           </tr>
           <tr data-rule="r017" data-issuer="federal">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/fdrl.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Federal Bank</b><small>Scapia</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Scapia<span class="ce-badge is-warn">Partly clear</span></span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 a billing cycle</td>
-            <td data-label="Charged on">Not stated</td>
-            <td data-label="Min / cap">Max ₹3,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">Not stated</td>
+            <td data-label="Cap">Max ₹3,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Can’t estimate</span></td>
-            <td data-label="Status"><span class="ce-badge is-warn">Partly clear</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.federal.bank.in/documents/d/guest/scapia-federal-credit-card-tnc-v4-21_04_25" target="_blank" rel="noopener noreferrer" title="Federal Scapia cardholder agreement">Agreement</a> <a href="https://www.federal.bank.in/documents/d/guest/mitc-v10-27_02_26" target="_blank" rel="noopener noreferrer" title="Federal Scapia MITC v10 (27 Feb 2026)">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="csb">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/csbk.svg" alt="" width="22" height="22" loading="lazy" decoding="async">CSB Bank (Jupiter)</span></th>
           </tr>
           <tr data-rule="r021" data-issuer="csb">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/csbk.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>CSB Bank (Jupiter)</b><small>Jupiter Edge / Edge+ (RuPay and Mastercard)</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Jupiter Edge / Edge+ (RuPay and Mastercard)<span class="ce-badge is-warn">Partly clear</span></span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹20,000 in one payment, or Over ₹50,000 a month</td>
-            <td data-label="Charged on">Not stated</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Not stated</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Can’t estimate</span></td>
-            <td data-label="Status"><span class="ce-badge is-warn">Partly clear</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://jupiter.money/edge-csb-card-kfs/" target="_blank" rel="noopener noreferrer" title="Jupiter Edge/Edge+ CSB KFS updated 25 Aug 2026; effective 7 Sep 2026">KFS</a> <a href="https://jupiter.money/edge-csb-credit-card-mitc/" target="_blank" rel="noopener noreferrer" title="CSB Edge/Edge+ MITC">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="kotak">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/kkbk.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Kotak Bank</span></th>
           </tr>
           <tr data-rule="r026" data-issuer="kotak">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/kkbk.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Kotak Bank</b><small>White Signature, Privy League Signature, IndiGo Kotak XL <span class="tx-more">+2 more</span></small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card"><span title="White Signature, Privy League Signature, IndiGo Kotak XL, Kotak Air+, Kotak Air+ Prime">White Signature, Privy League Signature, IndiGo Kotak XL <span class="tx-more">+2 more</span></span></span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹75,000 a billing cycle</td>
-            <td data-label="Charged on">Only the part above the limit</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Only the part above the limit</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/others/mitc-wealth-and-white-reserve.pdf" target="_blank" rel="noopener noreferrer" title="Kotak MITC (wealth and White Reserve), 2 Dec 2026 edition">MITC</a> <a href="https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf" target="_blank" rel="noopener noreferrer" title="Kotak retail MITC (English), 2 Dec 2026 edition">MITC 2</a></td>
           </tr>
           <tr data-rule="r027" data-issuer="kotak">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/kkbk.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Kotak Bank</b><small>Kotak Private, Kotak Solitaire, White Reserve <span class="tx-more">+2 more</span></small></span></span></th>
-            <td data-label="Fee">No fee</td>
+            <th scope="row"><span class="tx-card"><span title="Kotak Private, Kotak Solitaire, White Reserve, Kotak Infinite, Kotak Signature">Kotak Private, Kotak Solitaire, White Reserve <span class="tx-more">+2 more</span></span></span></th>
+            <td data-label="Fee" class="tx-rate is-zero">No fee</td>
             <td data-label="When">Never</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">No fee</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/others/mitc-wealth-and-white-reserve.pdf" target="_blank" rel="noopener noreferrer" title="Kotak MITC (wealth and White Reserve), 2 Dec 2026 edition">MITC</a></td>
           </tr>
           <tr data-rule="r025" data-issuer="kotak">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/kkbk.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Kotak Bank</b><small>Mojo Platinum, Zen Signature, Royale Kotak Signature <span class="tx-more">+5 more</span></small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card"><span title="Mojo Platinum, Zen Signature, Royale Kotak Signature, PVR INOX, Kotak BIZ, NRI Royale Signature, IndiGo Kotak, Kotak Air">Mojo Platinum, Zen Signature, Royale Kotak Signature <span class="tx-more">+5 more</span></span></span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 a billing cycle</td>
-            <td data-label="Charged on">Only the part above the limit</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Only the part above the limit</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/others/mitc-wealth-and-white-reserve.pdf" target="_blank" rel="noopener noreferrer" title="Kotak MITC (wealth and White Reserve), 2 Dec 2026 edition">MITC</a> <a href="https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf" target="_blank" rel="noopener noreferrer" title="Kotak retail MITC (English), 2 Dec 2026 edition">MITC 2</a></td>
           </tr>
           <tr data-rule="r024" data-issuer="kotak">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/kkbk.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Kotak Bank</b><small>League Platinum, Urbane, Kotak UPI RuPay Virtual <span class="tx-more">+14 more</span></small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card"><span title="League Platinum, Urbane, Kotak UPI RuPay Virtual, Dream Different, Kotak 811, PVR Gold, PVR Platinum, IndianOil Kotak, Essentia, Feast, Fortune, Delight, Privy League Platinum, Kotak Cashback+, Kotak811 Super Money, Kotak Cashback+ Prime, Zepto Kotak">League Platinum, Urbane, Kotak UPI RuPay Virtual <span class="tx-more">+14 more</span></span></span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹35,000 a billing cycle</td>
-            <td data-label="Charged on">Only the part above the limit</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Only the part above the limit</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/others/mitc-wealth-and-white-reserve.pdf" target="_blank" rel="noopener noreferrer" title="Kotak MITC (wealth and White Reserve), 2 Dec 2026 edition">MITC</a> <a href="https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf" target="_blank" rel="noopener noreferrer" title="Kotak retail MITC (English), 2 Dec 2026 edition">MITC 2</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="idfc">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/idfb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">IDFC FIRST Bank</span></th>
           </tr>
           <tr data-rule="r029" data-issuer="idfc">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/idfb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>IDFC FIRST Bank</b><small>IDFC FIRST cards (not Gaj or FIRST Private)</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">IDFC FIRST cards (not Gaj or FIRST Private)</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹20,000 a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf" target="_blank" rel="noopener noreferrer" title="IDFC FIRST current MITC, Nov 2026 retrieved version">MITC</a></td>
           </tr>
           <tr data-rule="r030" data-issuer="idfc">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/idfb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>IDFC FIRST Bank</b><small>Gaj</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Gaj</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf" target="_blank" rel="noopener noreferrer" title="IDFC FIRST current MITC, Nov 2026 retrieved version">MITC</a></td>
           </tr>
           <tr data-rule="r031" data-issuer="idfc">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/idfb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>IDFC FIRST Bank</b><small>FIRST Private</small></span></span></th>
-            <td data-label="Fee">No fee</td>
+            <th scope="row"><span class="tx-card">FIRST Private</span></th>
+            <td data-label="Fee" class="tx-rate is-zero">No fee</td>
             <td data-label="When">Never</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">No fee</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf" target="_blank" rel="noopener noreferrer" title="IDFC FIRST current MITC, Nov 2026 retrieved version">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="au">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/aubl.svg" alt="" width="22" height="22" loading="lazy" decoding="async">AU Bank</span></th>
           </tr>
           <tr data-rule="r033" data-issuer="au">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/aubl.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>AU Bank</b><small>AU Bank cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">AU Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 a calendar month</td>
-            <td data-label="Charged on">Only the part above the limit</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Only the part above the limit</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://www.au.bank.in/bn/content/dam/aubank/in/en/credit-cards/mitc%28with-schedule-of-charges%29.pdf" target="_blank" rel="noopener noreferrer" title="AU MITC v2.23, 1 Dec 2026">MITC</a> <a href="https://www.au.bank.in/pdf/credit-card/Fuel-Utility-APR-change.pdf" target="_blank" rel="noopener noreferrer" title="AU fair usage revision 15 Aug 2024">Notice</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="bobcard">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">BOBCARD</span></th>
           </tr>
           <tr data-rule="r035" data-issuer="bobcard">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>BOBCARD</b><small>Standard BOBCARD cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Standard BOBCARD cards<span class="ce-badge is-warn">Sources disagree</span></span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">₹50,000 or more in one payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Sources disagree</span></td>
-            <td data-label="Status"><span class="ce-badge is-warn">Sources disagree</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://media.bobcard.co.in/media/0shn4l2e/etihad-mitc-kfs-22062026.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Etihad MITC Jun 2026">MITC</a> <a href="https://media.bobcard.co.in/media/ubrjdwhm/bob_svanidhi-mitckfc_a4-booklet_20_24102026.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD PM SVANidhi MITC Oct 2026">MITC 2</a> <a href="https://webcdn.uni.club/nxwave/docs/CC_BOB_MITC.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Uni GoldX MITC (copy hosted by Uni)">MITC 3</a> <a href="https://coffer.gold/cards/eterna" target="_blank" rel="noopener noreferrer" title="Eterna third-party excerpt of consolidated MITC, checked 18 Oct 2026 (third-party copy)">MITC 4*</a></td>
           </tr>
           <tr data-rule="r037" data-issuer="bobcard">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>BOBCARD</b><small>Etihad</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Etihad</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">₹50,000 or more in one payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap">Max ₹3,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap">Max ₹3,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://media.bobcard.co.in/media/0shn4l2e/etihad-mitc-kfs-22062026.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Etihad MITC Jun 2026">MITC</a></td>
           </tr>
           <tr data-rule="r039" data-issuer="bobcard">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>BOBCARD</b><small>Scapia</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Scapia<span class="ce-badge is-warn">Partly clear</span></span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹50,000 a billing cycle</td>
-            <td data-label="Charged on">Not stated</td>
-            <td data-label="Min / cap">Max ₹3,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">Not stated</td>
+            <td data-label="Cap">Max ₹3,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Can’t estimate</span></td>
-            <td data-label="Status"><span class="ce-badge is-warn">Partly clear</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://media.bobcard.co.in/media/atehw542/bobcard-scapia-tc.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Scapia cardholder agreement">Agreement</a> <a href="https://media.bobcard.co.in/media/wldj0y5t/bobcard-scapia-mitc-1.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Scapia MITC">MITC</a></td>
           </tr>
           <tr data-rule="r041" data-issuer="bobcard">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/barb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>BOBCARD</b><small>Uni GoldX</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">Uni GoldX</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">₹50,000 or more in one payment</td>
-            <td data-label="Charged on">The whole payment</td>
-            <td data-label="Min / cap">Max ₹3,000 a payment</td>
+            <td data-label="Charged on" class="tx-basis">The whole payment</td>
+            <td data-label="Cap">Max ₹3,000 a payment</td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://webcdn.uni.club/nxwave/docs/CC_BOB_MITC.pdf" target="_blank" rel="noopener noreferrer" title="BOBCARD Uni GoldX MITC (copy hosted by Uni)">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="rbl">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/ratn.svg" alt="" width="22" height="22" loading="lazy" decoding="async">RBL Bank</span></th>
           </tr>
           <tr data-rule="r043" data-issuer="rbl">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/ratn.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>RBL Bank</b><small>RBL Bank cards</small></span></span></th>
-            <td data-label="Fee">No fee</td>
+            <th scope="row"><span class="tx-card">RBL Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate is-zero">No fee</td>
             <td data-label="When">Never</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">No fee</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://webassets.rbl.bank.in/document/Credit%20Cards/RBL-MITC-final.pdf" target="_blank" rel="noopener noreferrer" title="RBL Bank MITC, 12 Nov 2026 edition">MITC</a> <a href="https://webassets.rbl.bank.in/document/credit-cards/faqs-rewards-reinstatement-1126.pdf" target="_blank" rel="noopener noreferrer" title="RBL Bank official utility/rent reinstatement FAQ Nov 2026">FAQ</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="equitas">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/esfb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Equitas Bank</span></th>
           </tr>
           <tr data-rule="r045" data-issuer="equitas">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/esfb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Equitas Bank</b><small>Equitas Bank cards</small></span></span></th>
-            <td data-label="Fee">Not listed</td>
-            <td data-label="When" class="is-empty">—</td>
-            <td data-label="Charged on" class="is-empty">—</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <th scope="row"><span class="tx-card">Equitas Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate is-na">Not listed</td>
+            <td data-label="When" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Charged on" class="is-empty tx-basis"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-na">Not listed</span></td>
-            <td data-label="Status"><span class="ce-badge ">Not listed</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://equitas.bank.in/strapi-dev/uploads/CC_SOC_1c5ebff2dd.pdf" target="_blank" rel="noopener noreferrer" title="Equitas card schedule of charges effective 31 Mar 2025">Fee table</a> <a href="https://equitas.bank.in/strapi-dev/uploads/MITC_Updated_27_11_2024_1_5dc0385097.pdf" target="_blank" rel="noopener noreferrer" title="Equitas credit card MITC updated 27 Nov 2024">MITC</a></td>
+          </tr>
+          <tr class="tx-grp" data-issuer="indusind">
+            <th scope="colgroup" colspan="6"><span class="tx-grp-bank"><img src="/assets/bank-logos/indb.svg" alt="" width="22" height="22" loading="lazy" decoding="async">IndusInd Bank</span></th>
           </tr>
           <tr data-rule="r047" data-issuer="indusind">
-            <th scope="row"><span class="tx-bank"><img src="/assets/bank-logos/indb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>IndusInd Bank</b><small>IndusInd Bank cards</small></span></span></th>
-            <td data-label="Fee">1%</td>
+            <th scope="row"><span class="tx-card">IndusInd Bank cards</span></th>
+            <td data-label="Fee" class="tx-rate">1%</td>
             <td data-label="When">Over ₹25,000 a billing cycle</td>
-            <td data-label="Charged on">Everything in the period</td>
-            <td data-label="Min / cap" class="is-empty">—</td>
+            <td data-label="Charged on" class="tx-basis">Everything in the period</td>
+            <td data-label="Cap" class="is-empty"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
             <td data-label="Fee + GST" class="tx-feecell"><span class="tx-fee is-zero">₹0</span></td>
-            <td data-label="Status"><span class="ce-badge is-ok">Verified</span></td>
-            <td data-label="Source" class="tx-src"><a href="https://bank.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf" target="_blank" rel="noopener noreferrer" title="IndusInd consolidated MITC 13 Oct 2026">MITC</a> <a href="https://www.indusind.bank.in/in/en/personal/offer-tnc/1perc-fee-on-utility-and-wallet-loading-tnc.html" target="_blank" rel="noopener noreferrer" title="IndusInd wallet and utility notice">Notice</a></td>
           </tr>
           </tbody>
         </table>
@@ -782,13 +772,58 @@
       <div class="sp-guide-head">
         <h2 id="faq-title">Questions people ask</h2>
       </div>
-      <div class="ce-faq">
-        <details><summary>Why do some banks show “Can’t estimate”?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>Their terms give the rate and the limit but not how the fee is worked out, for example whether it covers the whole month or only payments after the limit. A guessed number could be wrong in either direction, so the page shows the rule and the source instead.</p></div></details>
-        <details><summary>How does “Already paid this billing cycle” change the fee?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>Banks that add up a month or a cycle charge once the total crosses the limit. The calculator adds your earlier payments to this one and shows the extra fee this payment causes. With banks that charge on everything in the period, crossing the limit can bring your earlier payments into the fee too, and the result says so.</p></div></details>
-        <details><summary>Do I still get reward points on these payments?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>This tool covers the fee only. Many cards give no rewards on wallet loads or utility bills, or cap them, and that’s in each card’s reward terms.</p></div></details>
-        <details><summary>Is the fee exact?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>It follows the bank’s published rule, so it should match. Banks round in their own way, decide which merchant code a payment falls under, and can change their fees, so treat it as an estimate and check your statement.</p></div></details>
-        <details><summary>My card or bank isn’t here.<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ce-prose"><p>The tool covers 14 issuers and only uses rules found in their own documents. If your card isn’t in a bank’s list, it says “Not checked for this card” rather than borrowing another card’s rule. Rent, fuel, education and other charges are checked too and will be added next.</p></div></details>
+      <div class="rv-faq tx-faq">
+        <details><summary><svg class="rv-faq-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Why do some banks show “Can’t estimate”?</summary><p>Their terms give the rate and the limit but not how the fee is worked out, for example whether it covers the whole month or only payments after the limit. A guessed number could be wrong in either direction, so the page shows the rule and the source instead.</p></details>
+        <details><summary><svg class="rv-faq-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>How does “Already paid this billing cycle” change the fee?</summary><p>Banks that add up a month or a cycle charge once the total crosses the limit. The calculator adds your earlier payments to this one and shows the extra fee this payment causes. With banks that charge on everything in the period, crossing the limit can bring your earlier payments into the fee too, and the result says so.</p></details>
+        <details><summary><svg class="rv-faq-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>Do I still get reward points on these payments?</summary><p>This tool covers the fee only. Many cards give no rewards on wallet loads or utility bills, or cap them, and that’s in each card’s reward terms.</p></details>
+        <details><summary><svg class="rv-faq-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>Is the fee exact?</summary><p>It follows the bank’s published rule, so it should match. Banks round in their own way, decide which merchant code a payment falls under, and can change their fees, so treat it as an estimate and check your statement.</p></details>
+        <details><summary><svg class="rv-faq-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>My card or bank isn’t here.</summary><p>The tool covers 14 issuers and only uses rules found in their own documents. If your card isn’t in a bank’s list, it says “Not checked for this card” rather than borrowing another card’s rule. Rent, fuel, education and other charges are checked too and will be added next.</p></details>
       </div>
+    </section>
+
+    <section class="ce-section ce-content tx-sources-sec" id="sources" aria-labelledby="sources-title">
+      <details class="rv-src-box">
+        <summary><h2 id="sources-title">Sources</h2></summary><!-- tx:sources -->
+          <ul class="rv-sources tx-src-list">
+            <li><a href="https://www.icici.bank.in/managed-assets/docs/personal/cards/mitc_cc.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">ICICI retail MITC, 11 Dec 2026<small>pp. 11–12, 18, 21–23</small></span><span class="rv-tag">ICICI Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://cdn1.mpbreakingnews.in/wp-content/uploads/2025/12/MpBreakingNews57043714.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">ICICI January 2026 revision notice<small>p. 3</small></span><span class="rv-tag">ICICI Bank</span><span class="rv-tag">Third-party copy</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">HDFC personal MITC<small>pp. 10–11</small></span><span class="rv-tag">HDFC Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://v.hdfc.bank.in/htdocs/common/sms-communication.html" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">HDFC July 2025 revision communication<small>wallet and utility</small></span><span class="rv-tag">HDFC Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/commercial-credit-cards/business-regalia-first-credit-card/business-regalia-first-credit-card-fees-and-charges.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">HDFC business MITC (Biz Regalia First)<small>p. 9, wallet loading (excl. PayZapp)</small></span><span class="rv-tag">HDFC Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://v.hdfc.bank.in/payzapp/fees-and-charges.html" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">PayZapp revision of charges<small>platform fees</small></span><span class="rv-tag">HDFC Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">SBI Card common MITC, Sep 2026 version<small>utility, wallet, education, rent, FX/DCC</small></span><span class="rv-tag">SBI Card</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.sbicard.com/en/customer-notices.page" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">SBI Card customer notices<small>wallet and education 1 Nov 2025</small></span><span class="rv-tag">SBI Card</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://cug.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Axis Bank general credit card MITC, Nov 2026 retrieved version<small>fee schedule and footnotes 3–8</small></span><span class="rv-tag">Axis Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Axis Bank Scapia card fee table<small>fees and charges</small></span><span class="rv-tag">Axis Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT07A77C257C7A4BDD85DB97E51D2B5B8F/native/yesbank_key_fact_statement.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">YES Bank Key Fact Statement, Dec 2026<small>pp. 8–12</small></span><span class="rv-tag">YES Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT00561FC890BF43B9994F085BBE92F778/native/mccfee.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">YES bank 1 Apr 2026 fee revision<small>p. 1 and MCC appendix</small></span><span class="rv-tag">YES Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.federal.bank.in/documents/d/guest/mitc-v10-27_02_26" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Federal Scapia MITC v10 (27 Feb 2026)<small>item 17 ('over ₹50,000 in a month')</small></span><span class="rv-tag">Federal Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.federal.bank.in/documents/d/guest/scapia-federal-credit-card-tnc-v4-21_04_25" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Federal Scapia cardholder agreement<small>clause 1.4(a): 'over ₹50,000 in a billing cycle'</small></span><span class="rv-tag">Federal Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.federal.bank.in/documents/d/guest/organic-card-mitc-07-09-2026" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Federal Bank organic card MITC, 07 Sep 2026<small>rent and wallet fees</small></span><span class="rv-tag">Federal Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.federal.bank.in/wallet-loading-charges" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Federal Bank wallet load notice<small>Celesta, Imperio, Signet</small></span><span class="rv-tag">Federal Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://jupiter.money/edge-csb-card-kfs/" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Jupiter Edge/Edge+ CSB KFS updated 25 Aug 2026; effective 7 Sep 2026<small>fee table</small></span><span class="rv-tag">CSB Bank (Jupiter)</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://jupiter.money/edge-csb-credit-card-mitc/" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">CSB Edge/Edge+ MITC<small>cardholder terms</small></span><span class="rv-tag">CSB Bank (Jupiter)</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/others/mitc-wealth-and-white-reserve.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Kotak MITC (wealth and White Reserve), 2 Dec 2026 edition<small>pp. 7–8</small></span><span class="rv-tag">Kotak Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Kotak retail MITC (English), 2 Dec 2026 edition<small>pp. 7–8</small></span><span class="rv-tag">Kotak Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">IDFC FIRST current MITC, Nov 2026 retrieved version<small>fee table and FIRST Private footnote</small></span><span class="rv-tag">IDFC FIRST Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.au.bank.in/bn/content/dam/aubank/in/en/credit-cards/mitc%28with-schedule-of-charges%29.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">AU MITC v2.23, 1 Dec 2026<small>pp. 12–13</small></span><span class="rv-tag">AU Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.au.bank.in/pdf/credit-card/Fuel-Utility-APR-change.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">AU fair usage revision 15 Aug 2024<small>utility rule</small></span><span class="rv-tag">AU Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://media.bobcard.co.in/media/0shn4l2e/etihad-mitc-kfs-22062026.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">BOBCARD Etihad MITC Jun 2026<small>fee table</small></span><span class="rv-tag">BOBCARD</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://media.bobcard.co.in/media/ubrjdwhm/bob_svanidhi-mitckfc_a4-booklet_20_24102026.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">BOBCARD PM SVANidhi MITC Oct 2026<small>p. 1 and fee table; conflicting extracted cap</small></span><span class="rv-tag">BOBCARD</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://webcdn.uni.club/nxwave/docs/CC_BOB_MITC.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">BOBCARD Uni GoldX MITC (copy hosted by Uni)<small>Schedule of charges, items 23–24, p. 5</small></span><span class="rv-tag">BOBCARD</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://coffer.gold/cards/eterna" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Eterna third-party excerpt of consolidated MITC, checked 18 Oct 2026<small>secondary, not official</small></span><span class="rv-tag">BOBCARD</span><span class="rv-tag">Third-party copy</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://media.bobcard.co.in/media/wldj0y5t/bobcard-scapia-mitc-1.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">BOBCARD Scapia MITC<small>p. 2</small></span><span class="rv-tag">BOBCARD</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://media.bobcard.co.in/media/atehw542/bobcard-scapia-tc.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">BOBCARD Scapia cardholder agreement<small>p. 7: threshold defined per billing cycle</small></span><span class="rv-tag">BOBCARD</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://webassets.rbl.bank.in/document/Credit%20Cards/RBL-MITC-final.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">RBL Bank MITC, 12 Nov 2026 edition<small>fee table pp. 12–14</small></span><span class="rv-tag">RBL Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://webassets.rbl.bank.in/document/credit-cards/faqs-rewards-reinstatement-1126.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">RBL Bank official utility/rent reinstatement FAQ Nov 2026<small>effective 1 Dec 2026</small></span><span class="rv-tag">RBL Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://equitas.bank.in/strapi-dev/uploads/CC_SOC_1c5ebff2dd.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Equitas card schedule of charges effective 31 Mar 2025<small>fee table</small></span><span class="rv-tag">Equitas Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://equitas.bank.in/strapi-dev/uploads/MITC_Updated_27_11_2024_1_5dc0385097.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">Equitas credit card MITC updated 27 Nov 2024<small>p. 5</small></span><span class="rv-tag">Equitas Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://bank.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">IndusInd consolidated MITC 13 Oct 2026<small>transaction fee table</small></span><span class="rv-tag">IndusInd Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.indusind.bank.in/in/en/personal/offer-tnc/1perc-fee-on-utility-and-wallet-loading-tnc.html" target="_blank" rel="noopener noreferrer"><span class="tx-src-text">IndusInd wallet and utility notice<small>examples and MCCs</small></span><span class="rv-tag">IndusInd Bank</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+          <p class="rv-fineprint">35 documents, checked on 16 Dec 2026. Third-party copies are mirrors of a bank document that the bank’s own site didn’t serve. Links open the bank’s file in a new tab.</p>
+          <!-- /tx:sources -->
+      </details>
     </section>
 
     <section class="ce-section ce-content" aria-labelledby="more-title">
@@ -802,7 +837,7 @@
       </div>
     </section>
 
-    <p class="ce-fine">Fees come from each bank’s MITC, key fact statement, fee schedule or notice, checked on 16 Dec 2026; each rule links its source. Rates exclude GST unless shown with it. Banks can change fees and decide how a payment is coded, so check your statement. Independent and not affiliated with any bank. Nothing here is financial advice.</p>
+    <p class="ce-fine">Fees come from each bank’s MITC, key fact statement, fee schedule or notice, checked on 16 Dec 2026, and listed under Sources above. Rates exclude GST unless shown with it. Banks can change fees and decide how a payment is coded, so check your statement. Independent and not affiliated with any bank. Nothing here is financial advice.</p>
   </main>
 
 
@@ -1031,7 +1066,7 @@
   <script src="/assets/card-reviews.js?v=4" defer></script>
   <script src="/assets/tx-charges-core.js?v=2" defer></script>
   <script src="/assets/tx-charges-data.js?v=2" defer></script>
-  <script src="/assets/tx-charges.js?v=2" defer></script>
+  <script src="/assets/tx-charges.js?v=3" defer></script>
   <script type="module" src="/assets/arc-tabs.js?v=7"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=8" defer></script>
