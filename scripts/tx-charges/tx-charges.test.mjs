@@ -51,6 +51,15 @@ test("monthly cap applies to the whole month", () => {
   assert.equal(r.fee, 4999 - 4500);
 });
 
+test("HDFC business wallet: ₹10,000 calendar-month limit, whole total, ₹4,999 cap", () => {
+  assert.equal(fee("r125", 10000).fee, 0);
+  assert.equal(fee("r125", 10001).fee, 100.01);
+  assert.equal(fee("r125", 1, 10000).fee, 100.01);
+  const r = fee("r125", 100000, 450000);
+  assert.equal(r.periodFee, 4999);
+  assert.equal(r.fee, 4999 - 4500);
+});
+
 test("unclear, conflicting and unlisted rules never return a number", () => {
   for (const id of ["r017", "r021", "r035", "r039", "r013", "r014", "r015", "r019", "r028", "r032", "r042", "r045"]) {
     const r = fee(id, 100000);
@@ -82,6 +91,12 @@ test("card resolution: specific card first, unknown cards never borrow a rule", 
   assert.equal(pick("IDFC FIRST Bank", "Gaj", "utility"), "r030");
   assert.equal(pick("IDFC FIRST Bank", null, "utility"), "r029");
   assert.equal(pick("HDFC Bank", "Business card", "utility"), "r005");
+  assert.equal(pick("HDFC Bank", "Business card", "wallet"), "r125");
+  assert.equal(pick("HDFC Bank", null, "wallet"), "r003");
+  assert.equal(pick("Kotak Mahindra Bank", "Zepto Kotak", "utility"), "r024");
+  assert.equal(pick("Kotak Mahindra Bank", "Kotak Air", "utility"), "r025");
+  assert.equal(pick("Kotak Mahindra Bank", "Kotak Air+ Prime", "utility"), "r026");
+  for (const gone of ["6E Rewards IndiGo", "6E Rewards XL IndiGo", "Veer Select", "Veer Platinum"]) assert.equal(pick("Kotak Mahindra Bank", gone, "utility"), null, gone);
   assert.equal(pick("HDFC Bank", null, "utility"), "r004");
   assert.equal(pick("YES Bank", "Niyo", "utility"), "r014");
   assert.equal(pick("YES Bank", null, "utility"), "r015");

@@ -95,7 +95,7 @@ export const PAGES = [
     eyebrow: "Calculators",
     title: "What will my card charge?",
     subtitle: "Wallet load and utility bill fees from 14 banks, worked out with GST before you pay.",
-    stats: [["14", "banks"], ["47", "rules checked"]],
+    stats: [["14", "banks"], ["48", "rules checked"]],
     visual: { logos: ["icic.svg", "hdfc.svg", "sbin.svg", "utib.svg", "kkbk.svg", "idfb.svg", "yesb.svg", "indb.svg", "aubl.svg"] },
   },
   {

@@ -41,7 +41,7 @@
     "HDFC_BUSINESS": {
       "title": "HDFC business MITC (Biz Regalia First)",
       "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/commercial-credit-cards/business-regalia-first-credit-card/business-regalia-first-credit-card-fees-and-charges.pdf",
-      "section": "p. 9",
+      "section": "p. 9, wallet loading (excl. PayZapp)",
       "checked_on": "2026-12-16",
       "owner": "issuer_or_partner",
       "access": "retrieved"
@@ -87,7 +87,7 @@
       "access": "retrieved"
     },
     "YES": {
-      "title": "YES Bank Key Fact Statement, 28 Sep 2026",
+      "title": "YES Bank Key Fact Statement, Dec 2026",
       "url": "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT07A77C257C7A4BDD85DB97E51D2B5B8F/native/yesbank_key_fact_statement.pdf",
       "section": "pp. 8–12",
       "checked_on": "2026-12-16",
@@ -103,9 +103,9 @@
       "access": "retrieved"
     },
     "FED_SCAPIA": {
-      "title": "Federal Scapia MITC",
-      "url": "https://www.federal.bank.in/documents/d/guest/mitc-scapia-federal-credit-card",
-      "section": "fee schedule",
+      "title": "Federal Scapia MITC v10 (27 Feb 2026)",
+      "url": "https://www.federal.bank.in/documents/d/guest/mitc-v10-27_02_26",
+      "section": "item 17 ('over ₹50,000 in a month')",
       "checked_on": "2026-12-16",
       "owner": "issuer_or_partner",
       "access": "retrieved"
@@ -113,7 +113,7 @@
     "FED_SCAPIA_TNC": {
       "title": "Federal Scapia cardholder agreement",
       "url": "https://www.federal.bank.in/documents/d/guest/scapia-federal-credit-card-tnc-v4-21_04_25",
-      "section": "p. 7, clause 1.4",
+      "section": "clause 1.4(a): 'over ₹50,000 in a billing cycle'",
       "checked_on": "2026-12-16",
       "owner": "issuer_or_partner",
       "access": "retrieved"
@@ -151,7 +151,7 @@
       "access": "retrieved"
     },
     "KOTAK": {
-      "title": "Kotak MITC, wealth and White Reserve, Nov 2026 retrieved edition",
+      "title": "Kotak MITC (wealth and White Reserve), 2 Dec 2026 edition",
       "url": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/others/mitc-wealth-and-white-reserve.pdf",
       "section": "pp. 7–8",
       "checked_on": "2026-12-16",
@@ -159,7 +159,7 @@
       "access": "retrieved"
     },
     "KOTAK2": {
-      "title": "Kotak English retail MITC",
+      "title": "Kotak retail MITC (English), 2 Dec 2026 edition",
       "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
       "section": "pp. 7–8",
       "checked_on": "2026-12-16",
@@ -199,12 +199,12 @@
       "access": "retrieved"
     },
     "BOB": {
-      "title": "BOBCARD standard MITC Jan 2026",
+      "title": "BOBCARD standard MITC Jan 2026 (link no longer opens)",
       "url": "https://media.bobcard.co.in/media/gaudahay/bob_mitc_a4-booklet_ver-19jan26_15jan2026.pdf",
       "section": "p. 2",
       "checked_on": "2026-12-16",
       "owner": "issuer_or_partner",
-      "access": "retrieved"
+      "access": "not_retrieved"
     },
     "BOB_ETIHAD": {
       "title": "BOBCARD Etihad MITC Jun 2026",
@@ -249,15 +249,15 @@
     "BOB_SCAPIA_TNC": {
       "title": "BOBCARD Scapia cardholder agreement",
       "url": "https://media.bobcard.co.in/media/atehw542/bobcard-scapia-tc.pdf",
-      "section": "p. 7",
+      "section": "p. 7: threshold defined per billing cycle",
       "checked_on": "2026-12-16",
       "owner": "issuer_or_partner",
       "access": "retrieved"
     },
     "BOB_UNI": {
-      "title": "BOBCARD Uni variant MITC",
-      "url": "https://media.bobcard.co.in/media/ssacgcjz/bobcard-uni-goldx-mitc-2.pdf",
-      "section": "p. 5; do not generalize other Uni products",
+      "title": "BOBCARD Uni GoldX MITC (copy hosted by Uni)",
+      "url": "https://webcdn.uni.club/nxwave/docs/CC_BOB_MITC.pdf",
+      "section": "Schedule of charges, items 23–24, p. 5",
       "checked_on": "2026-12-16",
       "owner": "issuer_or_partner",
       "access": "retrieved"
@@ -388,7 +388,7 @@
     {
       "id": "r003",
       "issuer": "HDFC Bank",
-      "card_scope": "Consumer and business cards (general)",
+      "card_scope": "Consumer cards",
       "category": "wallet",
       "status": "verified",
       "rate_pct": 1,
@@ -408,12 +408,42 @@
       "last_verified": "2026-12-16",
       "sources": [
         "HDFC",
-        "HDFC_NOTICE",
-        "HDFC_BUSINESS"
+        "HDFC_NOTICE"
       ],
       "eligible_cards": [],
       "excluded_cards": [],
-      "notes": "PayZapp loads excluded from the issuer surcharge; separate PayZapp platform fee may apply. Specific card/business terms may have different implementation dates.",
+      "notes": "PayZapp loads excluded from the issuer surcharge; separate PayZapp platform fee may apply. Business cards have their own row (r125).",
+      "calculator_enabled": true,
+      "conditions": []
+    },
+    {
+      "id": "r125",
+      "issuer": "HDFC Bank",
+      "card_scope": "Business cards",
+      "category": "wallet",
+      "status": "verified",
+      "rate_pct": 1,
+      "gst_pct": 18,
+      "period": "calendar_month",
+      "trigger_operator": "gt",
+      "threshold_inr": 10000,
+      "fee_basis": "full_aggregate",
+      "minimum_fee_inr": null,
+      "maximum_fee_inr": 4999,
+      "maximum_fee_scope": "calendar_month",
+      "fixed_fee_inr": null,
+      "mccs": [
+        "6540"
+      ],
+      "effective_from": "2025-07-01",
+      "last_verified": "2026-12-16",
+      "sources": [
+        "HDFC_BUSINESS",
+        "HDFC_NOTICE"
+      ],
+      "eligible_cards": [],
+      "excluded_cards": [],
+      "notes": "Business MITC v2.5: wallet loading (excl. PayZapp) w.e.f. 1 Jul 2025, 1% when spends exceed ₹10,000 in a calendar month, charged on the total wallet loading spends in that month, capped at ₹4,999 per month. Added 2026-12-16 after the Instinct audit.",
       "calculator_enabled": true,
       "conditions": []
     },
@@ -759,7 +789,7 @@
         "YES Private"
       ],
       "excluded_cards": [],
-      "notes": "Prior calendar month total triggers collection on all eligible utility/service transactions. Fee cap applied individually: calculator must accept transaction list.",
+      "notes": "Fee is worked out on a completed calendar month: if that month's eligible utility/service spends exceed the threshold, 1% applies to that month's qualifying transactions, capped at ₹5,000 per transaction (KFS: 'exceeds INR X in previous calendar month'). Needs a transaction list, so no calculator.",
       "calculator_enabled": false,
       "conditions": [],
       "calculator_requirements": [
@@ -823,7 +853,7 @@
         "Niyo"
       ],
       "excluded_cards": [],
-      "notes": "Prior calendar month total triggers collection on all eligible utility/service transactions. Fee cap applied individually: calculator must accept transaction list.",
+      "notes": "Fee is worked out on a completed calendar month: if that month's eligible utility/service spends exceed the threshold, 1% applies to that month's qualifying transactions, capped at ₹5,000 per transaction (KFS: 'exceeds INR X in previous calendar month'). Needs a transaction list, so no calculator.",
       "calculator_enabled": false,
       "conditions": [],
       "calculator_requirements": [
@@ -888,7 +918,7 @@
         "AI Inside RuPay Virtual",
         "Niyo"
       ],
-      "notes": "Prior calendar month total triggers collection on all eligible utility/service transactions. Fee cap applied individually: calculator must accept transaction list.",
+      "notes": "Fee is worked out on a completed calendar month: if that month's eligible utility/service spends exceed the threshold, 1% applies to that month's qualifying transactions, capped at ₹5,000 per transaction (KFS: 'exceeds INR X in previous calendar month'). Needs a transaction list, so no calculator.",
       "calculator_enabled": false,
       "conditions": [],
       "calculator_requirements": [
@@ -944,12 +974,12 @@
       "effective_from": null,
       "last_verified": "2026-12-16",
       "sources": [
-        "FED_SCAPIA",
-        "FED_SCAPIA_TNC"
+        "FED_SCAPIA_TNC",
+        "FED_SCAPIA"
       ],
       "eligible_cards": [],
       "excluded_cards": [],
-      "notes": "Utility, telecom and cable combined. Primary and add-on spend aggregated. MITC does not illustrate whether entire prior transactions or only later/excess transactions incur the fee. Disable exact calculator pending clarification.",
+      "notes": "Utility, telecom and cable combined. Primary and add-on spend aggregated. MITC does not illustrate whether entire prior transactions or only later/excess transactions incur the fee. Disable exact calculator pending clarification. Period: the MITC says 'a month'; the cardholder agreement defines it as a billing cycle, which is used here.",
       "calculator_enabled": false,
       "conditions": []
     },
@@ -1186,14 +1216,13 @@
         "Fortune",
         "Delight",
         "Privy League Platinum",
-        "Veer Select",
-        "Veer Platinum",
         "Kotak Cashback+",
         "Kotak811 Super Money",
-        "Kotak Cashback+ Prime"
+        "Kotak Cashback+ Prime",
+        "Zepto Kotak"
       ],
       "excluded_cards": [],
-      "notes": "Special-category charges calculated net of reversals/refunds. Excess-only treatment based on common special-category fee example; explicit wallet illustration is available.",
+      "notes": "Special-category charges calculated net of reversals/refunds. Excess-only treatment based on common special-category fee example; explicit wallet illustration is available. Card lists updated 2026-12-16 from the 2 Dec 2026 MITC (pp. 7–8). MITC prints 'Privy League Delight Platinum' (malformed legacy name), shown as Privy League Platinum.",
       "calculator_enabled": true,
       "conditions": []
     },
@@ -1225,14 +1254,13 @@
         "Zen Signature",
         "Royale Kotak Signature",
         "PVR INOX",
-        "6E Rewards IndiGo",
         "Kotak BIZ",
         "NRI Royale Signature",
         "IndiGo Kotak",
         "Kotak Air"
       ],
       "excluded_cards": [],
-      "notes": "Special-category charges calculated net of reversals/refunds. Excess-only treatment based on common special-category fee example; explicit wallet illustration is available.",
+      "notes": "Special-category charges calculated net of reversals/refunds. Excess-only treatment based on common special-category fee example; explicit wallet illustration is available. Card lists updated 2026-12-16 from the 2 Dec 2026 MITC (pp. 7–8).",
       "calculator_enabled": true,
       "conditions": []
     },
@@ -1262,13 +1290,12 @@
       "eligible_cards": [
         "White Signature",
         "Privy League Signature",
-        "6E Rewards XL IndiGo",
         "IndiGo Kotak XL",
         "Kotak Air+",
         "Kotak Air+ Prime"
       ],
       "excluded_cards": [],
-      "notes": "Special-category charges calculated net of reversals/refunds. Excess-only treatment based on common special-category fee example; explicit wallet illustration is available.",
+      "notes": "Special-category charges calculated net of reversals/refunds. Excess-only treatment based on common special-category fee example; explicit wallet illustration is available. Card lists updated 2026-12-16 from the 2 Dec 2026 MITC (pp. 7–8).",
       "calculator_enabled": true,
       "conditions": []
     },
@@ -1515,6 +1542,8 @@
       "effective_from": null,
       "last_verified": "2026-12-16",
       "sources": [
+        "BOB_ETIHAD",
+        "BOB_SVANIDHI",
         "BOB"
       ],
       "eligible_cards": [],
@@ -1549,15 +1578,16 @@
       "effective_from": null,
       "last_verified": "2026-12-16",
       "sources": [
-        "BOB",
         "BOB_ETIHAD",
+        "BOB_SVANIDHI",
+        "BOB_UNI",
         "BOB_CURRENT_LINK",
         "BOB_CORROBORATION",
-        "BOB_SVANIDHI"
+        "BOB"
       ],
       "eligible_cards": [],
       "excluded_cards": [],
-      "notes": "Verified transaction-wise threshold. Older generic extraction has ₹300 cap but its own ₹505 example contradicts it. Etihad MITC and October secondary consolidated excerpt state ₹3,000. Latest consolidated official PDF could not be retrieved. Do not hardcode generic cap; review exact current card PDF.",
+      "notes": "Newer Etihad (Jun 2026) and PM SVANidhi (Oct 2026) MITCs, and the Uni GoldX MITC, state ₹3,000 per transaction; the older generic MITC's ₹300 conflicts with its own ₹505 example. Current consolidated generic MITC still not retrieved, so the exact calculation stays off until it confirms ₹3,000.",
       "calculator_enabled": false,
       "conditions": []
     },
@@ -1672,12 +1702,12 @@
       "effective_from": null,
       "last_verified": "2026-12-16",
       "sources": [
-        "BOB_SCAPIA",
-        "BOB_SCAPIA_TNC"
+        "BOB_SCAPIA_TNC",
+        "BOB_SCAPIA"
       ],
       "eligible_cards": [],
       "excluded_cards": [],
-      "notes": "Combined utility, telecom, cable. Fee base not illustrated; no exact aggregate calculator.",
+      "notes": "Combined utility, telecom, cable. Fee base not illustrated; no exact aggregate calculator. Period: the MITC says 'a month'; the cardholder agreement defines it as a billing cycle, which is used here.",
       "calculator_enabled": false,
       "conditions": []
     },
@@ -1792,7 +1822,7 @@
       ],
       "eligible_cards": [],
       "excluded_cards": [],
-      "notes": "MCC 4900; prior 1% on aggregate utility spends above ₹50,000/month per card removed.",
+      "notes": "MCC 4900 (utility) and 6513 (rent): RBL removed the existing 1% transaction fee effective 1 Dec 2026 (RBL FAQ).",
       "calculator_enabled": true,
       "conditions": []
     },
@@ -3245,6 +3275,7 @@
       "effective_from": "2027-01-10",
       "last_verified": "2026-12-16",
       "sources": [
+        "KOTAK",
         "KOTAK_FUTURE"
       ],
       "eligible_cards": [],
@@ -3255,7 +3286,7 @@
         "Kotak Infinite",
         "Kotak Signature"
       ],
-      "notes": "Third-party copy of revised KFS states 10 Jan 2027; previous communication reported 1 Jan 2027. Do not show as current or auto-activate pending bank-original verification.",
+      "notes": "Kotak's own 2 Dec 2026 MITC confirms the start date of 10 Jan 2027 (pp. 7–8). Not a live category on the site yet.",
       "calculator_enabled": false,
       "conditions": []
     },
@@ -3279,6 +3310,7 @@
       "effective_from": "2027-01-10",
       "last_verified": "2026-12-16",
       "sources": [
+        "KOTAK",
         "KOTAK_FUTURE"
       ],
       "eligible_cards": [],
@@ -3289,7 +3321,7 @@
         "Kotak Infinite",
         "Kotak Signature"
       ],
-      "notes": "Third-party copy of revised KFS states 10 Jan 2027; previous communication reported 1 Jan 2027. Do not show as current or auto-activate pending bank-original verification.",
+      "notes": "Kotak's own 2 Dec 2026 MITC confirms the start date of 10 Jan 2027 (pp. 7–8). Not a live category on the site yet.",
       "calculator_enabled": false,
       "conditions": []
     },

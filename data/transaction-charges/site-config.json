@@ -1,5 +1,5 @@
 {
-  "_readme": "Site layer on top of transaction-charges.json (the research dataset, kept unchanged). This file only decides what the page shows and how: which categories are live, bank names and logos, card names, and the public wording of notes. Run pnpm build:charges after editing either file. See docs/transaction-charges.md.",
+  "_readme": "Site layer on top of transaction-charges.json (the research dataset; edit it only from bank sources). This file only decides what the page shows and how: which categories are live, bank names and logos, card names, and the public wording of notes. Run pnpm build:charges after editing either file. See docs/transaction-charges.md.",
   "launch_categories": ["wallet", "utility"],
   "categories": {
     "wallet": { "label": "Wallet load", "plural": "wallet loads", "noun": "wallet load", "hint": "Adding money to Paytm, Amazon Pay, PhonePe or another wallet with your card (MCC 6540)." },
@@ -40,6 +40,8 @@
   },
   "rule_overrides": {
     "_why": "Rules whose card_scope names a card but whose eligible_cards list is empty, so the card picker can find them. Exclusions stop the bank-wide rule from claiming those cards.",
+    "r003": { "excluded_cards": ["Business card"] },
+    "r125": { "eligible_cards": ["Business card"] },
     "r004": { "excluded_cards": ["Business card"] },
     "r005": { "eligible_cards": ["Business card"] },
     "r053": { "excluded_cards": ["Business card"] },
@@ -77,14 +79,15 @@
   "public_notes": {
     "r002": "Counted per payment. ICICI’s terms don’t add up a month of bills.",
     "r003": "Loads through HDFC’s own PayZapp aren’t counted, but PayZapp charges its own fee (see below).",
+    "r125": "Business cards have the same rule in HDFC’s business MITC: over ₹10,000 of wallet loads in a calendar month, 1% on the month’s whole total, capped at ₹4,999 a month. PayZapp loads aren’t counted.",
     "r004": "Insurance premiums don’t count as utility payments.",
     "r005": "Insurance premiums don’t count as utility payments.",
     "r012": "YES Bank may treat a payment to a wallet company as a wallet load even if the merchant code says otherwise.",
-    "r013": "If last calendar month’s utility payments crossed ₹1 lakh, every utility payment this month is charged 1%, capped at ₹5,000 a payment. That needs your list of payments, so there’s no estimate here yet.",
-    "r014": "If last calendar month’s utility payments crossed ₹50,000, every utility payment this month is charged 1%, capped at ₹5,000 a payment. That needs your list of payments, so there’s no estimate here yet.",
-    "r015": "If last calendar month’s utility payments crossed ₹25,000, every utility payment this month is charged 1%, capped at ₹5,000 a payment. That needs your list of payments, so there’s no estimate here yet.",
+    "r013": "YES’s KFS words it as “exceeds the limit in previous calendar month”: once a month ends over the limit, that month’s utility payments are charged. It isn’t a fee added to next month’s payments.",
+    "r014": "YES’s KFS words it as “exceeds the limit in previous calendar month”: once a month ends over the limit, that month’s utility payments are charged. It isn’t a fee added to next month’s payments.",
+    "r015": "YES’s KFS words it as “exceeds the limit in previous calendar month”: once a month ends over the limit, that month’s utility payments are charged. It isn’t a fee added to next month’s payments.",
     "r016": "Scapia’s MITC lists wallet loads. Its cardholder agreement leaves them out; this uses the MITC.",
-    "r017": "Utility, phone and cable bills count together, add-on cards included. The terms don’t say whether the fee covers the whole cycle or only payments after the limit, so there’s no estimate.",
+    "r017": "Utility, phone and cable bills count together, add-on cards included. The limit is per billing cycle, as the cardholder agreement defines it (the MITC just says “a month”). The terms don’t say whether the fee covers the whole cycle or only payments after the limit, so there’s no estimate.",
     "r021": "1% if one payment is over ₹20,000 or the month’s total is over ₹50,000. The terms don’t say which month or which payments get charged, so there’s no estimate.",
     "r022": "Counted after refunds and reversals. Only the part above ₹10,000 is charged (the MITC has a worked example), and the fee shows on the next statement.",
     "r024": "Counted after refunds and reversals. Only the part above ₹35,000 is charged.",
@@ -92,9 +95,9 @@
     "r026": "Counted after refunds and reversals. Only the part above ₹75,000 is charged.",
     "r031": "IDFC FIRST’s fee schedule exempts FIRST Private in a footnote.",
     "r033": "Only the part above ₹50,000 is charged, billed before the 15th of the next month. Exactly ₹50,000 isn’t charged.",
-    "r035": "BOBCARD documents disagree on the cap: one says ₹300, others ₹3,000. Until the current MITC confirms it, there’s no estimate.",
-    "r039": "Utility, phone and cable bills count together. The terms don’t say how the fee is worked out, so there’s no estimate.",
-    "r043": "RBL dropped its 1% fee on utility payments above ₹50,000 a month from 1 Dec 2026.",
+    "r035": "The newer Etihad, PM SVANidhi and Uni GoldX MITCs all cap the fee at ₹3,000 a payment; only an older generic MITC says ₹300. Until BOBCARD’s current generic MITC confirms ₹3,000, there’s no estimate.",
+    "r039": "Utility, phone and cable bills count together. The limit is per billing cycle, as the cardholder agreement defines it (the MITC just says “a month”). The terms don’t say how the fee is worked out, so there’s no estimate.",
+    "r043": "RBL discontinued its 1% fee on utility (MCC 4900) and rent (MCC 6513) payments from 1 Dec 2026.",
     "r046": "Refunds and reversals aren’t counted.",
     "r047": "Refunds and reversals aren’t counted."
   },
