@@ -71,6 +71,8 @@ const server = http.createServer((req, res) => {
     pathname = "/updates.html";
   } else if (pathname === "/recap") {
     pathname = "/recap.html";
+  } else if (pathname === "/tools") {
+    pathname = "/tools.html";
   } else if (pathname === "/disclaimer") {
     pathname = "/disclaimer.html";
   } else if (pathname === "/coming-soon") {

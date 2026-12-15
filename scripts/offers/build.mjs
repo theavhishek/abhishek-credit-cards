@@ -26,6 +26,7 @@ const BAND_PAGES = [
   "credit-card-upi-id.html",
   "calculator/loan-emi.html",
   "calculator/no-cost-emi.html",
+  "tools/transaction-charges.html",
   "updates.html",
   "portfolio.html",
   "scripts/updates/templates/page.html",
