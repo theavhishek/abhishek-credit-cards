@@ -120,6 +120,10 @@ pnpm build:reviews   # writes assets/card-reviews-react.js; commit it with your 
 - Card, contact and payment data change only from the bank's official source.
 - Affiliate links sit only on "Apply" buttons and use `rel="sponsored"`. The full rules are in [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md).
 
+## Credits
+
+The envelope newsletter signup on [/updates](https://avhishek.in/updates) is ported from the waitlist-envelope component by [Rare UI](https://rareui.com) (© 2026 Swami Malode, MIT + Commons Clause + Attribution).
+
 ## Independence and accuracy
 
 avhishek.in is maintained independently by Abhishek Meena. It is not affiliated with, endorsed by or sponsored by any bank, card issuer or payment network it mentions, and nothing on it is financial advice. Some pages may carry affiliate links on their "Apply" buttons and the "Card offers" banners shown across the site, as explained in the [disclaimer](https://avhishek.in/disclaimer).
