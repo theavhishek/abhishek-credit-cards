@@ -116,6 +116,7 @@
       if (day) { open(day.dataset.day, day); return; }
       if (event.target.closest(".dc-close")) close();
     });
+    window.addEventListener("pageshow", (event) => { if (event.persisted) close(true); });
     host.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && openKey) { event.stopPropagation(); close(); }
     });
@@ -199,14 +200,18 @@
 
     const leave = { duration: 160, easing: EASE_OUT, fill: "forwards" };
     const slide = { duration: 420, easing: EASE_OUT };
-    oldLabel.animate([{ transform: "none", opacity: 1 }, { transform: `translateY(${step > 0 ? -100 : 100}%)`, opacity: 0 }], leave).finished.then(() => oldLabel.remove(), () => {});
+    oldLabel.animate([{ transform: "none", opacity: 1 }, { transform: `translateY(${step > 0 ? -100 : 100}%)`, opacity: 0 }], leave).finished.then(() => oldLabel.remove(), () => oldLabel.remove());
     newLabel.animate([{ transform: `translateY(${step > 0 ? 100 : -100}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], slide);
-    oldGrid.animate([{ transform: "none", opacity: 1, filter: "blur(0)" }, { transform: `translateX(${step * -16}px)`, opacity: 0, filter: "blur(3px)" }], leave).finished.then(() => oldGrid.remove(), () => {});
+    oldGrid.animate([{ transform: "none", opacity: 1, filter: "blur(0)" }, { transform: `translateX(${step * -16}px)`, opacity: 0, filter: "blur(3px)" }], leave).finished.then(() => oldGrid.remove(), () => oldGrid.remove());
+    setTimeout(() => { oldLabel.remove(); oldGrid.remove(); }, 300);
     newGrid.animate([{ transform: `translateX(${step * 24}px)`, opacity: 0, filter: "blur(3px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }], slide);
     if (fromH !== toH) els.wrap.animate([{ height: `${fromH}px` }, { height: `${toH}px` }], slide);
   }
 
   function open(key, tile) {
+    if (openKey) { close(true); tile = els.wrap.querySelector(`[data-day="${key}"]`) || tile; }
+    els.sheet.getAnimations?.().forEach((a) => a.cancel());
+    els.sheet.style.pointerEvents = "";
     const list = byDay.get(key) || [];
     const d = dateOf(key);
     const box = els.root.getBoundingClientRect();
@@ -253,7 +258,14 @@
     if (!openKey) return;
     const key = openKey;
     openKey = null;
+    // Finish exactly once, on the animation's end or a timer, whichever comes first: if a browser
+    // never settles the animation, an invisible sheet must not stay over the grid and eat clicks.
+    let done = false;
     const finish = () => {
+      if (done) return;
+      done = true;
+      els.sheet.getAnimations?.().forEach((a) => a.cancel());
+      els.sheet.style.pointerEvents = "";
       els.sheet.hidden = true;
       els.sheet.innerHTML = "";
       els.body.inert = false;
@@ -264,7 +276,10 @@
     const frames = reduced()
       ? [{ opacity: 1 }, { opacity: 0 }]
       : [{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: "scale(0.97)", filter: "blur(6px)" }];
-    els.sheet.animate(frames, { duration: reduced() ? 120 : 180, easing: EASE_OUT, fill: "forwards" }).finished.then(finish, finish);
+    const duration = reduced() ? 120 : 180;
+    els.sheet.style.pointerEvents = "none";
+    els.sheet.animate(frames, { duration, easing: EASE_OUT, fill: "forwards" }).finished.then(finish, finish);
+    setTimeout(finish, duration + 120);
   }
 
   function setup(items) {
