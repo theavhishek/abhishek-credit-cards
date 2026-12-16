@@ -70,6 +70,15 @@
 
   var state = { bank: "icici", card: GENERAL, type: "wallet" };
 
+  // "Already spent" belongs to one card and one payment type, so each
+  // bank + card + type keeps its own figure instead of carrying it over.
+  var priors = {};
+  var priorKey = function () { return state.bank + "|" + state.card + "|" + state.type; };
+  function savePrior() { priors[priorKey()] = el.prior.value; }
+  function loadPrior() { el.prior.value = priors[priorKey()] || "0"; }
+  var groupHint = $("txGroupHint");
+  function hideGroupHint() { if (groupHint) { groupHint.hidden = true; groupHint.textContent = ""; } }
+
   function currentIssuer() { return bySlug[state.bank] || D.issuers[0]; }
 
   function fillCards() {
@@ -237,9 +246,13 @@
   /* ---------- Wiring ---------- */
   form.addEventListener("change", function (e) {
     var t = e.target;
+    if (t.name !== "bank" && t.id !== "txCard" && t.name !== "txType") return;
+    savePrior();
     if (t.name === "bank") { state.bank = t.value; fillCards(); }
     if (t.id === "txCard") state.card = t.value;
     if (t.name === "txType") state.type = t.value;
+    if (t.name === "bank" || t.id === "txCard") hideGroupHint();
+    loadPrior();
     render();
   });
   form.addEventListener("submit", function (e) { e.preventDefault(); });
@@ -263,6 +276,8 @@
     btn.className = "tx-row-go";
     btn.innerHTML = '<span class="sr-only">Work out ' + esc(iss.name) + " in the calculator</span>";
     btn.addEventListener("click", function () {
+      savePrior();
+      hideGroupHint();
       state.bank = iss.slug;
       state.type = rule.category;
       var radio = form.querySelector('input[name="bank"][value="' + iss.slug + '"]');
@@ -270,8 +285,22 @@
       var tr2 = form.querySelector('input[name="txType"][value="' + rule.category + '"]');
       if (tr2) tr2.checked = true;
       fillCards();
-      var c = rule.eligible_cards && rule.eligible_cards.length === 1 ? rule.eligible_cards[0] : GENERAL;
-      if (c !== GENERAL && iss.cards.indexOf(c) >= 0) { el.card.value = c; state.card = c; }
+      // Open the row's own rule: a bank-wide row opens the bank's general
+      // option; a card group opens its first card that resolves to this rule.
+      var c = GENERAL;
+      var group = rule.eligible_cards || [];
+      if (group.length) {
+        c = null;
+        for (var i = 0; i < group.length; i++) {
+          if (iss.cards.indexOf(group[i]) >= 0 && (Tx.resolve(D.rules, iss.issuer, group[i], rule.category, today).rule || {}).id === rule.id) { c = group[i]; break; }
+        }
+      }
+      if (c) { el.card.value = c; state.card = c; }
+      if (c && group.length > 1 && groupHint) {
+        groupHint.textContent = "Showing " + c + ", one of " + group.length + " cards with this rule: " + group.join(", ") + ". Pick your own card if it’s a different one.";
+        groupHint.hidden = false;
+      }
+      loadPrior();
       var amt = num(el.compareAmount.value);
       if (amt) el.amount.value = Number(amt).toLocaleString("en-IN");
       render();
