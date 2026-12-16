@@ -124,7 +124,7 @@ pnpm build:reviews   # writes assets/card-reviews-react.js; commit it with your 
 
 The envelope newsletter signup on [/updates](https://avhishek.in/updates) is ported from the waitlist-envelope component by [Rare UI](https://rareui.com) (© 2026 Swami Malode, MIT + Commons Clause + Attribution).
 
-The devaluation calendar on the Devaluations tab of [/updates](https://avhishek.in/updates?view=devaluations) and the updates calendar tile on the homepage are ported from the subscription-calendar component by [Rare UI](https://rareui.com) (© 2026 Swami Malode, MIT + Commons Clause + Attribution).
+The devaluation calendar on the Devaluations tab of [/updates](https://avhishek.in/updates?view=devaluations), the Date filter calendar on /updates and the updates calendar tile on the homepage are ported from the subscription-calendar component by [Rare UI](https://rareui.com) (© 2026 Swami Malode, MIT + Commons Clause + Attribution).
 
 ## Independence and accuracy
 
