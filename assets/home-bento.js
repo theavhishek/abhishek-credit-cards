@@ -138,23 +138,38 @@
     if (visible) timer = setTimeout(tick, 1200);
   }
 
+  // Rare UI subscription-calendar look (https://rareui.com, © 2026 Swami Malode, MIT + Commons Clause +
+  // Attribution): day tiles with the first post's logo and a dot per post, coloured by category.
   function buildCalendar(items) {
     const cal = root.querySelector("[data-bt-cal]");
     if (!cal) return;
-    const latest = items[0].published;
+    const latest = items[0].published.slice(0, 10);
     const [y, m] = latest.split("-").map(Number);
-    const days = new Set(items.map((i) => i.published).filter((k) => k.startsWith(latest.slice(0, 7))).map((k) => Number(k.slice(8))));
+    const byDay = new Map();
+    for (const i of items) {
+      const key = i.published.slice(0, 10);
+      if (!key.startsWith(latest.slice(0, 7))) continue;
+      const d = Number(key.slice(8));
+      byDay.set(d, [...(byDay.get(d) || []), i]);
+    }
     const first = new Date(y, m - 1, 1);
     const lead = (first.getDay() + 6) % 7; // weeks start on Monday
     const count = new Date(y, m, 0).getDate();
-    const monthName = first.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+    const cellCount = Math.ceil((lead + count) / 7) * 7;
+    const sel = Number(latest.slice(8));
     let cells = "";
-    for (let k = 0; k < lead; k += 1) cells += "<span></span>";
-    for (let d = 1; d <= count; d += 1) {
-      const cls = [days.has(d) ? "has-dot" : "", d === Number(latest.slice(8)) ? "is-sel" : ""].filter(Boolean).join(" ");
-      cells += `<span${cls ? ` class="${cls}"` : ""}>${d}</span>`;
+    for (let k = 0; k < cellCount; k += 1) {
+      const d = k - lead + 1;
+      if (d < 1 || d > count) { cells += '<span class="bt-cal-blank"></span>'; continue; }
+      const list = (byDay.get(d) || []).slice().reverse();
+      const withLogo = list.find((i) => i.tile && i.tile.logo);
+      const logo = withLogo ? `<img class="bt-cal-logo" src="${esc(withLogo.tile.logo)}" alt="" width="15" height="15" loading="lazy" decoding="async"${withLogo.tile.invertOnDark ? " data-invert-dark" : ""}>` : "";
+      const dots = list.slice(0, 3).map((i) => `<i data-cat="${esc(LABELS[i.category] ? i.category : "news")}"></i>`).join("");
+      cells += `<span class="bt-cal-day${list.length ? " has-items" : ""}${d === sel ? " is-sel" : ""}">${logo}${dots ? `<span class="bt-cal-dots">${dots}</span>` : ""}<span class="bt-cal-num">${String(d).padStart(2, "0")}</span></span>`;
     }
-    cal.innerHTML = `<span class="bt-cal-head">${esc(monthName)}</span><span class="bt-cal-week"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></span><span class="bt-cal-days">${cells}</span>`;
+    const posts = [...byDay.values()].reduce((n, l) => n + l.length, 0);
+    const month = first.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+    cal.innerHTML = `<span class="bt-cal-top"><span class="bt-cal-month">${month} <span>${y}</span></span><span class="bt-cal-sum"><span>This month</span><b>${posts} ${posts === 1 ? "update" : "updates"}</b></span></span><span class="bt-cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></span><span class="bt-cal-days">${cells}</span>`;
     const link = root.querySelector("[data-bt-cal-link]");
     if (link) link.href = `https://avhishek.in/updates?date=${latest}`;
   }

@@ -281,49 +281,65 @@ html[data-theme="dark"] .bt-node-you { background: var(--surface-soft); }
   61%, 100% { stroke-dashoffset: -100; opacity: 0; }
 }
 
-/* 4. Updates calendar */
+/* 4. Updates calendar: Rare UI subscription-calendar look (https://rareui.com) */
 .bt-cal {
+  --tile: var(--surface);
   position: absolute;
-  top: 28px;
+  top: 24px;
   left: 50%;
   display: grid;
-  gap: 8px;
-  width: 268px;
-  padding: 14px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  width: 324px;
   translate: -50% 0;
-  scale: 0.8;
+  scale: 0.9;
   transform-origin: top center;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
   transition: scale 300ms var(--hm-ease);
 }
-html[data-theme="dark"] .bt-cal { background: var(--surface-soft); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-cal { scale: 0.88; } }
-.bt-cal-head { font-size: 0.875rem; font-weight: 600; text-align: center; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-cal { scale: 0.96; } }
+.bt-cal-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.bt-cal-month { font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
+.bt-cal-month span { color: color-mix(in srgb, var(--text) 38%, transparent); }
+.bt-cal-sum { display: grid; gap: 6px; text-align: right; }
+.bt-cal-sum span { font-size: 11px; line-height: 1; color: var(--muted); }
+.bt-cal-sum b { font-size: 17px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
 .bt-cal-week,
-.bt-cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
-.bt-cal-week { color: var(--muted); font-size: 0.6875rem; }
-.bt-cal-days span {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 32px;
-  border-radius: 9px;
-  font-size: 0.8125rem;
+.bt-cal-days { display: grid; grid-template-columns: repeat(7, 42px); gap: 5px; }
+.bt-cal-week { margin-bottom: 7px; }
+.bt-cal-week span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--text) 58%, transparent);
 }
-.bt-cal-days .has-dot::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--hm-orange);
-}
-.bt-cal-days .is-sel { background: var(--text); color: var(--page); font-weight: 600; }
-.bt-cal-days .is-sel::after { background: var(--page); }
+.bt-cal-blank, .bt-cal-day { position: relative; display: block; height: 42px; border-radius: 10px; }
+.bt-cal-blank { border: 1px dashed color-mix(in srgb, var(--text) 12%, transparent); }
+.bt-cal-day { background: var(--tile); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.045), 0 1px 1px rgb(0 0 0 / 0.04); }
+html[data-theme="dark"] .bt-cal-day { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.045); }
+.bt-cal-day.is-sel, html[data-theme="dark"] .bt-cal-day.is-sel { box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 80%, transparent); }
+.bt-cal-logo { position: absolute; left: 13.5px; top: 7px; width: 15px; height: 15px; object-fit: contain; }
+html[data-theme="dark"] .bt-cal-logo[data-invert-dark] { filter: brightness(0) invert(1); }
+.bt-cal-dots { position: absolute; right: 5px; top: 5px; display: flex; }
+.bt-cal-dots i { width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: var(--dot, #a1a1aa); box-shadow: 0 0 0 1.5px var(--tile); }
+.bt-cal-dots i:first-child { margin-left: 0; }
+.bt-cal-dots i[data-cat="devaluation"] { --dot: #dc2626; }
+.bt-cal-dots i[data-cat="revaluation"] { --dot: #047857; }
+.bt-cal-dots i[data-cat="launch"] { --dot: #4f46e5; }
+.bt-cal-dots i[data-cat="cashback"] { --dot: #15803d; }
+.bt-cal-dots i[data-cat="spend-offer"] { --dot: #1d4ed8; }
+.bt-cal-dots i[data-cat="announcement"] { --dot: #7e22ce; }
+.bt-cal-dots i[data-cat="news"] { --dot: var(--hm-orange); }
+.bt-cal-num { position: absolute; inset-inline: 0; top: 50%; translate: 0 -50%; font-size: 10px; font-weight: 500; line-height: 1; text-align: center; color: color-mix(in srgb, var(--text) 58%, transparent); }
+.bt-cal-day.has-items .bt-cal-num { top: auto; bottom: 6px; translate: none; }
+.bt-cal-day.is-sel .bt-cal-num { font-weight: 700; color: var(--text); }
 
 
 /* 5. Movie offers deck: real offers from the homepage movie row, front ticket cycles to the back. */
