@@ -62,6 +62,12 @@
       "permanent": false
     },
     {
+      "source": "/rbl-jalsa-ltf",
+      "has": [{ "type": "host", "value": "avhishek\\.in" }],
+      "destination": "https://creditcard.rbl.bank.in/s/applynow?Creditcard=Jalsa&cs=CHKR20261216A481427493&cg=creditcard&sg=101&sc=WEB01&fc=LTF&ofc=NIL",
+      "permanent": false
+    },
+    {
       "source": "/social",
       "has": [{ "type": "host", "value": "avhishek\\.in" }],
       "destination": "/links",
