@@ -7,6 +7,9 @@ seoDescription: "From 25 Nov 2026, Tata Neu HDFC card NeuCoins must be claimed i
 category: devaluation
 confirmation: official
 published: 2026-10-23
+effective:
+  - date: 2026-11-25
+    label: "NeuCoins must be claimed by hand in the Tata Neu app"
 issuer: HDFC Bank
 cards: [Tata Neu Plus HDFC Bank, Tata Neu Infinity HDFC Bank]
 tags: [hdfc, tata neu, neucoins, reward points, expiry, devaluation]

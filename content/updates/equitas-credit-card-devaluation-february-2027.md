@@ -7,6 +7,11 @@ seoDescription: "Equitas has pushed its credit card devaluation to 1 February 20
 category: devaluation
 confirmation: official
 published: 2026-12-04
+effective:
+  - date: 2027-02-01
+    label: "Lower point values on SELFE, Tiga and PowerMiles"
+  - date: 2027-04-01
+    label: "Diamond forex markup, golf and travel perks cut"
 issuer: Equitas Small Finance Bank
 related: [equitas-selfe-diamond-tier-point-value-cut]
 tags: [equitas, selfe, tiga, powermiles, xchange rewards, privilege program, reward points, devaluation]

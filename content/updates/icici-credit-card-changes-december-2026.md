@@ -7,6 +7,13 @@ seoDescription: "ICICI removes INOX movie offers and free insurance on several c
 category: devaluation
 confirmation: official
 published: 2026-11-11
+effective:
+  - date: 2026-11-25
+    label: "Business cards: 3.5% DCC fee, ₹300 card replacement"
+  - date: 2026-12-11
+    label: "₹300 + GST for a new card or Priority Pass"
+  - date: 2026-12-15
+    label: "INOX movie offers and insurance covers removed"
 issuer: ICICI Bank
 tags: [icici bank, fees and charges, inox, movie offers, insurance, priority pass, replacement fee, dcc, devaluation]
 tile:

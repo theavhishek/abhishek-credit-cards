@@ -7,6 +7,13 @@ seoDescription: "From 1 Jan 2027, Magnus for Burgundy moves to 5:2 and 5:3 trans
 category: devaluation
 confirmation: official
 published: 2026-12-01
+effective:
+  - date: 2027-01-01
+    label: "Magnus for Burgundy and Atlas earn fewer miles"
+  - date: 2027-04-01
+    label: "Magnus points can't be pooled with other Axis cards"
+  - date: 2027-07-01
+    label: "Higher annual fees for Atlas and Magnus for Burgundy"
 issuer: Axis Bank
 tags: [axis, axis bank, magnus, magnus for burgundy, burgundy, atlas, edge reward points, edge miles, travel edge, miles transfer, transfer ratio, annual fee, fee waiver, trv, devaluation]
 tile:

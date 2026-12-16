@@ -59,6 +59,9 @@ section: tech         # only for posts off the card beat (apps, gadgets): keeps 
 category: devaluation           # see the list below
 published: 2026-10-14 18:30     # IST; the time is optional
 updated: 2026-10-15             # optional; set it when you correct or add something
+effective:                      # devaluations only: the day each change takes effect (IST), shown on the
+  - date: 2027-01-10            # devaluation calendar in the Devaluations tab of /updates. One entry per date,
+    label: "₹99 redemption fee"  # label up to 70 characters. Only dates the source states.
 issuer: HDFC Bank               # bank or card issuer, as written in the bank support directory
 merchant: Amazon                # optional, for offers and co-brands
 cards: [HDFC Infinia, HDFC Diners Black]   # optional

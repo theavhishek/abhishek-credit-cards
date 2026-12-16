@@ -7,6 +7,9 @@ seoDescription: "From 1 Dec 2026, SBI Card charges 1% on transport transactions 
 category: devaluation
 confirmation: official
 published: 2026-10-27
+effective:
+  - date: 2026-12-01
+    label: "1% fee on big transport and fuel spends"
 issuer: SBI Card
 reviews: [eternal-sbi-card]
 tags: [sbi card, fees and charges, fuel, transport, tolls, devaluation]
