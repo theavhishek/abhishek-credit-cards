@@ -8,6 +8,13 @@ category: devaluation
 confirmation: official
 published: 2026-12-01
 updated: 2026-12-03
+effective:
+  - date: 2026-12-20
+    label: "PVR cards: rent, wallet and more stop counting for tickets"
+  - date: 2027-01-01
+    label: "IndianOil Kotak fee waiver goes up to ₹1.5 lakh"
+  - date: 2027-01-10
+    label: "₹99 redemption fee, 1% railway and toll fee"
 issuer: Kotak Mahindra Bank
 reviews: [kotak-zepto-credit-card]
 tags: [kotak, kotak mahindra bank, fees and charges, reward redemption fee, railway, toll, fee waiver, milestone, instant discount, pvr, privy league, fortune, indianoil, devaluation]

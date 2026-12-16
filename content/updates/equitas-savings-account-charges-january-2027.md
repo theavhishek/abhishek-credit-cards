@@ -7,6 +7,9 @@ seoDescription: "From 1 January 2027, most Equitas savings accounts need up to â
 category: devaluation
 confirmation: official
 published: 2026-11-30
+effective:
+  - date: 2027-01-01
+    label: "Savings accounts: up to â‚¹500 low-balance fee"
 issuer: Equitas Small Finance Bank
 tags: [equitas, savings account, minimum balance, average quarterly balance, non maintenance charges, cash deposit, devaluation]
 tile:

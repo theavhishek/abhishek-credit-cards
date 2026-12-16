@@ -8,6 +8,11 @@ category: devaluation
 confirmation: official
 published: 2026-12-12
 updated: 2026-12-12
+effective:
+  - date: 2026-12-21
+    label: "Biz Black tax rewards cut by 40%"
+  - date: 2027-01-01
+    label: "Biz Black milestone moves to ₹4 lakh a quarter"
 issuer: HDFC Bank
 cards: [HDFC BizBlack Metal Edition Credit Card]
 tags: [hdfc bank, bizblack, biz black, hdfc biz black, biz black devaluation, biz black metal, business credit cards, tax payments, gst, income tax, advance tax, hdfc bizblack devaluation, hdfc bizblack gst rewards, bizblack tax payment rewards, hdfc bizblack changes 2027, 5x rewards, smartbuy bizdeals, milestone, reward points]

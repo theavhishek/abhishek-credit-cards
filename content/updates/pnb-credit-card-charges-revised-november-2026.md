@@ -7,6 +7,9 @@ seoDescription: "From 1 Nov 2026, PNB charges 1% on utility payments above ₹50
 category: devaluation
 confirmation: official
 published: 2026-10-22
+effective:
+  - date: 2026-11-01
+    label: "Utility fee, ₹99 redemption fee, higher late fees"
 issuer: Punjab National Bank
 tags: [pnb, fees and charges, utility bills, reward points, late payment fee, devaluation]
 tile:

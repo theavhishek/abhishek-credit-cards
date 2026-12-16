@@ -22,8 +22,10 @@ const MIN_PAGE_WORDS = 150;
 const TOP_KEYS = new Set([
   "type", "title", "seoTitle", "summary", "seoDescription", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer", "section",
-  "calculator", "limitChecker", "converter", "compare", "rewardCalc", "valueCalc", "reviews", "offers",
+  "calculator", "limitChecker", "converter", "compare", "rewardCalc", "valueCalc", "reviews", "offers", "effective",
 ]);
+const EFFECTIVE_KEYS = new Set(["date", "label"]);
+const EFFECTIVE_LABEL_MAX = 70;
 const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
 const SOURCE_KEYS = new Set(["label", "url", "kind"]);
 const TILE_KEYS = new Set(["figure", "caption", "logo", "invertOnDark"]);
@@ -492,6 +494,22 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     if (Array.isArray(d.reviews)) for (const rv of d.reviews) {
       if (typeof rv === "string" && !fs.existsSync(path.join(ROOT, "card-reviews", `${rv}.html`))) fail(`reviews "${rv}" doesn't match a page in card-reviews/.`);
     }
+    // Effective dates (devaluations): when each change takes effect, shown on the /updates devaluation calendar.
+    let effective = [];
+    if (d.effective != null) {
+      if (!Array.isArray(d.effective) || !d.effective.length) fail(`"effective" must be a list of { date, label } entries.`);
+      else if (d.category !== "devaluation") fail(`"effective" is only for devaluation items.`);
+      else for (const [n, entry] of d.effective.entries()) {
+        const at = `effective entry ${n + 1}`;
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) { fail(`${at} must have a date and a label.`); continue; }
+        for (const key of Object.keys(entry)) if (!EFFECTIVE_KEYS.has(key)) fail(`${at}: unknown key "${key}".`);
+        if (typeof entry.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date) || !core.isValidDate(entry.date)) fail(`${at}: "date" must look like 2027-01-10.`);
+        if (typeof entry.label !== "string" || !entry.label.trim()) fail(`${at}: "label" must say what changes on that day.`);
+        else if (entry.label.length > EFFECTIVE_LABEL_MAX) fail(`${at}: "label" is ${entry.label.length} characters; keep it to ${EFFECTIVE_LABEL_MAX} or fewer.`);
+        else effective.push({ date: entry.date, label: entry.label.trim() });
+      }
+      effective.sort((a, b) => a.date.localeCompare(b.date));
+    }
     if (d.section != null && d.section !== "tech") fail(`"section" can only be tech (for posts off the card beat), or left out.`);
     for (const key of ["page", "archived", "draft"]) {
       if (d[key] != null && typeof d[key] !== "boolean") fail(`"${key}" must be true or false.`);
@@ -869,6 +887,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       related: d.related || [],
       reviews: Array.isArray(d.reviews) ? d.reviews : [],
       offers: Array.isArray(d.offers) ? d.offers : [],
+      effective,
       image,
       cta,
       readNext,

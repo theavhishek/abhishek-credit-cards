@@ -77,6 +77,7 @@ const assetVersions = {
   core: hash(read("assets/updates-core.js")),
   lifecycle: hash(read("assets/lifecycle.js")),
   js: hash(read("assets/updates.js")),
+  devcal: hash(read("assets/updates-devcal.js")),
   article: hash(read("assets/updates-article.js")),
   calc: hash(read("assets/updates-calc.js")),
   limit: hash(read("assets/updates-limit.js")),
@@ -103,7 +104,7 @@ const publicItem = (item) => {
     published: item.published, updated: item.updated, issuer: item.issuer, merchant: item.merchant,
     cards: item.cards, tags: item.tags, confirmation: item.confirmation, image: item.image, tile: item.tile,
     sources: item.sources, link: item.link, page: item.page, archived: item.archived, offer: item.offer,
-    section: item.section,
+    section: item.section, effective: item.effective,
   };
   if (item.fixture) out.fixture = true;
   Object.keys(out).forEach((k) => (out[k] == null || (Array.isArray(out[k]) && !out[k].length) || out[k] === false) && delete out[k]);
@@ -180,7 +181,8 @@ function buildHub() {
     .replace(/data-index="[^"]*"/, `data-index="/assets/updates-index.json?v=${indexVersion}"`)
     .replace(/updates\.css\?v=[^"]*/, `updates.css?v=${assetVersions.css}`)
     .replace(/updates-core\.js\?v=[^"]*/, `updates-core.js?v=${assetVersions.core}`)
-    .replace(/updates\.js\?v=[^"]*/, `updates.js?v=${assetVersions.js}`);
+    .replace(/updates\.js\?v=[^"]*/, `updates.js?v=${assetVersions.js}`)
+    .replace(/updates-devcal\.js\?v=[^"]*/, `updates-devcal.js?v=${assetVersions.devcal}`);
   return previewise(html);
 }
 

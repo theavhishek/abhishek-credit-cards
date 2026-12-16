@@ -114,6 +114,7 @@
     dateLabel.textContent = "Date";
     dateBtn.classList.toggle("is-set", Boolean(state.from));
     dateBtn.setAttribute("aria-label", state.from ? `Date: ${rangeText(state.from, state.to)}` : "Filter by date");
+    window.UpdatesDevCal?.sync(items, state.view === "devaluations");
   }
 
   function writeUrl() {
