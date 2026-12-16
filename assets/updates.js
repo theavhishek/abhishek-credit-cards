@@ -266,9 +266,10 @@
     const days = new Map();
     (items || []).forEach((item) => {
       if (!core.matches(item, state, now)) return;
-      const day = days.get(item.published) || { n: 0, kinds: new Set() };
+      const day = days.get(item.published) || { n: 0, kinds: new Set(), logo: null };
       day.n += 1;
       day.kinds.add(kindOf(item));
+      if (!day.logo && item.tile && item.tile.logo) day.logo = { src: item.tile.logo, invert: Boolean(item.tile.invertOnDark) };
       days.set(item.published, day);
     });
     return days;
@@ -291,11 +292,13 @@
     const rows = [];
     for (let r = 0; r < cells.length; r += 7) {
       rows.push(`<tr>${cells.slice(r, r + 7).map((key) => {
-        if (!key) return '<td role="gridcell"></td>';
+        if (!key) return '<td role="gridcell"><span class="up-cal-blank" aria-hidden="true"></span></td>';
         const info = days.get(key);
         const n = info ? info.n : 0;
         const kinds = info ? KINDS.map(([k]) => k).filter((k) => info.kinds.has(k)) : [];
-        const dots = kinds.slice(1, 4).map((k) => `<span class="up-cal-dot" data-kind="${k}"></span>`).join("");
+        // Rare UI subscription-calendar tiles (https://rareui.com): first post's logo, a dot per kind.
+        const dots = kinds.slice(0, 3).map((k) => `<span class="up-cal-dot" data-kind="${k}"></span>`).join("");
+        const logo = info && info.logo ? `<img class="up-cal-logo" src="${core.esc(info.logo.src)}" alt="" width="15" height="15" loading="lazy" decoding="async"${info.logo.invert ? " data-invert-dark" : ""}>` : "";
         const future = key > today;
         const picked = state.from && (key === state.from || key === state.to);
         const between = state.from && key > state.from && key < state.to;
@@ -305,7 +308,7 @@
           state.from && state.from !== state.to && key === state.to && "is-end"].filter(Boolean).join(" ");
         const kindNames = kinds.map((k) => KINDS.find(([kk]) => kk === k)[1].toLowerCase()).join(", ");
         const label = `${fmt(key, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}, ${n ? `${n} ${n === 1 ? "update" : "updates"}: ${kindNames}` : "no updates"}${key === today ? ", today" : ""}`;
-        return `<td role="gridcell" class="${cls}" aria-selected="${Boolean(picked || between)}"><button type="button" class="up-cal-day${picked ? " is-picked" : ""}${key === today ? " is-today" : ""}${n ? " has-posts" : ""}"${kinds.length ? ` data-kind="${kinds[0]}"` : ""} data-day="${key}" tabindex="${key === focusKey ? 0 : -1}" aria-label="${label}"${future ? " disabled" : ""}><span class="up-cal-num">${Number(key.slice(8))}</span>${dots ? `<span class="up-cal-dots" aria-hidden="true">${dots}</span>` : ""}</button></td>`;
+        return `<td role="gridcell" class="${cls}" aria-selected="${Boolean(picked || between)}"><button type="button" class="up-cal-day${picked ? " is-picked" : ""}${key === today ? " is-today" : ""}${n ? " has-posts" : ""}"${kinds.length ? ` data-kind="${kinds[0]}"` : ""} data-day="${key}" tabindex="${key === focusKey ? 0 : -1}" aria-label="${label}"${future ? " disabled" : ""}>${logo}${dots ? `<span class="up-cal-dots" aria-hidden="true">${dots}</span>` : ""}<span class="up-cal-num">${pad(Number(key.slice(8)))}</span></button></td>`;
       }).join("")}</tr>`);
     }
 
@@ -317,24 +320,24 @@
     const canNext = month < lastMonth();
     const summary = state.from ? rangeText(state.from, state.to) : "All dates";
     const hint = !state.from ? "Tap a day, or two days for a range" : state.from === state.to ? "Tap another day to make a range" : "Tap any day to start again";
+    const monthLabel = dateOf(month).toLocaleDateString("en-US", { month: "short" }).toUpperCase();
     cal.innerHTML = `<div class="up-cal-card">
       <div class="up-cal-top">
-        <h2 class="up-cal-title" id="up-cal-title">Posted on</h2>
         <div class="up-cal-nav">
+          <p class="up-cal-month" aria-live="polite" aria-label="${fmt(month, { month: "long", year: "numeric" })}">${monthLabel} <span>${dateOf(month).getFullYear()}</span></p>
           <button type="button" class="up-cal-arrow" data-month="-1" aria-label="Previous month"${canPrev ? "" : " disabled"}>${CHEVRON("m15 18-6-6 6-6")}</button>
-          <p class="up-cal-month" aria-live="polite">${fmt(month, { month: "long", year: "numeric" })}</p>
           <button type="button" class="up-cal-arrow" data-month="1" aria-label="Next month"${canNext ? "" : " disabled"}>${CHEVRON("m9 18 6-6-6-6")}</button>
+        </div>
+        <div class="up-cal-summary">
+          <h2 class="up-cal-title" id="up-cal-title">Posted on</h2>
+          <strong>${summary}</strong>
         </div>
       </div>
       <table class="up-cal-grid${slide ? ` is-sliding" style="--up-cal-from:${slide * 14}px` : ""}" role="grid" aria-label="${fmt(month, { month: "long", year: "numeric" })}">
-        <thead><tr>${WEEKDAYS.map((w) => `<th scope="col" abbr="${w}"><span aria-hidden="true">${w.slice(0, 2)}</span></th>`).join("")}</tr></thead>
+        <thead><tr>${WEEKDAYS.map((w) => `<th scope="col" abbr="${w}"><span aria-hidden="true">${w}</span></th>`).join("")}</tr></thead>
         <tbody>${rows.join("")}</tbody>
       </table>
       ${legend ? `<ul class="up-cal-legend" aria-label="Colour key">${legend}</ul>` : '<p class="up-cal-legend up-cal-muted">Nothing posted this month</p>'}
-      <div class="up-cal-summary">
-        <span class="up-cal-muted">Showing</span>
-        <strong>${summary}</strong>
-      </div>
       <div class="up-cal-foot">
         <span class="up-cal-muted up-cal-hint">${hint}</span>
         ${state.from ? '<button type="button" class="up-cal-link" data-cal-clear>Clear dates</button>' : ""}
