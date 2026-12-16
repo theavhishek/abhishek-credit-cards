@@ -1,3 +1,9 @@
+/*!
+ * Ported from Rare UI subscription-calendar (https://rareui.com)
+ * Copyright (c) 2026 Swami Malode. MIT + Commons Clause License Condition v1.0 + Attribution.
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software. Credit: https://rareui.com
+ */
 // /updates devaluation calendar: a month grid that marks the day each devaluation takes
 // effect with the bank's logo and a red dot, and opens a sheet listing what changes that day.
 // Vanilla port of rare-ui's subscription-calendar. Dates come from `effective:` in each

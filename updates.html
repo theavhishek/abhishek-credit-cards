@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="/assets/header.css?v=10">
   <link rel="stylesheet" href="/assets/updates.css?v=05ebebd0">
   <link rel="stylesheet" href="/assets/stageshow-demos.css?v=5">
-  <link rel="stylesheet" href="/assets/newsletter.css?v=1">
+  <link rel="stylesheet" href="/assets/newsletter.css?v=2">
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
@@ -201,14 +201,91 @@
         <section class="nl" id="newsletter" aria-labelledby="nl-title">
           <h2 id="nl-title">Get updates by email</h2>
           <p>Devaluations, offers and new reviews, sent to your inbox. No spam, and you can unsubscribe in one click.</p>
-          <form class="nl-form" action="/api/subscribe" method="post" data-newsletter novalidate>
-            <label class="sr-only" for="nl-email">Email address</label>
-            <input class="nl-input" id="nl-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required aria-describedby="nl-status">
-            <div class="nl-hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-            <button type="submit" class="up-btn up-btn-solid nl-submit">Subscribe</button>
-            <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
-          </form>
-          <p class="nl-done" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M8 12.5l2.75 2.75L16 9.75"/></svg><span>You’re subscribed. Thanks! Every email has an unsubscribe link at the bottom.</span></p>
+          <!-- Envelope signup ported from Rare UI's waitlist-envelope (https://rareui.com), © 2026 Swami Malode, MIT + Commons Clause + Attribution. -->
+          <div class="nlx" data-envelope data-state="idle">
+            <div class="nlx-glow" aria-hidden="true"></div>
+            <div class="nlx-ground" aria-hidden="true"></div>
+            <div class="nlx-flash" aria-hidden="true"></div>
+            <div class="nlx-body" aria-hidden="true">
+              <div class="nlx-tilt">
+                <div class="nlx-inside"></div>
+                <div class="nlx-flap">
+                  <svg class="nlx-flap-front" viewBox="0 0 240 87" focusable="false">
+                    <defs>
+                      <linearGradient id="nlx-flap-fill" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" class="nlx-s-flap-a"/><stop offset="0.4" class="nlx-s-flap-hi"/><stop offset="1" class="nlx-s-flap-b"/></linearGradient>
+                      <filter id="nlx-flap-shadow" x="-10%" y="-10%" width="120%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#000" flood-opacity="0.12"/><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.07"/></filter>
+                      <clipPath id="nlx-flap-clip"><rect width="240" height="107" rx="7"/></clipPath>
+                    </defs>
+                    <g filter="url(#nlx-flap-shadow)"><path d="M0 0 H240 Q189.6 45.24 128 81 Q120 87 112 81 Q50.4 45.24 0 0 Z" fill="url(#nlx-flap-fill)" clip-path="url(#nlx-flap-clip)"/></g>
+                    <path class="nlx-edge" d="M0 0 Q50.4 45.24 112 81 Q120 87 128 81 Q189.6 45.24 240 0" clip-path="url(#nlx-flap-clip)" fill="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="nlx-flap-dim" d="M0 0 H240 Q189.6 45.24 128 81 Q120 87 112 81 Q50.4 45.24 0 0 Z" clip-path="url(#nlx-flap-clip)" fill="#000"/>
+                  </svg>
+                  <svg class="nlx-flap-back" viewBox="0 0 240 87" focusable="false">
+                    <defs><linearGradient id="nlx-flap-in" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="nlx-s-lining-b"/><stop offset="1" class="nlx-s-lining-a"/></linearGradient></defs>
+                    <path d="M9 87 H231 Q231 76.5 226 73 Q189.6 41.76 128 6 Q120 0 112 6 Q50.4 41.76 14 73 Q9 76.5 9 87 Z" fill="url(#nlx-flap-in)"/>
+                    <path class="nlx-edge" d="M9 86.5 H231" stroke-width="1" stroke-opacity="0.4"/>
+                    <path class="nlx-lining-dim" d="M9 87 H231 Q231 76.5 226 73 Q189.6 41.76 128 6 Q120 0 112 6 Q50.4 41.76 14 73 Q9 76.5 9 87 Z" fill="#000"/>
+                  </svg>
+                </div>
+                <div class="nlx-letter">
+                  <svg class="nlx-paper" viewBox="0 0 228 142" focusable="false">
+                    <defs>
+                      <linearGradient id="nlx-paper-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#f3f2ee"/></linearGradient>
+                      <filter id="nlx-grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                      <clipPath id="nlx-paper-clip"><path d="M0 1.6 L2 0 L4 1.6 L6 0 L8 1.6 L10 0 L12 1.6 L14 0 L16 1.6 L18 0 L20 1.6 L22 0 L24 1.6 L26 0 L28 1.6 L30 0 L32 1.6 L34 0 L36 1.6 L38 0 L40 1.6 L42 0 L44 1.6 L46 0 L48 1.6 L50 0 L52 1.6 L54 0 L56 1.6 L58 0 L60 1.6 L62 0 L64 1.6 L66 0 L68 1.6 L70 0 L72 1.6 L74 0 L76 1.6 L78 0 L80 1.6 L82 0 L84 1.6 L86 0 L88 1.6 L90 0 L92 1.6 L94 0 L96 1.6 L98 0 L100 1.6 L102 0 L104 1.6 L106 0 L108 1.6 L110 0 L112 1.6 L114 0 L116 1.6 L118 0 L120 1.6 L122 0 L124 1.6 L126 0 L128 1.6 L130 0 L132 1.6 L134 0 L136 1.6 L138 0 L140 1.6 L142 0 L144 1.6 L146 0 L148 1.6 L150 0 L152 1.6 L154 0 L156 1.6 L158 0 L160 1.6 L162 0 L164 1.6 L166 0 L168 1.6 L170 0 L172 1.6 L174 0 L176 1.6 L178 0 L180 1.6 L182 0 L184 1.6 L186 0 L188 1.6 L190 0 L192 1.6 L194 0 L196 1.6 L198 0 L200 1.6 L202 0 L204 1.6 L206 0 L208 1.6 L210 0 L212 1.6 L214 0 L216 1.6 L218 0 L220 1.6 L222 0 L224 1.6 L226 0 L228 1.6 L228 3.6 L226.4 5.6 L228 7.6 L226.4 9.6 L228 11.6 L226.4 13.6 L228 15.6 L226.4 17.6 L228 19.6 L226.4 21.6 L228 23.6 L226.4 25.6 L228 27.6 L226.4 29.6 L228 31.6 L226.4 33.6 L228 35.6 L226.4 37.6 L228 39.6 L226.4 41.6 L228 43.6 L226.4 45.6 L228 47.6 L226.4 49.6 L228 51.6 L226.4 53.6 L228 55.6 L226.4 57.6 L228 59.6 L226.4 61.6 L228 63.6 L226.4 65.6 L228 67.6 L226.4 69.6 L228 71.6 L226.4 73.6 L228 75.6 L226.4 77.6 L228 79.6 L226.4 81.6 L228 83.6 L226.4 85.6 L228 87.6 L226.4 89.6 L228 91.6 L226.4 93.6 L228 95.6 L226.4 97.6 L228 99.6 L226.4 101.6 L228 103.6 L226.4 105.6 L228 107.6 L226.4 109.6 L228 111.6 L226.4 113.6 L228 115.6 L226.4 117.6 L228 119.6 L226.4 121.6 L228 123.6 L226.4 125.6 L228 127.6 L226.4 129.6 L228 131.6 L226.4 133.6 L228 135.6 L226.4 137.6 L228 139.6 L226.4 141.6 L228 142 L0 142 L1.6 141.6 L0 139.6 L1.6 137.6 L0 135.6 L1.6 133.6 L0 131.6 L1.6 129.6 L0 127.6 L1.6 125.6 L0 123.6 L1.6 121.6 L0 119.6 L1.6 117.6 L0 115.6 L1.6 113.6 L0 111.6 L1.6 109.6 L0 107.6 L1.6 105.6 L0 103.6 L1.6 101.6 L0 99.6 L1.6 97.6 L0 95.6 L1.6 93.6 L0 91.6 L1.6 89.6 L0 87.6 L1.6 85.6 L0 83.6 L1.6 81.6 L0 79.6 L1.6 77.6 L0 75.6 L1.6 73.6 L0 71.6 L1.6 69.6 L0 67.6 L1.6 65.6 L0 63.6 L1.6 61.6 L0 59.6 L1.6 57.6 L0 55.6 L1.6 53.6 L0 51.6 L1.6 49.6 L0 47.6 L1.6 45.6 L0 43.6 L1.6 41.6 L0 39.6 L1.6 37.6 L0 35.6 L1.6 33.6 L0 31.6 L1.6 29.6 L0 27.6 L1.6 25.6 L0 23.6 L1.6 21.6 L0 19.6 L1.6 17.6 L0 15.6 L1.6 13.6 L0 11.6 L1.6 9.6 L0 7.6 L1.6 5.6 L0 3.6 Z"/></clipPath>
+                    </defs>
+                    <path d="M0 1.6 L2 0 L4 1.6 L6 0 L8 1.6 L10 0 L12 1.6 L14 0 L16 1.6 L18 0 L20 1.6 L22 0 L24 1.6 L26 0 L28 1.6 L30 0 L32 1.6 L34 0 L36 1.6 L38 0 L40 1.6 L42 0 L44 1.6 L46 0 L48 1.6 L50 0 L52 1.6 L54 0 L56 1.6 L58 0 L60 1.6 L62 0 L64 1.6 L66 0 L68 1.6 L70 0 L72 1.6 L74 0 L76 1.6 L78 0 L80 1.6 L82 0 L84 1.6 L86 0 L88 1.6 L90 0 L92 1.6 L94 0 L96 1.6 L98 0 L100 1.6 L102 0 L104 1.6 L106 0 L108 1.6 L110 0 L112 1.6 L114 0 L116 1.6 L118 0 L120 1.6 L122 0 L124 1.6 L126 0 L128 1.6 L130 0 L132 1.6 L134 0 L136 1.6 L138 0 L140 1.6 L142 0 L144 1.6 L146 0 L148 1.6 L150 0 L152 1.6 L154 0 L156 1.6 L158 0 L160 1.6 L162 0 L164 1.6 L166 0 L168 1.6 L170 0 L172 1.6 L174 0 L176 1.6 L178 0 L180 1.6 L182 0 L184 1.6 L186 0 L188 1.6 L190 0 L192 1.6 L194 0 L196 1.6 L198 0 L200 1.6 L202 0 L204 1.6 L206 0 L208 1.6 L210 0 L212 1.6 L214 0 L216 1.6 L218 0 L220 1.6 L222 0 L224 1.6 L226 0 L228 1.6 L228 3.6 L226.4 5.6 L228 7.6 L226.4 9.6 L228 11.6 L226.4 13.6 L228 15.6 L226.4 17.6 L228 19.6 L226.4 21.6 L228 23.6 L226.4 25.6 L228 27.6 L226.4 29.6 L228 31.6 L226.4 33.6 L228 35.6 L226.4 37.6 L228 39.6 L226.4 41.6 L228 43.6 L226.4 45.6 L228 47.6 L226.4 49.6 L228 51.6 L226.4 53.6 L228 55.6 L226.4 57.6 L228 59.6 L226.4 61.6 L228 63.6 L226.4 65.6 L228 67.6 L226.4 69.6 L228 71.6 L226.4 73.6 L228 75.6 L226.4 77.6 L228 79.6 L226.4 81.6 L228 83.6 L226.4 85.6 L228 87.6 L226.4 89.6 L228 91.6 L226.4 93.6 L228 95.6 L226.4 97.6 L228 99.6 L226.4 101.6 L228 103.6 L226.4 105.6 L228 107.6 L226.4 109.6 L228 111.6 L226.4 113.6 L228 115.6 L226.4 117.6 L228 119.6 L226.4 121.6 L228 123.6 L226.4 125.6 L228 127.6 L226.4 129.6 L228 131.6 L226.4 133.6 L228 135.6 L226.4 137.6 L228 139.6 L226.4 141.6 L228 142 L0 142 L1.6 141.6 L0 139.6 L1.6 137.6 L0 135.6 L1.6 133.6 L0 131.6 L1.6 129.6 L0 127.6 L1.6 125.6 L0 123.6 L1.6 121.6 L0 119.6 L1.6 117.6 L0 115.6 L1.6 113.6 L0 111.6 L1.6 109.6 L0 107.6 L1.6 105.6 L0 103.6 L1.6 101.6 L0 99.6 L1.6 97.6 L0 95.6 L1.6 93.6 L0 91.6 L1.6 89.6 L0 87.6 L1.6 85.6 L0 83.6 L1.6 81.6 L0 79.6 L1.6 77.6 L0 75.6 L1.6 73.6 L0 71.6 L1.6 69.6 L0 67.6 L1.6 65.6 L0 63.6 L1.6 61.6 L0 59.6 L1.6 57.6 L0 55.6 L1.6 53.6 L0 51.6 L1.6 49.6 L0 47.6 L1.6 45.6 L0 43.6 L1.6 41.6 L0 39.6 L1.6 37.6 L0 35.6 L1.6 33.6 L0 31.6 L1.6 29.6 L0 27.6 L1.6 25.6 L0 23.6 L1.6 21.6 L0 19.6 L1.6 17.6 L0 15.6 L1.6 13.6 L0 11.6 L1.6 9.6 L0 7.6 L1.6 5.6 L0 3.6 Z" fill="url(#nlx-paper-fill)"/>
+                    <rect width="228" height="142" filter="url(#nlx-grain)" clip-path="url(#nlx-paper-clip)" opacity="0.07" style="mix-blend-mode:multiply"/>
+                  </svg>
+                  <div class="nlx-letter-text">
+                    <p class="nlx-to" data-envelope-email></p>
+                    <span class="nlx-rule"></span>
+                    <p class="nlx-title" data-envelope-reveal>You’re subscribed.</p>
+                  </div>
+                </div>
+                <div class="nlx-pocket">
+                  <svg viewBox="0 0 240 150" focusable="false">
+                    <defs>
+                      <linearGradient id="nlx-left" x1="0" y1="0.2" x2="1" y2="0.6"><stop offset="0" class="nlx-s-side-a"/><stop offset="0.35" class="nlx-s-side-hi"/><stop offset="1" class="nlx-s-side-b"/></linearGradient>
+                      <linearGradient id="nlx-right" x1="1" y1="0.2" x2="0" y2="0.6"><stop offset="0" class="nlx-s-side-b"/><stop offset="0.4" class="nlx-s-side-a"/><stop offset="1" class="nlx-s-side-hi"/></linearGradient>
+                      <linearGradient id="nlx-bottom" x1="0.3" y1="1" x2="0.5" y2="0"><stop offset="0" class="nlx-s-bottom-a"/><stop offset="1" class="nlx-s-bottom-b"/></linearGradient>
+                      <radialGradient id="nlx-light" cx="0.2" cy="0" r="1"><stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                      <filter id="nlx-fold" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="-0.5" stdDeviation="0.5" flood-color="#000" flood-opacity="0.1"/><feDropShadow dx="0" dy="-1.5" stdDeviation="2.5" flood-color="#000" flood-opacity="0.06"/></filter>
+                    </defs>
+                    <g filter="url(#nlx-fold)"><path d="M0 0 L120 82 L0 150 Z" fill="url(#nlx-left)"/><path d="M240 0 L120 82 L240 150 Z" fill="url(#nlx-right)"/></g>
+                    <path class="nlx-edge" d="M0 0.5 L120 82 M240 0.5 L120 82" fill="none" stroke-width="0.5" stroke-opacity="0.6"/>
+                    <path d="M-2 150 L115 66 Q120 63 125 66 L242 150 Z" fill="url(#nlx-bottom)" filter="url(#nlx-fold)"/>
+                    <path class="nlx-edge" d="M0 149.5 L115 66.5 Q120 63.5 125 66.5 L240 149.5" fill="none" stroke-width="0.5"/>
+                    <rect width="240" height="150" fill="url(#nlx-light)"/>
+                    <rect width="240" height="150" filter="url(#nlx-grain)" opacity="0.12" style="mix-blend-mode:multiply"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="nlx-slot"></div>
+            </div>
+            <div class="nlx-field">
+              <div class="nlx-shake">
+                <div class="nlx-rim">
+                  <div class="nlx-tint" aria-hidden="true"></div>
+                  <form class="nl-form nlx-form" action="/api/subscribe" method="post" data-newsletter novalidate>
+                    <label class="sr-only" for="nl-email">Email address</label>
+                    <input class="nlx-input" id="nl-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required aria-describedby="nl-status">
+                    <div class="nl-hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+                    <button type="submit" class="nlx-key">
+                      <span class="nlx-key-sweep" aria-hidden="true"></span>
+                      <span class="nlx-key-labels"><span class="nlx-key-idle">Subscribe</span><span class="nlx-key-busy" aria-hidden="true">Sending</span></span>
+                      <span class="nlx-key-icon" aria-hidden="true">
+                        <svg class="nlx-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <svg class="nlx-spin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.75"/><path d="M8 2.25 A5.75 5.75 0 0 1 13.75 8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                      </span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <p class="nlx-caption" aria-hidden="true" data-envelope-reveal>Every email has an unsubscribe link.</p>
+          </div>
+          <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
         </section>
         <section aria-labelledby="up-follow-title">
           <h2 id="up-follow-title">Follow along</h2>
@@ -462,9 +539,9 @@
 
   <script src="/assets/card-reviews.js?v=4" defer></script>
   <script src="/assets/updates-core.js?v=aae3aaca" defer></script>
-  <script src="/assets/updates-devcal.js?v=36927bc7" defer></script>
+  <script src="/assets/updates-devcal.js?v=27071f97" defer></script>
   <script src="/assets/updates.js?v=87ea3e00" defer></script>
-  <script src="/assets/newsletter.js?v=1" defer></script>
+  <script src="/assets/newsletter.js?v=2" defer></script>
   <script type="module" src="/assets/arc-tabs.js?v=7"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=8" defer></script>
