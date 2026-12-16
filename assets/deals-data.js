@@ -54,7 +54,7 @@
  *   ] },
  */
 window.DAILY_DEALS = {
-  updated: "2026-12-16",
+  updated: "2026-12-17",
   drops: [
     // CRED Deal of the Day (gift cards), 1 Oct to 8 Dec 2026, discounts as first posted each day.
     // Source: daily CRED gift card posts on DesiDime, file Abhishek shared 8 Dec (no data for 6 Oct and 30 Oct).
@@ -808,6 +808,18 @@ window.DAILY_DEALS = {
       { brand: "Amazon Prime", discount: 19.5, value: 1499, note: "12-month membership" },
       { brand: "Tata CLiQ Luxury", discount: 13, value: 2500 },
       { brand: "Nykaa", discount: 7.5, value: 2000 },
+      { brand: "Amazon Pay", discount: 1.25, value: 3000 },
+    ] },
+
+    // 17 Dec: from Abhishek's post in project chat.
+    { source: "cred", date: "2026-12-17", deals: [
+      { brand: "Flipkart", discount: 3.5, value: 3000 },
+      { brand: "Uber", discount: 6, value: 1500 },
+      { brand: "Swiggy Instamart", discount: 4.5, value: 1000 },
+      { brand: "MakeMyTrip", discount: 7.5, value: 5000 },
+      { brand: "Tata CLiQ Fashion", discount: 12, value: 2000 },
+      { brand: "Shoppers Stop", discount: 10, value: 2000 },
+      { brand: "Amazon Shopping Voucher", discount: 3, value: 2500 },
       { brand: "Amazon Pay", discount: 1.25, value: 3000 },
     ] },
 
