@@ -32,6 +32,7 @@
       ["Minimum booking", o.minAmount && inr(o.minAmount)],
       ["Spend needed", o.spend && o.spend.text],
       ["Days", C.daysText(o.days)],
+      ["Book on", C.daysText(o.bookDays)],
       ["Valid till", o.end && fmtDate(o.end)],
     ].filter(([, v]) => v != null && v !== "");
     if (!facts.length) return "";

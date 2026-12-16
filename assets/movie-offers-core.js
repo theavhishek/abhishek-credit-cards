@@ -156,6 +156,8 @@
       if (date && !o.days.includes(weekday(date))) return no(`Only ${daysText(o.days)}`);
       if (!date) out.conditions.push(`Only ${daysText(o.days)}`);
     }
+    // bookDays limit the day you book, not the show date, so they stay a condition (the calculator has no booking date).
+    if (o.bookDays?.length && o.bookDays.length < 7) out.conditions.push(`Book on ${daysText(o.bookDays)} only`);
     if (o.minTickets && tickets < o.minTickets) return no(`Needs ${o.minTickets} tickets in one booking`);
     if (o.minAmount && total < o.minAmount) return no(`Booking must be at least ${inr(o.minAmount)}`);
 
@@ -287,6 +289,7 @@
       if (o.spend && o.spend.period && !SPEND_PERIODS.has(o.spend.period)) E(o, `unknown spend period ${o.spend.period}`);
       if (o.spend && !o.spend.text) E(o, "spend needs text");
       if (o.days && (!o.days.length || o.days.some((d) => !(d >= 0 && d <= 6)))) E(o, "days must be 0-6");
+      if (o.bookDays && (!o.bookDays.length || o.bookDays.some((d) => !(d >= 0 && d <= 6)))) E(o, "bookDays must be 0-6");
       if (o.channel && !["online", "counter", "both"].includes(o.channel)) E(o, "channel must be online, counter or both");
       for (const c of o.changes || []) if (!isISO(c.date) || !c.text) E(o, "changes need a date and text");
       if (o.status !== "expired" && o.end && o.end < today) W(o, `ended ${o.end}; set status "expired" (it is hidden already)`);

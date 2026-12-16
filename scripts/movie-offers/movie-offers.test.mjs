@@ -257,3 +257,78 @@ test("card images: only the offer's first card, matched on bank and card type", 
   const bad = { ...data, cardArt: { "nobank|credit|X": { file: "x.png", shape: "square" } } };
   assert.equal(C.validate(bad, TODAY).errors.filter((e) => e.startsWith("cardArt")).length, 3);
 });
+
+test("booking-day limits stay a condition and never exclude a show date", () => {
+  const o = offer({ kind: "bogo", capTxn: 250, bookDays: [6] });
+  const wed = C.evaluate(o, booking({ date: "2026-12-23" })); // Wednesday show, booked on a Saturday
+  assert.equal(wed.eligible, true);
+  assert.ok(wed.conditions.includes("Book on Saturdays only"));
+  assert.ok(C.validate({ ...data, offers: [offer({ id: "b", kind: "bogo", bookDays: [9] })] }, TODAY).errors.some((e) => /bookDays/.test(e)));
+});
+
+test("16 Dec 2026 verified update: representative bookings", () => {
+  const by = Object.fromEntries(data.offers.map((o) => [o.id, o]));
+  const ev = (id, b) => C.evaluate(by[id], booking(b));
+  // Axis Burgundy debit: separate movie (₹500) and event (₹1,000) quotas, 4 a month each
+  assert.equal(ev("bms-axis-burgundy-debit-bogo", { price: 700, tickets: 2 }).discount, 500);
+  assert.equal(ev("bms-axis-burgundy-debit-bogo-2", { price: 1500, tickets: 2, category: "events" }).discount, 1000);
+  assert.equal(C.maxPerMonth(by["bms-axis-burgundy-debit-bogo"]) + C.maxPerMonth(by["bms-axis-burgundy-debit-bogo-2"]), 6000);
+  assert.equal(ev("bms-axis-burgundy-debit-bogo", { tickets: 2, category: "events" }), null, "movie record doesn't count events");
+  // YES Private credit: uncapped free ticket is flagged; Private Prime capped at ₹250
+  const yp = ev("bms-yes-yes-private-bogo", { price: 900, tickets: 2 });
+  assert.equal(yp.discount, 900);
+  assert.ok(yp.conditions.some((c) => /No cap/.test(c)));
+  assert.equal(ev("bms-yes-private-prime-bogo", { price: 900, tickets: 2 }).discount, 250);
+  assert.equal(ev("bms-yes-private-events-percent", { price: 1500, tickets: 2, category: "events" }).discount, 1000);
+  // YES Private debit Mastercard: ₹1,200 a free ticket
+  assert.equal(ev("bms-yes-private-debit-mastercard-bogo", { price: 1500, tickets: 2 }).discount, 1200);
+  // IDFC Private: direct ₹750, never more than the booking
+  assert.equal(ev("bms-idfc-private-flat", { price: 300, tickets: 2 }).discount, 600);
+  assert.equal(ev("bms-idfc-private-flat", { price: 600, tickets: 2 }).discount, 750);
+  assert.equal(C.maxPerMonth(by["bms-idfc-private-flat"]), 1500);
+  // SC Beyond ₹2,000 a month, HSBC Premier ₹1,500 a month
+  assert.equal(C.maxPerMonth(by["bms-sc-beyond-bogo"]), 2000);
+  assert.equal(C.maxPerMonth(by["bms-hsbc-premier-mastercard-bogo"]), 1500);
+  // HDFC Times Platinum 50% up to ₹600; Times 25% up to ₹350
+  assert.equal(ev("bms-hdfc-times-platinum-percent", { price: 500, tickets: 2 }).discount, 500);
+  assert.equal(ev("bms-hdfc-times-platinum-percent", { price: 800, tickets: 2 }).discount, 600);
+  assert.equal(ev("bms-hdfc-times-card-percent", { price: 800, tickets: 2 }).discount, 350);
+  // Kotak 811 Infinity needs a ₹400 booking; Kotak Cashback+ BMS needs ₹299
+  assert.equal(ev("bms-kotak-811-infinity-debit-bogo", { price: 180, tickets: 2 }).eligible, false);
+  assert.equal(ev("bms-kotak-811-infinity-debit-bogo", { price: 400, tickets: 2 }).discount, 300);
+  assert.equal(ev("bms-kotak-cashback-percent", { price: 140, tickets: 2 }).eligible, false);
+  assert.equal(ev("bms-kotak-cashback-percent", { price: 400, tickets: 2 }).discount, 150);
+  // DBS Vantage and HSBC Saturday: booking-day rule is a condition; conflicts block a monthly total
+  const dbs = ev("bms-dbs-vantage-bogo", { price: 600, tickets: 2, date: "2026-12-23" });
+  assert.equal(dbs.eligible, true);
+  assert.equal(dbs.discount, 500);
+  assert.ok(dbs.conditions.includes("Book on Fri, Sat, Sun only") && dbs.conditional);
+  assert.equal(C.maxPerMonth(by["bms-dbs-vantage-bogo"]), null);
+  assert.equal(by["bms-dbs-vantage-bogo"].end, "2027-03-31");
+  assert.ok(ev("bms-hsbc-credit-cards-bogo", { price: 400, tickets: 2 }).conditions.includes("Book on Saturdays only"));
+  // Flat RuPay debit and credit offers: 2 tickets minimum, quarterly and yearly limits
+  assert.equal(ev("bms-sbibank-government-rupay-debit-flat", { price: 300, tickets: 1 }).eligible, false);
+  assert.equal(ev("bms-sbibank-wealth-rupay-select-debit-flat", { price: 300, tickets: 2 }).discount, 500);
+  assert.equal(C.usesText(by["bms-sbibank-nari-shakti-platinum-debit-flat"]), "Once a year");
+  assert.equal(C.usesText(by["bms-karnataka-family-select-debit-flat"]), "Once a quarter");
+  assert.equal(ev("bms-boi-rupay-platinum-flat", { price: 300, tickets: 2, category: "events" }).discount, 250);
+  // IndusInd assured tickets: per-ticket caps, half-yearly limits
+  assert.equal(ev("bms-indusind-heritage-metal-free", { price: 1200, tickets: 4 }).discount, 4000);
+  assert.equal(ev("bms-indusind-tiger-free", { price: 600, tickets: 2 }).discount, 500);
+  assert.equal(C.usesText(by["bms-indusind-samman-rupay-free"]), "Up to 1 free ticket every 6 months");
+  // Reliance SBI PRIME: one ticket up to ₹250
+  assert.equal(ev("bms-sbi-reliance-sbi-card-prime-free", { price: 300, tickets: 2 }).discount, 250);
+  // AU Zenith+: bank says ongoing, BookMyShow page ended: conflict kept
+  assert.ok(by["bms-au-zenith-bogo"].conflict && !by["bms-au-zenith-bogo"].end);
+  // Eternal SBI: 10% on District shares the ₹2,000 cap; the movie BOGO stays separate
+  assert.equal(ev("district-sbi-eternal-sbi-percent", { price: 400, tickets: 2 }).discount, 80);
+  assert.equal(by["district-sbi-eternal-sbi-bogo"].capTxn, 200);
+  // IDFC Classic and Millennia: 1 ticket is enough, code IDFCCCFM
+  const idfc = by["district-idfc-first-millennia-percent"];
+  assert.ok(idfc.cards.includes("FIRST Classic") && idfc.code === "IDFCCCFM");
+  assert.equal(ev("district-idfc-first-millennia-percent", { price: 300, tickets: 1 }).discount, 75);
+  // HDFC PIXEL Times stays at ₹750 a month
+  assert.equal(C.maxPerMonth(by["bms-hdfc-pixel-times-percent"]), 750);
+  // No YES Private credit BIN is assigned to one variant
+  assert.ok(!by["bms-yes-yes-private-bogo"].bins && !by["bms-yes-private-prime-bogo"].bins);
+});
