@@ -54,7 +54,7 @@
  *   ] },
  */
 window.DAILY_DEALS = {
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   drops: [
     // CRED Deal of the Day (gift cards), 1 Oct to 8 Dec 2026, discounts as first posted each day.
     // Source: daily CRED gift card posts on DesiDime, file Abhishek shared 8 Dec (no data for 6 Oct and 30 Oct).
@@ -823,6 +823,17 @@ window.DAILY_DEALS = {
       { brand: "Amazon Pay", discount: 1.25, value: 3000 },
     ] },
 
+    // 18 Dec: from Abhishek's post in project chat (his list had one blank line, skipped).
+    { source: "cred", date: "2026-12-18", deals: [
+      { brand: "Flipkart", discount: 3.5, value: 3000 },
+      { brand: "Swiggy Instamart", discount: 4, value: 500 },
+      { brand: "Reliance Smart Bazaar", discount: 3.5, value: 5000 },
+      { brand: "Goibibo Hotel", discount: 16.5, value: 5000 },
+      { brand: "Cinépolis", discount: 28, value: 1000 },
+      { brand: "Amazon Prime", discount: 19.5, value: 1499, note: "12-month membership" },
+      { brand: "Amazon Pay", discount: 1.25, value: 5000 },
+    ] },
+
     // slice Spark (cashback, weekly), 11 Sep to 10 Dec 2026, from the screenshots in DesiDime weekly posts
     // (file Abhishek shared 8 Dec). Dates are the post dates; each week runs 7 days.
     { source: "slice", date: "2026-09-11", note: "Activate the Spark, then pay via slice UPI with your slice credit card", deals: [
@@ -924,6 +935,15 @@ window.DAILY_DEALS = {
       { brand: "Mobile prepaid recharge", flat: 75, min: 499, use: "Jio, Airtel, BSNL and Vi prepaid; pay in slice Recharge & bills", limit: "Valid once", cat: "bills", logo: "slice" },
       { brand: "Urban Company", discount: 20, cap: 200, min: 300, use: "Online purchases only", limit: "Valid once" },
       { brand: "AJIO", discount: 20, cap: 300, min: 1199, use: "App purchases only", limit: "Valid once" },
+    ] },
+
+    // slice Spark week from 18 Dec: from Abhishek's post in project chat.
+    { source: "slice", date: "2026-12-18", note: "Activate the Spark, then pay via slice UPI with your slice credit card", deals: [
+      { brand: "Airbnb", discount: 20, cap: 750, min: 1999, use: "Online bookings only", limit: "Valid once" },
+      { brand: "Zomato", discount: 20, cap: 75, min: 199, use: "Food delivery orders only", limit: "Valid once" },
+      { brand: "District Movies", discount: 25, cap: 200, min: 249, limit: "Valid once" },
+      { brand: "Tata CLiQ Fashion", discount: 20, cap: 400, min: 1199, use: "App purchases only", limit: "Valid once" },
+      { brand: "Flipkart", flat: 75, min: 749, use: "Flipkart Shopping only; not Minutes, Eat-in or Travel", limit: "Valid once" },
     ] },
   ],
 };
