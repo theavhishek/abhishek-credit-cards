@@ -22,16 +22,16 @@ export const PAGES = [
     eyebrow: "Reviews · Bank support · Tools",
     title: "There’s more to your credit card.",
     subtitle: "Firsthand card reviews, bank helplines and free tools for India.",
-    stats: [["53", "cards I hold"], ["26", "bank helplines"], ["Free", "no sign-up"]],
+    stats: [["54", "cards I hold"], ["26", "bank helplines"], ["Free", "no sign-up"]],
     visual: { cards: ["hdfc-infinia", "axis-atlas", "eternal-sbi-card"] },
   },
   {
     file: "portfolio.jpg",
-    alt: "Abhishek Meena’s credit card portfolio: 53 cards across Indian banks",
+    alt: "Abhishek Meena’s credit card portfolio: 54 cards across Indian banks",
     eyebrow: "My card portfolio",
     title: "Credit cards I actually manage.",
     subtitle: "Searchable by bank, network, lifetime-free status and RuPay on UPI.",
-    stats: [["53", "cards I hold"]],
+    stats: [["54", "cards I hold"]],
     visual: { cards: ["amex-platinum-travel", "icici-emeralde-private", "hdfc-diners-black"] },
   },
   {
@@ -116,11 +116,11 @@ export const PAGES = [
   },
   {
     file: "about.jpg",
-    alt: "About Abhishek Meena: 53 credit cards from 22 issuers, reviewed from real statements",
+    alt: "About Abhishek Meena: 54 credit cards from 23 issuers, reviewed from real statements",
     eyebrow: "About",
     title: "Cards I hold, statements I read.",
     subtitle: "Who writes avhishek.in, how reviews are made and how to reach me.",
-    stats: [["53", "cards I hold"], ["22", "issuers"]],
+    stats: [["54", "cards I hold"], ["23", "issuers"]],
     visual: { cards: ["amex-platinum-travel", "icici-emeralde-private", "hdfc-diners-black"] },
   },
   {
