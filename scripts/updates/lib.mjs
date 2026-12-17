@@ -167,7 +167,7 @@ export function inline(text, problems) {
     if (!fs.existsSync(path.join(ROOT, src))) { problems?.push(`Image ${src} doesn't exist.`); return ""; }
     if (!alt.trim()) problems?.push(`Image ${src} needs alt text: ![What it shows](${src}).`);
     // Store download badges keep their official size; both have the same padding so they line up side by side.
-    const badges = { "/assets/badges/google-play-badge-en.png": 'width="194" height="75"', "/assets/badges/app-store-badge-en.svg": 'width="175" height="75"' };
+    const badges = { "/assets/badges/google-play-badge-en.png": 'class="up-store-badge" width="194" height="75"', "/assets/badges/app-store-badge-en.svg": 'class="up-store-badge" width="175" height="75"' };
     const layout = badges[src] || 'class="up-inline-img"';
     return `<img ${layout} src="${src}" alt="${alt}" loading="lazy" decoding="async">`;
   });

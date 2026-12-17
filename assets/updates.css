@@ -1227,6 +1227,10 @@ a.up-thumb { transition: opacity 150ms ease-out; }
 .up-val-table td.up-rwd-no { color: var(--up-danger); }
 
 /* ---------- Small images inside update tables (card thumbnails) ---------- */
+/* App Store / Google Play badges: one row on phones too, same height. */
+@media (max-width: 640px) {
+  .up-prose .up-store-badge { block-size: 62px; inline-size: auto; }
+}
 .up-prose .up-inline-img { display: block; inline-size: 72px; block-size: auto; aspect-ratio: 1.586; object-fit: contain; margin-block-end: 8px; border-radius: 5px; }
 .up-prose .rv-table td em { display: block; margin-block-start: 2px; font-style: normal; font-size: var(--rv-fs-small, 0.875rem); line-height: 1.4; color: var(--muted); }
 .up-prose .rv-table td { vertical-align: top; }
