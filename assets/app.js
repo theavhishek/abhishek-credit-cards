@@ -48,7 +48,7 @@
     "OneCard":"onecard.svg","RBL Bank":"ratn.svg","IndusInd Bank":"indb.svg",
     "AU Small Finance Bank":"aubl.svg","HSBC India":"hsbc.svg",
     "American Express":"americanexpress.svg","Unity Small Finance Bank":"unity-custom.png",
-    "CSB Bank":"csbk.svg","Equitas Small Finance Bank":"esfb.svg","SBM Bank India":"sbm.png","slice":"slice.webp"
+    "CSB Bank":"csbk.svg","Equitas Small Finance Bank":"esfb.svg","SBM Bank India":"sbm.png","slice Small Finance Bank":"slice.webp"
   };
   const bankShort = {
     "Axis Bank":"AXIS","Kotak Mahindra Bank":"KOTAK","SBI Card":"SBI CARD","IDFC FIRST Bank":"IDFC FIRST",
@@ -56,7 +56,7 @@
     "Punjab National Bank":"PNB","Indian Bank":"INDIAN BANK","Bank of India":"BOI","Canara Bank":"CANARA",
     "OneCard":"ONECARD","RBL Bank":"RBL","IndusInd Bank":"INDUSIND","Equitas Small Finance Bank":"EQUITAS",
     "AU Small Finance Bank":"AU SFB","HSBC India":"HSBC","American Express":"AMEX","SBM Bank India":"SBM",
-    "Unity Small Finance Bank":"UNITY","CSB Bank":"CSB","slice":"SLICE"
+    "Unity Small Finance Bank":"UNITY","CSB Bank":"CSB","slice Small Finance Bank":"SLICE"
   };
 
   function logoMarkup(bankName) {
