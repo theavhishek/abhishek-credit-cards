@@ -2,6 +2,9 @@
 // They must agree on India time, so a day ends at 23:59:59 IST everywhere.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const L = require("../../assets/lifecycle.js");
@@ -39,4 +42,35 @@ test("todayIST and event days", () => {
   assert.equal(L.dayState("2026-12-15", ist("2026-12-15T00:00:00")), "today");
   assert.equal(L.dayState("2026-12-14", ist("2026-12-15T00:00:00")), "past");
   assert.equal(L.dayState("2026-12-16", ist("2026-12-15T23:59:00")), "future");
+});
+
+// Inspect the shipped markup so hand-written pages and generated articles get the same check.
+test("profile and article schema dates are valid timezone-qualified datetimes", () => {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const types = new Set(["ProfilePage", "Article", "NewsArticle", "BlogPosting"]);
+  const directories = [".", "calculator", "card-reviews", "recap", "tools", "updates"];
+  let items = 0;
+  for (const directory of directories) {
+    for (const file of readdirSync(join(root, directory)).filter(name => name.endsWith(".html"))) {
+      const html = readFileSync(join(root, directory, file), "utf8");
+      for (const [, json] of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+        JSON.parse(json, (_, node) => {
+          if (node && [node["@type"]].flat().some(type => types.has(type))) {
+            items++;
+            for (const key of ["dateCreated", "datePublished", "dateModified"]) {
+              if (!(key in node)) continue;
+              const value = node[key];
+              const label = directory + "/" + file + " " + key;
+              assert.match(value, /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/, label);
+              assert.ok(Number.isFinite(Date.parse(value)), label);
+              const day = value.slice(0, 10);
+              assert.equal(new Date(day + "T00:00:00Z").toISOString().slice(0, 10), day, label);
+            }
+          }
+          return node;
+        });
+      }
+    }
+  }
+  assert.ok(items > 0, "expected published profile or article schema");
 });
