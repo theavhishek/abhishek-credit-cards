@@ -7,6 +7,7 @@ category: announcement
 section: tech
 confirmation: official
 published: 2026-12-11
+updated: 2026-12-17
 issuer: Instinct AI
 tags: [Instinct AI, WhatsApp, Meta, Muse, India, RCS, Android, Signal, Telegram]
 image: /assets/updates/instinct-ai-whatsapp-india.png
@@ -54,6 +55,4 @@ Instinct founder and CEO Noah Shinn announced the change on X:
 
 ## Download Instinct
 
-[![Get Instinct on Google Play](/assets/badges/google-play-badge-en.png)](https://play.google.com/store/apps/details?id=co.instinct.mobile)
-
-**Apple App Store:** Coming soon, with early access slowly rolling out.
+[![Get Instinct on Google Play](/assets/badges/google-play-badge-en.png)](https://play.google.com/store/apps/details?id=co.instinct.mobile) [![Download Instinct on the App Store](/assets/badges/app-store-badge-en.svg)](https://apps.apple.com/in/app/instinct-personal-assistant/id6759595676)
