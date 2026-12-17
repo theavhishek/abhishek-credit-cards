@@ -68,6 +68,12 @@
       "permanent": false
     },
     {
+      "source": "/apply-slice-cc",
+      "has": [{ "type": "host", "value": "avhishek\\.in" }],
+      "destination": "https://slice.bank.in/t?c=voDr9ya&ic=ABHIS1430853",
+      "permanent": false
+    },
+    {
       "source": "/social",
       "has": [{ "type": "host", "value": "avhishek\\.in" }],
       "destination": "/links",
