@@ -11,14 +11,23 @@
 
 .lp-chart { position: relative; height: 150px; margin-block-start: 28px; border-block-end: 1px solid var(--line); }
 .lp-bars { display: grid; grid-template-columns: repeat(var(--lp-cols), minmax(0, 1fr)); align-items: end; gap: 3px; height: 100%; margin: 0; padding: 0; list-style: none; }
-.lp-bars li, .lp-category-bar { background: var(--rv-brand); opacity: 0.88; }
-.lp-bars li { position: relative; height: var(--h); min-height: 2px; border-radius: 4px 4px 1px 1px; cursor: default; outline: none; transform-origin: bottom; transition: opacity 160ms var(--ease, ease); }
+.lp-category-bar { background: var(--rv-brand); opacity: 0.88; }
 
-.lp-bars:hover li { opacity: 0.4; }
-.lp-bars li:hover, .lp-bars li:focus-visible { opacity: 1; }
+/* Solid brand bars with rounded top corners. Hover or tap one and it glows while the rest dim. */
+.lp-chart { background:
+  linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 0 / 7px 1px repeat-x,
+  linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 33.333% / 7px 1px repeat-x,
+  linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 66.667% / 7px 1px repeat-x; }
+.lp-bars li { position: relative; height: var(--h); min-height: 2px; cursor: default; outline: none; transform-origin: bottom; transition: opacity 300ms ease-out; }
+.lp-bars li::after { content: ""; position: absolute; inset: 0; border-radius: 10px 10px 0 0; background: var(--rv-brand); transition: filter 300ms ease-out; }
+
+.lp-bars:has(li:hover, li:focus) li:not(:hover, :focus) { opacity: 0.35; }
+.lp-bars:has(li:hover) li:focus:not(:hover) { opacity: 0.35; }
+.lp-bars li:hover::after, .lp-bars li:focus::after { filter: drop-shadow(0 0 10px var(--rv-brand)) drop-shadow(0 0 22px color-mix(in srgb, var(--rv-brand) 60%, transparent)); }
 .lp-bars li:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
-.lp-tip { position: absolute; z-index: 2; bottom: calc(100% + 8px); left: 50%; translate: -50% 4px; padding: 5px 8px; border-radius: 8px; background: var(--text); color: var(--page); font-size: var(--rv-fs-caption); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 140ms var(--ease, ease), translate 140ms var(--ease, ease); }
-.lp-tip b { margin-inline-start: 4px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.lp-tip { position: absolute; z-index: 3; bottom: calc(100% + 8px); left: 50%; translate: -50% 4px; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.25); font-size: var(--rv-fs-caption); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 140ms var(--ease, ease), translate 140ms var(--ease, ease); }
+.lp-tip::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 2px; background: var(--rv-brand); }
+.lp-tip b { margin-inline-start: 4px; color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
 .lp-bars li:hover .lp-tip, .lp-bars li:focus .lp-tip { opacity: 1; translate: -50% 0; }
 .lp-bars li:nth-child(-n+3) .lp-tip { left: 0; translate: 0 4px; }
 .lp-bars li:nth-child(-n+3):hover .lp-tip, .lp-bars li:nth-child(-n+3):focus .lp-tip { translate: 0 0; }
@@ -38,7 +47,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .lp-bars li { animation: lp-grow linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+    .lp-bars li { animation: lp-grow ease-out both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
   }
 }
 @keyframes lp-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
@@ -69,3 +78,9 @@
 .lp-perks img { display: block; flex: none; inline-size: 112px; block-size: 112px; border-radius: 16px; background: #0b0508; }
 .lp-perks figcaption { font-size: var(--rv-fs-small); line-height: 1.5; color: var(--muted); }
 .lp-perks figcaption strong { display: block; margin-block-end: 2px; font-size: 1rem; font-weight: 600; color: var(--text); }
+
+/* Phones: the first year can be only a few bars wide, so each year takes its share of the width but never less than its total needs. */
+@media (max-width: 639px) {
+  .lp-yrs:not(.lp-mos) { display: flex; gap: 0; }
+  .lp-yrs:not(.lp-mos) li { flex: var(--n) 1 0; min-inline-size: max-content; }
+}
