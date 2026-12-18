@@ -9,6 +9,24 @@ export type BlogPost = {
 export const blogCategories = ["Cashback","Launched","Pre-launch","Guide"];
 export const blogPosts: BlogPost[] = [
   {
+    "id": "hsbc-live-plus",
+    "title": "HSBC Live+ Credit Card",
+    "excerpt": "10% cashback on everyday categories sounds generous. The catch is one ₹1,200 cap shared across all of them, every billing cycle. Here is when that works for you, and when it doesn’t.",
+    "category": "Cashback",
+    "date": "2026-12-18",
+    "readTime": 6,
+    "author": {
+      "name": "Abhishek Meena",
+      "role": "Independent card reviewer",
+      "avatar": "/assets/abhishek-face-96.jpg"
+    },
+    "image": {
+      "src": "/assets/reviews/hsbc-live-plus.jpg",
+      "alt": "HSBC Live+ credit card"
+    },
+    "featured": false
+  },
+  {
     "id": "standard-chartered-simply-cash-credit-card",
     "title": "Standard Chartered Simply Cash Credit Card",
     "excerpt": "Simply Cash is back as a card for Standard Chartered banking clients: 1.67% back on most spends, 16 lounge visits a year and a BookMyShow buy 1 get 1. Enhanced adds duty-free cashback and golf. The ₹2,500 fee goes…",
@@ -62,24 +80,6 @@ export const blogPosts: BlogPost[] = [
       "src": "/assets/reviews/sbi-debit-card-rewardz.jpg",
       "alt": "SBI debit card earning SBI Rewardz points",
       "srcset": "/assets/reviews/sbi-debit-card-rewardz-800.webp 800w, /assets/reviews/sbi-debit-card-rewardz-1200.webp 1200w, /assets/reviews/sbi-debit-card-rewardz.jpg 1600w"
-    },
-    "featured": false
-  },
-  {
-    "id": "hsbc-live-plus",
-    "title": "HSBC Live+ Credit Card",
-    "excerpt": "10% cashback on everyday categories sounds generous. The catch is one ₹1,200 cap shared across all of them, every billing cycle. Here is when that works for you, and when it doesn’t.",
-    "category": "Cashback",
-    "date": "2026-11-22",
-    "readTime": 6,
-    "author": {
-      "name": "Abhishek Meena",
-      "role": "Independent card reviewer",
-      "avatar": "/assets/abhishek-face-96.jpg"
-    },
-    "image": {
-      "src": "/assets/reviews/hsbc-live-plus.jpg",
-      "alt": "HSBC Live+ credit card"
     },
     "featured": false
   },
