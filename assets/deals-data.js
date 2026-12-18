@@ -839,6 +839,7 @@ window.DAILY_DEALS = {
       { brand: "PVR INOX", discount: 22, value: 2000 },
       { brand: "Shoppers Stop", discount: 10, value: 2000 },
       { brand: "Lenskart", discount: 12, value: 1000 },
+      { brand: "Yatra Hotel", discount: 15, value: 5000 },
       { brand: "Blinkit", discount: 2.75, value: 2500 },
       { brand: "Amazon Shopping Voucher", discount: 3, value: 2500 },
       { brand: "Amazon Pay", discount: 1.25, value: 5000 },
