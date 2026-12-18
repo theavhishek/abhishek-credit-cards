@@ -18,8 +18,8 @@
   linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 0 / 7px 1px repeat-x,
   linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 33.333% / 7px 1px repeat-x,
   linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 66.667% / 7px 1px repeat-x; }
-.lp-bars li { position: relative; height: var(--h); min-height: 2px; cursor: default; outline: none; transform-origin: bottom; transition: opacity 300ms ease-out; }
-.lp-bars li::after { content: ""; position: absolute; inset: 0; border-radius: 10px 10px 0 0; background: var(--rv-brand); transition: filter 300ms ease-out; }
+.lp-bars li { position: relative; height: var(--h); min-height: 2px; cursor: default; outline: none; transform-origin: bottom; }
+.lp-bars li::after { content: ""; position: absolute; inset: 0; border-radius: 10px 10px 0 0; background: var(--rv-brand); }
 
 .lp-bars:has(li:hover, li:focus) li:not(:hover, :focus) { opacity: 0.35; }
 .lp-bars:has(li:hover) li:focus:not(:hover) { opacity: 0.35; }
