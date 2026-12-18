@@ -13,21 +13,17 @@
 .lp-bars { display: grid; grid-template-columns: repeat(var(--lp-cols), minmax(0, 1fr)); align-items: end; gap: 3px; height: 100%; margin: 0; padding: 0; list-style: none; }
 .lp-category-bar { background: var(--rv-brand); opacity: 0.88; }
 
-/* Gradient bars: solid brand at the top fading to almost nothing at the base, a bright 2px cap, rounded top corners.
-   Hover or tap one and it brightens and glows while the rest dim. */
-@property --lp-fade { syntax: "<percentage>"; inherits: true; initial-value: 8%; }
+/* Solid brand bars with rounded top corners. Hover or tap one and it glows while the rest dim. */
 .lp-chart { background:
   linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 0 / 7px 1px repeat-x,
   linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 33.333% / 7px 1px repeat-x,
   linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px) 0 66.667% / 7px 1px repeat-x; }
-.lp-bars li { --lp-fade: 8%; position: relative; height: var(--h); min-height: 2px; cursor: default; outline: none; transform-origin: bottom; transition: opacity 300ms ease-out, --lp-fade 300ms ease-out; }
-.lp-bars li::after { content: ""; position: absolute; inset: 0; border-radius: 10px 10px 0 0; background: linear-gradient(to bottom, var(--rv-brand), color-mix(in srgb, var(--rv-brand) var(--lp-fade), transparent)); transition: filter 300ms ease-out; }
-.lp-bars li::before { content: ""; position: absolute; z-index: 1; inset-block-start: 0; inset-inline: min(10px, 30%); height: 2px; border-radius: 1px; background: var(--rv-brand); }
+.lp-bars li { position: relative; height: var(--h); min-height: 2px; cursor: default; outline: none; transform-origin: bottom; transition: opacity 300ms ease-out; }
+.lp-bars li::after { content: ""; position: absolute; inset: 0; border-radius: 10px 10px 0 0; background: var(--rv-brand); transition: filter 300ms ease-out; }
 
 .lp-bars:has(li:hover, li:focus) li:not(:hover, :focus) { opacity: 0.35; }
 .lp-bars:has(li:hover) li:focus:not(:hover) { opacity: 0.35; }
-.lp-bars li:hover, .lp-bars li:focus { --lp-fade: 30%; }
-.lp-bars li:hover::after, .lp-bars li:focus::after { filter: drop-shadow(0 0 14px var(--rv-brand)); }
+.lp-bars li:hover::after, .lp-bars li:focus::after { filter: drop-shadow(0 0 10px var(--rv-brand)) drop-shadow(0 0 22px color-mix(in srgb, var(--rv-brand) 60%, transparent)); }
 .lp-bars li:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
 .lp-tip { position: absolute; z-index: 3; bottom: calc(100% + 8px); left: 50%; translate: -50% 4px; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.25); font-size: var(--rv-fs-caption); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 140ms var(--ease, ease), translate 140ms var(--ease, ease); }
 .lp-tip::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 2px; background: var(--rv-brand); }
