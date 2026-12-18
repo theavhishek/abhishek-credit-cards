@@ -823,9 +823,10 @@ window.DAILY_DEALS = {
       { brand: "Amazon Pay", discount: 1.25, value: 3000 },
     ] },
 
-    // 18 Dec: from Abhishek's post in project chat (his list had one blank line, skipped).
+    // 18 Dec: from Abhishek's post in project chat (Tata CLiQ Fashion from his full repost).
     { source: "cred", date: "2026-12-18", deals: [
       { brand: "Flipkart", discount: 3.5, value: 3000 },
+      { brand: "Tata CLiQ Fashion", discount: 12, value: 2000 },
       { brand: "Swiggy Instamart", discount: 4, value: 500 },
       { brand: "Reliance Smart Bazaar", discount: 3.5, value: 5000 },
       { brand: "Goibibo Hotel", discount: 16.5, value: 5000 },
