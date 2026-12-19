@@ -1,0 +1,400 @@
+/* ==========================================================================
+   Homepage Explore section: five tool tiles, each with a small animated
+   illustration above the title (bento: 3 tiles, then 2 wide ones).
+   Animations run only while the section is on screen (data-inview, set by
+   home-explore.js) and stop for prefers-reduced-motion.
+   ========================================================================== */
+
+.ex-root {
+  --ex-accent: #fc6e20;
+  --ex-card: var(--surface);
+  --ex-frame: color-mix(in srgb, var(--surface-muted) 50%, transparent);
+  --ex-chip: #ffffff;
+  --ex-ink: var(--text);
+}
+html[data-theme="dark"] .ex-root {
+  --ex-frame: color-mix(in srgb, var(--surface) 55%, transparent);
+  --ex-chip: #2a2a2e;
+}
+
+.ex-frame {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: 40px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  background: var(--ex-frame);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+.ex-head { justify-items: center; text-align: center; }
+.ex-head p { max-width: 42ch; }
+
+.ex-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ex-card { min-width: 0; }
+.ex-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--ex-card);
+  color: var(--ex-ink);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 28px -18px rgb(0 0 0 / 0.18);
+  transition: box-shadow 250ms var(--ease), translate 250ms var(--ease);
+}
+.ex-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 34%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+.ex-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .ex-link:hover { box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 22px 44px -20px rgb(0 0 0 / 0.28); }
+  .ex-link:hover .ex-arrow { opacity: 1; translate: 0 0; }
+}
+html[data-theme="dark"] .ex-link { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -18px rgb(0 0 0 / 0.6); }
+
+.ex-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 204px;
+  overflow: hidden;
+  flex: none;
+}
+.ex-wide .ex-art { height: 214px; }
+
+.ex-copy { position: relative; display: grid; gap: 6px; padding: 4px 24px 24px; }
+.ex-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.ex-arrow {
+  flex: none;
+  color: var(--ex-accent);
+  opacity: 0;
+  translate: -4px 0;
+  transition: opacity 200ms var(--ease), translate 200ms var(--ease);
+}
+.ex-text { color: var(--muted); font-size: 0.875rem; line-height: 1.6; text-wrap: pretty; }
+.ex-text [data-count] { font-variant-numeric: tabular-nums; }
+
+/* ---------- Animations only run while on screen ---------- */
+.ex-root [data-ex-anim] { animation-play-state: paused; }
+.ex-root[data-inview="true"] [data-ex-anim] { animation-play-state: running; }
+
+/* ---------- Entrance (only when JS is running) ---------- */
+.ex-root.ex-js .ex-head,
+.ex-root.ex-js .ex-card {
+  opacity: 0;
+  translate: 0 18px;
+  filter: blur(6px);
+  transition: opacity 0.7s ease var(--ex-delay, 0s), translate 0.8s cubic-bezier(.2,.7,.2,1) var(--ex-delay, 0s), filter 0.7s ease var(--ex-delay, 0s);
+}
+.ex-root.ex-js .ex-card:nth-child(1) { --ex-delay: 0.08s; }
+.ex-root.ex-js .ex-card:nth-child(2) { --ex-delay: 0.16s; }
+.ex-root.ex-js .ex-card:nth-child(3) { --ex-delay: 0.24s; }
+.ex-root.ex-js .ex-card:nth-child(4) { --ex-delay: 0.32s; }
+.ex-root.ex-js .ex-card:nth-child(5) { --ex-delay: 0.40s; }
+.ex-root.ex-js[data-seen] .ex-head,
+.ex-root.ex-js[data-seen] .ex-card { opacity: 1; translate: 0 0; filter: none; }
+
+/* ---------- Accent tile (shared) ---------- */
+.ex-accent-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--ex-accent) 72%, #fff), var(--ex-accent) 55%, color-mix(in srgb, var(--ex-accent) 88%, #000));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -2px 6px color-mix(in srgb, var(--ex-accent) 60%, #000), 0 10px 24px -8px color-mix(in srgb, var(--ex-accent) 70%, transparent);
+}
+.ex-accent-tile svg { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18)); }
+
+/* ---------- 1 · Pay bill: bank logos slide past the ₹ tile ---------- */
+.ex-track-mask {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 calc(50% - 68px), transparent calc(50% - 58px), transparent calc(50% + 58px), #000 calc(50% + 68px), #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 calc(50% - 68px), transparent calc(50% - 58px), transparent calc(50% + 58px), #000 calc(50% + 68px), #000 82%, transparent 100%);
+}
+.ex-track-pos { position: absolute; left: 50%; top: 50%; margin-left: -578px; margin-top: -26px; }
+.ex-track { display: flex; gap: 40px; animation: ex-track 11.4s cubic-bezier(.7,0,.25,1) infinite; }
+.ex-chip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--ex-chip);
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px var(--line);
+}
+.ex-chip img { width: 28px; height: 28px; object-fit: contain; }
+html[data-theme="dark"] .ex-chip img { padding: 2px; border-radius: 7px; background: #fff; }
+@keyframes ex-track {
+  0%, 10% { transform: translateX(0); }
+  16.667%, 26.667% { transform: translateX(-92px); }
+  33.333%, 43.333% { transform: translateX(-184px); }
+  50%, 60% { transform: translateX(-276px); }
+  66.667%, 76.667% { transform: translateX(-368px); }
+  83.333%, 93.333% { transform: translateX(-460px); }
+  100% { transform: translateX(-552px); }
+}
+.ex-hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.ex-halo { position: absolute; left: 50%; top: 50%; animation: ex-halo 3.2s ease-in-out infinite; }
+.ex-halo-outer { width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 36px; background: color-mix(in srgb, var(--ex-accent) 12%, transparent); }
+.ex-halo-inner { width: 108px; height: 108px; margin: -54px 0 0 -54px; border-radius: 30px; background: color-mix(in srgb, var(--ex-accent) 22%, transparent); animation-delay: .35s; }
+
+/* ---------- 2 · Loan EMI: gauge needle follows the rate ---------- */
+.ex-live {
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text) 80%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.ex-ping { position: relative; display: flex; width: 10px; height: 10px; border-radius: 50%; background: var(--ex-accent); }
+.ex-ping > span { position: absolute; inset: 0; border-radius: 50%; background: var(--ex-accent); animation: ex-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+.ex-emi {
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--ex-accent) 70%, var(--text));
+  background: color-mix(in srgb, var(--ex-accent) 14%, transparent);
+}
+.ex-gauge-wrap {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+}
+.ex-gauge { width: 290px; max-width: 94%; color: var(--text); overflow: visible; }
+.ex-segs path { opacity: 0.26; transition: opacity .7s ease; }
+.ex-segs path.is-lit { opacity: 1; }
+.ex-segs path:nth-child(1) { stroke: color-mix(in srgb, var(--ex-accent) 62%, #2a1204); }
+.ex-segs path:nth-child(2) { stroke: color-mix(in srgb, var(--ex-accent) 80%, #2a1204); }
+.ex-segs path:nth-child(3) { stroke: var(--ex-accent); }
+.ex-segs path:nth-child(4) { stroke: color-mix(in srgb, var(--ex-accent) 82%, #fff); }
+.ex-segs path:nth-child(5) { stroke: color-mix(in srgb, var(--ex-accent) 62%, #fff); }
+.ex-dial { fill: var(--surface-muted); stroke: var(--line); stroke-width: 1; }
+html[data-theme="dark"] .ex-dial { fill: var(--surface-soft); }
+.ex-ticks line { stroke: currentColor; stroke-opacity: 0.18; }
+.ex-ticks line.is-major { stroke-opacity: 0.35; }
+.ex-hubcap { fill: var(--ex-card); stroke: var(--line); stroke-width: 1; }
+.ex-needle {
+  transform: rotate(var(--ex-angle, -33.75deg));
+  transition: transform 1.25s cubic-bezier(.3,1.5,.5,1);
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.28));
+}
+.ex-needle path { fill: currentColor; fill-opacity: 0.88; }
+.ex-pin { fill: var(--ex-card); stroke: currentColor; stroke-opacity: 0.8; }
+
+/* ---------- 3 · UPI ID: a cursor presses the button ---------- */
+.ex-art-action { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+.ex-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176px;
+  height: 36px;
+  margin: -6px 0 0 -88px;
+  border-radius: 100%;
+  filter: blur(24px);
+  background: color-mix(in srgb, var(--ex-accent) 48%, transparent);
+  animation: ex-breathe 4.4s ease-in-out infinite;
+}
+.ex-press { position: relative; }
+.ex-ripple { position: absolute; inset: 0; border: 2px solid var(--ex-accent); border-radius: 999px; opacity: 0; animation: ex-ripple 4.4s ease-out infinite; }
+.ex-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  user-select: none;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.18);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ex-accent) 86%, #fff), color-mix(in srgb, var(--ex-accent) 90%, #000));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 10px 22px -8px color-mix(in srgb, var(--ex-accent) 85%, transparent);
+  animation: ex-press 4.4s ease-in-out infinite;
+}
+.ex-cursor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: 2px 2px;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.3));
+  animation: ex-cursor 4.4s cubic-bezier(.5,0,.2,1) infinite;
+}
+.ex-cursor path { fill: var(--text); stroke: var(--ex-card); }
+.ex-vpa {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  font-family: var(--site-mono);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.ex-vpa i { padding: 1px 5px; border-radius: 5px; background: var(--surface-muted); color: var(--muted); font-family: var(--site-font); font-style: normal; font-weight: 500; }
+html[data-theme="dark"] .ex-vpa i { background: rgb(255 255 255 / 0.1); }
+
+/* ---------- 4 · No-Cost EMI: the costs hiding in the box ---------- */
+.ex-art-box {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+.ex-rings { position: absolute; inset: 0; transform-origin: 50% 100%; animation: ex-breathe 6s ease-in-out infinite; }
+.ex-rings span { position: absolute; bottom: 0; left: 50%; border-radius: 50%; translate: -50% 50%; }
+.ex-rings span:nth-child(1) { width: 420px; height: 420px; background: color-mix(in srgb, var(--ex-accent) 20%, transparent); }
+.ex-rings span:nth-child(2) { width: 330px; height: 330px; background: color-mix(in srgb, var(--ex-accent) 26%, transparent); }
+.ex-rings span:nth-child(3) { width: 236px; height: 236px; background: var(--ex-card); }
+.ex-coins { position: absolute; bottom: 0; left: 50%; z-index: 1; }
+.ex-coin {
+  position: absolute;
+  left: calc(var(--x) - var(--s) / 2);
+  top: calc(var(--y) - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+}
+.ex-root.ex-js .ex-coin {
+  opacity: 0;
+  transform: translate(calc(var(--x) * -0.8), calc(var(--y) * -1 - 10px)) scale(.25);
+  transition: transform .95s cubic-bezier(.3,1.45,.5,1) calc(0.35s + var(--i) * 0.09s), opacity .4s ease calc(0.35s + var(--i) * 0.09s);
+}
+.ex-root.ex-js[data-seen] .ex-coin { opacity: 1; transform: none; }
+.ex-coin > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: calc(var(--s) * 0.46);
+  font-weight: 700;
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 58%, color-mix(in srgb, var(--c) 78%, #000));
+  box-shadow: 0 0 0 3px var(--ex-card), inset 0 0 0 1.5px rgb(255 255 255 / 0.28), 0 8px 16px -6px rgb(0 0 0 / 0.35);
+  animation: ex-float var(--d) ease-in-out calc(var(--i) * -0.7s) infinite;
+}
+.ex-coin.is-word > span { font-size: calc(var(--s) * 0.3); letter-spacing: 0.01em; }
+.ex-box {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  z-index: 2;
+  width: 236px;
+  translate: -50% 0;
+  color: var(--text);
+  stroke: currentColor;
+  stroke-opacity: 0.14;
+  stroke-linejoin: round;
+}
+.ex-fill { fill: var(--ex-card); }
+
+/* ---------- 5 · Escalation: each level flows into the guide ---------- */
+.ex-art-flow { display: flex; align-items: center; justify-content: center; padding-inline: 12px; }
+.ex-flow { width: 100%; max-width: 470px; color: var(--text); }
+.ex-wires path { stroke: currentColor; stroke-opacity: 0.16; }
+.ex-pulses path { stroke: var(--ex-accent); animation: ex-dash var(--d) linear calc(var(--i) * -0.55s) infinite; }
+.ex-dots circle { fill: var(--ex-card); stroke: currentColor; stroke-opacity: 0.3; }
+.ex-tint { fill: var(--c); fill-opacity: 0.16; }
+.ex-tags text { fill: color-mix(in srgb, var(--c) 76%, var(--text)); font-family: var(--site-font); }
+.ex-stop-a { stop-color: color-mix(in srgb, var(--ex-accent) 72%, #fff); }
+.ex-stop-b { stop-color: var(--ex-accent); }
+.ex-stop-c { stop-color: color-mix(in srgb, var(--ex-accent) 88%, #000); }
+.ex-flow-halo {
+  fill: color-mix(in srgb, var(--ex-accent) 18%, transparent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ex-halo 3.2s ease-in-out infinite;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes ex-ping { 0% { transform: scale(1); opacity: .6 } 75%, 100% { transform: scale(2.4); opacity: 0 } }
+@keyframes ex-halo { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(1.09); opacity: .55 } }
+@keyframes ex-float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)) } 50% { transform: translateY(-7px) rotate(calc(var(--r, 0deg) + 5deg)) } }
+@keyframes ex-dash { from { stroke-dashoffset: 116 } to { stroke-dashoffset: 0 } }
+@keyframes ex-breathe { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(1.06); opacity: .8 } }
+@keyframes ex-cursor {
+  0% { transform: translate(124px, 86px); opacity: 0 }
+  10% { opacity: 1 }
+  38%, 42% { transform: translate(50px, 9px) scale(1) }
+  46% { transform: translate(50px, 9px) scale(.84) }
+  52%, 68% { transform: translate(50px, 9px) scale(1); opacity: 1 }
+  100% { transform: translate(130px, 78px); opacity: 0 }
+}
+@keyframes ex-press { 0%, 43% { transform: scale(1) } 47% { transform: scale(.95) } 57%, 100% { transform: scale(1) } }
+@keyframes ex-ripple { 0%, 45% { transform: scale(1); opacity: 0 } 47% { opacity: .6 } 72%, 100% { transform: scale(1.32, 1.85); opacity: 0 } }
+
+/* ---------- Layout ---------- */
+@media (min-width: 640px) {
+  .ex-frame { padding: 56px 36px 36px; }
+  .ex-grid { margin-top: 48px; }
+}
+@media (min-width: 900px) {
+  .ex-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .ex-card { grid-column: span 2; }
+  .ex-card.ex-wide { grid-column: span 3; }
+}
+@media (max-width: 639px) {
+  .ex-frame { border-radius: 28px; }
+  .ex-link { border-radius: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-root [data-ex-anim] { animation: none !important; }
+  .ex-root.ex-js .ex-head,
+  .ex-root.ex-js .ex-card,
+  .ex-root.ex-js .ex-coin,
+  .ex-needle,
+  .ex-segs path { transition: none !important; }
+  .ex-cursor { opacity: 0; }
+}
