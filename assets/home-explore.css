@@ -398,3 +398,58 @@ html[data-theme="dark"] .ex-vpa i { background: rgb(255 255 255 / 0.1); }
   .ex-segs path { transition: none !important; }
   .ex-cursor { opacity: 0; }
 }
+
+/* ---------- Blend with the rest of the homepage (2026-12-19) ----------
+   Same section rhythm, left-aligned heading, full width, card edges, title and
+   text sizes as the "What's new" bento above. Pictures are unchanged. */
+.ex-root { margin-top: 64px; padding-block-start: 24px; border-block-start: 1px solid var(--line); }
+html[data-theme="dark"] .ex-root { --ex-card: var(--page); }
+.ex-frame { max-width: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.ex-head { justify-items: start; text-align: start; }
+.ex-head p { max-width: none; }
+.ex-grid { gap: 16px; margin-top: 28px; }
+
+.ex-link {
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.03), 0 2px 4px rgb(0 0 0 / 0.05), 0 12px 24px rgb(0 0 0 / 0.05);
+  isolation: isolate;
+  transition: box-shadow 300ms ease-out;
+}
+html[data-theme="dark"] .ex-link {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: var(--page);
+  box-shadow: inset 0 -20px 80px -20px rgb(255 255 255 / 0.12);
+}
+/* Hover wash instead of the top sheen, as on the bento tiles. */
+.ex-link::before { z-index: 3; background: transparent; box-shadow: none; transition: background-color 300ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .ex-link:hover { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.03), 0 2px 4px rgb(0 0 0 / 0.05), 0 12px 24px rgb(0 0 0 / 0.05); }
+  html[data-theme="dark"] .ex-link:hover { box-shadow: inset 0 -20px 80px -20px rgb(255 255 255 / 0.12); }
+  .ex-link:hover::before { background: rgb(0 0 0 / 0.03); }
+  html[data-theme="dark"] .ex-link:hover::before { background: rgb(38 38 38 / 0.1); }
+}
+
+.ex-copy { gap: 8px; padding: 4px 24px 24px; }
+.ex-title { font-size: 1.375rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
+.ex-text { max-width: 42ch; font-size: 0.9375rem; line-height: 1.5; }
+
+/* No separate blur-in for this section: it appears like the rest of the page. */
+.ex-root.ex-js .ex-head,
+.ex-root.ex-js .ex-card { opacity: 1; translate: none; filter: none; transition: none; }
+
+@media (min-width: 640px) {
+  .ex-frame { padding: 0; }
+  .ex-grid { margin-top: 28px; }
+}
+@media (min-width: 1024px) {
+  .ex-grid { gap: 18px; }
+  .ex-copy { padding: 4px 30px 30px; }
+}
+@media (max-width: 639px) {
+  .ex-root { margin-top: 48px; padding-block-start: 20px; }
+  .ex-frame, .ex-link { border-radius: 12px; }
+  .ex-frame { border-radius: 0; }
+  .ex-copy { padding: 4px 22px 22px; }
+}

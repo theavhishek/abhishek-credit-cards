@@ -1123,3 +1123,19 @@ html[data-theme="dark"] .hm-tile-go { color: color-mix(in srgb, var(--tile) 45%,
 }
 /* The view() reveal would track the sideways scroller, so keep the cards visible. */
 .hm .hm-reviews > li { animation: none; }
+
+/* ---------- Soft edges (2026-12-19): Explore tiles, About panel and WhatsApp block share
+   one rounder corner and a soft layered edge instead of a hard hairline border. ---------- */
+.hm { --hm-soft-edge: 0 0 0 1px rgb(0 0 0 / 0.035), 0 2px 4px rgb(0 0 0 / 0.04), 0 14px 32px -10px rgb(0 0 0 / 0.08); }
+.hm .ex-link,
+.hm .hm-about,
+.hm .hm-follow { border-radius: 24px; }
+.hm .hm-about { border: 0; box-shadow: var(--hm-soft-edge); }
+.hm .hm-follow { border: 0; box-shadow: var(--hm-soft-edge), 0 10px 30px -12px rgb(37 211 102 / 0.22); }
+html[data-theme="dark"] .hm .hm-about,
+html[data-theme="dark"] .hm .hm-follow { border: 1px solid rgb(255 255 255 / 0.08); box-shadow: inset 0 -20px 80px -20px rgb(255 255 255 / 0.08); }
+@media (max-width: 639px) {
+  .hm .ex-link,
+  .hm .hm-about,
+  .hm .hm-follow { border-radius: 20px; }
+}
