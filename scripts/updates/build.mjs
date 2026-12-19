@@ -238,7 +238,7 @@ function relatedFor(item) {
 function offerPanel(item) {
   const o = item.offer;
   const status = core.offerStatus(o, NOW);
-  const verified = o.verified ? `Checked against the official terms on ${esc(longDate(o.verified))}.` : "Not yet checked against the official terms. Don’t rely on it until it is.";
+  const verified = o.verified ? `Checked against ${esc(o.checkedAgainst || "the official terms")} on ${esc(longDate(o.verified))}.` : "Not yet checked against the official terms. Don’t rely on it until it is.";
   const links = [];
   if (o.link) links.push(`<a href="${esc(o.link)}" target="_blank" rel="noopener noreferrer">Official offer page<span class="sr-only"> (opens in a new tab)</span></a>`);
   if (o.terms) links.push(`<a href="${esc(o.terms)}" target="_blank" rel="noopener noreferrer">Official terms<span class="sr-only"> (opens in a new tab)</span></a>`);

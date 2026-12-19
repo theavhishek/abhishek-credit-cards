@@ -26,7 +26,7 @@ const TOP_KEYS = new Set([
 ]);
 const EFFECTIVE_KEYS = new Set(["date", "label"]);
 const EFFECTIVE_LABEL_MAX = 70;
-const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified"]);
+const OFFER_KEYS = new Set(["value", "cap", "minSpend", "starts", "ends", "eligibility", "code", "link", "terms", "verified", "checkedAgainst"]);
 const SOURCE_KEYS = new Set(["label", "url", "kind"]);
 const TILE_KEYS = new Set(["figure", "caption", "logo", "invertOnDark"]);
 const CALC_KEYS = new Set(["title", "intro", "gst", "sliders"]);
