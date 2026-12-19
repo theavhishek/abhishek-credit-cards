@@ -1139,3 +1139,10 @@ html[data-theme="dark"] .hm .hm-follow { border: 1px solid rgb(255 255 255 / 0.0
   .hm .hm-about,
   .hm .hm-follow { border-radius: 20px; }
 }
+
+/* ---------- About matches Explore and What's new (2026-12-20): same flat card colour
+   as their tiles (no warm glow), same section spacing. Layout and photos unchanged. ---------- */
+.hm .hm-about { margin-top: 64px; background: var(--surface); }
+html[data-theme="dark"] .hm .hm-about { background: var(--page); }
+.hm .hm-about-links a { background: transparent; }
+@media (max-width: 719px) { .hm .hm-about { margin-top: 48px; } }
