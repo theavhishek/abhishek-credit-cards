@@ -1147,58 +1147,58 @@ html[data-theme="dark"] .hm .hm-about { background: var(--page); }
 .hm .hm-about-links a { background: transparent; }
 @media (max-width: 719px) { .hm .hm-about { margin-top: 48px; } }
 
-/* ---------- About panel motion (2026-12-20), in the Explore tiles' style: the photos
-   fan out from a stack and float, an orange halo breathes behind them, bank-logo coins
-   pop out and drift, the numbers count up. Runs only while on screen (home-explore.js
-   sets data-inview / data-seen); off for reduced motion. ---------- */
+/* ---------- About panel motion (2026-12-20, his pick C "Photo shuffle"): the three
+   photos shuffle like a deck every 3s (top photo flies out and goes to the back) and
+   three chips float beside them; numbers count up. Runs only while on screen
+   (home-explore.js sets data-inview / data-seen); reduced motion keeps the still fan. ---------- */
 .hm-about-fan { position: relative; }
-.hm-about-halo {
-  position: absolute; inset: 8% 18% 4%; z-index: 0; border-radius: 40%;
-  background: radial-gradient(closest-side, color-mix(in srgb, #fc6e20 26%, transparent), transparent);
-  filter: blur(8px); pointer-events: none;
-}
 .hm-fan { z-index: 1; }
-.hm-coins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.hm-coin {
-  position: absolute; width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
-  background: #fff; box-shadow: 0 0 0 3px var(--surface), 0 8px 16px -6px rgb(0 0 0 / 0.35);
-  transition: opacity 400ms ease, scale 900ms cubic-bezier(.3,1.45,.5,1), translate 900ms cubic-bezier(.3,1.45,.5,1);
-  transition-delay: calc(450ms + var(--i) * 90ms);
+.hm-chip {
+  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+  background: var(--surface); color: var(--text); font-size: 0.8125rem; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 24px -10px rgb(0 0 0 / 0.35);
 }
-html[data-theme="dark"] .hm-coin { box-shadow: 0 0 0 3px var(--page), 0 8px 16px -6px rgb(0 0 0 / 0.6); }
-.hm-coin img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: block; }
-.hm-coin:nth-child(1) { left: 6%;  top: 10%; }
-.hm-coin:nth-child(2) { left: 0%;  top: 52%; width: 34px; height: 34px; }
-.hm-coin:nth-child(3) { left: 14%; top: 84%; }
-.hm-coin:nth-child(4) { right: 6%; top: 6%; width: 36px; height: 36px; }
-.hm-coin:nth-child(5) { right: 0%; top: 46%; }
-.hm-coin:nth-child(6) { right: 12%; top: 82%; width: 34px; height: 34px; }
+html[data-theme="dark"] .hm-chip { background: #1b1b1f; }
+.hm-chip i { width: 8px; height: 8px; border-radius: 50%; background: #fc6e20; box-shadow: 0 0 0 4px color-mix(in srgb, #fc6e20 22%, transparent); }
+.hm-chip-1 { left: 0; top: 24px; }
+.hm-chip-2 { right: 0; top: 46%; }
+.hm-chip-3 { left: 6%; bottom: 8px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* entrance: stack -> fan, coins pop out from the middle */
-  .hm-about[data-about]:not([data-seen]) .hm-fan img { translate: -50% 10px; rotate: 0deg; }
-  .hm-about[data-about] .hm-fan img { transition: rotate 900ms cubic-bezier(.3,1.35,.5,1) 150ms, translate 900ms cubic-bezier(.3,1.35,.5,1) 150ms; }
-  .hm-about[data-about]:not([data-seen]) .hm-coin { opacity: 0; scale: 0.3; translate: var(--hm-coin-from, 0 0); }
-  .hm-coin:nth-child(-n+3) { --hm-coin-from: 120px 0; }
-  .hm-coin:nth-child(n+4) { --hm-coin-from: -120px 0; }
-
-  /* loops */
-  .hm-about-halo { animation: hm-halo 3.2s ease-in-out infinite; }
-  .hm-fan img { animation: hm-card-float 6s ease-in-out infinite; }
-  .hm-fan img:nth-child(1) { animation-delay: -2s; }
-  .hm-fan img:nth-child(2) { animation-delay: -4s; }
-  .hm-coin img { animation: hm-coin-float 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * -0.7s); }
-  .hm-about[data-about] .hm-about-halo,
   .hm-about[data-about] .hm-fan img,
-  .hm-about[data-about] .hm-coin img { animation-play-state: paused; }
-  .hm-about[data-inview="true"] .hm-about-halo,
+  .hm-about[data-about] .hm-about-fan:hover .hm-fan img {
+    translate: -50% 0; rotate: 0deg; filter: none; transform-origin: 50% 100%;
+    animation: hm-shuffle 9s cubic-bezier(.65, 0, .35, 1) infinite;
+  }
+  .hm-about[data-about] .hm-fan img:nth-child(3) { animation-delay: 0s; }
+  .hm-about[data-about] .hm-fan img:nth-child(2) { animation-delay: -3s; }
+  .hm-about[data-about] .hm-fan img:nth-child(1) { animation-delay: -6s; }
+  .hm-chip { animation: hm-chip-float 4.6s ease-in-out infinite; }
+  .hm-chip-2 { animation-delay: -1.5s; }
+  .hm-chip-3 { animation-delay: -3s; }
+  .hm-about[data-about] .hm-fan img,
+  .hm-about[data-about] .hm-chip { animation-play-state: paused; }
   .hm-about[data-inview="true"] .hm-fan img,
-  .hm-about[data-inview="true"] .hm-coin img { animation-play-state: running; }
+  .hm-about[data-inview="true"] .hm-chip { animation-play-state: running; }
+  /* chips pop in once */
+  .hm-chip { transition: opacity 400ms ease, scale 700ms cubic-bezier(.3, 1.45, .5, 1); }
+  .hm-chip-2 { transition-delay: 120ms; }
+  .hm-chip-3 { transition-delay: 240ms; }
+  .hm-about[data-about]:not([data-seen]) .hm-chip { opacity: 0; scale: 0.6; }
 }
-@keyframes hm-halo { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: 0.6; } }
-@keyframes hm-card-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes hm-coin-float { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-7px) rotate(6deg); } }
+@keyframes hm-shuffle {
+  0%, 26%  { transform: translate(0, 0) rotate(0); z-index: 3; filter: none; }
+  33%      { transform: translate(150px, -10px) rotate(14deg); z-index: 3; }
+  34%      { z-index: 1; }
+  40%, 59% { transform: translate(-26px, 8px) rotate(-8deg); z-index: 1; filter: brightness(0.8); }
+  66%, 93% { transform: translate(24px, 6px) rotate(7deg); z-index: 2; filter: brightness(0.86); }
+  100%     { transform: translate(0, 0) rotate(0); z-index: 3; filter: none; }
+}
+@keyframes hm-chip-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @media (max-width: 639px) {
-  .hm-coin { width: 32px; height: 32px; }
-  .hm-coin:nth-child(2), .hm-coin:nth-child(4), .hm-coin:nth-child(6) { width: 28px; height: 28px; }
+  .hm-chip { padding: 6px 10px; font-size: 0.75rem; }
+  .hm-chip-1 { top: 8px; }
+  .hm-chip-3 { bottom: 0; }
 }
