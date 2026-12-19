@@ -1139,3 +1139,66 @@ html[data-theme="dark"] .hm .hm-follow { border: 1px solid rgb(255 255 255 / 0.0
   .hm .hm-about,
   .hm .hm-follow { border-radius: 20px; }
 }
+
+/* ---------- About matches Explore and What's new (2026-12-20): same flat card colour
+   as their tiles (no warm glow), same section spacing. Layout and photos unchanged. ---------- */
+.hm .hm-about { margin-top: 64px; background: var(--surface); }
+html[data-theme="dark"] .hm .hm-about { background: var(--page); }
+.hm .hm-about-links a { background: transparent; }
+@media (max-width: 719px) { .hm .hm-about { margin-top: 48px; } }
+
+/* ---------- About panel motion (2026-12-20, his pick C "Photo shuffle"): the three
+   photos shuffle like a deck every 3s (top photo flies out and goes to the back) and
+   three chips float beside them; numbers count up. Runs only while on screen
+   (home-explore.js sets data-inview / data-seen); reduced motion keeps the still fan. ---------- */
+.hm-about-fan { position: relative; }
+.hm-fan { z-index: 1; }
+.hm-chip {
+  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+  background: var(--surface); color: var(--text); font-size: 0.8125rem; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 24px -10px rgb(0 0 0 / 0.35);
+}
+html[data-theme="dark"] .hm-chip { background: #1b1b1f; }
+.hm-chip i { width: 8px; height: 8px; border-radius: 50%; background: #fc6e20; box-shadow: 0 0 0 4px color-mix(in srgb, #fc6e20 22%, transparent); }
+.hm-chip-1 { left: 0; top: 24px; }
+.hm-chip-2 { right: 0; top: 46%; }
+.hm-chip-3 { left: 6%; bottom: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-about[data-about] .hm-fan img,
+  .hm-about[data-about] .hm-about-fan:hover .hm-fan img {
+    translate: -50% 0; rotate: 0deg; filter: none; transform-origin: 50% 100%;
+    animation: hm-shuffle 9s cubic-bezier(.65, 0, .35, 1) infinite;
+  }
+  .hm-about[data-about] .hm-fan img:nth-child(3) { animation-delay: 0s; }
+  .hm-about[data-about] .hm-fan img:nth-child(2) { animation-delay: -3s; }
+  .hm-about[data-about] .hm-fan img:nth-child(1) { animation-delay: -6s; }
+  .hm-chip { animation: hm-chip-float 4.6s ease-in-out infinite; }
+  .hm-chip-2 { animation-delay: -1.5s; }
+  .hm-chip-3 { animation-delay: -3s; }
+  .hm-about[data-about] .hm-fan img,
+  .hm-about[data-about] .hm-chip { animation-play-state: paused; }
+  .hm-about[data-inview="true"] .hm-fan img,
+  .hm-about[data-inview="true"] .hm-chip { animation-play-state: running; }
+  /* chips pop in once */
+  .hm-chip { transition: opacity 400ms ease, scale 700ms cubic-bezier(.3, 1.45, .5, 1); }
+  .hm-chip-2 { transition-delay: 120ms; }
+  .hm-chip-3 { transition-delay: 240ms; }
+  .hm-about[data-about]:not([data-seen]) .hm-chip { opacity: 0; scale: 0.6; }
+}
+@keyframes hm-shuffle {
+  0%, 26%  { transform: translate(0, 0) rotate(0); z-index: 3; filter: none; }
+  33%      { transform: translate(150px, -10px) rotate(14deg); z-index: 3; }
+  34%      { z-index: 1; }
+  40%, 59% { transform: translate(-26px, 8px) rotate(-8deg); z-index: 1; filter: brightness(0.8); }
+  66%, 93% { transform: translate(24px, 6px) rotate(7deg); z-index: 2; filter: brightness(0.86); }
+  100%     { transform: translate(0, 0) rotate(0); z-index: 3; filter: none; }
+}
+@keyframes hm-chip-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (max-width: 639px) {
+  .hm-chip { padding: 6px 10px; font-size: 0.75rem; }
+  .hm-chip-1 { top: 8px; }
+  .hm-chip-3 { bottom: 0; }
+}
