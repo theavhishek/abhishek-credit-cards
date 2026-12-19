@@ -88,3 +88,31 @@
     }
   }, { threshold: 0.12 }).observe(root);
 })();
+
+/* Homepage About panel: same on-screen switch as Explore, plus a one-time count-up of
+   the card and bank numbers (final values come from home.js / the baked HTML). */
+(() => {
+  const root = document.querySelector("[data-about]");
+  if (!root || !("IntersectionObserver" in window)) { root && root.setAttribute("data-seen", ""); return; }
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let counted = false;
+  const countUp = () => {
+    if (counted || still) return;
+    counted = true;
+    root.querySelectorAll("[data-count]").forEach((el) => {
+      const end = parseInt(el.textContent, 10);
+      if (!end) return;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min((now - start) / 1200, 1);
+        el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step); else el.textContent = String(end);
+      };
+      requestAnimationFrame(step);
+    });
+  };
+  new IntersectionObserver(([e]) => {
+    root.dataset.inview = String(e.isIntersecting);
+    if (e.isIntersecting) { root.setAttribute("data-seen", ""); countUp(); }
+  }, { threshold: 0.2 }).observe(root);
+})();
