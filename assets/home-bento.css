@@ -691,3 +691,31 @@ html[data-theme="dark"] .bt-link { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12p
 @media (max-width: 899px) {
   .bt-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Tile pictures in the Explore illustration style (home-bento-art.js;
+   shapes and keyframes come from home-explore.css). Old visuals hide once it runs. ---------- */
+.hm-bento.bw-on .bt-visual > :not(.bw-art) { display: none !important; }
+.bw-art { position: absolute; inset: 0; display: block; }
+.bw-art.ex-art-action { display: flex; }
+.bw-art.ex-art-flow { display: flex; }
+.bt-card-reviews .ex-track { gap: 20px; }
+.bt-card-reviews .ex-track-pos { margin-left: -588px; }
+.bw-card-chip { width: 72px; }
+.bw-card-chip img { width: 62px; height: 35px; border-radius: 4px; object-fit: cover; padding: 0 !important; background: none !important; }
+.bw-brand-chip img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; padding: 0 !important; }
+.bw-label { left: 20px; top: 16px; }
+.bw-legend { display: inline-flex; gap: 3px; }
+.bw-legend i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.hm-bento .bw-chip { max-width: calc(100% - 40px); font-family: var(--site-font); font-weight: 600; }
+.bw-chip > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bw-chip i + span { margin-inline-start: 4px; }
+.bt-card-calendar .ex-gauge-wrap { bottom: 12px; }
+@media (min-width: 900px) {
+  .bt-grid > .bt-card-reviews { order: 1; grid-column: span 2; }
+  .bt-grid > .bt-card-updates { order: 2; grid-column: span 2; }
+  .bt-grid > .bt-card-calendar { order: 3; grid-column: span 2; }
+  .bt-grid > .bt-card-recap { order: 4; grid-column: span 3; }
+  .bt-grid > .bt-card-movies { order: 5; grid-column: span 3; }
+  .bt-grid > .bt-card-support { order: 6; grid-column: span 3; }
+  .bt-grid > .bt-card-deals { order: 7; grid-column: span 3; }
+}
