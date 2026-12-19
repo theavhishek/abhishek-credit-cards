@@ -564,3 +564,7 @@ html[data-theme="dark"] .bt-coupon { background: var(--surface-soft); box-shadow
 @media (max-width: 1023px) {
   .bt-coupon:nth-child(n+4) { display: none; }
 }
+
+/* Same corner as the Explore tiles, About panel and WhatsApp block (2026-12-20). */
+.bt-link { border-radius: 24px; }
+@media (max-width: 639px) { .bt-link { border-radius: 20px; } }
