@@ -564,3 +564,158 @@ html[data-theme="dark"] .bt-coupon { background: var(--surface-soft); box-shadow
 @media (max-width: 1023px) {
   .bt-coupon:nth-child(n+4) { display: none; }
 }
+
+/* ---------- Explore styling (2026-12-19): same frame, centred heading and card
+   edges as the Explore section (home-explore.css), visuals unchanged. ---------- */
+.hm-bento { border-block-start: 0; padding-block-start: 0; }
+.bt-frame {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: 40px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  background: color-mix(in srgb, var(--surface-muted) 50%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+html[data-theme="dark"] .bt-frame { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.bt-head { justify-items: center; text-align: center; }
+.bt-head p { max-width: 42ch; }
+.bt-grid { gap: 14px; margin-top: 36px !important; }
+
+.bt-link,
+html[data-theme="dark"] .bt-link {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 28px -18px rgb(0 0 0 / 0.18);
+  transition: box-shadow 250ms var(--ease);
+}
+html[data-theme="dark"] .bt-link { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -18px rgb(0 0 0 / 0.6); }
+/* Soft top sheen, as on the Explore tiles (replaces the hover wash). */
+.bt-link::after {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 34%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+@media (hover: hover) {
+  .bt-link:hover::after,
+  html[data-theme="dark"] .bt-link:hover::after { background: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 34%); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .bt-link:hover { box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 22px 44px -20px rgb(0 0 0 / 0.28); }
+}
+
+/* Copy: title and text sized like Explore, no big icon, no lift; a small arrow on hover. */
+.bt-icon { display: none; }
+.bt-copy { gap: 6px; padding: 4px 24px 24px; }
+.bt-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.bt-text { font-size: 0.875rem; line-height: 1.6; }
+.bt-go { margin-top: 2px; font-size: 0.8125rem; color: #fc6e20; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bt-copy { translate: none; }
+  .bt-link:hover .bt-copy,
+  .bt-link:focus-visible .bt-copy { translate: none; }
+}
+@media (min-width: 640px) {
+  .bt-frame { padding: 56px 36px 36px; }
+  .bt-grid { margin-top: 48px !important; }
+}
+@media (min-width: 1024px) {
+  .bt-grid { gap: 16px; }
+  .bt-copy { padding: 4px 24px 24px; }
+}
+@media (max-width: 639px) {
+  .bt-frame { border-radius: 28px; }
+  .bt-link { border-radius: 24px; }
+  .bt-copy { padding: 4px 20px 20px; }
+}
+/* The frame makes the tiles a little narrower: shrink the calendar and recap sheet to fit. */
+@media (min-width: 1024px) {
+  .bt-cal { scale: 0.82; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-cal { scale: 0.86; } }
+}
+@media (max-width: 639px) {
+  .bt-cal { scale: 0.8; }
+  .bt-recap-sheet { width: calc(100% - 28px); }
+  .bt-recap-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Component layout (2026-12-19): picture on top, text below, 6-column
+   grid (3+3, 2+2+2, 3+3), as in the BentoFeatures component used for Explore. ---------- */
+.bt-grid > .bt-card { grid-column: auto; }
+.bt-link,
+.bt-card-movies .bt-link,
+.bt-card-recap .bt-link,
+.bt-card-deals .bt-link { justify-content: flex-start; min-height: 0; }
+.bt-visual,
+.bt-card-reviews .bt-visual,
+.bt-card-movies .bt-visual,
+.bt-card-deals .bt-visual {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  flex: none;
+  height: 240px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+.bt-copy,
+.bt-card-movies .bt-copy,
+.bt-card-recap .bt-copy,
+.bt-card-deals .bt-copy { position: relative; z-index: 2; max-width: none; padding: 4px 24px 24px; }
+.bt-go { display: none; }
+
+/* Each picture centred and sized to the 240px area. */
+.bt-marquee { top: 24px; }
+.bt-list { top: 18px; }
+.bt-beam { top: 10px; scale: 0.86; transform-origin: top center; }
+.bt-cal,
+.bt-link:hover .bt-cal { top: 14px; scale: 0.7; }
+.bt-card-recap .bt-recap-sheet,
+.bt-recap-sheet { top: 18px; left: 50%; right: auto; translate: -50% 0; width: min(340px, calc(100% - 40px)); scale: 0.86; transform-origin: top center; }
+.bt-card-movies .bt-deck,
+.bt-deck { top: 26px; left: 50%; right: auto; translate: -50% 0; width: min(380px, calc(100% - 40px)); }
+.bt-deals { top: 14px; left: 50%; right: auto; translate: -50% 0; width: min(380px, calc(100% - 40px)); scale: 0.9; transform-origin: top center; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bt-link:hover .bt-recap-sheet { scale: 0.88; }
+  .bt-link:hover .bt-deals { scale: 0.92; }
+  .bt-link:hover .bt-beam { scale: 0.88; }
+}
+
+@media (min-width: 900px) {
+  .bt-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .bt-grid > .bt-card { grid-column: span 3; }
+  .bt-grid > .bt-card-updates,
+  .bt-grid > .bt-card-support,
+  .bt-grid > .bt-card-calendar { grid-column: span 2; }
+}
+@media (max-width: 899px) {
+  .bt-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Tile pictures in the Explore illustration style (home-bento-art.js;
+   shapes and keyframes come from home-explore.css). Old visuals hide once it runs. ---------- */
+.hm-bento.bw-on .bt-visual > :not(.bw-art) { display: none !important; }
+.bw-art { position: absolute; inset: 0; display: block; }
+.bw-art.ex-art-action { display: flex; }
+.bw-art.ex-art-flow { display: flex; }
+.bt-card-reviews .ex-track { gap: 20px; }
+.bt-card-reviews .ex-track-pos { margin-left: -588px; }
+.bw-card-chip { width: 72px; }
+.bw-card-chip img { width: 62px; height: 35px; border-radius: 4px; object-fit: cover; padding: 0 !important; background: none !important; }
+.bw-brand-chip img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; padding: 0 !important; }
+.bw-label { left: 20px; top: 16px; }
+.bw-legend { display: inline-flex; gap: 3px; }
+.bw-legend i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.hm-bento .bw-chip { max-width: calc(100% - 40px); font-family: var(--site-font); font-weight: 600; }
+.bw-chip > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bw-chip i + span { margin-inline-start: 4px; }
+.bt-card-calendar .ex-gauge-wrap { bottom: 12px; }
+@media (min-width: 900px) {
+  .bt-grid > .bt-card-reviews { order: 1; grid-column: span 2; }
+  .bt-grid > .bt-card-updates { order: 2; grid-column: span 2; }
+  .bt-grid > .bt-card-calendar { order: 3; grid-column: span 2; }
+  .bt-grid > .bt-card-recap { order: 4; grid-column: span 3; }
+  .bt-grid > .bt-card-movies { order: 5; grid-column: span 3; }
+  .bt-grid > .bt-card-support { order: 6; grid-column: span 3; }
+  .bt-grid > .bt-card-deals { order: 7; grid-column: span 3; }
+}
