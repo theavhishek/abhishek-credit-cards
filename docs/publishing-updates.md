@@ -105,6 +105,7 @@ offer:
   link: https://...             # official offer page
   terms: https://...            # official terms and conditions
   verified: 2026-10-14          # the date you checked the official terms
+  checkedAgainst: PNB's official poster   # optional; replaces "the official terms" in the offer box when you checked something else official
 ```
 
 ### Categories
