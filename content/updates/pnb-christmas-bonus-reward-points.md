@@ -22,7 +22,7 @@ offer:
   ends: 2026-12-31
   eligibility: PNB credit cards; apparel, dining, groceries and electronics spends only
   link: https://creditcard.pnb.bank.in/
-  verified: 2026-12-19
+  verified:
 sources:
   - label: PNB "Make a Wish with PNB" Christmas offer poster (creditcard.pnb.bank.in)
     url: https://creditcard.pnb.bank.in/
