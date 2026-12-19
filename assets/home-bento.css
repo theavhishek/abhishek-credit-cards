@@ -638,3 +638,56 @@ html[data-theme="dark"] .bt-link { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12p
   .bt-recap-sheet { width: calc(100% - 28px); }
   .bt-recap-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Component layout (2026-12-19): picture on top, text below, 6-column
+   grid (3+3, 2+2+2, 3+3), as in the BentoFeatures component used for Explore. ---------- */
+.bt-grid > .bt-card { grid-column: auto; }
+.bt-link,
+.bt-card-movies .bt-link,
+.bt-card-recap .bt-link,
+.bt-card-deals .bt-link { justify-content: flex-start; min-height: 0; }
+.bt-visual,
+.bt-card-reviews .bt-visual,
+.bt-card-movies .bt-visual,
+.bt-card-deals .bt-visual {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  flex: none;
+  height: 240px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+.bt-copy,
+.bt-card-movies .bt-copy,
+.bt-card-recap .bt-copy,
+.bt-card-deals .bt-copy { position: relative; z-index: 2; max-width: none; padding: 4px 24px 24px; }
+.bt-go { display: none; }
+
+/* Each picture centred and sized to the 240px area. */
+.bt-marquee { top: 24px; }
+.bt-list { top: 18px; }
+.bt-beam { top: 10px; scale: 0.86; transform-origin: top center; }
+.bt-cal,
+.bt-link:hover .bt-cal { top: 14px; scale: 0.7; }
+.bt-card-recap .bt-recap-sheet,
+.bt-recap-sheet { top: 18px; left: 50%; right: auto; translate: -50% 0; width: min(340px, calc(100% - 40px)); scale: 0.86; transform-origin: top center; }
+.bt-card-movies .bt-deck,
+.bt-deck { top: 26px; left: 50%; right: auto; translate: -50% 0; width: min(380px, calc(100% - 40px)); }
+.bt-deals { top: 14px; left: 50%; right: auto; translate: -50% 0; width: min(380px, calc(100% - 40px)); scale: 0.9; transform-origin: top center; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bt-link:hover .bt-recap-sheet { scale: 0.88; }
+  .bt-link:hover .bt-deals { scale: 0.92; }
+  .bt-link:hover .bt-beam { scale: 0.88; }
+}
+
+@media (min-width: 900px) {
+  .bt-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .bt-grid > .bt-card { grid-column: span 3; }
+  .bt-grid > .bt-card-updates,
+  .bt-grid > .bt-card-support,
+  .bt-grid > .bt-card-calendar { grid-column: span 2; }
+}
+@media (max-width: 899px) {
+  .bt-grid { grid-template-columns: minmax(0, 1fr); }
+}
