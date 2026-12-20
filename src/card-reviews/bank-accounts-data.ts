@@ -6,7 +6,7 @@ export const accountPosts: BlogPost[] = [
   {
     "id": "hsbc-one",
     "title": "HSBC One Account Review",
-    "excerpt": "HSBC’s new middle tier asks for ₹15 lakh with the bank, or a ₹1.5 lakh salary. The interesting part is what counts towards that ₹15 lakh: shares in an HSBC demat account count at market value, so you may not need to…",
+    "excerpt": "HSBC One, HSBC’s new middle tier, asks for ₹15 lakh with the bank or a ₹1.5 lakh salary. The good part: shares in an HSBC demat account count towards the ₹15 lakh. So you may not need to park idle cash at all. Here…",
     "category": "Premium banking",
     "date": "2026-12-20",
     "readTime": 11,
@@ -25,7 +25,7 @@ export const accountPosts: BlogPost[] = [
   {
     "id": "hsbc-one-vs-premier",
     "title": "HSBC One vs HSBC Premier",
-    "excerpt": "Two relationship tiers at the same bank. HSBC One asks for ₹15 lakh, Premier for ₹50 lakh. Here is what each needs, what falling short costs, and what you actually get for the bigger balance.",
+    "excerpt": "HSBC One asks for ₹15 lakh with HSBC, Premier for ₹50 lakh. Here is what each needs, what falling short costs, and what the bigger balance gets you.",
     "category": "Comparison",
     "date": "2026-12-20",
     "readTime": 6,
