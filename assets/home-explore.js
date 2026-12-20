@@ -94,6 +94,7 @@
 (() => {
   const root = document.querySelector("[data-about]");
   if (!root || !("IntersectionObserver" in window)) { root && root.setAttribute("data-seen", ""); return; }
+  if (root.classList.contains("ex-root")) root.classList.add("ex-js");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let counted = false;
   const countUp = () => {
