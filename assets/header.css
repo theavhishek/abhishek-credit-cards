@@ -409,6 +409,8 @@ html[data-theme] body.unified-navbar .nav-tools-link {
 html[data-theme] body.unified-navbar .nav-tools-link .nav-icon { display: block; width: 22px; height: 22px; color: var(--hd-link); }
 /* My card collection leads the sheet across the full width. */
 html[data-theme] body.unified-navbar .nav-tools-link--wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 56px; }
+/* An odd tool left over in the two-column phone grid takes the full last row. */
+html[data-theme] body.unified-navbar .nav-tools-link:not(.nav-tools-link--wide):last-child:nth-child(even) { grid-column: 1 / -1; }
 html[data-theme] body.unified-navbar .nav-tools-link[aria-current] { background: var(--hd-glass-pill); box-shadow: var(--hd-glass-pill-shadow); font-weight: 650; }
 html[data-theme] body.unified-navbar .nav-tools-link[aria-current] .nav-icon { color: #fc6e20; }
 html[data-theme] body.unified-navbar .nav-tools-link:focus-visible { outline: 2px solid var(--focus, #075cff); outline-offset: 2px; }
@@ -432,6 +434,9 @@ html[data-theme] body.unified-navbar .nav-tools-link:focus-visible { outline: 2p
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     transform-origin: 0 0;
+    max-height: calc(100dvh - var(--nav-menu-top, 80px) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   html[data-theme] body.unified-navbar .nav-tools-sheet::backdrop { background: transparent; }
   html[data-theme] body.unified-navbar .nav-tools-link {

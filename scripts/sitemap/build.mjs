@@ -17,7 +17,10 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CHECK = process.argv.includes("--check");
 const FILES = { "/": "home.html", "/bank-support": "support.html" };
-const HUBS = { "/card-reviews": (loc) => loc.startsWith("https://avhishek.in/card-reviews/") };
+const HUBS = {
+  "/card-reviews": (loc) => loc.startsWith("https://avhishek.in/card-reviews/"),
+  "/bank-accounts": (loc) => loc.startsWith("https://avhishek.in/bank-accounts/"),
+};
 
 function fileFor(loc) {
   const path = new URL(loc).pathname.replace(/\/$/, "") || "/";
