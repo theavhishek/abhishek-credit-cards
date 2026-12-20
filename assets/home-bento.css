@@ -568,3 +568,14 @@ html[data-theme="dark"] .bt-coupon { background: var(--surface-soft); box-shadow
 /* Same corner as the Explore tiles, About panel and WhatsApp block (2026-12-20). */
 .bt-link { border-radius: 24px; }
 @media (max-width: 639px) { .bt-link { border-radius: 20px; } }
+
+/* Reviews marquee: one-line titles so the tiles stay clear of the copy below,
+   even when a review has a long title (2026-12-20). */
+.bt-marquee { top: 20px; }
+.bt-review-title {
+  display: block;
+  min-height: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: unset;
+}
