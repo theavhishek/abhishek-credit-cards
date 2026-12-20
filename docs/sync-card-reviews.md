@@ -1,6 +1,8 @@
 # Automatically synchronized card reviews
 
-Review article HTML in card-reviews/*.html is the source of truth.
+Review article HTML in card-reviews/*.html and bank-accounts/*.html is the source of truth.
+Bank account reviews use the same grid on /bank-accounts (data in
+src/card-reviews/bank-accounts-data.ts) and appear on the homepage with card reviews.
 
 When an article on main is edited or a new article is added, GitHub Actions
 automatically updates:

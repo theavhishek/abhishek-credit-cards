@@ -7,7 +7,7 @@ import styles from "./review-tiles.module.css";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const formatDate = (iso: string) => dateFormat.format(new Date(`${iso}T00:00:00Z`));
-const toneOf = (category: string) => ({ Cashback: "cashback", Launched: "launched", "Pre-launch": "prelaunch", Guide: "guide" } as Record<string, string>)[category] ?? "guide";
+const toneOf = (category: string) => ({ Cashback: "cashback", Launched: "launched", "Pre-launch": "prelaunch", Guide: "guide", Comparison: "launched" } as Record<string, string>)[category] ?? "guide";
 
 function Badge({ post }: { post: BlogPost }) {
   return <span className={styles.badge} data-tone={toneOf(post.category)}>{post.category}</span>;

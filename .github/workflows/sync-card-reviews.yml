@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "card-reviews/*.html"
+      - "bank-accounts/*.html"
       - "scripts/reviews/**"
       - "src/card-reviews/**"
       - "src/card-reviews-entry.tsx"
@@ -45,7 +46,7 @@ jobs:
           if [[ -n "$(git status --porcelain)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add home.html card-reviews.html src/card-reviews/blog-grid-data.ts assets/card-reviews-react.js assets/search-index.json
+            git add home.html card-reviews.html bank-accounts.html src/card-reviews/blog-grid-data.ts src/card-reviews/bank-accounts-data.ts assets/card-reviews-react.js assets/search-index.json
             git commit -m "Automatically sync homepage and review listings [skip ci]"
             git push origin HEAD:main
           fi
