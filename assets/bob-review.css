@@ -1,0 +1,45 @@
+/* BOBCARD Cashback review: excluded-MCC checker (assets/bob-calc.js). Uses site and review tokens. */
+.bc-mcc {
+  display: grid;
+  gap: 10px;
+  margin-block: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--rv-radius-md);
+  background: var(--surface);
+}
+.bc-mcc label { font-weight: 600; }
+.bc-mcc-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 220px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--rv-radius-sm);
+  background: var(--page);
+  font-family: var(--site-mono);
+}
+.bc-mcc-field span { color: var(--muted); font-size: var(--rv-fs-small); }
+.bc-mcc-field input {
+  inline-size: 100%;
+  min-block-size: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem;
+  letter-spacing: 0.08em;
+}
+.bc-mcc-field input:focus { outline: none; }
+.bc-mcc-field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.bc-mcc output {
+  display: block;
+  padding: 12px 14px;
+  border-radius: var(--rv-radius-sm);
+  background: var(--surface-muted);
+  font-size: var(--rv-fs-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.bc-mcc output strong { color: var(--text); }

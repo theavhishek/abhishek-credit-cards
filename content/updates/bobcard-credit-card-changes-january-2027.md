@@ -11,6 +11,7 @@ effective:
   - date: 2027-01-05
     label: "Fewer points, ₹99 redemption fee and a DCC fee"
 issuer: BOBCARD
+reviews: [bobcard-cashback-credit-card]
 image: /assets/updates/bobcard-credit-card-changes-january-2027.jpg
 imageAlt: BOBCARD letter, Revision to product features, benefits and charges effective from 05-01-2027, page 1 showing the reward point rounding change and the Eterna milestone moving from ₹5,00,000 to ₹8,00,000
 tags: [bobcard, bank of baroda, eterna, hpcl energie, reward points, reward redemption fee, dcc, dynamic currency conversion, emi, card replacement, milestone, fees and charges, devaluation]

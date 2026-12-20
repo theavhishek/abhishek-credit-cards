@@ -175,6 +175,16 @@ export const PAGES = [
     visual: { photo: "/assets/reviews/hdfc-pixel-times-rush-move-credit-card.jpg" },
   },
   {
+    file: "bobcard-cashback-credit-card.jpg",
+    alt: "BOBCARD Cashback credit card review by Abhishek Meena: 5% online, 1% elsewhere, ₹1,500 cap on the extra 4%, ₹499 fee",
+    eyebrow: "Card review",
+    title: "BOBCARD Cashback",
+    subtitle: "5% online, 1% on the rest. The ₹1,500 cap is only on the extra 4%.",
+    stats: [["5%", "on domestic online"], ["₹1,875", "a statement at the full 5%"], ["₹499", "+ GST a year"]],
+    glass: true,
+    visual: { photo: "/assets/reviews/bobcard-cashback-credit-card.jpg" },
+  },
+  {
     file: "kotak-zepto-credit-card.jpg",
     alt: "Kotak × Zepto credit card review by Abhishek Meena: 10% on Zepto, 15% with Club, ₹1,500 cap on other cashback, ₹899 fee",
     eyebrow: "Card review",

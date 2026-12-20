@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://avhishek.in/card-reviews</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -184,6 +184,15 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://avhishek.in/assets/reviews/hdfc-pixel-times-rush-move-credit-card.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://avhishek.in/card-reviews/bobcard-cashback-credit-card</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://avhishek.in/assets/reviews/bobcard-cashback-credit-card.jpg</image:loc>
     </image:image>
   </url>
   <url>
