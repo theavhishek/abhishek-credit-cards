@@ -86,7 +86,7 @@
     } else {
       stopGauge();
     }
-  }, { threshold: 0.12 }).observe(root);
+  }, { threshold: root.hasAttribute("data-ex-tall") ? 0 : 0.12 }).observe(root);
 })();
 
 /* Homepage About panel: same on-screen switch as Explore, plus a one-time count-up of
