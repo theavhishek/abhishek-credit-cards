@@ -1,0 +1,103 @@
+/* ==========================================================================
+   /tools page (2026-12-20): tool tiles in the homepage Explore style, picture on
+   top, title and text below. Reuses home-explore.css for the shared pictures
+   (bill pay track, EMI gauge, UPI button, No-cost coins, escalation flow) and
+   adds four of its own: receipt, tickets, deal countdown, bank orbit.
+   ========================================================================== */
+.tl-root.ex-root { margin-top: 0; padding-block-start: 0; border-block-start: 0; }
+.tl-grid { gap: 16px; margin: 20px 0 0 !important; }
+@media (min-width: 640px) {
+  .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl-grid .ex-card { grid-column: auto; }
+  .tl-grid .ex-card.ex-wide { grid-column: 1 / -1; }
+}
+.tl-grid .ex-link { border-radius: 24px; }
+.tl-grid .ex-title { font-size: 1.25rem; }
+.tl-grid li { margin: 0; padding: 0; }
+.tl-grid li::before { content: none; }
+.lg-section a.ex-link { color: var(--ex-ink); font-weight: inherit; text-decoration: none; }
+@media (max-width: 639px) { .tl-grid .ex-link { border-radius: 20px; } }
+
+/* Other tiles on the page get the same corner. */
+.tl-root .rp-tile, .tl-root .rp-review { border-radius: 24px; }
+
+/* shared */
+.tl-glow {
+  position: absolute; left: 50%; top: 55%; width: 260px; height: 160px; translate: -50% -50%;
+  border-radius: 50%; background: color-mix(in srgb, var(--ex-accent) 30%, transparent);
+  filter: blur(36px); opacity: .55; animation: ex-breathe 4.4s ease-in-out infinite;
+}
+.tl-hub { position: absolute; left: 50%; top: 46%; translate: -50% -50%; display: grid; place-items: center; }
+
+/* Transaction charges: a receipt with a scan line, the fee row and the free row lighting in turn */
+.tl-art-receipt { display: grid; place-items: center; }
+.tl-receipt {
+  position: relative; display: grid; gap: 8px; width: 236px; padding: 14px 14px 18px;
+  border-radius: 14px; background: var(--ex-chip); color: var(--text); overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 16px 32px -16px rgb(0 0 0 / .35);
+  animation: tl-float 6s ease-in-out infinite;
+}
+.tl-r-head { font-size: .8125rem; font-weight: 600; color: var(--muted); padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+.tl-r-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; font-size: .875rem; font-weight: 550; }
+.tl-r-row img { width: 22px; height: 22px; border-radius: 6px; background: #fff; object-fit: contain; }
+.tl-r-row b { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; font-size: .8125rem; }
+.tl-r-row .is-fee { color: #dc2626; background: color-mix(in srgb, #dc2626 12%, transparent); }
+.tl-r-row .is-free { color: #16a34a; background: color-mix(in srgb, #16a34a 14%, transparent); }
+.tl-r-1 { animation: tl-row 4.8s ease-in-out infinite; }
+.tl-r-2 { animation: tl-row 4.8s ease-in-out -2.4s infinite; }
+.tl-r-edge { position: absolute; left: 0; right: 0; bottom: -6px; height: 12px; background: radial-gradient(circle at 6px 0, transparent 5px, var(--ex-chip) 5.5px) 0 0 / 12px 12px repeat-x; }
+.tl-scan { position: absolute; left: 0; right: 0; top: 0; height: 36px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ex-accent) 22%, transparent), transparent); animation: tl-scan 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes tl-scan { 0% { translate: 0 -40px; } 100% { translate: 0 150px; } }
+@keyframes tl-row { 0%, 40%, 100% { background: transparent; } 12%, 30% { background: color-mix(in srgb, var(--text) 6%, transparent); } }
+@keyframes tl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* Movie offers: three tickets shuffle like a deck */
+.tl-art-tickets { display: grid; place-items: center; }
+.tl-deck { position: relative; width: 220px; height: 96px; }
+.tl-ticket {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 0 18px;
+  border-radius: 14px; background: var(--ex-chip); color: var(--text); font-weight: 650; font-size: .9375rem;
+  box-shadow: 0 0 0 1px var(--line), 0 14px 28px -14px rgb(0 0 0 / .4);
+  animation: tl-shuffle 7.5s cubic-bezier(.65, 0, .35, 1) infinite;
+  animation-delay: calc(var(--k) * -2.5s);
+}
+.tl-ticket img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+.tl-ticket i { position: absolute; right: 52px; top: 10px; bottom: 10px; border-left: 2px dashed var(--line); }
+.tl-ticket::before, .tl-ticket::after { content: ""; position: absolute; right: 45px; width: 16px; height: 16px; border-radius: 50%; background: var(--ex-card); }
+.tl-ticket::before { top: -8px; } .tl-ticket::after { bottom: -8px; }
+@keyframes tl-shuffle {
+  0%, 26%  { transform: translate(0, 0) rotate(0); z-index: 3; }
+  33%      { transform: translate(0, -70px) rotate(-6deg); z-index: 3; }
+  34%      { z-index: 1; }
+  42%, 59% { transform: translate(0, 26px) scale(.88); z-index: 1; filter: brightness(.82); }
+  66%, 93% { transform: translate(0, 13px) scale(.94); z-index: 2; filter: brightness(.9); }
+  100%     { transform: translate(0, 0) rotate(0); z-index: 3; filter: none; }
+}
+
+/* CRED and slice deals: logos swap in an orange halo, live countdown to midnight IST */
+.tl-swap { position: relative; display: block; width: 76px; height: 76px; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--ex-accent) 70%, transparent); }
+.tl-swap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tl-swap-b { animation: tl-swap 6s ease-in-out infinite; }
+@keyframes tl-swap { 0%, 42% { opacity: 0; scale: 1.08; } 50%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.08; } }
+.tl-swap-a { animation: none; }
+.tl-clock {
+  position: absolute; left: 50%; bottom: 16px; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap; font-size: .8125rem; font-weight: 550; color: var(--muted);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.tl-clock b { color: var(--text); font-family: var(--site-mono); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Bank support: bank logos orbit a support tile */
+.tl-ring { position: absolute; left: 50%; top: 46%; width: 210px; height: 210px; margin: -105px 0 0 -105px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--text) 14%, transparent); animation: tl-spin 30s linear infinite; }
+.tl-orb { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; transform: rotate(calc(var(--k) * 45deg)) translateY(-105px) rotate(calc(var(--k) * -45deg)); }
+.tl-orb > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--ex-card), 0 8px 16px -6px rgb(0 0 0 / .35); animation: tl-spin 30s linear infinite reverse; }
+.tl-orb img { width: 70%; height: 70%; object-fit: contain; }
+.tl-phone { width: 76px; height: 76px; border-radius: 22px; }
+@keyframes tl-spin { to { rotate: 360deg; } }
+.tl-art-orbit { height: 262px; }
+.tl-art-orbit .tl-ring, .tl-art-orbit .tl-hub { top: 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-root [data-ex-anim], .tl-r-1, .tl-r-2 { animation: none !important; }
+  .tl-ticket:not(:first-child) { opacity: 0; }
+}
