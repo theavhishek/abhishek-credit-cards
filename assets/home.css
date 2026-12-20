@@ -1203,55 +1203,37 @@ html[data-theme="dark"] .hm-chip { background: #1b1b1f; }
   .hm-chip-3 { bottom: 0; }
 }
 
-/* ---------- Who's behind this, rebuilt as Explore tiles (2026-12-20, his "you tell me"):
-   same heading, grid, tile edges and motion as Explore, so the homepage reads as one design.
-   The old .hm-about panel rules above are no longer used by home.html. ---------- */
-.hm .hm-about2 { margin-top: 64px; }
-@media (max-width: 719px) { .hm .hm-about2 { margin-top: 48px; } }
-.hm-about2 .ex-head p [data-count] { font-variant-numeric: tabular-nums; }
-.ab-note { margin: 18px 0 0 !important; font-size: .8125rem; color: var(--muted); }
-.ab-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-
-/* About me: the three photos shuffle like a deck */
-.ab-art-me { display: grid; place-items: center; }
-.ab-glow { position: absolute; left: 50%; top: 55%; width: 220px; height: 140px; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--ex-accent, #fc6e20) 30%, transparent); filter: blur(34px); opacity: .5; animation: ex-breathe 4.4s ease-in-out infinite; }
-.ab-deck { position: relative; display: block; width: 104px; height: 165px; }
-.ab-deck img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 3px var(--ex-card, var(--surface)), 0 14px 24px -12px rgb(0 0 0 / .5); animation: ab-shuffle 9s cubic-bezier(.65, 0, .35, 1) infinite; animation-delay: calc(var(--k) * -3s); }
-@keyframes ab-shuffle {
-  0%, 26%   { transform: translateX(0) rotate(0deg) scale(1); z-index: 3; filter: none; }
-  33%, 59%  { transform: translateX(-62px) rotate(-11deg) scale(.9); z-index: 1; filter: brightness(.8); }
-  66%, 92%  { transform: translateX(62px) rotate(11deg) scale(.9); z-index: 2; filter: brightness(.86); }
-  100%      { transform: translateX(0) rotate(0deg) scale(1); z-index: 3; filter: none; }
+/* ---------- Who's behind this, v3 (2026-12-20, his "you tell me", no tiles): one panel.
+   His photo in front, three real cards slide out from behind it when the panel comes into
+   view and then sway gently, a soft orange glow, and one count badge. Text unchanged. ---------- */
+.hm-about3 .ab3-visual { position: relative; display: block; width: 100%; max-width: 440px; height: 360px; margin-inline: auto; }
+.ab3-glow { position: absolute; left: 50%; top: 50%; width: 300px; height: 220px; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, #fc6e20 28%, transparent); filter: blur(46px); opacity: .55; }
+.ab3-photo { position: absolute; left: 50%; top: 50%; z-index: 2; width: 180px; height: 286px; translate: -50% -52%; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 4px var(--surface), 0 26px 50px -22px rgb(0 0 0 / .55); }
+html[data-theme="dark"] .ab3-photo { box-shadow: 0 0 0 4px var(--page), 0 26px 50px -22px rgb(0 0 0 / .8); }
+.ab3-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ab3-cards img { position: absolute; left: 50%; top: 50%; z-index: 1; width: 120px; height: auto; margin: -95px 0 0 -60px; border-radius: 9px; box-shadow: 0 16px 28px -14px rgb(0 0 0 / .55); transition: transform 900ms cubic-bezier(.3, 1.3, .5, 1); transition-delay: calc(var(--k) * 120ms + 200ms); }
+.hm-about3[data-seen] .ab3-cards img[style*="--k:0"] { transform: translate(-118px, 10px) rotate(-16deg); }
+.hm-about3[data-seen] .ab3-cards img[style*="--k:1"] { transform: translate(118px, 4px) rotate(14deg); }
+.hm-about3[data-seen] .ab3-cards img[style*="--k:2"] { transform: translate(78px, -78px) rotate(30deg); z-index: 0; }
+.ab3-cards img { animation: ab3-sway 6s ease-in-out infinite; animation-delay: calc(var(--k) * -2s); animation-play-state: paused; }
+.ab3-photo, .ab3-glow { animation: ab3-float 6s ease-in-out infinite; animation-play-state: paused; }
+.ab3-glow { animation-name: ab3-glow; }
+.hm-about3[data-inview="true"] .ab3-cards img,
+.hm-about3[data-inview="true"] .ab3-photo,
+.hm-about3[data-inview="true"] .ab3-glow { animation-play-state: running; }
+@keyframes ab3-sway { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes ab3-float { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
+@keyframes ab3-glow { 0%, 100% { opacity: .45; scale: 1; } 50% { opacity: .65; scale: 1.06; } }
+.ab3-badge { position: absolute; left: 50%; bottom: 14px; z-index: 3; translate: -50% 0; display: inline-flex; align-items: baseline; gap: 4px; padding: 8px 16px; border-radius: 999px; white-space: nowrap; background: linear-gradient(180deg, #fd8a4a, #e85d12); color: #fff; font-size: .875rem; font-weight: 600; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 12px 24px -10px rgb(252 110 32 / .7); }
+.ab3-badge b { font-family: var(--font-heading); font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 719px) {
+  .hm-about3 .ab3-visual { height: 320px; }
+  .ab3-photo { width: 160px; height: 254px; }
+  .ab3-cards img { width: 104px; margin: -82px 0 0 -52px; }
+  .hm-about3[data-seen] .ab3-cards img[style*="--k:0"] { transform: translate(-100px, 10px) rotate(-16deg); }
+  .hm-about3[data-seen] .ab3-cards img[style*="--k:1"] { transform: translate(100px, 4px) rotate(14deg); }
+  .hm-about3[data-seen] .ab3-cards img[style*="--k:2"] { transform: translate(64px, -66px) rotate(30deg); }
 }
-
-/* Cards: real card images slide behind the count */
-.ab-art-cards { display: block; }
-.ab-row-mask { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
-.ab-row { display: flex; gap: 12px; width: max-content; animation: ab-row 36s linear infinite; }
-.ab-row img { width: 72px; height: auto; border-radius: 7px; opacity: .8; box-shadow: 0 8px 16px -10px rgb(0 0 0 / .5); }
-@keyframes ab-row { to { transform: translateX(-50%); } }
-.ab-art-cards .ex-hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
-.ab-count { flex-direction: column; gap: 0; color: #fff; line-height: 1; }
-.ab-count b { font-family: var(--font-heading); font-size: 2rem; letter-spacing: -.03em; }
-.ab-count small { font-size: .6875rem; font-weight: 700; opacity: .9; margin-top: 2px; }
-
-/* Follow: three real links that float */
-.ab-follow { cursor: default; }
-.ab-art-follow { display: grid; place-items: center; }
-.ab-social { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; gap: 10px; justify-items: center; }
-.ab-social a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; border-radius: 999px; background: var(--ex-chip, var(--surface)); box-shadow: 0 0 0 1px var(--line), 0 10px 20px -12px rgb(0 0 0 / .35); color: var(--text); font-weight: 650; font-size: .875rem; text-decoration: none; animation: ab-float 5s ease-in-out infinite; animation-delay: calc(var(--k) * -1.6s); transition: box-shadow 200ms var(--ease); }
-.ab-social a:nth-child(2) { translate: 26px 0; }
-.ab-social a:nth-child(3) { translate: -18px 0; }
-.ab-social a svg, .ab-social a i { display: grid; place-items: center; width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--text); color: var(--page); font-style: normal; font-weight: 800; font-size: .75rem; }
-.ab-social a:nth-child(2) i { background: #e5332a; color: #fff; }
-.ab-social a:nth-child(3) i { background: #fc6e20; color: #fff; }
-@media (hover: hover) { .ab-social a:hover { box-shadow: 0 0 0 1px var(--line-strong), 0 12px 24px -12px rgb(0 0 0 / .45); } }
-@keyframes ab-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-.ab-social a { animation-play-state: paused; }
-.ex-root[data-inview="true"] .ab-social a { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) {
-  .ab-deck img, .ab-row, .ab-social a, .ab-glow { animation: none !important; }
-  .ab-deck img[style*="--k:0"] { transform: translateX(-62px) rotate(-11deg) scale(.9); }
-  .ab-deck img[style*="--k:1"] { transform: translateX(62px) rotate(11deg) scale(.9); }
+  .ab3-cards img, .ab3-photo, .ab3-glow { animation: none !important; transition: none !important; }
 }
-html[data-theme="dark"] .ab-row img { opacity: .6; }
