@@ -22,15 +22,11 @@ offer:
   starts: 2026-12-19
   ends: 2026-12-31
   eligibility: PNB credit cards, except co-branded, Micro, GCC-MCC, Corporate and Svanidhi cards
-  link: https://creditcard.pnb.bank.in/
   terms: https://creditcard.pnb.bank.in/Documents/weekend-offer-tc.pdf
   verified: 2026-12-20
 sources:
   - label: PNB Christmas offer terms and conditions (19 to 31 December 2026)
     url: https://creditcard.pnb.bank.in/Documents/weekend-offer-tc.pdf
-    kind: official
-  - label: PNB "Make a Wish with PNB" Christmas offer poster (spend slabs)
-    url: https://creditcard.pnb.bank.in/
     kind: official
 ---
 PNB is giving bonus reward points on top of your normal points for Christmas spends.
