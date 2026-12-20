@@ -6,6 +6,7 @@ summary: Spend ₹5,000 to ₹30,000 on apparel, dining, groceries or electronic
 seoDescription: "PNB Christmas offer: spend ₹5,000 to ₹30,000 on apparel, dining, groceries or electronics from 19 to 31 Dec 2026 for up to 3,000 bonus points (2.5% back)."
 category: spend-offer
 published: 2026-12-19
+updated: 2026-12-20
 issuer: Punjab National Bank
 tags: [christmas, christmas offer, bonus reward points, make a wish with pnb, festive offer, pnb]
 tile:
@@ -20,20 +21,17 @@ offer:
   minSpend: ₹5,000 on eligible categories
   starts: 2026-12-19
   ends: 2026-12-31
-  eligibility: PNB credit cards; apparel, dining, groceries and electronics spends only
-  link: https://creditcard.pnb.bank.in/
-  verified: 2026-12-19
-  checkedAgainst: PNB's official social media poster
+  eligibility: PNB credit cards, except co-branded, Micro, GCC-MCC, Corporate and Svanidhi cards
+  terms: https://creditcard.pnb.bank.in/Documents/weekend-offer-tc.pdf
+  verified: 2026-12-20
 sources:
-  - label: PNB "Make a Wish with PNB" Christmas offer poster, posted on PNB's official social media
-    url: https://creditcard.pnb.bank.in/
+  - label: PNB Christmas offer terms and conditions (19 to 31 December 2026)
+    url: https://creditcard.pnb.bank.in/Documents/weekend-offer-tc.pdf
     kind: official
 ---
-PNB is running a Christmas bonus on its credit cards from 19 to 31 December 2026. Spend on apparel, dining, groceries or electronics and you get bonus reward points on top.
+PNB is giving bonus reward points on top of your normal points for Christmas spends.
 
 ## What you get
-
-PNB values each reward point at ₹0.25, so every slab works out to the same 2.5% back.
 
 | Spend | Bonus points | Return |
 | --- | --- | --- |
@@ -42,14 +40,19 @@ PNB values each reward point at ₹0.25, so every slab works out to the same 2.5
 | ₹20,000 | 2,000 (₹500) | 2.5% |
 | ₹30,000 | 3,000 (₹750) | 2.5% |
 
-The slabs are steps, so spending between them earns less. ₹9,999 still only reaches the ₹5,000 slab (500 points), which works out to about 1.25%. Plan your spends to land on a slab.
+Spending between slabs earns less. ₹9,999 still gets only 500 points, about 1.25%.
 
 ## Where it counts
 
-Only apparel, dine-in restaurants, groceries and electronics. The merchant's category code (MCC) decides this, not the shop's name, so an electronics purchase billed under some other code won't count.
+Only spends that the merchant codes (MCC) as **apparel, dine-in, groceries or electronics** count. PNB's terms name these four categories but don't list the MCC numbers. If a shop is coded under some other category, you get no bonus, and PNB says it isn't responsible for the merchant's coding.
+
+## Good to know
+
+- You get the bonus **once per card**, so only one slab, not one for every ₹5,000.
+- Points are credited by **31 January 2027**.
+- If you cancel or return any part of an order, PNB takes the bonus back.
+- PNB can change or end the offer at any time.
 
 ## What I'd do
 
-2.5% on top of your normal points is decent for a PNB card. If you're buying a phone, a laptop or Christmas gifts anyway, take your spend to the nearest slab, ₹10,000, ₹20,000 or ₹30,000, and stop there.
-
-PNB hasn't put the full terms for this offer on its website yet. The poster doesn't say whether one big purchase counts or how spends add up, which cards are left out, or when the points get credited. Its last few spend offers ran once per card and left out co-branded cards. I'll update this post when PNB publishes the terms.
+If you're buying a phone, a laptop or Christmas gifts anyway, take your spend to the slab that fits, ₹10,000, ₹20,000 or ₹30,000, and stop there. Nothing above ₹30,000 earns more bonus.
