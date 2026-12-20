@@ -1,13 +1,29 @@
 import { createRoot } from "react-dom/client";
 import { BlogGrid } from "./card-reviews/blog-grid";
 import { blogCategories } from "./card-reviews/blog-grid-data";
+import { accountCategories, accountPosts } from "./card-reviews/bank-accounts-data";
 import "./card-reviews/review-shell.css";
 import { SiteBreadcrumb } from "./components/ui/breadcrumb";
 import { mountArcTabs } from "./arc-tabs-mount";
 
-const root = document.querySelector("#card-reviews-root");
+const root = document.querySelector<HTMLElement>("#card-reviews-root");
 
-if (root) {
+// /bank-accounts reuses the same grid, with its own posts and wording.
+if (root?.dataset.section === "bank-accounts") {
+  createRoot(root).render(
+    <>
+      <SiteBreadcrumb items={[{ label: "Bank accounts" }]} />
+      <BlogGrid
+        eyebrow="Savings, salary and premium banking"
+        title="Bank accounts"
+        description="Independent notes by Abhishek Meena on bank accounts in India: what they ask you to keep, what they charge, and which perks you actually get."
+        posts={accountPosts}
+        categories={accountCategories}
+        getHref={(post) => "/bank-accounts/" + post.id}
+      />
+    </>,
+  );
+} else if (root) {
   createRoot(root).render(
     <>
       <SiteBreadcrumb items={[{ label: "Card reviews" }]} />
