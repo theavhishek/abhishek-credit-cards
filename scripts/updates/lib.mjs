@@ -493,7 +493,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       if (d[key] != null && (!Array.isArray(d[key]) || d[key].some((v) => typeof v !== "string"))) fail(`"${key}" must be a list, like [one, two].`);
     }
     if (Array.isArray(d.reviews)) for (const rv of d.reviews) {
-      if (typeof rv === "string" && !fs.existsSync(path.join(ROOT, "card-reviews", `${rv}.html`))) fail(`reviews "${rv}" doesn't match a page in card-reviews/.`);
+      if (typeof rv === "string" && !["card-reviews", "bank-accounts"].some((dir) => fs.existsSync(path.join(ROOT, dir, `${rv}.html`)))) fail(`reviews "${rv}" doesn't match a page in card-reviews/ or bank-accounts/.`);
     }
     // Effective dates (devaluations): when each change takes effect, shown on the /updates devaluation calendar.
     let effective = [];

@@ -19,6 +19,8 @@ const HOME = "home.html";
 const BAND_PAGES = [
   "card-reviews.html",
   ...fs.readdirSync(path.join(ROOT, "card-reviews")).filter((f) => f.endsWith(".html")).sort().map((f) => `card-reviews/${f}`),
+  "bank-accounts.html",
+  ...fs.readdirSync(path.join(ROOT, "bank-accounts")).filter((f) => f.endsWith(".html")).sort().map((f) => `bank-accounts/${f}`),
   "support.html",
   "pay-credit-card-bill.html",
   "movie-offers.html",

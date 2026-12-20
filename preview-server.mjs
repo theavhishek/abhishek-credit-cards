@@ -65,6 +65,8 @@ const server = http.createServer((req, res) => {
     pathname = "/portfolio.html";
   } else if (pathname === "/card-reviews") {
     pathname = "/card-reviews.html";
+  } else if (pathname === "/bank-accounts") {
+    pathname = "/bank-accounts.html";
   } else if (pathname === "/bank-support" || pathname === "/support") {
     pathname = "/support.html";
   } else if (pathname === "/updates") {
