@@ -16,9 +16,9 @@ export const accountPosts: BlogPost[] = [
       "avatar": "/assets/abhishek-face-96.jpg"
     },
     "image": {
-      "src": "/assets/reviews/hsbc-one.jpg",
+      "src": "/assets/reviews/hsbc-one.jpg?v=2",
       "alt": "HSBC One Account Review",
-      "srcset": "/assets/reviews/hsbc-one-800.webp 800w, /assets/reviews/hsbc-one-1200.webp 1200w, /assets/reviews/hsbc-one.jpg 1600w"
+      "srcset": "/assets/reviews/hsbc-one-800.webp?v=2 800w, /assets/reviews/hsbc-one-1200.webp?v=2 1200w, /assets/reviews/hsbc-one.jpg?v=2 1600w"
     },
     "featured": false
   },
@@ -35,9 +35,9 @@ export const accountPosts: BlogPost[] = [
       "avatar": "/assets/abhishek-face-96.jpg"
     },
     "image": {
-      "src": "/assets/reviews/hsbc-one-vs-premier.jpg",
+      "src": "/assets/reviews/hsbc-one-vs-premier.jpg?v=2",
       "alt": "HSBC One vs HSBC Premier",
-      "srcset": "/assets/reviews/hsbc-one-vs-premier-800.webp 800w, /assets/reviews/hsbc-one-vs-premier-1200.webp 1200w, /assets/reviews/hsbc-one-vs-premier.jpg 1600w"
+      "srcset": "/assets/reviews/hsbc-one-vs-premier-800.webp?v=2 800w, /assets/reviews/hsbc-one-vs-premier-1200.webp?v=2 1200w, /assets/reviews/hsbc-one-vs-premier.jpg?v=2 1600w"
     },
     "featured": false
   }

@@ -11,7 +11,7 @@ issuer: HSBC
 tags: [hsbc, hsbc one, hsbc india, savings account, premium banking, total relationship balance, trb, salary account, demat, taj neupass gold, starbucks gold, adani meet and assist, hsbc premier]
 reviews: [hsbc-one]
 image: /assets/reviews/hsbc-one.jpg
-imageAlt: "HSBC One: a ₹15 lakh relationship balance built from savings, fixed deposits, mutual funds, shares in an HSBC demat account and life insurance."
+imageAlt: "HSBC One: what ₹15 lakh with HSBC gets you, including Taj NeuPass Gold, Starbucks Gold, airport meet and assist, health check-ups, a free debit card and global transfers."
 cta:
   label: Read my full HSBC One review
   url: https://avhishek.in/bank-accounts/hsbc-one

@@ -301,7 +301,7 @@ export const PAGES = [
     subtitle: "Eligibility, the demat route, benefits, charges and the catches.",
     stats: [["₹15L", "relationship balance"], ["₹1.5L", "salary route"], ["₹1,500", "max fee a quarter"]],
     glass: true,
-    visual: { photo: "/assets/reviews/hsbc-one.jpg" },
+    visual: { photo: "/assets/reviews/hsbc-one.jpg", position: "100% 50%" },
   },
   {
     file: "hsbc-one-vs-premier.jpg",
@@ -311,7 +311,7 @@ export const PAGES = [
     subtitle: "Eligibility, salary routes, travel perks, debit cards and fees.",
     stats: [["₹15L", "One balance"], ["₹50L", "Premier balance"], ["₹3L", "Premier salary"]],
     glass: true,
-    visual: { photo: "/assets/reviews/hsbc-one-vs-premier.jpg" },
+    visual: { photo: "/assets/reviews/hsbc-one-vs-premier.jpg", position: "100% 50%" },
   },
   {
     file: "bank-accounts.jpg",
@@ -320,6 +320,6 @@ export const PAGES = [
     title: "Bank account reviews",
     subtitle: "Savings, salary and premium banking, with every condition checked.",
     glass: true,
-    visual: { photo: "/assets/reviews/hsbc-one.jpg" },
+    visual: { photo: "/assets/reviews/hsbc-one.jpg", position: "100% 50%" },
   },
 ];
