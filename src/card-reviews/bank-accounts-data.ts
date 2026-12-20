@@ -16,9 +16,9 @@ export const accountPosts: BlogPost[] = [
       "avatar": "/assets/abhishek-face-96.jpg"
     },
     "image": {
-      "src": "/assets/reviews/hsbc-one.jpg?v=2",
+      "src": "/assets/reviews/hsbc-one.jpg?v=3",
       "alt": "HSBC One Account Review",
-      "srcset": "/assets/reviews/hsbc-one-800.webp?v=2 800w, /assets/reviews/hsbc-one-1200.webp?v=2 1200w, /assets/reviews/hsbc-one.jpg?v=2 1600w"
+      "srcset": "/assets/reviews/hsbc-one-800.webp?v=3 800w, /assets/reviews/hsbc-one-1200.webp?v=3 1200w, /assets/reviews/hsbc-one.jpg?v=3 1600w"
     },
     "featured": false
   },
