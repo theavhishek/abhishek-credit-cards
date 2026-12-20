@@ -176,10 +176,74 @@
 
 /* Amex -> Air India: real logos in the bubbles (2026-12-20, his ask) */
 .tl-pt { overflow: hidden; background: #fff; }
-.tl-pt-a { background: #fff; }
-.tl-pt-a img { object-fit: contain; padding: 9px; }
+.tl-pt-a { background: #006fcf; }
+.tl-pt-a img { object-fit: contain; padding: 0; }
 .tl-pt img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tl-pt-lab { position: absolute; top: 138px; width: 110px; translate: -26px 0; white-space: nowrap; text-align: center; font-size: .6875rem; font-weight: 600; color: var(--muted); }
 .tl-pt-lab-a { left: calc(50% - 130px); }
 .tl-pt-lab-b { left: calc(50% + 72px); }
 .tl-art-convert .tl-ratio { bottom: auto; top: 22px; }
+
+/* Round 2 (2026-12-20, his screenshot): bank logos and real graphics on the
+   HDFC FD, SBI fee and BizBlack tiles; Before/After now changes the figures. */
+.tl-logo-tile { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 10px 22px -10px rgb(0 0 0 / .45); }
+.tl-logo-tile img { width: 40px; height: 40px; display: block; }
+.tl-fd-logo { position: relative; display: grid; place-items: center; width: 96px; height: 96px; flex: none; }
+.tl-fd-logo .ex-halo-outer { width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 28px; }
+
+/* HDFC FD: logo, then FD bar -> coins -> card limit bar */
+.tl-art-fd { display: flex !important; align-items: center; justify-content: center; gap: 18px; padding-inline: 18px; }
+.tl-art-fd .tl-fd { width: min(230px, 56%); }
+.tl-coin { position: absolute; left: 34%; top: 24px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 32% 26%, #fde68a, #f59e0b 60%, #b45309); color: #fff; font-size: .6875rem; font-weight: 800; opacity: 0; animation: tl-coin 4.4s ease-in infinite; animation-delay: calc(var(--k) * .5s); }
+.tl-coin[style*="--k:1"] { left: 62%; }
+@keyframes tl-coin { 0%, 8% { opacity: 0; translate: 0 0; } 14% { opacity: 1; } 34% { opacity: 1; translate: 0 44px; } 40%, 100% { opacity: 0; translate: 0 48px; } }
+
+/* SBI: fuel and transport, both charged 1% */
+.tl-art-fuel { display: grid !important; place-items: center; }
+.tl-sbi { display: flex; align-items: center; gap: 22px; }
+.tl-side { position: relative; display: grid; justify-items: center; gap: 6px; }
+.tl-side-tile { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; color: #fff; background: linear-gradient(150deg, color-mix(in srgb, var(--ex-accent) 72%, #fff), var(--ex-accent) 55%, color-mix(in srgb, var(--ex-accent) 88%, #000)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 10px 20px -10px color-mix(in srgb, var(--ex-accent) 70%, transparent); animation: tl-float 5s ease-in-out infinite; }
+.tl-side-b .tl-side-tile { animation-delay: -2.5s; }
+.tl-side-lab { font-size: .6875rem; font-weight: 600; color: var(--muted); }
+.tl-side .tl-fee { position: absolute; left: 50%; top: -30px; translate: -50% 0; white-space: nowrap; padding: 3px 8px; font-size: .6875rem; animation: tl-feepop 4s ease infinite; opacity: 0; }
+.tl-side-b .tl-fee { animation-delay: 2s; }
+@keyframes tl-feepop { 0% { opacity: 0; transform: translateY(6px) scale(.9); } 10%, 40% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(-4px); } }
+.tl-logo-sbi { background: #fff; }
+
+/* BizBlack: real card + toggle that switches the numbers */
+.tl-art-switch { gap: 34px !important; padding-inline: 20px; }
+.tl-bb-card { width: 172px; height: auto; border-radius: 12px; rotate: -6deg; box-shadow: 0 18px 30px -14px rgb(0 0 0 / .6); animation: tl-float 6s ease-in-out infinite; }
+.tl-bb { display: grid; gap: 12px; justify-items: start; }
+.tl-bb-panel { display: grid; gap: 2px; }
+.tl-bb-lab { font-size: .6875rem; font-weight: 600; color: var(--muted); }
+.tl-bb-vals, .tl-bb-date { display: grid; }
+.tl-bb-vals > span, .tl-bb-date > span { grid-area: 1 / 1; }
+.tl-bb-v { display: flex; align-items: baseline; gap: 6px; font-size: .875rem; color: var(--muted); white-space: nowrap; }
+.tl-bb-v b { font-family: var(--font-heading); font-size: 1.625rem; color: var(--ex-ink, var(--text)); }
+.tl-bb-v em { font-style: normal; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.tl-bb-before em { color: #059669; background: color-mix(in srgb, #059669 14%, transparent); }
+.tl-bb-after em { color: #dc2626; background: color-mix(in srgb, #dc2626 14%, transparent); }
+.tl-bb-date { font-size: .6875rem; font-weight: 600; color: var(--muted); }
+.tl-bb-before { animation: tl-bb-a 4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.tl-bb-after { animation: tl-bb-b 4s cubic-bezier(.65, 0, .35, 1) infinite; opacity: 0; }
+@keyframes tl-bb-a { 0%, 42% { opacity: 1; transform: none; } 48%, 94% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
+@keyframes tl-bb-b { 0%, 44% { opacity: 0; transform: translateY(6px); } 52%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(6px); } }
+.tl-toggle > span:nth-child(2) { animation: tl-lab-a 4s infinite; }
+.tl-toggle > span:nth-child(3) { animation: tl-lab-b 4s infinite; }
+@keyframes tl-lab-a { 0%, 42%, 96%, 100% { color: var(--text); } 50%, 90% { color: var(--muted); } }
+@keyframes tl-lab-b { 0%, 42%, 96%, 100% { color: var(--muted); } 50%, 90% { color: #dc2626; } }
+
+@media (max-width: 639px) {
+  .tl-art-fd { gap: 10px; padding-inline: 12px; }
+  .tl-art-fd .tl-fd-logo { width: 76px; height: 76px; }
+  .tl-art-fd .tl-fd-logo .ex-halo-outer { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+  .tl-art-switch { gap: 16px !important; padding-inline: 12px; }
+  .tl-bb-card { width: 130px; border-radius: 8px; }
+  .tl-toggle { width: 150px; }
+  .tl-bb-v b { font-size: 1.375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-coin { opacity: 0; }
+  .tl-side .tl-fee { opacity: 1; }
+  .tl-bb-after { opacity: 0; }
+}
