@@ -9,6 +9,25 @@ export type BlogPost = {
 export const blogCategories = ["Cashback","Launched","Pre-launch","Guide"];
 export const blogPosts: BlogPost[] = [
   {
+    "id": "bobcard-cashback-credit-card",
+    "title": "BOBCARD Cashback Credit Card",
+    "excerpt": "A ₹499 Mastercard from BOBCARD that pays 5% on domestic online spends and 1% on everything else eligible, credited to the card on its own. The ₹1,500 cap is only on the extra 4%, so a cycle can pay more than ₹1,500.…",
+    "category": "Cashback",
+    "date": "2026-12-20",
+    "readTime": 9,
+    "author": {
+      "name": "Abhishek Meena",
+      "role": "Independent card reviewer",
+      "avatar": "/assets/abhishek-face-96.jpg"
+    },
+    "image": {
+      "src": "/assets/reviews/bobcard-cashback-credit-card.jpg",
+      "alt": "BOBCARD Cashback credit card",
+      "srcset": "/assets/reviews/bobcard-cashback-credit-card-800.webp 800w, /assets/reviews/bobcard-cashback-credit-card-1200.webp 1200w, /assets/reviews/bobcard-cashback-credit-card.jpg 1600w"
+    },
+    "featured": false
+  },
+  {
     "id": "hsbc-live-plus",
     "title": "HSBC Live+ Credit Card",
     "excerpt": "10% cashback on everyday categories sounds generous. The catch is one ₹1,200 cap shared across all of them, every billing cycle. Here is when that works for you, and when it doesn’t.",
