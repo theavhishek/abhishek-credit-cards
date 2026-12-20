@@ -101,3 +101,75 @@
   .tl-root [data-ex-anim], .tl-r-1, .tl-r-2 { animation: none !important; }
   .tl-ticket:not(:first-child) { opacity: 0; }
 }
+
+/* ---------- 2026-12-20 round 2 ---------- */
+/* Same picture height in every tile so paired tiles line up, and room at the
+   sides so the escalation chips don't touch the edge. */
+.tl-grid .ex-art { height: 236px; }
+.tl-grid .ex-art-flow { padding-inline: 22px; }
+.tl-grid .ex-art-flow .ex-flow { max-width: 420px; }
+.tl-ring { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
+.tl-orb { transform: rotate(calc(var(--k) * 45deg)) translateY(-90px) rotate(calc(var(--k) * -45deg)); }
+.tl-art-orbit { height: 236px; }
+
+/* Points and fee checkers: smaller pictures */
+.tl-grid-sm .ex-art { height: 168px; }
+.tl-grid-sm .ex-title { font-size: 1.125rem; }
+
+/* Amex -> Air India: a plane flies the arc between two point coins */
+.tl-art-convert { display: block; }
+.tl-pt { position: absolute; top: 74px; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; color: #fff; font-weight: 700; font-size: .9375rem; line-height: 1; text-align: center; box-shadow: 0 0 0 3px var(--ex-card), 0 10px 20px -8px rgb(0 0 0 / .4); }
+.tl-pt small { display: block; margin-top: -10px; font-size: .5625rem; font-weight: 600; opacity: .85; }
+.tl-pt-a { left: calc(50% - 130px); background: radial-gradient(circle at 32% 26%, #60a5fa, #1d4ed8 60%, #1e3a8a); }
+.tl-pt-b { left: calc(50% + 72px); background: radial-gradient(circle at 32% 26%, #fca5a5, #dc2626 60%, #7f1d1d); }
+.tl-arc { position: absolute; left: calc(50% - 100px); top: 40px; width: 200px; height: 80px; overflow: visible; }
+.tl-arc path { fill: none; stroke: color-mix(in srgb, var(--text) 22%, transparent); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.tl-plane { position: absolute; left: calc(50% - 100px); top: 40px; width: 200px; height: 80px; offset-path: path("M6 70 Q100 -20 194 70"); offset-rotate: auto 45deg; width: 22px; height: 22px; color: var(--ex-accent); animation: tl-fly 3.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes tl-fly { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.tl-ratio { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ex-accent) 14%, transparent); color: var(--ex-accent); font-weight: 700; font-family: var(--site-mono); font-size: .9375rem; }
+.tl-ratio small { font-family: var(--site-font); font-weight: 600; font-size: .6875rem; color: var(--muted); }
+
+/* SBI Rewardz: tier bars grow one after another */
+.tl-art-bars { display: grid; place-items: center; }
+.tl-bars { display: flex; align-items: flex-end; gap: 12px; height: 96px; }
+.tl-bars i { width: 26px; height: var(--h); border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, color-mix(in srgb, var(--ex-accent) 72%, #fff), var(--ex-accent)); transform-origin: 50% 100%; animation: tl-grow 4s cubic-bezier(.3, 1.3, .5, 1) infinite; animation-delay: calc(var(--k) * 120ms); }
+.tl-bars i:nth-child(-n+4) { background: color-mix(in srgb, var(--ex-accent) calc(28% + var(--k) * 14%), var(--surface-muted)); }
+@keyframes tl-grow { 0% { transform: scaleY(.08); } 30%, 85% { transform: scaleY(1); } 100% { transform: scaleY(.08); } }
+.tl-bars-lab { display: flex; justify-content: space-between; width: 178px; margin-top: 8px; font-size: .75rem; font-family: var(--site-mono); color: var(--muted); }
+.tl-bars-lab b:last-child { color: var(--ex-accent); }
+.tl-art-bars { align-content: center; }
+
+/* HDFC FD: the card-limit bar fills to 90% of the FD bar */
+.tl-art-fd { display: grid; place-items: center; }
+.tl-fd { position: relative; display: grid; gap: 10px; width: 250px; }
+.tl-fd-row { display: grid; gap: 5px; font-size: .75rem; font-weight: 600; color: var(--muted); }
+.tl-fd-row > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.tl-fd-bar { position: relative; display: block; height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; }
+.tl-fd-bar.is-full { background: color-mix(in srgb, #0891b2 70%, var(--surface)); }
+.tl-fd-bar i { position: absolute; inset: 0 auto 0 0; width: 90%; border-radius: inherit; background: var(--ex-accent); transform-origin: 0 50%; animation: tl-fill 4.4s cubic-bezier(.3, 1, .4, 1) infinite; }
+@keyframes tl-fill { 0% { transform: scaleX(0); } 40%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.tl-fd-tag { position: absolute; right: 0; bottom: -30px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--ex-accent) 14%, transparent); color: var(--ex-accent); font-size: .75rem; font-weight: 700; animation: tl-pop 4.4s ease infinite; }
+@keyframes tl-pop { 0%, 30% { opacity: 0; translate: 0 4px; } 42%, 88% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+
+/* SBI fuel fee: drops fall from the pump and a +1% fee tag pulses */
+.tl-art-fuel .tl-hub { top: 50%; }
+.tl-art-fuel .tl-phone { width: 70px; height: 70px; border-radius: 20px; }
+.tl-drop { position: absolute; left: calc(50% + 52px + var(--k) * 14px); top: 40px; width: 9px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #f59e0b; animation: tl-drip 2.4s ease-in infinite; animation-delay: calc(var(--k) * .6s); opacity: 0; }
+@keyframes tl-drip { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; translate: 0 70px; } }
+.tl-fee { position: absolute; left: calc(50% - 128px); top: 66px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, #dc2626 14%, transparent); color: #dc2626; font-size: .75rem; font-weight: 700; animation: tl-throb 2.4s ease-in-out infinite; }
+@keyframes tl-throb { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
+
+/* BizBlack: a calendar page and a Before / After switch that flips */
+.tl-art-switch { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.tl-cal { display: grid; width: 82px; border-radius: 14px; overflow: hidden; background: var(--ex-chip); box-shadow: 0 0 0 1px var(--line), 0 12px 24px -12px rgb(0 0 0 / .35); text-align: center; animation: tl-float 6s ease-in-out infinite; }
+.tl-cal-top { padding: 4px 0; background: var(--ex-accent); color: #fff; font-size: .6875rem; font-weight: 700; letter-spacing: .02em; }
+.tl-cal b { padding: 6px 0 10px; font-family: var(--font-heading); font-size: 2rem; line-height: 1; }
+.tl-toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 176px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); font-size: .8125rem; font-weight: 650; }
+.tl-toggle > span:not(.tl-knob) { position: relative; z-index: 1; padding: 8px 0; text-align: center; }
+.tl-knob { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--ex-chip); box-shadow: 0 2px 6px rgb(0 0 0 / .18); animation: tl-knob 4s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes tl-knob { 0%, 40% { translate: 0 0; } 50%, 90% { translate: 100% 0; } 100% { translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-plane { offset-distance: 50%; opacity: 1; }
+  .tl-drop { opacity: 0; }
+}
