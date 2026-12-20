@@ -11,7 +11,7 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "bobcard-cashback-credit-card",
     "title": "BOBCARD Cashback Credit Card",
-    "excerpt": "A ₹499 Mastercard from BOBCARD that pays 5% on domestic online spends and 1% on everything else eligible, credited to the card on its own. The ₹1,500 cap is only on the extra 4%, so a cycle can pay more than ₹1,500.…",
+    "excerpt": "A ₹499 Mastercard from BOBCARD that pays 5% on domestic online spends and 1% on everything else eligible, credited to the card on its own. The 5% stops at ₹1,500 of cashback a statement (₹30,000 online); after that,…",
     "category": "Cashback",
     "date": "2026-12-20",
     "readTime": 9,
