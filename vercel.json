@@ -141,6 +141,18 @@
       "permanent": true
     },
     {
+      "source": "/bank-accounts",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/bank-accounts",
+      "permanent": true
+    },
+    {
+      "source": "/bank-accounts/:slug",
+      "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
+      "destination": "https://avhishek.in/bank-accounts/:slug",
+      "permanent": true
+    },
+    {
       "source": "/pay-credit-card-bill",
       "has": [
         {

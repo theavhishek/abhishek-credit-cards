@@ -901,15 +901,17 @@ ${rows.join("\n")}
   return previewise(replaceBetween(read("home.html"), "updates:latest", block, "home.html"));
 }
 
-/* ---------- "Latest on this card" on card reviews ---------- */
-// An update lists the reviews it affects in `reviews: [slug]`; each review page that has the
-// <!-- updates:related --> markers shows the current ones, newest first.
+/* ---------- "Latest on this card" on card reviews and bank account reviews ---------- */
+// An update lists the reviews it affects in `reviews: [slug]`; each review page (card-reviews/ or
+// bank-accounts/) that has the <!-- updates:related --> markers shows the current ones, newest first.
 const REVIEW_NEWS_COUNT = 3;
 function buildReviewNews() {
   const out = new Map();
-  const dir = path.join(ROOT, "card-reviews");
-  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".html")).sort()) {
-    const rel = `card-reviews/${f}`;
+  const files = ["card-reviews", "bank-accounts"].flatMap((d) =>
+    fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith(".html")).sort().map((f) => `${d}/${f}`));
+  for (const rel of files) {
+    const f = path.basename(rel);
+    const subject = rel.startsWith("bank-accounts/") ? "account" : "card";
     const html = read(rel);
     if (!html.includes("<!-- updates:related:start -->")) continue;
     const slug = f.replace(/\.html$/, "");
@@ -926,7 +928,7 @@ function buildReviewNews() {
       });
       block = `
       <section id="latest-news" class="rv-section rv-news" aria-labelledby="latest-news-title">
-        <h2 id="latest-news-title">Latest on this card</h2>
+        <h2 id="latest-news-title">Latest on this ${subject}</h2>
         <ol class="rv-news-list">
 ${rows.join("\n")}
         </ol>${rows.some((r) => r.includes("data-ends-at")) ? `

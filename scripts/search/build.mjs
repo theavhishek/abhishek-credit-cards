@@ -33,6 +33,7 @@ const pages = [
   { file: "tools/transaction-charges.html", t: "Transaction charges", u: "/tools/transaction-charges", k: "tool", w: "wallet load utility bill fee surcharge charges 1% gst paytm electricity mcc 6540 4900 calculator" },
   { file: "support.html", t: "Bank support", u: "/bank-support", k: "page", w: "customer care helpline phone number email complaint nodal officer ombudsman" },
   { file: "card-reviews.html", t: "Card reviews", u: "/card-reviews", k: "page", w: "reviews cashback rewards fees" },
+  { file: "bank-accounts.html", t: "Bank accounts", u: "/bank-accounts", k: "page", w: "bank account savings salary premium banking wealth relationship balance trb review" },
   { file: "updates.html", t: "Updates", u: "/updates", k: "page", w: "news offers devaluations launches" },
   { file: "recap.html", t: "Monthly recap", u: "/recap", k: "page", w: "monthly recap roundup month summary devaluations launches offers" },
   { file: "portfolio.html", t: "My card collection", u: "https://cards.avhishek.in/", k: "page", w: "portfolio cards collection lifetime free rupay" },
@@ -67,6 +68,13 @@ for (const file of readdirSync(new URL("card-reviews/", root)).filter((f) => f.e
   const { title, description } = meta(html, file);
   const h1 = decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "") ?? title);
   entries.push({ k: "review", t: h1.replace(/:\s*the full review$/i, " review"), d: description, u: abs(`/card-reviews/${file.replace(/\.html$/, "")}`), w: "review" });
+}
+
+for (const file of readdirSync(new URL("bank-accounts/", root)).filter((f) => f.endsWith(".html")).sort()) {
+  const html = read(`bank-accounts/${file}`);
+  const { title, description } = meta(html, file);
+  const h1 = decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "") ?? title);
+  entries.push({ k: "review", t: h1, d: description, u: abs(`/bank-accounts/${file.replace(/\.html$/, "")}`), w: "review bank account savings premium banking" });
 }
 
 // Banks, from the baked bank cards: <details ... id="bank-…" data-bank="Name">
