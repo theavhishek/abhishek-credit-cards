@@ -182,7 +182,9 @@
   const PINNED = ["amazon", "amazon-pay", "flipkart"];
   const BEST_AT = { amazon: 3, "amazon-pay": 2, flipkart: 5 };
   const pinOf = (deal, drop) => (drop.source === "cred" ? PINNED.indexOf(brandOf(deal).slug) : -1);
+  // `best: true` on a deal shows the tag anyway (Abhishek called Flipkart 4% a best deal, 2026-12-21).
   const isBestDeal = (deal, drop) => {
+    if (deal.best === true) return true;
     const s = drop.source === "cred" && brandOf(deal).slug;
     return !!s && s in BEST_AT && deal.discount != null && deal.discount >= BEST_AT[s];
   };
