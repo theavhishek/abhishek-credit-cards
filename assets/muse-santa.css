@@ -1,8 +1,8 @@
 /* ==========================================================================
    Santa Muse: our mascot in a Santa cap, sitting on the top edge of the
    homepage hero search bar for the holidays (Dec 2026). Legs hang over the
-   front of the bar; she sways a little while idle and waves when the search
-   gets focus. Purely decorative: pointer-events none, aria-hidden, and the
+   front of the bar; she sways a little while idle, waves when the search
+   gets focus and covers her eyes (peeking) while someone types. Purely decorative: pointer-events none, aria-hidden, and the
    inline script in home.html removes her after 1 Jan 2027 (IST).
    To retire early: delete the .hm-muse block in home.html and this file's
    <link>.
@@ -34,9 +34,12 @@
   transition: opacity 220ms var(--ease-out, ease-out);
 }
 html[data-theme="dark"] .hm-muse img { filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.55)); }
-.hm-muse-wave { opacity: 0; }
+.hm-muse-wave, .hm-muse-peek { opacity: 0; }
 .hm-search--muse:focus-within .hm-muse-sit { opacity: 0; }
 .hm-search--muse:focus-within .hm-muse-wave { opacity: 1; }
+/* While someone types she covers her eyes, peeking through her paw. */
+.hm-search--muse.is-typing:focus-within .hm-muse-wave { opacity: 0; }
+.hm-search--muse.is-typing:focus-within .hm-muse-peek { opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hm-muse { animation: hm-muse-in 700ms var(--ease-out, ease-out) 520ms both; }
