@@ -15,6 +15,8 @@ tile:
   caption: new debit benefits
   logo: /assets/bank-logos/rupay.svg
   invertOnDark: true
+image: /assets/updates/rupay-platinum-debit-card-new-benefits.jpg
+imageAlt: "RuPay Platinum debit card with its 3 new perks from 15 Jan 2027: health membership on ₹10,000 spend a year, Buy 1 Get 1 movie on ₹20,000 a quarter and premium OTT membership on ₹25,000 a quarter"
 sources:
   - label: "Union Bank of India, Debit Cards page (Platinum Debit Card: engagement program for RuPay Platinum Debit Cardholders)"
     url: https://www.unionbankofindia.bank.in/en/listing/debit-cards
