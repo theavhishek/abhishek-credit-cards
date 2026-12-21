@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Santa Muse: our mascot in a Santa cap, sitting on the top edge of the
+   homepage hero search bar for the holidays (Dec 2026). Legs hang over the
+   front of the bar; she sways a little while idle and waves when the search
+   gets focus. Purely decorative: pointer-events none, aria-hidden, and the
+   inline script in home.html removes her after 1 Jan 2027 (IST).
+   To retire early: delete the .hm-muse block in home.html and this file's
+   <link>.
+   ========================================================================== */
+.hm-search--muse {
+  --muse-h: 86px;
+  /* how far the legs hang down over the bar, as a share of her height */
+  --muse-sink: 0.17;
+  margin-top: calc(var(--muse-h) * (1 - var(--muse-sink)) + 2px);
+}
+.hm-muse {
+  position: absolute;
+  z-index: 3;
+  right: 46px;
+  bottom: calc(100% - var(--muse-h) * var(--muse-sink));
+  width: calc(var(--muse-h) * 224 / 300);
+  height: var(--muse-h);
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 82%;
+}
+.hm-muse img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 6px 6px rgb(60 30 10 / 0.18));
+  transition: opacity 220ms var(--ease-out, ease-out);
+}
+html[data-theme="dark"] .hm-muse img { filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.55)); }
+.hm-muse-wave { opacity: 0; }
+.hm-search--muse:focus-within .hm-muse-sit { opacity: 0; }
+.hm-search--muse:focus-within .hm-muse-wave { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-muse { animation: hm-muse-in 700ms var(--ease-out, ease-out) 520ms both; }
+  .hm-muse-body {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 82%;
+    animation: hm-muse-sway 4.8s ease-in-out 1.3s infinite;
+  }
+  .hm-search--muse:focus-within .hm-muse-body { animation: hm-muse-hop 420ms var(--ease-out, ease-out) both; }
+}
+.hm-muse-body { position: absolute; inset: 0; }
+
+@keyframes hm-muse-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hm-muse-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+@keyframes hm-muse-hop {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-7px); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .hm-search--muse { --muse-h: 70px; }
+  .hm-muse { right: 26px; }
+}
