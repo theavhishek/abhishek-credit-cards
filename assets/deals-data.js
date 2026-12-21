@@ -40,6 +40,7 @@
  *             electronics, travel, rides, entertainment, health, home, jewellery, fuel, bills, learning
  *   ends      this deal ends earlier or later than the drop
  *   soldOut   true once the app shows it sold out
+ *   best      true to show the "Best deal" tag even below the usual threshold
  *   logo      file name in assets/brands/ (without .webp) if the brand name doesn't match one.
  *             143 brands have an official app icon there; a new brand needs one added
  *             (128px webp) and a line in BRANDS in assets/deals-core.js.
@@ -855,7 +856,7 @@ window.DAILY_DEALS = {
       { brand: "Amazon Pay", discount: 1.25, value: 10000 },
     ] },
     { source: "cred", date: "2026-12-21", deals: [
-      { brand: "Flipkart", discount: 3.5, value: 2000 },
+      { brand: "Flipkart", discount: 4, value: 4000, best: true },
       { brand: "PVR INOX", discount: 22, value: 1000 },
       { brand: "Domino's", discount: 18, value: 1000 },
       { brand: "Zomato", discount: 6, value: 1000 },
