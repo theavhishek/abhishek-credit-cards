@@ -10,7 +10,10 @@ published: 2026-12-10
 updated: 2026-12-22
 issuer: Slice
 link: /card-reviews/slice-business-credit-card
-related: [slice-s-premium-membership-zero-forex-visa-card]
+related: [slice-super-card-mitc-changes, slice-s-premium-membership-zero-forex-visa-card]
+readNext:
+  slug: slice-super-card-mitc-changes
+  label: "New: monthly monies limit from 1 Feb 2027"
 cards: [slice S Visa credit card]
 tags: [slice, slice s, flexible deposit, atom withdrawal fee, 80tta, tds, atom backed credit limit, secured credit card, mitc, slice atom, premium membership, membership fee, zero forex, visa signature, pay in 4, upi autopay, monies, repo rate, kiwi neon]
 tile:
@@ -139,6 +142,7 @@ The MITC already lists 2, 3, 4 and 6 month no-cost EMIs for every cardholder, su
 slice S doesn't change the card's normal rules:
 
 - **No monies on:** fuel, rent, wallet loads, insurance, education, government payments, gaming and EMIs.
+- **Monthly monies limit:** from 1 Feb 2027, up to 5 lakh monies a month with slice S, or 2 lakh without it ([all MITC changes](/updates/slice-super-card-mitc-changes)).
 - **Clawback:** monies on a refunded or cancelled purchase are taken back, and slice can withhold 5x or 3x monies on commercial use, like booking travel for others for money.
 - **Surcharges:** 2% on fuel above ₹25,000 a cycle, 1% on utilities above ₹25,000, 1% on rent above ₹10,000, and 1% on education and wallet loads. All of these are plus GST, with a ₹10 minimum.
 - **If you cancel:** the slice S benefits and the Visa card switch off, but your RuPay card stays. Atom money backing unpaid dues stays locked until you pay.
