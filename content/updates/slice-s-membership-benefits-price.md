@@ -7,7 +7,7 @@ seoDescription: "slice S costs ₹299 a month or ₹2,999 a year with GST. It gi
 category: announcement
 confirmation: official
 published: 2026-12-10
-updated: 2026-12-12
+updated: 2026-12-22
 issuer: Slice
 link: /card-reviews/slice-business-credit-card
 related: [slice-s-premium-membership-zero-forex-visa-card]
@@ -75,7 +75,7 @@ slice gives 1 slice money per ₹1 on eligible spends, and pays them out as cash
 | UPI autopay | 3 | 3% |
 | International (Visa card) and other spends | 1 | 1% |
 
-The cash rate goes up only if you hold a lot of monies: 1.5% above 3 lakh monies, 2% above 5 lakh, and 3% above 5 lakh if you also keep a ₹5 lakh average balance across slice savings and atoms over the last 90 days. That top rate is where slice's "up to 3% cashback" and its own savings calculator figures come from. Buying slice S alone doesn't unlock it. slice hasn't mentioned any cap on the 5x or 3x monies.
+The cash rate goes up only if you hold a lot of monies: 1.5% above 3 lakh monies, 2% above 5 lakh, and 3% above 5 lakh if you also keep a ₹5 lakh average balance across slice savings and atoms over the last 90 days. That top rate is where slice's "up to 3% cashback" and its own savings calculator figures come from. Buying slice S alone doesn't unlock it. From 1 Feb 2027, slice S members can earn up to 5 lakh monies a month ([details](/updates/slice-super-card-mitc-changes)).
 
 ## The 6.9% atom, in practice
 
