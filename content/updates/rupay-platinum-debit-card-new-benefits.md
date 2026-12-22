@@ -10,7 +10,7 @@ published: 2026-12-22
 updated: 2026-12-22
 issuer: NPCI
 cards: [RuPay Platinum Debit Card]
-tags: [rupay, npci, rupay platinum, debit card, rupay debit card, platinum debit card, benefits, health membership, bogo, buy 1 get 1, movie offer, ott, ott membership, benefit management system, bms, apollo, bookmyshow, sonyliv, canara bank, union bank of india, january 2027]
+tags: [rupay, npci, rupay platinum, debit card, rupay debit card, platinum debit card, benefits, health membership, bogo, buy 1 get 1, movie offer, ott, ott membership, benefit management system, bms, apollo, bookmyshow, sonyliv, canara bank, indian bank, union bank of india, january 2027]
 tile:
   figure: "3"
   caption: new debit benefits
@@ -22,6 +22,9 @@ sources:
   - label: "Canara Bank, RuPay Platinum Debit Card: NPCI Engagement Program (PDF)"
     url: https://www.canarabank.bank.in/documents/d/guest/rupay_platinum_debit-card_npci-engagement-program
     kind: official
+  - label: "Indian Bank, RuPay Platinum spend based programme launched by NPCI (PDF)"
+    url: https://indianbank.bank.in/documents/d/guest/rupay-platinum-spend-based-programme-launched-by-npci-1
+    kind: official
   - label: "Union Bank of India, Debit Cards page (Platinum Debit Card: engagement program for RuPay Platinum Debit Cardholders)"
     url: https://www.unionbankofindia.bank.in/en/listing/debit-cards
     kind: official
@@ -29,7 +32,7 @@ sources:
     url: https://www.rupay.co.in/
     kind: official
 ---
-NPCI is adding three spend-based benefits to **RuPay Platinum debit cards** from **15 January 2027**. Lounge access on these cards ended on 1 April 2026, so this is the first thing coming back. Canara Bank and Union Bank of India have already put the terms on their websites.
+NPCI is adding three spend-based benefits to **RuPay Platinum debit cards** from **15 January 2027**. Lounge access on these cards ended on 1 April 2026, so this is the first thing coming back. Canara Bank, Indian Bank and Union Bank of India have already put the terms on their websites.
 
 ## The three benefits
 
@@ -49,14 +52,14 @@ Only **domestic in-store (POS) and online purchases** made with the card count t
 | **1 Jan – 31 Mar 2027** | 15 Apr – 14 Jul 2027 |
 | **1 Apr – 30 Jun 2027** | 15 Jul – 14 Oct 2027 |
 
-For the health membership, Canara Bank counts your spends across the whole of **2026 (1 Jan – 31 Dec)**, and you can claim it from 15 January 2027 to 14 January 2028. After that, each quarterly claim window opens on the 15th of the month after the quarter ends.
+You can claim the health membership from 15 January 2027 to 14 January 2028. Banks don't agree on which spends count for it: Canara Bank counts the whole of **2026 (1 Jan – 31 Dec)**, while Indian Bank and Union Bank list only **1 Oct – 31 Dec 2026**. Ask your bank if your yearly spend is close to ₹10,000. After that, each quarterly claim window opens on the 15th of the month after the quarter ends.
 
 You claim on NPCI's RuPay Benefit Management System (BMS) portal: log in during the claim window, pick the unlocked benefit and follow the steps.
 
 ## Good to know
 
 - A benefit you don't claim in its window lapses. It isn't carried forward.
-- Your bank has to take part. Canara Bank and Union Bank have listed the program; check with your own bank.
+- Your bank has to take part. NPCI asked banks to sign up on its Benefit Management System by 30 November 2026. Canara Bank, Indian Bank and Union Bank have listed the program; check with your own bank.
 - Canara Bank's Millennial and Women Platinum debit cards are not part of it.
 - NPCI started it under circular NPCI/2026-27/RuPay/009 and says it can change the benefits.
 
