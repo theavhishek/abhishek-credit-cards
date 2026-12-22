@@ -35,9 +35,9 @@ NPCI is adding three spend-based benefits to **RuPay Platinum debit cards** from
 
 | Benefit | Spend needed | You get |
 |---|---|---|
-| **Apollo health membership** | ₹10,000 a year | 1 annual membership a year |
-| **BookMyShow Buy 1 Get 1** | ₹20,000 a quarter | 1 a quarter, plus a coffee worth ₹250 |
-| **SonyLIV premium** | ₹25,000 a quarter | 1 quarterly membership a quarter |
+| **Apollo health membership** | ₹10,000 a year | A free 1-year health membership |
+| **BookMyShow Buy 1 Get 1** | ₹20,000 a quarter | A free movie ticket when you buy one, plus a coffee worth ₹250 |
+| **SonyLIV premium** | ₹25,000 a quarter | A free 3-month SonyLIV premium membership |
 
 Only **domestic in-store (POS) and online purchases** made with the card count towards these spends.
 
