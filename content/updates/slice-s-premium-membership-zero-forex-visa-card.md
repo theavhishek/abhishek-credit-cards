@@ -7,10 +7,10 @@ seoDescription: "slice's first teaser of slice S: 115% of the repo rate on atom 
 category: announcement
 confirmation: official
 published: 2026-11-24
-updated: 2026-12-12
+updated: 2026-12-22
 issuer: Slice
 link: /card-reviews/slice-business-credit-card
-related: [slice-s-membership-benefits-price, slice-business-credit-card-launch]
+related: [slice-s-membership-benefits-price, slice-super-card-mitc-changes, slice-business-credit-card-launch]
 cards: [slice S Visa credit card]
 tags: [slice, slice s, slice atom, premium membership, zero forex, visa signature, travel, monies, repo rate]
 tile:
