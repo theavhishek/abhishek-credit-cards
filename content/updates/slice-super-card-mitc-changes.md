@@ -16,7 +16,7 @@ tile:
   figure: 2 lakh
   caption: monies a month cap
 image: /assets/updates/slice-super-card-mitc-changes.jpg
-imageAlt: "slice super card MITC changes: monies capped at 2 lakh a month, or 5 lakh with slice S, from 1 Feb 2027; Pay in 3 now from ₹1,500 instead of ₹2,000; slice S adds a Visa card on the same limit and an extra limit of up to 90% of your atoms"
+imageAlt: "slice Visa Signature card glowing on a rock in a dark forest, with 4 changes to the slice super card: 2 lakh monies a month cap (5 lakh with slice S) from 1 Feb 2027, Pay in 3 from ₹1,500 (down from ₹2,000), an additional Visa card with slice S, and up to 90% of atoms as extra limit"
 sources:
   - label: slice, credit card MITC (sections I and K)
     url: https://slice.bank.in/cc-mitc
