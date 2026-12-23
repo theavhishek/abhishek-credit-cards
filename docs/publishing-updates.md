@@ -131,10 +131,17 @@ a stock photo. Put the file in `assets/updates/`.
 ### Link previews
 
 When an article link is shared (WhatsApp, X, Telegram, LinkedIn), apps show a
-1200×630 card made from the post: its category badge, the offer dates (or the
-published date for news), the title, and the same logo, figure and caption as
-the feed tile. Render it after adding or editing a post that has a page and a
-tile, then rebuild:
+1200×630 studio photo made for the post: a card, the tile's logo or the site's
+"a." icon on a stone plinth, a short headline, and the category with its date.
+
+Add the post to `scripts/og/updates.mjs` with a three-line headline, one short
+line below it and, when the post is about one card, that card's image. Use only
+facts from the post. A post that isn't listed still gets an image with its full
+title and logo.
+Give each new post or page its own background that suits its words, such as a
+cinema for movie offers or a petrol pump for a fuel fee, instead of reusing one.
+Save the 1920×1080 photo as `scripts/og/studio/sets/<name>.webp` and add a line
+to `SETS` in `scripts/og/build.mjs`. Then render and rebuild:
 
 ```sh
 pnpm build:og        # writes assets/og/updates/<slug>.jpg and assets/og/manifest.json
@@ -143,9 +150,9 @@ pnpm build:updates   # points the article's og:image at the card
 
 `pnpm build:og` needs Playwright's Chromium (`pnpm dlx playwright install chromium`).
 Without a card, the article falls back to its `image:` poster, then to the
-Updates image. The Updates page image shows the three newest tiles, so it
-is rendered again by the same command. Fixed pages' preview images are set in
-`scripts/og/pages.mjs`; `pnpm check:og` fails when any image is out of date.
+Updates image. Fixed pages' preview images are set in `scripts/og/pages.mjs`
+(raise the image's `?v=` in the page when it changes); `pnpm check:og` fails
+when any image is out of date.
 
 ### Fee calculator
 
