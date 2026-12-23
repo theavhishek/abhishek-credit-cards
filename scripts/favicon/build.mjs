@@ -1,7 +1,7 @@
 // Renders the "a." favicon set from one master design.
 // Usage: node scripts/favicon/build.mjs   (needs Playwright + ImageMagick `convert`)
 // Writes assets/favicon.svg, assets/favicon-16x16.png, assets/favicon-32x32.png,
-// assets/icon-192.png, assets/icon-512.png, assets/icon-maskable-512.png,
+// assets/brand-icon.svg, assets/icon-192.png, assets/icon-512.png, assets/icon-maskable-512.png,
 // apple-touch-icon.png and favicon.ico.
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -111,6 +111,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   // Browser tab: adaptive SVG for modern browsers.
   writeFileSync(out('assets/favicon.svg'), svg({ adaptive: true, look: LOOK }));
+  // Same icon for on-page use (footer brand), without the dark-mode tab tweak.
+  writeFileSync(out('assets/brand-icon.svg'), svg({ look: LOOK }));
 
   // Small bitmaps get a larger, slightly bolder glyph so it stays readable at 16/32 px,
   // with the baseline and the orange dot snapped to whole pixels (64 grid / px = units per pixel).
