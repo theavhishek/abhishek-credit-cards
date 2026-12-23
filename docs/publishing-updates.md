@@ -137,8 +137,11 @@ When an article link is shared (WhatsApp, X, Telegram, LinkedIn), apps show a
 Add the post to `scripts/og/updates.mjs` with a three-line headline, one short
 line below it and, when the post is about one card, that card's image. Use only
 facts from the post. A post that isn't listed still gets an image with its full
-title and logo. Devaluations use the dark ruin set; the other colours are in
-`SETS` in `scripts/og/build.mjs`. Then render and rebuild:
+title and logo.
+Give each new post or page its own background that suits its words, such as a
+cinema for movie offers or a petrol pump for a fuel fee, instead of reusing one.
+Save the 1920×1080 photo as `scripts/og/studio/sets/<name>.webp` and add a line
+to `SETS` in `scripts/og/build.mjs`. Then render and rebuild:
 
 ```sh
 pnpm build:og        # writes assets/og/updates/<slug>.jpg and assets/og/manifest.json

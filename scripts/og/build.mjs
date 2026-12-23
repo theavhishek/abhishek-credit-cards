@@ -43,9 +43,15 @@ const MAX_BYTES = 300 * 1024; // WhatsApp skips preview images above roughly 300
 const WORDMARK = fs.readFileSync(new URL("./studio/wordmark.svg", import.meta.url), "utf8").trim();
 const TEMPLATE_VERSION = hash(fs.readFileSync(new URL(import.meta.url)) + WORDMARK);
 
-// The studio sets. z, x, y place the 16:9 photo so the top of the plinth is under
-// (STAND.x, STAND.y); "veil" darkens (or lightens) the text side; "accent" colours
-// the key figure; "light" is the light falling on whatever stands there.
+// The studio sets and scenes. z, x, y place the 16:9 photo so the top of the plinth
+// is under (STAND.x, STAND.y), or under the scene's own "at" point; "veil" darkens
+// (or lightens) the text side; "accent" colours the key figure; "light" is the light
+// falling on whatever stands there. "prop" scenes already have their object, so
+// nothing is placed in them unless a card or logos are asked for.
+//
+// Don't reuse the same few: a new page or post should get its own background that
+// suits its words (a cinema for movie offers, a petrol pump for a fuel fee). Add the
+// photo to studio/sets/ and a line here.
 const STAND = { x: 874, y: 505 };
 const SUN = "linear-gradient(118deg,rgba(255,240,210,.34) 0,rgba(255,240,210,.08) 34%,rgba(0,0,0,0) 48%,rgba(0,0,0,.22) 100%)";
 const EMBER = "linear-gradient(270deg,rgba(255,40,40,.38) 0,rgba(255,40,40,.05) 40%,rgba(0,0,0,.25) 100%)";
@@ -58,6 +64,29 @@ const SETS = {
   purple: { z: 1.4, x: -400, y: -28, veil: ["34,10,58", 0.5], accent: "#ffd166", dot: "#ffd166" },
   teal: { z: 1.2, x: -192, y: -5, veil: ["6,40,36", 0.6], accent: "#ffd27a", dot: "#ffd27a" },
   burgundy: { z: 1.4, x: -380, y: -8, veil: ["52,8,8", 0.55], accent: "#ffcf87", dot: "#ffcf87" },
+  cinema: { z: 1, x: 0, y: -10, at: [884, 545], veil: ["14,2,2", 0.7], accent: "#ffcf87", dot: "#ffcf87" },
+  shop: { z: 1, x: 0, y: -20, at: [912, 520], veil: ["16,7,2", 0.86], accent: "#ffc46b", dot: "#fc6e20" },
+  shelves: { z: 1.2, x: 0, y: 0, veil: ["20,18,16", 0.8], accent: "#ffc46b", dot: "#fc6e20", light: "linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 40%,rgba(255,196,110,.12))" },
+  house: { z: 1.05, x: 0, y: -40, veil: ["8,20,48", 0.86], accent: "#ffcf87", dot: "#ffb02e", prop: true },
+  gadgets: { z: 1.05, x: 0, y: -30, ink: "#1c0d04", accent: "#fff", dot: "#fff", prop: true },
+  receipt: { z: 1, x: 0, y: -20, accent: "#ffd9a0", dot: "#fff", prop: true },
+  desk: { z: 1.12, x: 0, y: -60, veil: ["10,26,18", 0.78], accent: "#ffd27a", dot: "#ffd27a", prop: true },
+  gifts: { z: 1.15, x: 0, y: -23, at: [872, 512], veil: ["34,10,58", 0.45], accent: "#ffd166", dot: "#ffd166" },
+  newsroom: { z: 1.15, x: 0, y: -70, veil: ["10,6,3", 0.8], accent: "#ffb45e", dot: "#fc6e20", prop: true },
+  multitool: { z: 1, x: 0, y: -30, accent: "#ffd27a", dot: "#ffd27a", prop: true },
+  vault: { z: 1, x: 0, y: -10, veil: ["10,10,11", 0.55], accent: "#ffcf87", dot: "#fc6e20", prop: true },
+  scales: { z: 1, x: 0, y: -20, accent: "#ffcf87", dot: "#ffb02e", prop: true },
+  planes: { z: 1, x: 0, y: -10, ink: "#1c0d04", accent: "#fff", dot: "#fff", prop: true },
+  study: { z: 1, x: 0, y: -10, accent: "#ffcf87", dot: "#ffcf87", prop: true },
+  bank: { z: 1.2, x: 0, y: -110, veil: ["6,16,70", 0.5], accent: "#ffd27a", dot: "#ffb02e", prop: true },
+  window: { z: 1, x: 0, y: -20, accent: "#ffc46b", dot: "#ffb02e", prop: true },
+  lounge: { z: 1.1, x: -20, y: -110, veil: ["6,5,5", 0.6], accent: "#ff5a4a", dot: "#ff3b3b", prop: true },
+  fuel: { z: 1, x: 0, y: -10, veil: ["4,4,6", 0.8], accent: "#ff4a4a", dot: "#ff3b3b", prop: true },
+  piggy: { z: 1, x: 0, y: -10, accent: "#ffb3b8", dot: "#ffb3b8", prop: true },
+  christmas: { z: 1.2, x: -140, y: 0, at: [878, 505], veil: ["60,6,10", 0.5], accent: "#ffcf87", dot: "#ffcf87" },
+  diyas: { z: 1.25, x: -200, y: 0, at: [900, 484], accent: "#ffc46b", dot: "#ffc46b" },
+  premiere: { z: 1.3, x: -290, y: 0, at: [897, 484], veil: ["4,3,4", 0.7], accent: "#ffcf87", dot: "#ffcf87" },
+  dinner: { z: 1, x: 0, y: 0, at: [905, 552], veil: ["10,4,1", 0.6], accent: "#ffb45e", dot: "#fc6e20" },
   graphite: { z: 1.3, x: -278, y: 0, veil: ["16,13,11", 0.5], accent: "#ffb45e", dot: "#fc6e20" },
 };
 // For posts without a "set" of their own.
@@ -126,18 +155,26 @@ function cardFile(name) {
   const own = `scripts/og/studio/cards/${name}.webp`;
   return fs.existsSync(path.join(ROOT, own)) ? own : `assets/hero/marquee/${name}.webp`;
 }
-const logoFile = (logo) => (logo.startsWith("/") ? logo.slice(1) : `assets/bank-logos/${logo}`);
+function logoFile(logo) {
+  if (logo.startsWith("/")) return logo.slice(1);
+  const own = `scripts/og/studio/logos/${logo}`;
+  return fs.existsSync(path.join(ROOT, own)) ? own : `assets/bank-logos/${logo}`;
+}
+const UPI_LOGO = "scripts/og/studio/logos/upi.svg";
 const SITE_ICON = "assets/brand-icon.svg";
 // Logos that are app icons already: they fill the tile instead of sitting on white.
-const isAppIcon = (file) => file === SITE_ICON || file.startsWith("assets/brands/") || file.endsWith("/slice.webp");
+const isAppIcon = (file) => file === SITE_ICON || file.startsWith("assets/brands/") || /^scripts\/og\/studio\/logos\/.*\.webp$/.test(file) || file.endsWith("/slice.webp");
 
 function makeJob(out, d) {
   if (!SETS[d.set]) throw new Error(`${out}: unknown studio set "${d.set}"`);
   const cards = (d.cards || (d.card ? [d.card] : [])).map(cardFile);
   const logo = d.logo ? logoFile(d.logo) : null;
-  const tiles = cards.length || SETS[d.set].prop ? [] : d.logos ? d.logos.map(logoFile) : [logo || SITE_ICON];
+  const tiles = cards.length || (SETS[d.set].prop && !d.logos) || d.shelf || d.qr ? [] : d.logos ? d.logos.map(logoFile) : [logo || SITE_ICON];
   const data = { chip: d.chip, title: d.title, sub: d.sub || "", set: d.set, logo, cards, tiles };
-  return { out, data, files: [`scripts/og/studio/sets/${d.set}.webp`, logo || SITE_ICON, ...cards, ...tiles] };
+  const extra = [];
+  if (d.shelf) extra.push(...(data.shelf = d.shelf.map((row) => row.map(cardFile))).flat());
+  if (d.qr) { data.qr = d.qr; extra.push(UPI_LOGO, "assets/qrcode.js"); }
+  return { out, data, files: [`scripts/og/studio/sets/${d.set}.webp`, logo || SITE_ICON, ...cards, ...tiles, ...extra] };
 }
 
 function updateJob(item) {
@@ -190,48 +227,79 @@ h1 b{font-weight:700;color:var(--accent)}
 .thing img.face{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
 .thing::after{content:"";position:absolute;inset:0;border-radius:var(--r);background:var(--light);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
 .tile{background:#fff;display:grid;place-items:center}
+.standee{background:#fdfcfa;padding:30px 0 0;display:flex;flex-direction:column;align-items:center;gap:26px}
+.standee .upi{width:196px}
+.standee .qr{width:256px;height:256px}
+.chip.big{top:46px;height:68px;gap:18px}
+.chip.big > img{width:68px;height:68px}
 .tile img{width:66%;height:66%;object-fit:contain}
 `;
 
-function standing({ inner, cls = "", x, w, h, r, turn, edge, thick, light }) {
+function standing({ inner, cls = "", x, y = STAND.y, w, h, r, turn, edge, thick, light }) {
   const side = turn < 0 ? 1 : -1; // the edge you can see
   const depth = Array.from({ length: thick }, (_, i) => `${side * (i + 1)}px ${((i + 1) * 0.3).toFixed(1)}px 0 ${edge}`).join(",");
-  return `<div class="shadow" style="left:${x - w * 0.62}px;top:${STAND.y - 22}px;width:${w * 1.24}px"></div>
-  <div class="stand" style="left:${x - w / 2}px;top:${STAND.y - h}px;width:${w}px;height:${h}px;--r:${r}px;--light:${light}"><div class="thing ${cls}" style="transform:rotateY(${turn}deg);box-shadow:${depth}">${inner}</div></div>`;
+  return `<div class="shadow" style="left:${x - w * 0.62}px;top:${y - 22}px;width:${w * 1.24}px"></div>
+  <div class="stand" style="left:${x - w / 2}px;top:${y - h}px;width:${w}px;height:${h}px;--r:${r}px;--light:${light}"><div class="thing ${cls}" style="transform:rotateY(${turn}deg);box-shadow:${depth}">${inner}</div></div>`;
 }
 
 function subject(d, set) {
   const turn = set.turn || -16;
   const light = set.light || SUN;
+  const [cx, cy] = set.at || [STAND.x, STAND.y];
+  if (d.shelf) {
+    // Rows of small cards standing on the shelves of the "shelves" photo.
+    const tops = [40.2, 114.5, 188].map((v) => v * 2.7 * set.z + set.y);
+    return d.shelf.map((row, r) => row.map((file, i) =>
+      standing({ inner: `<img class="face" src="${fileUrl(file)}" alt="">`, x: 722 + i * 140, y: tops[r], w: 126, h: 200, r: 8, turn: 0, edge: "#17110d", thick: 0, light })).join("")).join("");
+  }
+  if (d.qr) {
+    return standing({
+      inner: `<img class="upi" src="${fileUrl(UPI_LOGO)}" alt="">${qrSvg(d.qr)}`, cls: "standee",
+      x: cx, y: cy, w: 316, h: 440, r: 24, turn: -13, edge: "#b9b2a6", thick: 9, light: "linear-gradient(118deg,rgba(255,220,170,.2),rgba(255,220,170,0) 45%,rgba(60,25,0,.16))",
+    });
+  }
   const face = (file, x, scale) => {
     const [iw, ih] = sizeOf(file);
     const w = Math.round((iw / ih > 1.2 ? 420 : iw / ih > 0.9 ? 330 : 272) * scale);
-    return standing({ inner: `<img class="face" src="${fileUrl(file)}" alt="">`, x, w, h: Math.round((w * ih) / iw), r: Math.round(15 * scale), turn, edge: "#17110d", thick: 5, light });
+    return standing({ inner: `<img class="face" src="${fileUrl(file)}" alt="">`, x, y: cy, w, h: Math.round((w * ih) / iw), r: Math.round(15 * scale), turn, edge: "#17110d", thick: 5, light });
   };
-  if (d.cards.length === 2) return face(d.cards[1], STAND.x + 122, 0.84) + face(d.cards[0], STAND.x - 112, 0.84);
-  if (d.cards.length) return face(d.cards[0], STAND.x, 1);
-  const tile = (file, x, w) => {
+  if (d.cards.length === 2) return face(d.cards[1], cx + 122, 0.84) + face(d.cards[0], cx - 112, 0.84);
+  if (d.cards.length) return face(d.cards[0], cx, 1);
+  const tile = (file, x, w, y = cy) => {
     const icon = isAppIcon(file);
     return standing({
       inner: `<img ${icon ? 'class="face" ' : ""}src="${fileUrl(file)}" alt="">`, cls: icon ? "" : "tile",
-      x, w, h: w, r: Math.round(w * 0.235), turn: turn * 1.4, edge: icon ? "#121014" : "#c9c4bd", thick: 16, light,
+      x, y, w, h: w, r: Math.round(w * 0.235), turn: turn * 1.4, edge: icon ? "#121014" : "#c9c4bd", thick: 16, light,
     });
   };
-  if (d.tiles.length === 2) return tile(d.tiles[1], STAND.x + 104, 188) + tile(d.tiles[0], STAND.x - 98, 188);
-  return d.tiles.length ? tile(d.tiles[0], STAND.x, 268) : "";
+  if (d.tiles.length === 3) return tile(d.tiles[1], cx - 104, 196) + tile(d.tiles[2], cx + 104, 196) + tile(d.tiles[0], cx, 196, cy - 198);
+  if (d.tiles.length === 2) return tile(d.tiles[1], cx + 101, 188) + tile(d.tiles[0], cx - 101, 188);
+  return d.tiles.length ? tile(d.tiles[0], cx, 268) : "";
+}
+
+// A QR code that really scans, drawn with the site's own library.
+function qrSvg(text) {
+  const qrcode = new Function(`${fs.readFileSync(path.join(ROOT, "assets/qrcode.js"), "utf8")};return qrcode;`)();
+  const qr = qrcode(0, "M");
+  qr.addData(text);
+  qr.make();
+  const n = qr.getModuleCount();
+  let dots = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) dots += `M${x} ${y}h1v1h-1z`;
+  return `<svg class="qr" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${dots}" fill="#111"/></svg>`;
 }
 
 const rich = (line) => esc(line).replace(/\*([^*]+)\*/g, "<b>$1</b>");
 
 function cardHtml(d) {
   const set = SETS[d.set];
-  const wide = d.cards.length === 2 || d.tiles.length === 2 || (d.cards.length && sizeOf(d.cards[0])[0] > sizeOf(d.cards[0])[1]);
+  const wide = d.cards.length === 2 || d.tiles.length > 1 || d.shelf || d.qr || (d.cards.length && sizeOf(d.cards[0])[0] > sizeOf(d.cards[0])[1]);
   const lines = Array.isArray(d.title) ? d.title.map(rich).join("<br>") : rich(d.title);
   const veil = set.veil ? `<div class="veil" style="background:linear-gradient(90deg,rgba(${set.veil[0]},${set.veil[1]}) 0,rgba(${set.veil[0]},${set.veil[1] * 0.75}) 34%,rgba(${set.veil[0]},0) 62%)"></div>` : "";
   return `<body style="--ink:${set.ink || "#fff"};--accent:${set.accent || "inherit"};--room:${wide ? 574 : 650}px">
   <img class="set" src="${fileUrl(`scripts/og/studio/sets/${d.set}.webp`)}" alt="" style="width:${1200 * set.z}px;left:${set.x}px;top:${set.y}px">${veil}
   ${subject(d, set)}
-  <div class="chip">${d.logo && !isAppIcon(d.logo) ? `<span><img src="${fileUrl(d.logo)}" alt=""></span>` : `<img src="${fileUrl(d.logo || SITE_ICON)}" alt="">`}${esc(d.chip)}</div>
+  <div class="chip${!d.logo && !d.cards.length && !d.tiles.length ? " big" : ""}">${d.logo && !isAppIcon(d.logo) ? `<span><img src="${fileUrl(d.logo)}" alt=""></span>` : `<img src="${fileUrl(d.logo || SITE_ICON)}" alt="">`}${esc(d.chip)}</div>
   <div class="text"><h1${Array.isArray(d.title) ? "" : ' class="wraps"'}>${lines}</h1>${d.sub ? `<p class="sub">${esc(d.sub)}</p>` : ""}</div>
   ${WORDMARK.replace('fill="#fff"', `fill="${set.ink || "#fff"}"`).replace("#fc6e20", set.dot || "#fc6e20")}
 </body>`;

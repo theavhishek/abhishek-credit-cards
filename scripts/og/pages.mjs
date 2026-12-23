@@ -11,7 +11,10 @@
 //   set    studio colour (scripts/og/studio/sets/), see SETS in build.mjs
 //   card   card on the stand: a file in scripts/og/studio/cards/ or
 //          assets/hero/marquee/. cards: [front, back] shows two.
-//   logos  two logos on the stand
+//   logos  two or three logos on the stand, from scripts/og/studio/logos/,
+//          assets/bank-logos/ or a site path
+//   shelf  three rows of cards, for the "shelves" scene
+//   qr     link for a UPI standee with a QR code that scans
 //   With none of these, the logo (or the "a." icon) stands there.
 
 export const PAGES = [
@@ -30,8 +33,13 @@ export const PAGES = [
     chip: "My card collection",
     title: ["The *53* cards", "I actually", "hold."],
     sub: "Searchable by bank, network and fee.",
-    set: "graphite",
-    card: "hdfc-infinia",
+    set: "shelves",
+    // Only cards from the collection (assets/data.js): the headline says "I hold".
+    shelf: [
+      ["amex-platinum-travel", "sbi-elite", "axis-privilege", "icici-coral"],
+      ["hsbc-live-plus", "amazon-pay-icici", "scapia-federal", "sbi-cashback"],
+      ["airtel-axis", "idfc-first-hello-cashback", "kotak-cashback-plus", "phonepe-hdfc-ultimo"],
+    ],
   },
   {
     file: "bank-support.jpg",
@@ -46,8 +54,8 @@ export const PAGES = [
     alt: "Pay your credit card bill: NEFT, IMPS and UPI details for 26 Indian banks",
     chip: "Bill payments",
     title: ["Pay your", "card bill the", "right way."],
-    sub: "NEFT, IMPS and UPI details for 26 banks.",
-    set: "teal",
+    sub: "NEFT, IMPS and UPI for 26 banks.",
+    set: "desk",
   },
   {
     file: "credit-card-upi-id.jpg",
@@ -55,7 +63,8 @@ export const PAGES = [
     chip: "Free tool",
     title: ["Pay your card", "bill with a", "UPI ID."],
     sub: "With a QR code to scan and pay.",
-    set: "purple",
+    set: "shop",
+    qr: "https://avhishek.in/credit-card-upi-id",
   },
   {
     file: "movie-offers.jpg",
@@ -63,7 +72,8 @@ export const PAGES = [
     chip: "Movie offers",
     title: ["Every card’s", "movie ticket", "offer."],
     sub: "BookMyShow, District and PVR INOX.",
-    set: "burgundy",
+    set: "cinema",
+    logos: ["bookmyshow.webp", "district.webp", "pvr-inox.webp"],
   },
   {
     file: "deals.jpg",
@@ -71,7 +81,7 @@ export const PAGES = [
     chip: "Daily deals",
     title: ["Today’s CRED", "and slice", "deals."],
     sub: "With the time each deal ends.",
-    set: "purple",
+    set: "gifts",
     logos: ["/assets/brands/cred.webp", "/assets/brands/slice.webp"],
   },
   {
@@ -79,8 +89,8 @@ export const PAGES = [
     alt: "Loan EMI Calculator on avhishek.in: EMI, interest, fees and prepayments",
     chip: "Loan EMI calculator",
     title: ["What will", "your loan", "really cost?"],
-    sub: "EMI, fees, GST and prepayments, worked out.",
-    set: "blue",
+    sub: "EMI, fees, GST and prepayments.",
+    set: "house",
   },
   {
     file: "no-cost-emi-calculator.jpg",
@@ -88,7 +98,7 @@ export const PAGES = [
     chip: "No-cost EMI calculator",
     title: ["Is no-cost", "EMI really", "free?"],
     sub: "See the interest, GST and fees.",
-    set: "orange",
+    set: "gadgets",
   },
   {
     file: "transaction-charges.jpg",
@@ -96,15 +106,15 @@ export const PAGES = [
     chip: "Transaction charges",
     title: ["What will", "my card", "charge?"],
     sub: "Wallet and utility bill fees from 14 banks.",
-    set: "red",
+    set: "receipt",
   },
   {
     file: "updates.jpg",
     alt: "Credit card news, devaluations and offers in India by Abhishek Meena",
     chip: "Updates",
     title: ["Stay ahead", "of the", "fine print."],
-    sub: "Card news, devaluations and offers.",
-    set: "graphite",
+    sub: "News, devaluations and offers.",
+    set: "newsroom",
   },
   {
     file: "tools.jpg",
@@ -112,15 +122,15 @@ export const PAGES = [
     chip: "Free tools",
     title: ["Free credit", "card tools", "for India."],
     sub: "EMI, UPI ID, movie offers, bank support.",
-    set: "teal",
+    set: "multitool",
   },
   {
     file: "about.jpg",
     alt: "About Abhishek Meena: 53 credit cards from 22 issuers, reviewed from real statements",
     chip: "About",
     title: ["Cards I hold,", "statements", "I read."],
-    sub: "Abhishek Meena, 53 cards from 22 issuers.",
-    set: "burgundy",
+    sub: "53 cards from 22 issuers.",
+    set: "study",
   },
   {
     file: "privacy.jpg",
@@ -128,7 +138,7 @@ export const PAGES = [
     chip: "Privacy",
     title: ["What this", "site", "collects."],
     sub: "And what stays in your own browser.",
-    set: "graphite",
+    set: "vault",
   },
   {
     file: "disclaimer.jpg",
@@ -136,7 +146,7 @@ export const PAGES = [
     chip: "Disclaimer",
     title: ["How this", "site makes", "money."],
     sub: "Disclaimer and affiliate disclosure.",
-    set: "blue",
+    set: "scales",
   },
   {
     file: "links.jpg",
@@ -144,7 +154,7 @@ export const PAGES = [
     chip: "Links",
     title: ["Follow me", "for card", "updates."],
     sub: "WhatsApp, Instagram, X, YouTube, Telegram.",
-    set: "orange",
+    set: "planes",
   },
   {
     file: "eternal-sbi-card.jpg",
@@ -153,7 +163,7 @@ export const PAGES = [
     logo: "sbin.svg",
     title: ["*10%* off", "Zomato and", "District."],
     sub: "Eternal SBI Card, up to ₹2,000 a month.",
-    set: "red",
+    set: "dinner",
     card: "eternal-sbi-card",
   },
   {
@@ -327,7 +337,7 @@ export const PAGES = [
     alt: "Bank account reviews for India by Abhishek Meena: savings, salary and premium banking",
     chip: "Bank accounts",
     title: ["Bank accounts,", "reviewed", "in full."],
-    sub: "Savings, salary and premium banking.",
-    set: "blue",
+    sub: "Savings, salary and premium.",
+    set: "bank",
   },
 ];
