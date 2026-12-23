@@ -98,7 +98,7 @@ html[data-theme="dark"] .hm-muse img { filter: drop-shadow(0 6px 8px rgb(0 0 0 /
   left: 0;
   right: calc(46px + var(--muse-h) * 224 / 300 + 8px);
   text-align: left;
-  bottom: calc(100% + 2px);
+  bottom: calc(100% + 8px);
   margin: 0;
   pointer-events: none;
   white-space: nowrap;
@@ -112,7 +112,11 @@ html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a5f; --xmas-shine: #ffd28a; }
 .hm-xmas-word {
   position: relative;
   display: inline-block;
-  padding: 0.05em 0.12em 0.15em 0;
+  /* Great Vibes swashes reach well outside the glyph box; the text gradient
+     only paints inside the padding box, so pad generously (and pull back with
+     negative margins) or the tops of M and C get sliced off. */
+  padding: 0.4em 0.3em 0.35em;
+  margin: -0.4em -0.3em -0.35em;
   color: transparent;
   background: linear-gradient(100deg, var(--xmas-red) 0 40%, var(--xmas-shine) 50%, var(--xmas-red) 60% 100%) 0 0 / 300% 100% no-repeat;
   background-position: 100% 0;
@@ -142,8 +146,8 @@ html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a5f; --xmas-shine: #ffd28a; }
   .hm-xmas-spark--c { animation-delay: 4s; }
 }
 @keyframes hm-xmas-write {
-  from { clip-path: inset(-20% 100% -20% 0); }
-  to { clip-path: inset(-20% 0 -20% 0); }
+  from { clip-path: inset(-50% 100% -50% -50%); }
+  to { clip-path: inset(-50% -50% -50% -50%); }
 }
 @keyframes hm-xmas-shine {
   0%, 62% { background-position: 100% 0; }
