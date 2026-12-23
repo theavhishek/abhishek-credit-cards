@@ -13,6 +13,8 @@
   --muse-sink: 0.17;
   margin-top: calc(var(--muse-h) * (1 - var(--muse-sink)) + 2px);
 }
+/* a little more room above the bar for the greeting */
+.hm-search--muse:has(.hm-xmas) { margin-top: calc(var(--muse-h) * (1 - var(--muse-sink)) + 22px); }
 .hm-muse {
   position: absolute;
   z-index: 3;
@@ -72,3 +74,92 @@ html[data-theme="dark"] .hm-muse img { filter: drop-shadow(0 6px 8px rgb(0 0 0 /
   .hm-search--muse { --muse-h: 70px; }
   .hm-muse { right: 26px; }
 }
+
+/* --------------------------------------------------------------------------
+   "Merry Christmas" greeting in the space beside Muse, just above the bar,
+   in Great Vibes (a classic Christmas-card script, self-hosted, SIL OFL).
+   It writes itself in from left to right, then a warm shine sweeps across
+   every few seconds and three small sparkles twinkle. Removed with Muse
+   after 1 Jan 2027.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Great Vibes";
+  src: url("/assets/great-vibes.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.hm-xmas {
+  --xmas-red: #c8102e;
+  --xmas-shine: #ffb35c;
+  position: absolute;
+  z-index: 2;
+  /* Fill the space from the bar's left edge up to Muse, so it lines up with
+     the headline and intro above (desktop) and leaves no empty gap. */
+  left: 0;
+  right: calc(46px + var(--muse-h) * 224 / 300 + 8px);
+  text-align: left;
+  bottom: calc(100% + 8px);
+  margin: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: "Great Vibes", cursive;
+  font-size: 3.7rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a5f; --xmas-shine: #ffd28a; }
+.hm-xmas-word {
+  position: relative;
+  display: inline-block;
+  /* Great Vibes swashes reach well outside the glyph box; the text gradient
+     only paints inside the padding box, so pad generously (and pull back with
+     negative margins) or the tops of M and C get sliced off. */
+  padding: 0.4em 0.3em 0.35em;
+  margin: -0.4em -0.3em -0.35em;
+  color: transparent;
+  background: linear-gradient(100deg, var(--xmas-red) 0 40%, var(--xmas-shine) 50%, var(--xmas-red) 60% 100%) 0 0 / 300% 100% no-repeat;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hm-xmas-spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--xmas-shine);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0.9;
+}
+.hm-xmas-spark--a { left: -4px; top: -2px; }
+.hm-xmas-spark--b { right: 30%; top: -6px; width: 7px; height: 7px; }
+.hm-xmas-spark--c { right: -6px; bottom: 6px; width: 8px; height: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-xmas-word {
+    animation:
+      hm-xmas-write 1.6s cubic-bezier(0.45, 0.05, 0.35, 1) 900ms both,
+      hm-xmas-shine 5.5s ease-in-out 3s infinite;
+  }
+  .hm-xmas-spark { animation: hm-xmas-twinkle 2.4s ease-in-out 2.4s infinite both; }
+  .hm-xmas-spark--b { animation-delay: 3.2s; }
+  .hm-xmas-spark--c { animation-delay: 4s; }
+}
+@keyframes hm-xmas-write {
+  from { clip-path: inset(-50% 100% -50% -50%); }
+  to { clip-path: inset(-50% -50% -50% -50%); }
+}
+@keyframes hm-xmas-shine {
+  0%, 62% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+@keyframes hm-xmas-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1) rotate(45deg); }
+}
+@media (max-width: 640px) {
+  /* Phones centre the hero, so centre the greeting in the space left of Muse. */
+  .hm-xmas { right: calc(26px + var(--muse-h) * 224 / 300 + 6px); font-size: 2.5rem; text-align: center; }
+}
+/* Below 960px the hero copy is centred too, so centre the greeting as well. */
+@media (max-width: 959px) { .hm-xmas { text-align: center; } }
