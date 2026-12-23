@@ -37,7 +37,22 @@ html[data-theme="dark"] .gf { --gf-orange-text: #ff9a5c; }
 }
 .gf-brand .brand-logo-svg { display: block; width: auto; height: 28px; }
 .gf-brand { gap: 10px; }
-.gf-brand-icon { display: block; flex: none; width: 36px; height: 36px; }
+.gf-brand { position: relative; --gf-icon: 44px; }
+.gf-brand-icon { display: block; flex: none; width: var(--gf-icon); height: var(--gf-icon); }
+/* Liquid glass reveal (logo-reveal.js): the canvas stands in for the icon while it plays. */
+.gf-brand-glass {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--gf-icon) / 2);
+  width: calc(var(--gf-icon) * 1.3);
+  height: calc(var(--gf-icon) * 1.3);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.gf-brand.is-revealing .gf-brand-icon { opacity: 0; }
+.gf-brand.is-revealing .gf-brand-glass { opacity: 1; transition: none; }
 .gf-tagline {
   max-width: 34ch;
   margin-top: 10px !important;

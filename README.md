@@ -126,6 +126,8 @@ The envelope newsletter signup on [/updates](https://avhishek.in/updates) is por
 
 The devaluation calendar on the Devaluations tab of [/updates](https://avhishek.in/updates?view=devaluations), the Date filter calendar on /updates and the updates calendar tile on the homepage are ported from the subscription-calendar component by [Rare UI](https://rareui.com) (© 2026 Swami Malode, MIT + Commons Clause + Attribution).
 
+The liquid glass reveal on the footer icon (`assets/logo-reveal.js`) is ported from Liquid Glass Logo Reveal by [@shepovalovdenis](https://21st.dev/@shepovalovdenis/components/liquid-glass-logo-reveal), based on [glass-icon-reveal](https://github.com/zanwei/glass-icon-reveal) by zanwei (MIT).
+
 ## Independence and accuracy
 
 avhishek.in is maintained independently by Abhishek Meena. It is not affiliated with, endorsed by or sponsored by any bank, card issuer or payment network it mentions, and nothing on it is financial advice. Some pages may carry affiliate links on their "Apply" buttons and the "Card offers" banners shown across the site, as explained in the [disclaimer](https://avhishek.in/disclaimer).
