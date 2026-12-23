@@ -1,6 +1,6 @@
 ---
 type: offer
-title: "Federal Bank 10X reward points offer: up to 10,000 bonus points on ₹10,000 days"
+title: Federal Bank gives 10X reward points when you spend ₹10,000 in a day
 seoTitle: "Federal Bank 10X Reward Points Offer: 21-31 Dec 2026"
 summary: Spend ₹10,000 or more in a day on a Federal Bank Signet, Imperio, Celesta, Wave or ValueMax credit card from 21 to 31 December 2026 and that day's eligible spends earn 10X reward points, up to 10,000 bonus points (₹2,500) per card.
 seoDescription: "Federal Bank 10X reward points, 21-31 Dec 2026: spend ₹10,000 a day for up to 10,000 bonus points (₹2,500) per card. ValueMax returns 5%."
