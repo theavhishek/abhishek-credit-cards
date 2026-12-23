@@ -8,8 +8,14 @@
 //
 // Two kinds of image:
 //   assets/og/<file>.jpg            fixed pages, configured in scripts/og/pages.mjs
-//   assets/og/updates/<slug>.jpg    one per /updates article page, built from the
-//                                   post's category, title, dates and "tile" field
+//   assets/og/updates/<slug>.jpg    one per /updates article page, with the short
+//                                   headline from scripts/og/updates.mjs (or the
+//                                   post's own title when it isn't listed there)
+//
+// Every image is a studio photo: a card, a bank or company logo, or the site's
+// "a." icon standing on a stone plinth, with a short headline beside it. The
+// empty studio sets (scripts/og/studio/sets/) are AI-generated backgrounds; the
+// card faces are the real ones.
 //
 // assets/og/manifest.json records a hash of each image's inputs, so the check
 // can tell when an image needs rendering again. After rendering update cards,
@@ -25,6 +31,7 @@ import { pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 import { loadItems, core, ROOT } from "../updates/lib.mjs";
 import { PAGES } from "./pages.mjs";
+import { UPDATES } from "./updates.mjs";
 
 const args = process.argv.slice(2);
 const CHECK = args.includes("--check");
@@ -33,18 +40,28 @@ const FORCE = args.includes("--force");
 const OG_DIR = path.join(ROOT, "assets/og");
 const MANIFEST = path.join(OG_DIR, "manifest.json");
 const MAX_BYTES = 300 * 1024; // WhatsApp skips preview images above roughly 300 KB
-const TEMPLATE_VERSION = hash(fs.readFileSync(new URL(import.meta.url)));
+const WORDMARK = fs.readFileSync(new URL("./studio/wordmark.svg", import.meta.url), "utf8").trim();
+const TEMPLATE_VERSION = hash(fs.readFileSync(new URL(import.meta.url)) + WORDMARK);
 
-// Category colours match the /updates badges (assets/updates.css).
-const CATEGORY_COLOURS = {
-  devaluation: ["#dc2626", "#ef4444"],
-  revaluation: ["#047857", "#10b981"],
-  launch: ["#4f46e5", "#818cf8"],
-  cashback: ["#15803d", "#22c55e"],
-  "spend-offer": ["#1d4ed8", "#3b82f6"],
-  announcement: ["#7e22ce", "#a855f7"],
+// The studio sets. z, x, y place the 16:9 photo so the top of the plinth is under
+// (STAND.x, STAND.y); "veil" darkens (or lightens) the text side; "accent" colours
+// the key figure; "light" is the light falling on whatever stands there.
+const STAND = { x: 874, y: 505 };
+const SUN = "linear-gradient(118deg,rgba(255,240,210,.34) 0,rgba(255,240,210,.08) 34%,rgba(0,0,0,0) 48%,rgba(0,0,0,.22) 100%)";
+const EMBER = "linear-gradient(270deg,rgba(255,40,40,.38) 0,rgba(255,40,40,.05) 40%,rgba(0,0,0,.25) 100%)";
+const SETS = {
+  orange: { z: 1.4, x: -320, y: -8, veil: ["255,120,30", 0.55], ink: "#1c0d04", accent: "#fff", dot: "#fff" },
+  red: { z: 1.2, x: -210, y: -6, accent: "#ffd9a0", dot: "#fff" },
+  black: { z: 1.6, x: -650, y: 0, veil: ["6,3,3", 0.8], accent: "#ff4a4a", dot: "#ff3b3b", light: EMBER, turn: 14 },
+  blue: { z: 1.2, x: -225, y: 0, accent: "#ffb02e", dot: "#ffb02e" },
+  green: { z: 1.42, x: -430, y: -140, veil: ["6,38,20", 0.6], prop: true }, // a phone already stands here
+  purple: { z: 1.4, x: -400, y: -28, veil: ["34,10,58", 0.5], accent: "#ffd166", dot: "#ffd166" },
+  teal: { z: 1.2, x: -192, y: -5, veil: ["6,40,36", 0.6], accent: "#ffd27a", dot: "#ffd27a" },
+  burgundy: { z: 1.4, x: -380, y: -8, veil: ["52,8,8", 0.55], accent: "#ffcf87", dot: "#ffcf87" },
+  graphite: { z: 1.3, x: -278, y: 0, veil: ["16,13,11", 0.5], accent: "#ffb45e", dot: "#fc6e20" },
 };
-const DEFAULT_COLOURS = ["#b45309", "#f2a24a"];
+// For posts without a "set" of their own.
+const CATEGORY_SET = { devaluation: "black", revaluation: "teal", launch: "purple", cashback: "burgundy", "spend-offer": "blue", announcement: "graphite", banking: "burgundy", recap: "graphite" };
 
 function hash(data) {
   return crypto.createHash("sha256").update(data).digest("hex").slice(0, 16);
@@ -52,6 +69,16 @@ function hash(data) {
 
 const fileUrl = (rel) => pathToFileURL(path.join(ROOT, rel)).href;
 const esc = core.esc;
+
+// Width and height of a WebP, from its header.
+function sizeOf(rel) {
+  const b = fs.readFileSync(path.join(ROOT, rel));
+  const type = b.toString("latin1", 12, 16);
+  if (type === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (type === "VP8L") { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >>> 14) & 0x3fff)]; }
+  if (type === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  throw new Error(`${rel} is not a WebP image`);
+}
 
 /* ---------- Jobs ---------- */
 
@@ -85,47 +112,50 @@ function dateRange(start, end) {
   return `${shortDate(start)} – ${shortDate(end)}`;
 }
 
+// "Devaluation, from 10 Jan 2027", "Cashback deal, 11–20 Oct 2026", "Announcement, 13 Nov 2026"
+function updateChip(item) {
+  const label = core.categoryLabel(item.category);
+  if (item.type === "offer" && item.offer) return `${label}, ${dateRange(item.offer.starts, item.offer.ends).replace(/^(From|Until|Ongoing)/, (w) => w.toLowerCase())}`;
+  if (item.effective && item.effective.length) return `${label}, from ${shortDate(item.effective[0].date)}`;
+  return `${label}, ${shortDate(item.published)}`;
+}
+
+// A card name is a file in studio/cards/, then assets/hero/marquee/; a path is used as it is.
+function cardFile(name) {
+  if (name.startsWith("/")) return name.slice(1);
+  const own = `scripts/og/studio/cards/${name}.webp`;
+  return fs.existsSync(path.join(ROOT, own)) ? own : `assets/hero/marquee/${name}.webp`;
+}
+const logoFile = (logo) => (logo.startsWith("/") ? logo.slice(1) : `assets/bank-logos/${logo}`);
+const SITE_ICON = "assets/brand-icon.svg";
+// Logos that are app icons already: they fill the tile instead of sitting on white.
+const isAppIcon = (file) => file === SITE_ICON || file.startsWith("assets/brands/") || file.endsWith("/slice.webp");
+
+function makeJob(out, d) {
+  if (!SETS[d.set]) throw new Error(`${out}: unknown studio set "${d.set}"`);
+  const cards = (d.cards || (d.card ? [d.card] : [])).map(cardFile);
+  const logo = d.logo ? logoFile(d.logo) : null;
+  const tiles = cards.length || SETS[d.set].prop ? [] : d.logos ? d.logos.map(logoFile) : [logo || SITE_ICON];
+  const data = { chip: d.chip, title: d.title, sub: d.sub || "", set: d.set, logo, cards, tiles };
+  return { out, data, files: [`scripts/og/studio/sets/${d.set}.webp`, logo || SITE_ICON, ...cards, ...tiles] };
+}
+
 function updateJob(item) {
-  const t = item.tile;
-  const when = item.type === "offer" && item.offer ? dateRange(item.offer.starts, item.offer.ends) : shortDate(item.published);
-  const data = {
-    kind: "update",
-    category: item.category,
-    label: core.categoryLabel(item.category),
-    when,
-    title: item.title,
-    figure: t.figure,
-    caption: t.caption || "",
-    logo: t.logo || null,
-    name: item.issuer || item.merchant || "",
-  };
-  return { out: `updates/${item.slug}.jpg`, data, files: t.logo ? [t.logo] : [] };
+  const own = UPDATES[item.slug] || {};
+  return makeJob(`updates/${item.slug}.jpg`, {
+    chip: updateChip(item),
+    title: item.title, // one string wraps by itself
+    set: CATEGORY_SET[item.category] || "burgundy",
+    logo: item.tile.logo || null,
+    ...own,
+  });
 }
 
-const today = new Date(Date.now() + 330 * 60 * 1000).toISOString().slice(0, 10); // IST
-
-function pageJob(page, items) {
-  const data = { kind: "page", ...page };
-  const files = [];
-  const v = page.visual || {};
-  if (v.cards) v.cards.forEach((c) => files.push(`/assets/hero/marquee/${c}.webp`));
-  if (v.card) files.push(`/assets/hero/marquee/${v.card}.webp`);
-  if (v.logos) v.logos.forEach((l) => files.push(`/assets/bank-logos/${l}`));
-  if (v.photo) files.push(v.photo);
-  if (v.tiles === "latest") {
-    data.tiles = items
-      .filter((i) => i.tile && i.tile.figure && !(i.offer && i.offer.ends && String(i.offer.ends).slice(0, 10) < today))
-      .sort((a, b) => String(b.published).localeCompare(String(a.published)))
-      .slice(0, 3)
-      .map((i) => ({ category: i.category, figure: i.tile.figure, caption: i.tile.caption || "", logo: i.tile.logo || null }));
-    data.tiles.forEach((t) => t.logo && files.push(t.logo));
-  }
-  return { out: page.file, data, files };
-}
+const pageJob = (page) => makeJob(page.file, page);
 
 function jobs() {
   const items = updateItems();
-  const list = PAGES.map((p) => pageJob(p, items));
+  const list = PAGES.map(pageJob);
   items.filter((i) => i.page && i.tile && i.tile.figure).forEach((i) => list.push(updateJob(i)));
   for (const job of list) {
     const assets = job.files.map((f) => hash(fs.readFileSync(path.join(ROOT, f))));
@@ -137,186 +167,77 @@ function jobs() {
 /* ---------- Markup ---------- */
 
 const CSS = `
-@font-face{font-family:Geist;src:url(${fileUrl("assets/geist-sans-vf.woff2")}) format("woff2");font-weight:100 900}
+@font-face{font-family:Bricolage;src:url(${fileUrl("assets/bricolage-grotesque-rupee.woff2")}) format("woff2");font-weight:200 800;unicode-range:U+20B9}
+@font-face{font-family:Bricolage;src:url(${fileUrl("assets/bricolage-grotesque-vf.woff2")}) format("woff2");font-weight:200 800}
+@font-face{font-family:Geist;src:url(${fileUrl("assets/geist-sans-vf-1.9.woff2")}) format("woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0}
-html,body{width:1200px;height:630px}
-body{font-family:Geist,system-ui,sans-serif;background:#0b0c10;color:#f5f5f4;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 440px at 92% 8%,var(--glow) 0%,transparent 70%);opacity:.2}
-.wrap{position:absolute;inset:60px 72px 52px;display:grid;grid-template-columns:1fr var(--side,400px);gap:56px}
-.wrap.solo{grid-template-columns:1fr}
-.left{display:flex;flex-direction:column;min-width:0}
-.top{display:flex;align-items:center;gap:14px;min-height:42px}
-.pill{display:inline-flex;align-items:center;font-size:20px;font-weight:600;padding:9px 18px;border-radius:999px;background:var(--fill);color:#fff}
-.when{font-size:20px;color:#a8a29e;font-weight:500}
-.eyebrow{font-size:19px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#f2a24a}
-h1{margin-top:26px;font-size:60px;line-height:1.08;font-weight:700;letter-spacing:-.028em;text-wrap:balance}
-.sub{margin-top:18px;font-size:25px;line-height:1.35;color:#a8a29e;text-wrap:pretty;max-width:660px}
-.stats{display:flex;gap:44px;margin-top:30px}
-.stat b{display:block;font-size:40px;font-weight:700;letter-spacing:-.02em;color:#fafaf9}
-.stat span{display:block;margin-top:4px;font-size:18px;color:#a8a29e}
-.foot{margin-top:auto;display:flex;align-items:baseline;gap:10px;font-size:21px;color:#a8a29e;padding-top:20px;border-top:1px solid #26272d}
-.foot b{color:#fafaf9;font-weight:700}
-.right{position:relative;min-width:0}
-.tile{position:absolute;inset:0;background:#fff;color:#111;border-radius:28px;padding:38px 36px;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:rotate(2deg)}
-.tile img{height:64px;width:auto;max-width:100%;object-fit:contain;object-position:left center;align-self:flex-start}
-.tile .name{font-size:30px;font-weight:700}
-.fig{margin-top:auto;white-space:nowrap;font-size:124px;font-weight:800;letter-spacing:-.045em;line-height:.95;color:var(--ink)}
-.cap{margin-top:14px;font-size:28px;color:#57534e;font-weight:500;line-height:1.2}
-.face{position:absolute;width:250px;aspect-ratio:54/85.6;object-fit:cover;border-radius:16px;box-shadow:0 30px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1)}
-.fan .face:nth-child(1){left:12px;top:70px;transform:rotate(-12deg)}
-.fan .face:nth-child(2){left:150px;top:28px;transform:rotate(9deg)}
-.fan .face:nth-child(3){left:76px;top:44px;transform:rotate(-1deg)}
-.one .face{width:300px;left:50px;top:6px;transform:rotate(6deg)}
-.logos{position:absolute;inset:20px 0 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transform:rotate(2deg)}
-.logos span{background:#fff;border-radius:20px;display:grid;place-items:center;padding:22px;box-shadow:0 18px 36px -16px rgba(0,0,0,.7)}
-.logos img{max-width:100%;max-height:58px;object-fit:contain}
-.donut{position:absolute;inset:20px 0 40px;display:grid;place-items:center}
-.donut svg{width:330px;height:330px}
-.legend{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:28px;font-size:20px;color:#d6d3d1}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:9px;vertical-align:-1px}
-.stack{position:absolute;inset:0}
-.mini{position:absolute;left:0;right:0;height:150px;background:#fff;color:#111;border-radius:22px;padding:0 28px;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;align-content:center;column-gap:22px;box-shadow:0 24px 44px -18px rgba(0,0,0,.75)}
-.mini img{grid-row:span 2;align-self:center;width:64px;height:64px;object-fit:contain}
-.mini .fig{margin:0;font-size:60px}
-.mini .cap{font-size:20px;margin-top:6px}
-.mini:nth-child(1){top:0;transform:rotate(-2deg)}
-.mini:nth-child(2){top:178px;transform:rotate(1.5deg) translateX(14px)}
-.mini:nth-child(3){top:356px;transform:rotate(-1deg)}
-
-/* Liquid glass (reviews and updates), after the site's --hd-glass material in
-   assets/header.css and the tinted /updates tiles: a frosted layer over colour,
-   a bright rim on the top-left and bottom-right edges, an inner top highlight.
-   Dark glass carries text; light glass carries the fact tiles. Glass never sits
-   on glass. */
-.ambient{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(70px) saturate(1.5) brightness(.6)}
-.orb{position:absolute;border-radius:50%;filter:blur(30px)}
-.grain{position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.07) 1px,transparent 1.2px);background-size:22px 22px}
-.photo{position:absolute;left:470px;top:58px;width:690px;height:514px;object-fit:cover;border-radius:32px;box-shadow:0 40px 80px -30px rgb(0 0 0/.8),0 0 0 1px rgb(255 255 255/.12)}
-.glass,.glass-light{position:absolute;isolation:isolate;overflow:hidden}
-.glass::after,.glass-light::after{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;z-index:3;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor}
-.glass{border-radius:34px;background:linear-gradient(160deg,rgb(255 255 255/.17),rgb(255 255 255/.06) 50%,rgb(255 255 255/.02)),rgb(14 14 18/.56);
-  backdrop-filter:blur(30px) saturate(170%);box-shadow:inset 0 1px 1px rgb(255 255 255/.22),0 1px 2px rgb(0 0 0/.4),0 34px 70px -24px rgb(0 0 0/.75)}
-.glass::after{background:linear-gradient(135deg,rgb(255 255 255/.6),rgb(255 255 255/0) 36%,rgb(255 255 255/0) 64%,rgb(255 255 255/.32))}
-.glass-light{color:#18181b;background:linear-gradient(160deg,rgb(255 255 255/.8),rgb(255 255 255/.5) 55%,rgb(255 255 255/.36)),color-mix(in srgb,var(--glow) 10%,transparent);
-  backdrop-filter:blur(26px) saturate(200%) brightness(1.05);box-shadow:inset 0 1px 1px rgb(255 255 255/.9),inset 0 -1px 1px rgb(0 0 0/.05),0 34px 70px -24px rgb(0 0 0/.7)}
-.glass-light::after{background:linear-gradient(135deg,rgb(255 255 255/1),rgb(255 255 255/0) 38%,rgb(255 255 255/0) 62%,rgb(255 255 255/.75))}
-.glass-light::before{content:"";position:absolute;z-index:-1;right:-28%;bottom:-34%;width:95%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,color-mix(in srgb,var(--glow) 50%,transparent),transparent 68%);filter:blur(8px)}
-.panel{left:44px;top:44px;bottom:44px;width:var(--panel,590px);padding:44px 44px 34px;display:flex;flex-direction:column}
-.panel > *{position:relative;z-index:1}
-.gpill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:20px;font-weight:600;letter-spacing:.005em;padding:9px 18px 9px 14px;border-radius:999px;
-  background:linear-gradient(180deg,rgb(255 255 255/.2),rgb(255 255 255/.09));box-shadow:inset 0 1px 0 rgb(255 255 255/.25),0 1px 3px rgb(0 0 0/.35)}
-.gpill i{width:11px;height:11px;border-radius:50%;background:var(--dot);box-shadow:0 0 12px var(--dot)}
-.panel h1{margin-top:24px;font-size:56px;letter-spacing:-.03em}
-.panel .sub{color:#d6d3d1;font-size:23px;margin-top:16px}
-.panel .stats{gap:34px;margin-top:auto;padding-top:24px}
-.panel .stat b{font-size:38px}
-.panel .stat span{color:#d6d3d1;font-size:17px}
-.panel .foot{margin-top:auto;border-top-color:rgb(255 255 255/.14);color:#d6d3d1;justify-content:space-between}
-.panel .stats + .foot{margin-top:24px}
-.gtile{right:56px;top:66px;width:380px;height:498px;border-radius:34px;padding:40px 38px;display:flex;flex-direction:column}
-.gtile > *{position:relative;z-index:1}
-.gtile img{height:66px;width:auto;max-width:100%;object-fit:contain;object-position:left center;align-self:flex-start}
-.gtile .name{font-size:30px;font-weight:700}
-.gtile .fig{color:var(--ink)}
-.gtile .cap{color:#3f3f46}
-.gfan .face{width:236px}
-.gfan .face:nth-child(1){left:640px;top:120px;transform:rotate(-14deg)}
-.gfan .face:nth-child(2){left:930px;top:96px;transform:rotate(12deg)}
-.gfan .face:nth-child(3){left:740px;top:70px;transform:rotate(-4deg)}
-.gfan .face:nth-child(4){left:850px;top:110px;transform:rotate(5deg)}
-.gstack{position:absolute;right:56px;top:52px;width:410px;height:526px}
-.gstack .mini{border-radius:26px;height:154px}
-.gstack .mini > *{position:relative;z-index:1}
-.gstack .mini .cap{color:#3f3f46}
+body{width:1200px;height:630px;position:relative;overflow:hidden;background:#000;color:var(--ink);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.set{position:absolute;max-width:none}
+.veil{position:absolute;inset:0}
+.chip{position:absolute;left:64px;top:54px;height:48px;display:flex;align-items:center;gap:14px;font-size:25px;font-weight:600;white-space:nowrap}
+.chip span{width:48px;height:48px;border-radius:13px;background:#fff;display:grid;place-items:center}
+.chip span img{width:34px;height:34px;object-fit:contain}
+.chip > img{width:48px;height:48px;border-radius:11px}
+.text{position:absolute;left:62px;top:134px;width:var(--room)}
+h1{font:700 98px/.97 Bricolage;letter-spacing:-.04em;white-space:nowrap}
+h1.wraps{font-size:76px;line-height:1;white-space:normal;text-wrap:balance}
+h1 b{font-weight:700;color:var(--accent)}
+.sub{margin:22px 0 0 2px;font-size:31px;line-height:1.3;font-weight:500;white-space:nowrap;opacity:.9}
+.wm{position:absolute;left:64px;bottom:54px;height:34px;width:auto}
+.shadow{position:absolute;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0))}
+.stand{position:absolute;perspective:1500px}
+.thing{position:relative;width:100%;height:100%;transform-origin:50% 100%;border-radius:var(--r)}
+.thing img.face{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.thing::after{content:"";position:absolute;inset:0;border-radius:var(--r);background:var(--light);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.tile{background:#fff;display:grid;place-items:center}
+.tile img{width:66%;height:66%;object-fit:contain}
 `;
 
-function inkFor(category) {
-  return (CATEGORY_COLOURS[category] || DEFAULT_COLOURS)[0];
+function standing({ inner, cls = "", x, w, h, r, turn, edge, thick, light }) {
+  const side = turn < 0 ? 1 : -1; // the edge you can see
+  const depth = Array.from({ length: thick }, (_, i) => `${side * (i + 1)}px ${((i + 1) * 0.3).toFixed(1)}px 0 ${edge}`).join(",");
+  return `<div class="shadow" style="left:${x - w * 0.62}px;top:${STAND.y - 22}px;width:${w * 1.24}px"></div>
+  <div class="stand" style="left:${x - w / 2}px;top:${STAND.y - h}px;width:${w}px;height:${h}px;--r:${r}px;--light:${light}"><div class="thing ${cls}" style="transform:rotateY(${turn}deg);box-shadow:${depth}">${inner}</div></div>`;
 }
 
-function updateHtml(d) {
-  const [fill, glow] = CATEGORY_COLOURS[d.category] || DEFAULT_COLOURS;
-  const mark = d.logo ? `<img src="${fileUrl(d.logo.slice(1))}" alt="">` : `<span class="name">${esc(d.name)}</span>`;
-  return `<body style="--fill:${fill};--glow:${glow};--ink:${fill};--dot:${glow}">
-  <div class="orb" style="left:640px;top:-60px;width:520px;height:520px;background:${glow};opacity:.75"></div>
-  <div class="orb" style="left:930px;top:330px;width:340px;height:340px;background:#f2a24a;opacity:.55"></div>
-  <div class="orb" style="left:-120px;top:380px;width:520px;height:360px;background:${fill};opacity:.45"></div>
-  <div class="grain"></div>
-  <div class="glass panel" style="--panel:680px">
-    <div class="top"><span class="gpill"><i></i>${esc(d.label)}</span><span class="when" style="color:#d6d3d1">${esc(d.when)}</span></div>
-    <h1>${esc(d.title)}</h1>
-    <div class="foot"><b>avhishek.in</b><span>Credit card updates by Abhishek Meena</span></div>
-  </div>
-  <div class="glass-light gtile">${mark}<div class="fig">${esc(d.figure)}</div><div class="cap">${esc(d.caption)}</div></div>
+function subject(d, set) {
+  const turn = set.turn || -16;
+  const light = set.light || SUN;
+  const face = (file, x, scale) => {
+    const [iw, ih] = sizeOf(file);
+    const w = Math.round((iw / ih > 1.2 ? 420 : iw / ih > 0.9 ? 330 : 272) * scale);
+    return standing({ inner: `<img class="face" src="${fileUrl(file)}" alt="">`, x, w, h: Math.round((w * ih) / iw), r: Math.round(15 * scale), turn, edge: "#17110d", thick: 5, light });
+  };
+  if (d.cards.length === 2) return face(d.cards[1], STAND.x + 122, 0.84) + face(d.cards[0], STAND.x - 112, 0.84);
+  if (d.cards.length) return face(d.cards[0], STAND.x, 1);
+  const tile = (file, x, w) => {
+    const icon = isAppIcon(file);
+    return standing({
+      inner: `<img ${icon ? 'class="face" ' : ""}src="${fileUrl(file)}" alt="">`, cls: icon ? "" : "tile",
+      x, w, h: w, r: Math.round(w * 0.235), turn: turn * 1.4, edge: icon ? "#121014" : "#c9c4bd", thick: 16, light,
+    });
+  };
+  if (d.tiles.length === 2) return tile(d.tiles[1], STAND.x + 104, 188) + tile(d.tiles[0], STAND.x - 98, 188);
+  return d.tiles.length ? tile(d.tiles[0], STAND.x, 268) : "";
+}
+
+const rich = (line) => esc(line).replace(/\*([^*]+)\*/g, "<b>$1</b>");
+
+function cardHtml(d) {
+  const set = SETS[d.set];
+  const wide = d.cards.length === 2 || d.tiles.length === 2 || (d.cards.length && sizeOf(d.cards[0])[0] > sizeOf(d.cards[0])[1]);
+  const lines = Array.isArray(d.title) ? d.title.map(rich).join("<br>") : rich(d.title);
+  const veil = set.veil ? `<div class="veil" style="background:linear-gradient(90deg,rgba(${set.veil[0]},${set.veil[1]}) 0,rgba(${set.veil[0]},${set.veil[1] * 0.75}) 34%,rgba(${set.veil[0]},0) 62%)"></div>` : "";
+  return `<body style="--ink:${set.ink || "#fff"};--accent:${set.accent || "inherit"};--room:${wide ? 574 : 650}px">
+  <img class="set" src="${fileUrl(`scripts/og/studio/sets/${d.set}.webp`)}" alt="" style="width:${1200 * set.z}px;left:${set.x}px;top:${set.y}px">${veil}
+  ${subject(d, set)}
+  <div class="chip">${d.logo && !isAppIcon(d.logo) ? `<span><img src="${fileUrl(d.logo)}" alt=""></span>` : `<img src="${fileUrl(d.logo || SITE_ICON)}" alt="">`}${esc(d.chip)}</div>
+  <div class="text"><h1${Array.isArray(d.title) ? "" : ' class="wraps"'}>${lines}</h1>${d.sub ? `<p class="sub">${esc(d.sub)}</p>` : ""}</div>
+  ${WORDMARK.replace('fill="#fff"', `fill="${set.ink || "#fff"}"`).replace("#fc6e20", set.dot || "#fc6e20")}
 </body>`;
 }
 
-// Reviews and the two hubs: a dark glass panel over colour, with the visual beside it.
-function glassPageHtml(d) {
-  const v = d.visual || {};
-  const stats = d.stats && d.stats.length
-    ? `<div class="stats">${d.stats.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>`
-    : "";
-  let back = "";
-  let front = "";
-  let panel = "590px";
-  if (v.photo) {
-    const url = fileUrl(v.photo.slice(1));
-    back = `<div class="ambient" style="background-image:url('${url}')"></div><div class="grain"></div><img class="photo" src="${url}" alt="" style="object-position:${v.position || "center"}">`;
-  } else if (v.cards) {
-    back = `<div class="ambient" style="background-image:url('${fileUrl(`assets/hero/marquee/${v.cards[0]}.webp`)}')"></div><div class="grain"></div>
-    <div class="gfan">${v.cards.map((c) => `<img class="face" src="${fileUrl(`assets/hero/marquee/${c}.webp`)}" alt="">`).join("")}</div>`;
-  } else if (d.tiles) {
-    panel = "640px";
-    back = `<div class="orb" style="left:660px;top:-40px;width:480px;height:480px;background:#3b82f6;opacity:.6"></div>
-    <div class="orb" style="left:900px;top:300px;width:380px;height:380px;background:#ef4444;opacity:.5"></div>
-    <div class="orb" style="left:-100px;top:360px;width:520px;height:380px;background:#f2a24a;opacity:.4"></div><div class="grain"></div>`;
-    front = `<div class="gstack">${d.tiles.map((t) => `<div class="mini glass-light" style="--ink:${inkFor(t.category)};--glow:${(CATEGORY_COLOURS[t.category] || DEFAULT_COLOURS)[1]}">${t.logo ? `<img src="${fileUrl(t.logo.slice(1))}" alt="">` : ""}<div class="fig">${esc(t.figure)}</div><div class="cap">${esc(t.caption)}</div></div>`).join("")}</div>`;
-  }
-  return `<body style="--dot:#f2a24a">${back}
-  <div class="glass panel" style="--panel:${panel}">
-    <div class="top"><span class="gpill"><i></i>${esc(d.eyebrow)}</span></div>
-    <h1>${esc(d.title)}</h1>${d.subtitle ? `<p class="sub">${esc(d.subtitle)}</p>` : ""}${stats}
-    <div class="foot"><b>avhishek.in</b><span>by Abhishek Meena</span></div>
-  </div>${front}
-</body>`;
-}
-
-function visualHtml(d) {
-  const v = d.visual || {};
-  if (v.cards) return `<div class="right fan">${v.cards.map((c) => `<img class="face" src="${fileUrl(`assets/hero/marquee/${c}.webp`)}" alt="">`).join("")}</div>`;
-  if (v.card) return `<div class="right one"><img class="face" src="${fileUrl(`assets/hero/marquee/${v.card}.webp`)}" alt=""></div>`;
-  if (v.logos) return `<div class="right"><div class="logos">${v.logos.map((l) => `<span><img src="${fileUrl(`assets/bank-logos/${l}`)}" alt=""></span>`).join("")}</div></div>`;
-  if (v.donut) {
-    const r = 120, c = 2 * Math.PI * r, share = 0.72;
-    return `<div class="right"><div class="donut"><svg viewBox="0 0 300 300"><g transform="rotate(-90 150 150)" fill="none" stroke-width="40">
-      <circle cx="150" cy="150" r="${r}" stroke="#f2a24a" stroke-dasharray="${c * share - 6} ${c}"/>
-      <circle cx="150" cy="150" r="${r}" stroke="#57534e" stroke-dasharray="${c * (1 - share) - 6} ${c}" stroke-dashoffset="${-c * share}"/></g></svg></div>
-      <div class="legend"><span><i style="background:#f2a24a"></i>${esc(v.donut[0])}</span><span><i style="background:#57534e"></i>${esc(v.donut[1])}</span></div></div>`;
-  }
-  if (d.tiles) {
-    return `<div class="right"><div class="stack">${d.tiles.map((t) => `<div class="mini" style="--ink:${inkFor(t.category)}">${t.logo ? `<img src="${fileUrl(t.logo.slice(1))}" alt="">` : ""}<div class="fig">${esc(t.figure)}</div><div class="cap">${esc(t.caption)}</div></div>`).join("")}</div></div>`;
-  }
-  return "";
-}
-
-function pageHtml(d) {
-  const visual = visualHtml(d);
-  const stats = d.stats && d.stats.length
-    ? `<div class="stats">${d.stats.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>`
-    : "";
-  return `<body style="--glow:#f2a24a"><div class="wrap${visual ? "" : " solo"}">
-  <div class="left"><div class="top"><span class="eyebrow">${esc(d.eyebrow)}</span></div>
-  <h1>${esc(d.title)}</h1>${d.subtitle ? `<p class="sub">${esc(d.subtitle)}</p>` : ""}${stats}
-  <div class="foot"><b>avhishek.in</b><span>· Abhishek Meena</span></div></div>
-  ${visual}
-</div></body>`;
-}
-
-const documentFor = (job) =>
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${CSS}</style></head>${job.data.kind === "update" ? updateHtml(job.data) : job.data.glass ? glassPageHtml(job.data) : pageHtml(job.data)}</html>`;
+const documentFor = (job) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${CSS}</style></head>${cardHtml(job.data)}</html>`;
 
 /* ---------- Run ---------- */
 
@@ -362,25 +283,21 @@ try {
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
-      // Shrink the headline until it clears the footer, and the big figure until it fits its tile.
+      // Shrink the headline until it fits its column and clears the wordmark, then the line below it.
+      const text = document.querySelector(".text");
       const h = document.querySelector("h1");
-      const last = document.querySelector(".stats") || document.querySelector(".sub") || h;
-      const foot = document.querySelector(".foot");
-      let size = parseFloat(getComputedStyle(h).fontSize);
-      const box = foot.parentElement;
-      const floor = box.getBoundingClientRect().bottom - parseFloat(getComputedStyle(box).paddingBottom) + 1;
-      const fits = () => last.getBoundingClientRect().bottom <= foot.getBoundingClientRect().top - 24 && foot.getBoundingClientRect().bottom <= floor;
-      while (!fits() && size > 34) h.style.fontSize = `${(size -= 2)}px`;
-      for (const fig of document.querySelectorAll(".fig")) {
-        const box = fig.parentElement;
-        const room = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) * 2;
-        let fs = parseFloat(getComputedStyle(fig).fontSize);
-        while (fig.scrollWidth > room && fs > 40) fig.style.fontSize = `${(fs -= 4)}px`;
-      }
+      const sub = document.querySelector(".sub");
+      const floor = document.querySelector(".wm").getBoundingClientRect().top - 40;
+      const shrink = (el, min, ok) => {
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        while (!ok() && size > min) el.style.fontSize = `${(size -= 1)}px`;
+      };
+      shrink(h, 40, () => h.scrollWidth <= text.clientWidth && text.getBoundingClientRect().bottom <= floor);
+      if (sub) shrink(sub, 24, () => sub.scrollWidth <= text.clientWidth);
     });
     const out = path.join(OG_DIR, job.out);
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    let quality = 88;
+    let quality = 92;
     let buffer = await page.screenshot({ type: "jpeg", quality });
     while (buffer.length > MAX_BYTES && quality > 60) buffer = await page.screenshot({ type: "jpeg", quality: (quality -= 6) });
     fs.writeFileSync(out, buffer);
