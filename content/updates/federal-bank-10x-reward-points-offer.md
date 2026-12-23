@@ -9,6 +9,8 @@ published: 2026-12-23
 issuer: Federal Bank
 cards: [Federal Bank ValueMax, Federal Bank Celesta, Federal Bank Imperio, Federal Bank Signet, Federal Bank Wave]
 tags: [10x reward points, federal rewards, valuemax, celesta, year-end offer, bonus reward points]
+image: /assets/updates/federal-bank-10x-reward-points-offer.jpg
+imageAlt: "Federal Bank 10X reward points offer poster: spend ₹10,000 in a day from 21 to 31 Dec 2026 for up to 10,000 extra points per card (₹2,500). ValueMax 5% back, Celesta 2.5%, Imperio 1.67%, Signet and Wave 1.25%"
 tile:
   figure: 10X
   caption: reward points
