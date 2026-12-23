@@ -29,7 +29,7 @@ function squircle(s, r) {
  * opts.scale     glyph scale around the mark's centre (1 = original)
  * opts.adaptive  include the prefers-color-scheme rule (browser-tab SVG only)
  */
-function svg({ shape = 'tile', scale = 1, adaptive = false, embolden = 0, dot = null } = {}) {
+function svg({ shape = 'tile', scale = 1, adaptive = false, embolden = 0, dot = null, look = 'plain' } = {}) {
   const cx = 31.45, cy = 31.7; // centre of "a." bounding box
   const t = `translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})`;
   // Dot sits outside the scaled group so small sizes can snap it to whole pixels.
@@ -45,17 +45,56 @@ function svg({ shape = 'tile', scale = 1, adaptive = false, embolden = 0, dot = 
   const rim = shape === 'tile'
     ? `<path d="${tile}" fill="none" ${rimAttrs} stroke-width="1" transform="translate(.5 .5) scale(${63 / 64})" mask="url(#m)"/>`
     : '';
+  const big = !embolden; // effects that turn to mush at 16/32 px are kept for larger renders
+  const L = LOOKS[look]({ tile, d, big });
+  const glyphFill = L.glyphFill || '#fff';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${style}<defs>` +
     `<linearGradient id="t" x1="0" y1="0" x2="0" y2="1">${stop0}${stop1}</linearGradient>` +
     `<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8636"/><stop offset="1" stop-color="${ORANGE}"/></linearGradient>` +
     `<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
     `<mask id="m"><rect width="64" height="64" fill="url(#h)"/></mask>` +
-    `</defs><path d="${tile}" fill="url(#t)"/>${rim}` +
-    `<g transform="${t}"><path fill="#fff" d="${A}"${embolden ? ` stroke="#fff" stroke-width="${embolden}" stroke-linejoin="round"` : ''}/>` +
-    `</g><rect x="${d.x}" y="${d.y}" width="${d.s}" height="${d.s}" fill="url(#o)"/></svg>`;
+    `<clipPath id="c"><path d="${tile}"/></clipPath>${L.defs || ''}` +
+    `</defs><path d="${tile}" fill="url(#t)"/><g clip-path="url(#c)">${L.tile || ''}</g>${rim}` +
+    `<g transform="${t}">${L.under ? L.under(A) : ''}<path fill="${glyphFill}" d="${A}"${embolden ? ` stroke="${glyphFill}" stroke-width="${embolden}" stroke-linejoin="round"` : ''}/>` +
+    `</g>${L.dotUnder || ''}<rect x="${d.x}" y="${d.y}" width="${d.s}" height="${d.s}" fill="url(#o)"/>${L.dotOver || ''}</svg>`;
 }
 
+// Finishes on top of the same mark. 'plain' is the first upgrade (gradient tile + rim).
+const LOOKS = {
+  plain: () => ({}),
+  // Pressed-key feel, like the site's tactile buttons: darker lip along the bottom,
+  // a soft shadow under the letter, and a glossy top on the orange dot.
+  tactile: ({ d, big }) => ({
+    defs: `<linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>` +
+      `<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
+    tile: `<rect width="64" height="64" fill="url(#lip)"/>`,
+    under: big ? (a) => `<path d="${a}" fill="#000" opacity=".45" transform="translate(0 1.6)"/>` : null,
+    dotUnder: big ? `<rect x="${d.x}" y="${d.y + 1.6}" width="${d.s}" height="${d.s}" fill="#8a2f00" opacity=".7"/>` : '',
+    dotOver: big ? `<rect x="${d.x}" y="${d.y}" width="${d.s}" height="${d.s}" fill="url(#gs)"/>` : '',
+  }),
+  // Warm light: the orange dot casts a soft glow across the tile.
+  glow: ({ d, big }) => ({
+    defs: `<radialGradient id="gl" cx="${(d.x + d.s / 2) / 64}" cy="${(d.y + d.s / 2) / 64}" r=".62"><stop offset="0" stop-color="${ORANGE}" stop-opacity=".42"/><stop offset=".45" stop-color="${ORANGE}" stop-opacity=".12"/><stop offset="1" stop-color="${ORANGE}" stop-opacity="0"/></radialGradient>` +
+      `<filter id="bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter>`,
+    tile: `<rect width="64" height="64" fill="url(#gl)"/>`,
+    dotUnder: big ? `<rect x="${d.x}" y="${d.y}" width="${d.s}" height="${d.s}" fill="${ORANGE}" filter="url(#bl)" opacity=".9"/>` : '',
+  }),
+  // Glow + foil together, with the tactile lip: the richest version.
+  rich: (o) => {
+    const g = LOOKS.glow(o), f = LOOKS.foil(o), t = LOOKS.tactile(o);
+    return { defs: g.defs + f.defs + t.defs, tile: g.tile + t.tile, glyphFill: f.glyphFill, dotUnder: g.dotUnder, dotOver: t.dotOver };
+  },
+  // Silver foil on the letter, echoing the foil shine on the site's headings.
+  foil: ({ big }) => ({
+    defs: `<linearGradient id="fo" x1="10" y1="12" x2="44" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#e4e6eb"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#c8ccd4"/></linearGradient>`,
+    glyphFill: big ? 'url(#fo)' : '#fff',
+  }),
+};
+
 export { svg };
+
+// The finish used for the live set (see LOOKS).
+const LOOK = 'rich';
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let chromium;
@@ -71,7 +110,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
 
   // Browser tab: adaptive SVG for modern browsers.
-  writeFileSync(out('assets/favicon.svg'), svg({ adaptive: true }));
+  writeFileSync(out('assets/favicon.svg'), svg({ adaptive: true, look: LOOK }));
 
   // Small bitmaps get a larger, slightly bolder glyph so it stays readable at 16/32 px,
   // with the baseline and the orange dot snapped to whole pixels (64 grid / px = units per pixel).
@@ -81,17 +120,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     48: { scale: 1.04, embolden: 0.3 },
   };
   for (const px of [16, 32, 48]) {
-    await png(svg(small[px]), px, join(tmp, `${px}.png`));
+    await png(svg({ ...small[px], look: LOOK }), px, join(tmp, `${px}.png`));
   }
   execFileSync('cp', [join(tmp, '16.png'), out('assets/favicon-16x16.png')]);
   execFileSync('cp', [join(tmp, '32.png'), out('assets/favicon-32x32.png')]);
   execFileSync('convert', [join(tmp, '16.png'), join(tmp, '32.png'), join(tmp, '48.png'), out('favicon.ico')]);
 
   // Install icons. iOS and Android mask the corners themselves, so those are full-bleed.
-  await png(svg(), 192, out('assets/icon-192.png'));
-  await png(svg(), 512, out('assets/icon-512.png'));
-  await png(svg({ shape: 'full', scale: 0.9 }), 180, out('apple-touch-icon.png'));
-  await png(svg({ shape: 'full', scale: 0.78 }), 512, out('assets/icon-maskable-512.png'));
+  await png(svg({ look: LOOK }), 192, out('assets/icon-192.png'));
+  await png(svg({ look: LOOK }), 512, out('assets/icon-512.png'));
+  await png(svg({ shape: 'full', scale: 0.9, look: LOOK }), 180, out('apple-touch-icon.png'));
+  await png(svg({ shape: 'full', scale: 0.78, look: LOOK }), 512, out('assets/icon-maskable-512.png'));
 
   await browser.close();
   rmSync(tmp, { recursive: true, force: true });
