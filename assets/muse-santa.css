@@ -74,38 +74,46 @@ html[data-theme="dark"] .hm-muse img { filter: drop-shadow(0 6px 8px rgb(0 0 0 /
 }
 
 /* --------------------------------------------------------------------------
-   "Merry Christmas" greeting in the space beside Muse, just above the bar.
-   Letters drop in one by one, then a warm shine sweeps across every few
-   seconds and three small sparkles twinkle. Removed with Muse after 1 Jan.
+   "Merry Christmas" greeting in the space beside Muse, just above the bar,
+   in Great Vibes (a classic Christmas-card script, self-hosted, SIL OFL).
+   It writes itself in from left to right, then a warm shine sweeps across
+   every few seconds and three small sparkles twinkle. Removed with Muse
+   after 1 Jan 2027.
    -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Great Vibes";
+  src: url("/assets/great-vibes.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
 .hm-xmas {
-  --xmas-red: #d62828;
+  --xmas-red: #c8102e;
   --xmas-shine: #ffb35c;
   position: absolute;
   z-index: 2;
   /* sit to Muse's left, level with her middle */
-  right: calc(46px + var(--muse-h) * 224 / 300 + 10px);
-  bottom: calc(100% + var(--muse-h) * 0.18);
+  right: calc(46px + var(--muse-h) * 224 / 300 + 8px);
+  bottom: calc(100% + var(--muse-h) * 0.12);
   margin: 0;
   pointer-events: none;
   white-space: nowrap;
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-family: "Great Vibes", cursive;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
 }
-html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a52; --xmas-shine: #ffd28a; }
-.hm-xmas-word { position: relative; display: inline-block; }
-.hm-xmas-word > span {
+html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a5f; --xmas-shine: #ffd28a; }
+.hm-xmas-word {
+  position: relative;
   display: inline-block;
+  padding: 0.05em 0.12em 0.15em;
   color: transparent;
   background: linear-gradient(100deg, var(--xmas-red) 0 40%, var(--xmas-shine) 50%, var(--xmas-red) 60% 100%) 0 0 / 300% 100% no-repeat;
   background-position: 100% 0;
   -webkit-background-clip: text;
   background-clip: text;
 }
-.hm-xmas-gap { width: 0.26em; }
 .hm-xmas-spark {
   position: absolute;
   width: 10px;
@@ -114,23 +122,23 @@ html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a52; --xmas-shine: #ffd28a; }
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   opacity: 0.9;
 }
-.hm-xmas-spark--a { left: -14px; top: -8px; }
-.hm-xmas-spark--b { right: 34%; top: -14px; width: 7px; height: 7px; }
-.hm-xmas-spark--c { right: -12px; bottom: -4px; width: 8px; height: 8px; }
+.hm-xmas-spark--a { left: -8px; top: 0; }
+.hm-xmas-spark--b { right: 30%; top: -6px; width: 7px; height: 7px; }
+.hm-xmas-spark--c { right: -6px; bottom: 6px; width: 8px; height: 8px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hm-xmas-word > span {
+  .hm-xmas-word {
     animation:
-      hm-xmas-drop 560ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(900ms + var(--i) * 45ms) both,
-      hm-xmas-shine 5.5s ease-in-out calc(2s + var(--i) * 40ms) infinite;
+      hm-xmas-write 1.6s cubic-bezier(0.45, 0.05, 0.35, 1) 900ms both,
+      hm-xmas-shine 5.5s ease-in-out 3s infinite;
   }
-  .hm-xmas-spark { animation: hm-xmas-twinkle 2.4s ease-in-out infinite both; }
-  .hm-xmas-spark--b { animation-delay: 0.8s; }
-  .hm-xmas-spark--c { animation-delay: 1.6s; }
+  .hm-xmas-spark { animation: hm-xmas-twinkle 2.4s ease-in-out 2.4s infinite both; }
+  .hm-xmas-spark--b { animation-delay: 3.2s; }
+  .hm-xmas-spark--c { animation-delay: 4s; }
 }
-@keyframes hm-xmas-drop {
-  from { opacity: 0; transform: translateY(-0.6em) rotate(-8deg); }
-  to { opacity: 1; transform: none; }
+@keyframes hm-xmas-write {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% 0 -20% 0); }
 }
 @keyframes hm-xmas-shine {
   0%, 62% { background-position: 100% 0; }
@@ -141,5 +149,5 @@ html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a52; --xmas-shine: #ffd28a; }
   50% { opacity: 0.95; transform: scale(1) rotate(45deg); }
 }
 @media (max-width: 640px) {
-  .hm-xmas { right: calc(26px + var(--muse-h) * 224 / 300 + 8px); font-size: 1.3rem; }
+  .hm-xmas { right: calc(26px + var(--muse-h) * 224 / 300 + 6px); font-size: 2rem; }
 }
