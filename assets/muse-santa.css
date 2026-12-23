@@ -13,6 +13,8 @@
   --muse-sink: 0.17;
   margin-top: calc(var(--muse-h) * (1 - var(--muse-sink)) + 2px);
 }
+/* a little more room above the bar for the greeting */
+.hm-search--muse:has(.hm-xmas) { margin-top: calc(var(--muse-h) * (1 - var(--muse-sink)) + 22px); }
 .hm-muse {
   position: absolute;
   z-index: 3;
@@ -91,14 +93,17 @@ html[data-theme="dark"] .hm-muse img { filter: drop-shadow(0 6px 8px rgb(0 0 0 /
   --xmas-shine: #ffb35c;
   position: absolute;
   z-index: 2;
-  /* sit to Muse's left, level with her middle */
+  /* Fill the space from the bar's left edge up to Muse, so it lines up with
+     the headline and intro above (desktop) and leaves no empty gap. */
+  left: 0;
   right: calc(46px + var(--muse-h) * 224 / 300 + 8px);
-  bottom: calc(100% + var(--muse-h) * 0.12);
+  text-align: left;
+  bottom: calc(100% + 2px);
   margin: 0;
   pointer-events: none;
   white-space: nowrap;
   font-family: "Great Vibes", cursive;
-  font-size: 2.6rem;
+  font-size: 3.7rem;
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: 0;
@@ -107,7 +112,7 @@ html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a5f; --xmas-shine: #ffd28a; }
 .hm-xmas-word {
   position: relative;
   display: inline-block;
-  padding: 0.05em 0.12em 0.15em;
+  padding: 0.05em 0.12em 0.15em 0;
   color: transparent;
   background: linear-gradient(100deg, var(--xmas-red) 0 40%, var(--xmas-shine) 50%, var(--xmas-red) 60% 100%) 0 0 / 300% 100% no-repeat;
   background-position: 100% 0;
@@ -122,7 +127,7 @@ html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a5f; --xmas-shine: #ffd28a; }
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   opacity: 0.9;
 }
-.hm-xmas-spark--a { left: -8px; top: 0; }
+.hm-xmas-spark--a { left: -4px; top: -2px; }
 .hm-xmas-spark--b { right: 30%; top: -6px; width: 7px; height: 7px; }
 .hm-xmas-spark--c { right: -6px; bottom: 6px; width: 8px; height: 8px; }
 
@@ -149,5 +154,8 @@ html[data-theme="dark"] .hm-xmas { --xmas-red: #ff5a5f; --xmas-shine: #ffd28a; }
   50% { opacity: 0.95; transform: scale(1) rotate(45deg); }
 }
 @media (max-width: 640px) {
-  .hm-xmas { right: calc(26px + var(--muse-h) * 224 / 300 + 6px); font-size: 2rem; }
+  /* Phones centre the hero, so centre the greeting in the space left of Muse. */
+  .hm-xmas { right: calc(26px + var(--muse-h) * 224 / 300 + 6px); font-size: 2.5rem; text-align: center; }
 }
+/* Below 960px the hero copy is centred too, so centre the greeting as well. */
+@media (max-width: 959px) { .hm-xmas { text-align: center; } }
