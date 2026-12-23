@@ -36,6 +36,8 @@ html[data-theme="dark"] .gf { --gf-orange-text: #ff9a5c; }
   -webkit-tap-highlight-color: transparent;
 }
 .gf-brand .brand-logo-svg { display: block; width: auto; height: 28px; }
+.gf-brand { gap: 10px; }
+.gf-brand-icon { display: block; flex: none; width: 36px; height: 36px; }
 .gf-tagline {
   max-width: 34ch;
   margin-top: 10px !important;
