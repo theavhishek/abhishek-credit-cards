@@ -105,3 +105,18 @@
   const start = presets.find((b) => b.getAttribute("aria-pressed") === "true");
   if (start) apply(start); else update();
 })();
+
+// Fees: one panel at a time once the script runs; without it, all panels show in full.
+(() => {
+  const section = document.querySelector(".rv-fees");
+  if (!section) return;
+  const buttons = [...section.querySelectorAll(".jl-tabs button[data-panel]")];
+  const panels = [...section.querySelectorAll("[data-fee-panel]")];
+  const show = (id) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.panel === id)));
+    panels.forEach((p) => { p.hidden = p.id !== id; });
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.panel)));
+  section.classList.add("is-tabbed");
+  show(buttons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.panel || panels[0].id);
+})();
