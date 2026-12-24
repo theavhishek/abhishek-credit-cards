@@ -187,6 +187,16 @@ export const PAGES = [
     card: "hdfc-pixel-times",
   },
   {
+    file: "indusind-cashin-cashin-plus-credit-card.jpg",
+    alt: "IndusInd Cashin and Cashin Plus credit card review by Abhishek Meena: 5% online, 2% UPI, 1% in shops, ₹500 or ₹1,000 cap a cycle",
+    chip: "Card review",
+    logo: "indb.svg",
+    title: ["*5%* online,", "*2%* on UPI.", "Which one?"],
+    sub: "IndusInd Cashin vs Cashin Plus.",
+    set: "cafe",
+    cards: ["indusind-cashin", "indusind-cashin-plus"],
+  },
+  {
     file: "bobcard-cashback-credit-card.jpg",
     alt: "BOBCARD Cashback credit card review by Abhishek Meena: 5% online, 1% elsewhere, ₹1,500 cap on the extra 4%, ₹499 fee",
     chip: "Card review",

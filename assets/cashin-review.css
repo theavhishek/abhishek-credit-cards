@@ -1,0 +1,6 @@
+/* IndusInd Cashin vs Cashin Plus review: variant colour chips, taken from the two card faces.
+   The calculator reuses eternal-calc.css; the result cards and comparison table reuse swiggy-review.css;
+   the excluded-spend chips reuse phonepe-review.css; the fee tabs reuse jalsa-review.css. */
+.ci-chip--cashin { background: #7a1f2b; }
+.ci-chip--plus { background: #f5a623; }
+html[data-theme="dark"] .ci-chip--cashin { background: #c2414f; }
