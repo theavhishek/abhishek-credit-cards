@@ -76,6 +76,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -133,7 +134,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="boi" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -297,17 +298,21 @@
 
       <section id="earn" class="rv-section">
         <h2>Star Points per payment</h2>
-        <div class="rv-table-wrap" role="region" aria-labelledby="earn-caption" tabindex="0">
-          <table class="rv-table">
-            <caption id="earn-caption">BOI Star Rewardz points by the size of one debit card transaction</caption>
-            <thead><tr><th scope="col">One payment</th><th scope="col">RuPay Select</th><th scope="col">Other BOI debit cards</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">₹100 to ₹5,000</th><td>1 RP per ₹100<span class="rv-limit">0.25%</span></td><td>1 RP per ₹100<span class="rv-limit">0.25%</span></td></tr>
-              <tr><th scope="row">₹5,001 to ₹10,000</th><td>1.5 RP per ₹100<span class="rv-limit">0.375%</span></td><td>1.5 RP per ₹100<span class="rv-limit">0.375%</span></td></tr>
-              <tr><th scope="row">Above ₹10,000</th><td><strong>3 RP per ₹100</strong><span class="rv-limit">0.75%</span></td><td>2 RP per ₹100<span class="rv-limit">0.5%</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="earn-caption">
+          <figcaption id="earn-caption">BOI Star Rewardz points by the size of one debit card transaction</figcaption>
+          <p class="rx-key" aria-hidden="true"><span><i class="rx-dot rx-dot--b"></i>RuPay Select</span><span><i class="rx-dot"></i>Other BOI debit cards</span></p>
+          <ul class="rx-bars">
+            <li><span class="rx-bar-name">₹100 to ₹5,000</span>
+              <span class="rx-track"><i class="rx-bar rx-bar--b" style="--w:33%"></i><b><span class="sr-only">RuPay Select: </span>0.25%<small>1 RP per ₹100</small></b></span>
+              <span class="rx-track"><i class="rx-bar" style="--w:33%"></i><b><span class="sr-only">Other BOI debit cards: </span>0.25%<small>1 RP per ₹100</small></b></span></li>
+            <li><span class="rx-bar-name">₹5,001 to ₹10,000</span>
+              <span class="rx-track"><i class="rx-bar rx-bar--b" style="--w:50%"></i><b><span class="sr-only">RuPay Select: </span>0.375%<small>1.5 RP per ₹100</small></b></span>
+              <span class="rx-track"><i class="rx-bar" style="--w:50%"></i><b><span class="sr-only">Other BOI debit cards: </span>0.375%<small>1.5 RP per ₹100</small></b></span></li>
+            <li><span class="rx-bar-name">Above ₹10,000</span>
+              <span class="rx-track"><i class="rx-bar rx-bar--b" style="--w:100%"></i><b><span class="sr-only">RuPay Select: </span>0.75%<small>3 RP per ₹100</small></b></span>
+              <span class="rx-track"><i class="rx-bar" style="--w:67%"></i><b><span class="sr-only">Other BOI debit cards: </span>0.5%<small>2 RP per ₹100</small></b></span></li>
+          </ul>
+        </figure>
         <p class="rv-fineprint"><strong>The maths:</strong> 1 Star Point = ₹0.25, so 3 RP on every ₹100 is ₹0.75, or 0.75%. Spend more than ₹50,000 in a month and you get 100 bonus points on top.</p>
       </section>
 

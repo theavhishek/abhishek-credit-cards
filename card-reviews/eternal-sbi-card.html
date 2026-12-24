@@ -70,6 +70,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -127,7 +128,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="eternal" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -349,20 +350,17 @@
       <section id="earn" class="rv-section">
         <h2>Earn rates at a glance</h2>
         <p>Taken from SBI Card’s cashback table in the card’s terms and conditions. <strong>Instant discounts</strong> come off at checkout; <strong>cashback</strong> lands on your statement later.</p>
-        <div class="rv-table-wrap" role="region" aria-labelledby="earn-caption" tabindex="0">
-          <table class="rv-table rv-rates">
-            <caption id="earn-caption">Eternal SBI Card earn rates and monthly caps</caption>
-            <thead><tr><th scope="col">Rate</th><th scope="col">Where, and the cap</th></tr></thead>
-            <tbody>
-              <tr><td class="rv-rate">10%</td><td>Zomato, District, and Blinkit beauty and electronics<span class="rv-limit">Instant discount. One ₹2,000 cap per calendar month across Zomato, District and Blinkit</span></td></tr>
-              <tr><td class="rv-rate">5%</td><td>Blinkit, all other categories, including groceries<span class="rv-limit">Instant discount. Counts towards the same ₹2,000 cap</span></td></tr>
-              <tr><td class="rv-rate">5%</td><td>Apollo, ixigo, Uber and Urban Company<span class="rv-limit">Cashback, up to ₹1,000 a month across the four. On ixigo flights and hotels, 4% comes off instantly with code <code>IXIGOSBI</code> and 1% arrives as cashback</span></td></tr>
-              <tr><td class="rv-rate">1%</td><td>All other eligible spends, including RuPay UPI payments to merchants<span class="rv-limit">Cashback, up to ₹500 a month</span></td></tr>
-              <tr><td class="rv-rate">1+1</td><td>Movie tickets on the District app<span class="rv-limit">Up to ₹200 off the second ticket when you buy two in one booking. Once a month per cardholder</span></td></tr>
-              <tr><td class="rv-rate">0%</td><td>EMI orders on Zomato, Blinkit and District, and the <a href="#exclusions">excluded categories</a></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="earn-caption">
+          <figcaption id="earn-caption">Eternal SBI Card earn rates and monthly caps</figcaption>
+          <ul class="rx-rates">
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">10%</span><span class="rx-what"><strong>Zomato, District, and Blinkit beauty and electronics</strong><span>Instant discount. One ₹2,000 cap per calendar month across Zomato, District and Blinkit</span></span></li>
+            <li style="--s:50%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>Blinkit, all other categories, including groceries</strong><span>Instant discount. Counts towards the same ₹2,000 cap</span></span></li>
+            <li style="--s:50%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>Apollo, ixigo, Uber and Urban Company</strong><span>Cashback, up to ₹1,000 a month across the four. On ixigo flights and hotels, 4% comes off instantly with code <code>IXIGOSBI</code> and 1% arrives as cashback</span></span></li>
+            <li style="--s:10%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">1%</span><span class="rx-what"><strong>All other eligible spends, including RuPay UPI payments to merchants</strong><span>Cashback, up to ₹500 a month</span></span></li>
+            <li style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">1+1</span><span class="rx-what"><strong>Movie tickets on the District app</strong><span>Up to ₹200 off the second ticket when you buy two in one booking. Once a month per cardholder</span></span></li>
+            <li class="rx-zero" style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0%</span><span class="rx-what"><strong>EMI orders on Zomato, Blinkit and District, and the <a href="#exclusions">excluded categories</a></strong></span></li>
+          </ul>
+        </figure>
         <p class="rv-fineprint"><strong>About Bistro:</strong> SBI Card’s 15 October launch release lists Bistro under the 10% discount, but the card’s terms name only Zomato, District and Blinkit. Check the discount in the Bistro app before you count on it.</p>
       </section>
 

@@ -76,6 +76,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -132,7 +133,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="pixel" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -434,8 +435,17 @@
           <div><dt>Expiry</dt><dd>2 years</dd></div>
         </dl>
         <h3>No points on these</h3>
-        <ul class="rv-codes pp-excl" aria-label="Spends that earn no points">
-          <li>Fuel</li><li>Rent</li><li>Wallet loads</li><li>Gift and prepaid cards, vouchers</li><li>Government payments</li><li>Online skill gaming</li><li>EMIs, even pre-closed</li><li>Cash advances</li><li>Card bill payments</li><li>Fees and charges</li>
+        <ul class="rx-none" aria-label="Spends that earn no points">
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#fuel"/></svg><span>Fuel</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#home"/></svg><span>Rent</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#wallet"/></svg><span>Wallet loads</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#gift"/></svg><span>Gift and prepaid cards, vouchers</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#gov"/></svg><span>Government payments</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#game"/></svg><span>Online skill gaming</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#cal"/></svg><span>EMIs, even pre-closed</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#cash"/></svg><span>Cash advances</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#card"/></svg><span>Card bill payments</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#receipt"/></svg><span>Fees and charges</span></li>
         </ul>
         <p class="rv-fineprint">Excluded codes: <span class="rv-codes"><code>1361</code><code>5172</code><code>5541</code><code>5542</code><code>5816</code><code>5983</code><code>6513</code><code>6540</code><code>7349</code><code>9211</code><code>9222</code><code>9223</code><code>9311</code><code>9399</code><code>9402</code><code>9405</code><code>9752</code><code>9950</code></span> HDFC can add more.</p>
       </section>

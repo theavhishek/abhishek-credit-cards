@@ -74,6 +74,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -131,7 +132,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="phonepe" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -417,8 +418,20 @@
       <section id="exclusions" class="rv-section">
         <h2>No points on these</h2>
         <p>Excluded on both cards, per the reward point terms. Anything outside the three buckets earns nothing anyway.</p>
-        <ul class="rv-codes pp-excl" aria-label="Excluded spends">
-          <li>EMI transactions</li><li>Fuel</li><li>Wallet loads</li><li>Gift cards</li><li>Cash advances</li><li>Credit card bill payments</li><li>Fees and charges</li><li>Government payments</li><li>Rent</li><li>Education fees</li><li>Insurance</li><li>Investments</li><li>Jewellery</li>
+        <ul class="rx-none" aria-label="Excluded spends">
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#cal"/></svg><span>EMI transactions</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#fuel"/></svg><span>Fuel</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#wallet"/></svg><span>Wallet loads</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#gift"/></svg><span>Gift cards</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#cash"/></svg><span>Cash advances</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#card"/></svg><span>Credit card bill payments</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#receipt"/></svg><span>Fees and charges</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#gov"/></svg><span>Government payments</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#home"/></svg><span>Rent</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#school"/></svg><span>Education fees</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#shield"/></svg><span>Insurance</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#chart"/></svg><span>Investments</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#gem"/></svg><span>Jewellery</span></li>
         </ul>
         <p class="rv-fineprint">Plus “any other categories excluded as per the Bank’s internal policies”. Converting a purchase to EMI reverses its points.</p>
       </section>
@@ -461,9 +474,16 @@
       <section id="lounge" class="rv-section">
         <h2>Ultimo lounge access</h2>
         <p>Uno has none. On Ultimo it’s earned each quarter, from the lounge terms (version 2, 9 April 2026).</p>
+        <div class="rx-pass">
+          <div class="rx-pass-main">
+            <p class="rx-leg"><span>Spend</span><strong>₹75,000</strong><small>in a calendar quarter</small></p>
+            <span class="rx-route" aria-hidden="true"><i></i><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#plane"/></svg><i></i></span>
+            <p class="rx-leg"><span>Unlocks</span><strong>2 visits</strong><small>in the next quarter</small></p>
+          </div>
+          <p class="rx-pass-stub"><strong>8</strong><span>domestic visits a year at most</span></p>
+        </div>
+        <p class="rx-note">Quarters are Jan–Mar, Apr–Jun, Jul–Sep and Oct–Dec.</p>
         <dl class="rv-facts">
-          <div><dt>Visits</dt><dd>2 a calendar quarter<span>Up to 8 a year, domestic only.</span></dd></div>
-          <div><dt>Spend needed</dt><dd>₹75,000 in a calendar quarter<span>Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec. Unlocks visits for the next quarter.</span></dd></div>
           <div><dt>Not counted</dt><dd>Cash, fees, all EMIs</dd></div>
           <div><dt>How you get it</dt><dd>A voucher from Gyftr<span>SMS and email within 30 days of the quarter ending. Claim it within 120 days.</span></dd></div>
           <div><dt>At the lounge</dt><dd>Show the voucher and ID<span>Only the named person. Not transferable. Food, drinks, spa or long stays may cost extra.</span></dd></div>

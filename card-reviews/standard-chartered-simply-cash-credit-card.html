@@ -71,6 +71,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -128,7 +129,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="sc" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -314,17 +315,14 @@
 
       <section id="earn" class="rv-section">
         <h2>Rewards by category</h2>
-        <div class="rv-table-wrap" role="region" aria-labelledby="earn-caption" tabindex="0">
-          <table class="rv-table rv-rates">
-            <caption id="earn-caption">Simply Cash reward points by merchant category (MCC), at ₹0.50 a point</caption>
-            <thead><tr><th scope="col">Back</th><th scope="col">Where, and the points</th></tr></thead>
-            <tbody>
-              <tr><td class="rv-rate">1.67%</td><td>All other eligible spends, online and offline<span class="rv-limit">5 points per ₹150</span></td></tr>
-              <tr><td class="rv-rate">0.33%</td><td>Rent and property management (6513, 7349), insurance (5960, 6300), education (8299), government (9399), utilities (4900)<span class="rv-limit">1 point per ₹150</span></td></tr>
-              <tr><td class="rv-rate">0%</td><td>Fuel (5172, 5541, 5542, 5983) and ATM cash (6011)<span class="rv-limit">No points</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="earn-caption">
+          <figcaption id="earn-caption">Simply Cash reward points by merchant category (MCC), at ₹0.50 a point</figcaption>
+          <ul class="rx-rates">
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">1.67%</span><span class="rx-what"><strong>All other eligible spends, online and offline</strong><span>5 points per ₹150</span></span></li>
+            <li style="--s:20%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0.33%</span><span class="rx-what"><strong>Rent and property management (6513, 7349), insurance (5960, 6300), education (8299), government (9399), utilities (4900)</strong><span>1 point per ₹150</span></span></li>
+            <li class="rx-zero" style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0%</span><span class="rx-what"><strong>Fuel (5172, 5541, 5542, 5983) and ATM cash (6011)</strong><span>No points</span></span></li>
+          </ul>
+        </figure>
         <ul class="pv-unknowns">
           <li><div><strong>Advertised as “up to 3.3%”</strong><span>That’s the points rate (5 per ₹150). In rupees it’s 1.67%; SC’s page rounds it to 1.65%.</span></div></li>
           <li><div><strong>Redeeming</strong><span>Only against your card bill, by calling customer care. Points last 3 years. Main and add-on cards earn separately and can’t be pooled.</span></div></li>

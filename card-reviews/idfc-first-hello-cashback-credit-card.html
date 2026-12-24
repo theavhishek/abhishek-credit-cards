@@ -73,6 +73,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -130,7 +131,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="hello" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -411,22 +412,20 @@
       <section id="online" class="rv-section">
         <h2>Online cashback in rupees</h2>
         <p>Ordinary eligible online spend in one cycle, no refunds or other cashback.</p>
-        <div class="rv-table-wrap" role="region" aria-labelledby="online-caption" tabindex="0">
-          <table class="rv-table">
-            <caption id="online-caption">Online cashback and effective rate by spend in a cycle</caption>
-            <thead><tr><th scope="col">Online spend</th><th scope="col">Cashback</th><th scope="col">Effective rate</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">₹5,000</th><td>₹150</td><td>3.00%</td></tr>
-              <tr><th scope="row">₹10,000</th><td>₹300</td><td>3.00%</td></tr>
-              <tr><th scope="row">₹15,000</th><td>₹550</td><td>3.67%</td></tr>
-              <tr><th scope="row">₹20,000</th><td>₹800</td><td>4.00%</td></tr>
-              <tr><th scope="row">₹24,000</th><td><strong>₹1,000</strong></td><td><strong>4.17%</strong></td></tr>
-              <tr><th scope="row">₹30,000</th><td>₹1,000</td><td>3.33%</td></tr>
-              <tr><th scope="row">₹50,000</th><td>₹1,000</td><td>2.00%</td></tr>
-              <tr><th scope="row">₹1,00,000</th><td>₹1,000</td><td>1.00%</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="online-caption">
+          <figcaption id="online-caption">Online cashback and effective rate by spend in a cycle</figcaption>
+          <p class="rx-key" aria-hidden="true"><span>Cashback and effective rate at each amount of online spend</span></p>
+          <ol class="rx-cols" style="--n:8">
+            <li><span class="sr-only">₹5,000 online: ₹150 cashback, 3.00% effective rate</span><b aria-hidden="true">₹150</b><span class="rx-c" aria-hidden="true"><i style="--h:15%"></i></span><span aria-hidden="true">3.00%</span><span class="rx-x" aria-hidden="true">₹5K</span></li>
+            <li><span class="sr-only">₹10,000 online: ₹300 cashback, 3.00% effective rate</span><b aria-hidden="true">₹300</b><span class="rx-c" aria-hidden="true"><i style="--h:30%"></i></span><span aria-hidden="true">3.00%</span><span class="rx-x" aria-hidden="true">₹10K</span></li>
+            <li><span class="sr-only">₹15,000 online: ₹550 cashback, 3.67% effective rate</span><b aria-hidden="true">₹550</b><span class="rx-c" aria-hidden="true"><i style="--h:55%"></i></span><span aria-hidden="true">3.67%</span><span class="rx-x" aria-hidden="true">₹15K</span></li>
+            <li><span class="sr-only">₹20,000 online: ₹800 cashback, 4.00% effective rate</span><b aria-hidden="true">₹800</b><span class="rx-c" aria-hidden="true"><i style="--h:80%"></i></span><span aria-hidden="true">4.00%</span><span class="rx-x" aria-hidden="true">₹20K</span></li>
+            <li class="rx-peak"><span class="sr-only">₹24,000 online: ₹1,000 cashback, 4.17% effective rate</span><b aria-hidden="true">₹1,000</b><span class="rx-c" aria-hidden="true"><i style="--h:100%"></i></span><span aria-hidden="true">4.17%</span><span class="rx-x" aria-hidden="true">₹24K</span></li>
+            <li><span class="sr-only">₹30,000 online: ₹1,000 cashback, 3.33% effective rate</span><b aria-hidden="true">₹1,000</b><span class="rx-c" aria-hidden="true"><i style="--h:100%"></i></span><span aria-hidden="true">3.33%</span><span class="rx-x" aria-hidden="true">₹30K</span></li>
+            <li><span class="sr-only">₹50,000 online: ₹1,000 cashback, 2.00% effective rate</span><b aria-hidden="true">₹1,000</b><span class="rx-c" aria-hidden="true"><i style="--h:100%"></i></span><span aria-hidden="true">2.00%</span><span class="rx-x" aria-hidden="true">₹50K</span></li>
+            <li><span class="sr-only">₹1,00,000 online: ₹1,000 cashback, 1.00% effective rate</span><b aria-hidden="true">₹1,000</b><span class="rx-c" aria-hidden="true"><i style="--h:100%"></i></span><span aria-hidden="true">1.00%</span><span class="rx-x" aria-hidden="true">₹1L</span></li>
+          </ol>
+        </figure>
         <p class="rv-fineprint"><strong>₹24,000 is the number.</strong> After it, online spend earns nothing more that cycle. The ₹1,500 overall cap still leaves up to ₹500 for offline, UPI and essentials.</p>
       </section>
 

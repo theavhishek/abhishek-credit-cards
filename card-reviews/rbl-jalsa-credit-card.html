@@ -71,6 +71,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -128,7 +129,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="jalsa" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -294,29 +295,26 @@
       <section id="earn" class="rv-section">
         <h2>Earn rates at a glance</h2>
         <p>From RBL Bank’s Jalsa terms and conditions. Points are worth ₹0.20 each and are paid out as vouchers.</p>
-        <div class="rv-table-wrap" role="region" aria-labelledby="earn-caption" tabindex="0">
-          <table class="rv-table rv-rates">
-            <caption id="earn-caption">RBL Jalsa Credit Card benefits and caps</caption>
-            <thead><tr><th scope="col">Benefit</th><th scope="col">Where, and the limit</th></tr></thead>
-            <tbody>
-              <tr><td class="rv-rate">5%</td><td>Myntra, Swiggy, Zomato, Meesho, Urban Company, Flipkart, Zepto, Blinkit and Ajio<span class="rv-limit">Cashback on settled transactions. Up to ₹50 per transaction and ₹500 per calendar month, all nine apps together</span></td></tr>
-              <tr><td class="rv-rate">₹1,000</td><td>Welcome voucher (5,000 points)<span class="rv-limit">Make an eligible transaction within 30 days of card issue. Once per cardholder, on payment of the membership fee</span></td></tr>
-              <tr><td class="rv-rate">₹500</td><td>Milestone voucher (2,500 points)<span class="rv-limit">Spend ₹3 lakh on eligible transactions in a membership year. Add-on card spend counts</span></td></tr>
-              <tr><td class="rv-rate">0%</td><td>All other spends<span class="rv-limit">The Jalsa terms list no cashback or reward points outside the nine apps</span></td></tr>
-              <tr><td class="rv-rate">0</td><td>Offline UPI payments under ₹2,000 at small merchants<span class="rv-limit">No points, vouchers or milestone credit. Small means a turnover of ₹20 lakh or less last year</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="earn-caption">
+          <figcaption id="earn-caption">RBL Jalsa Credit Card benefits and caps</figcaption>
+          <ul class="rx-rates">
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>Myntra, Swiggy, Zomato, Meesho, Urban Company, Flipkart, Zepto, Blinkit and Ajio</strong><span>Cashback on settled transactions. Up to ₹50 per transaction and ₹500 per calendar month, all nine apps together</span></span></li>
+            <li style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate"><small>₹1,000</small></span><span class="rx-what"><strong>Welcome voucher (5,000 points)</strong><span>Make an eligible transaction within 30 days of card issue. Once per cardholder, on payment of the membership fee</span></span></li>
+            <li style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate"><small>₹500</small></span><span class="rx-what"><strong>Milestone voucher (2,500 points)</strong><span>Spend ₹3 lakh on eligible transactions in a membership year. Add-on card spend counts</span></span></li>
+            <li class="rx-zero" style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0%</span><span class="rx-what"><strong>All other spends</strong><span>The Jalsa terms list no cashback or reward points outside the nine apps</span></span></li>
+            <li class="rx-zero" style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0</span><span class="rx-what"><strong>Offline UPI payments under ₹2,000 at small merchants</strong><span>No points, vouchers or milestone credit. Small means a turnover of ₹20 lakh or less last year</span></span></li>
+          </ul>
+        </figure>
         <p class="rv-fineprint"><strong>The math on caps:</strong> ₹10,000 of orders at ₹1,000 or less fills the ₹500 cap. The most you can get is ₹6,000 a year.</p>
       </section>
 
       <section id="claim" class="rv-section">
         <h2>Claiming the cashback</h2>
-        <ul class="pv-unknowns">
-          <li><div><strong>3rd of the month: the claim banner opens</strong><span>You get an email when you’re eligible. Open the MyBank app, then Offers &amp; Rewards, then My Exclusive Offer.</span></div></li>
-          <li><div><strong>Within 3 calendar months: confirm with OTP</strong><span>Each month has its own banner and needs its own OTP consent on your registered mobile number.</span></div></li>
-          <li><div><strong>Within 15 days: credited to the card</strong><span>It shows on your next statement, and an email confirms the claim.</span></div></li>
-        </ul>
+        <ol class="rx-flow" aria-label="How to claim the cashback">
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#mail"/></svg><strong>3rd of the month: the claim banner opens</strong><span>You get an email when you’re eligible. Open the MyBank app, then Offers &amp; Rewards, then My Exclusive Offer.</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#lock"/></svg><strong>Within 3 calendar months: confirm with OTP</strong><span>Each month has its own banner and needs its own OTP consent on your registered mobile number.</span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#cash"/></svg><strong>Within 15 days: credited to the card</strong><span>It shows on your next statement, and an email confirms the claim.</span></li>
+        </ol>
         <div class="rv-callout">
           <h3>Cashback isn’t automatic</h3>
           <p>The terms say you must claim each calendar month’s cashback in the MyBank app. They give no rule for a month you don’t claim within the 3-month window, so don’t let one lapse.</p>
