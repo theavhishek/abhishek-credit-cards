@@ -58,7 +58,7 @@ function extract(filename, dir = reviewDir, section = "card-reviews") {
   const categoryMeta = (html.match(/<meta name="review:category" content="([^"]+)"/) || [,""])[1];
   const statusText = plain(status);
   const category = categoryMeta || (/\b(pre.launch|launching|waitlist|coming soon)\b/i.test(statusText) ? "Pre-launch" : /\b(launched|launch|available|live)\b/i.test(statusText) ? "Launched" : "Cashback");
-  const figure = match(hero, /<figure class="rv-hero-card">([\s\S]*?)<\/figure>/, slug + " hero figure");
+  const figure = match(hero, /<figure class="rv-hero-card"[^>]*>([\s\S]*?)<\/figure>/, slug + " hero figure");
   const imgTag = match(figure, /(<img\b[^>]*>)/, slug + " hero image");
   const image = { src: attribute(imgTag,"src"), alt: attribute(imgTag,"alt") || title };
   const listAlt = decode((html.match(/<meta name="review:list-alt" content="([^"]+)"/) || [,""])[1]) || (section === "card-reviews" ? title.replace(/(?:\s+Credit)?\s+Card$/i, "") + " credit card" : title);

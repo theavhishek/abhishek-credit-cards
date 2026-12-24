@@ -398,3 +398,6 @@ html[data-theme="dark"] .ch-title-foil {
   .ch-card { border: 1px solid CanvasText; }
   .ch-dots span.is-active { background: CanvasText; }
 }
+
+/* The card stack shares the page's column: same edges as the navbar, hero, offers and footer. */
+.cards-home .collection .shell { width: min(1180px, 100% - 2 * var(--ch-gutter, 20px)); }

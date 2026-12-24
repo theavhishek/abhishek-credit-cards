@@ -101,7 +101,7 @@ html[data-theme] body.unified-navbar {
   --ss-badge-text: #fff;
 }
 html[data-theme] body.unified-navbar .topbar-links > a[data-badge]::before,
-.arc-tabs--nav [role="tab"][data-badge]::after {
+.arc-nav-tab[data-badge]::after {
   content: attr(data-badge);
   display: inline-grid;
   place-items: center;
@@ -119,8 +119,8 @@ html[data-theme] body.unified-navbar .topbar-links > a[data-badge]::before,
   box-sizing: border-box;
 }
 /* Desktop tabs: the count sits after the label, inside the tab. */
-.arc-tabs--nav [role="tab"][data-badge] { grid-auto-flow: column; column-gap: 7px; }
-.arc-tabs--nav [role="tab"][data-badge]::after { position: relative; z-index: 1; }
+.arc-nav-tab[data-badge] { grid-auto-flow: column; column-gap: 7px; }
+.arc-nav-tab[data-badge]::after { position: relative; z-index: 1; }
 /* Desktop before the tabs load: the same, after the link text. */
 html[data-theme] body.unified-navbar .topbar-links > a[data-badge]::before { order: 2; }
 /* Phones: a dot with the count on the icon's top-right corner. */

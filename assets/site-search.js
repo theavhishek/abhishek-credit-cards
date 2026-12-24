@@ -43,11 +43,8 @@
   let unseen = 0;
   const badgeTargets = () => {
     const targets = [...document.querySelectorAll('body.unified-navbar .topbar-links > a[data-nav="updates"]')];
-    // The desktop navbar is the uiarc tabs copy of the links (arc-tabs.js); find its Updates tab by label.
-    document.querySelectorAll('.arc-tabs--nav [role="tab"]').forEach((tab) => {
-      if (tab.textContent.trim() === "Updates") targets.push(tab);
-    });
-    return targets;
+    // The desktop navbar is a copy of the links (arc-tabs.js).
+    return targets.concat([...document.querySelectorAll('.arc-nav-tab[data-nav="updates"]')]);
   };
   const paintBadge = () => {
     badgeTargets().forEach((el) => {
@@ -80,13 +77,13 @@
     if (!actions) return;
     const observer = new MutationObserver(() => {
       paintBadge();
-      if (!unseen || document.querySelector(".arc-tabs--nav [role=\"tab\"][data-badge]")) observer.disconnect();
+      if (!unseen || document.querySelector(".arc-nav-tab[data-badge]")) observer.disconnect();
     });
     observer.observe(actions, { childList: true, subtree: true });
     setTimeout(() => observer.disconnect(), 10000);
   });
 
-  // Clicking Updates clears the badge. The desktop tab clicks the original link, so one listener covers both.
+  // Clicking Updates clears the badge. One listener covers the desktop tab and the original link.
   document.addEventListener("click", (event) => {
     if (!event.target.closest || !event.target.closest('a[data-nav="updates"]')) return;
     writeSeen(recentSlugs);
@@ -99,7 +96,7 @@
      (header.css .nav-tools-sheet). The tab itself still opens /card-reviews on click. */
   const hoverDesk = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 641px)");
   const reviewsTab = (el) => {
-    const tab = el && el.closest && el.closest('.arc-tabs--nav [role="tab"], body.unified-navbar .topbar-links > a[data-nav="reviews"]');
+    const tab = el && el.closest && el.closest('.arc-nav-tab, body.unified-navbar .topbar-links > a[data-nav="reviews"]');
     return tab && tab.textContent.trim() === "Reviews" ? tab : null;
   };
   const monthDay = (iso) => {

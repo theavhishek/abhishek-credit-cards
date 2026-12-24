@@ -10,9 +10,11 @@
 
 .inner {
   position: relative;
-  max-width: 1180px;
+  /* 1180px of content plus the page gutter, so the tiles line up with the navbar and footer. */
+  --gutter: 32px;
+  max-width: calc(1180px + 2 * var(--gutter));
   margin: 0 auto;
-  padding: var(--space-16) var(--space-6);
+  padding: var(--space-16) var(--gutter);
 }
 
 .index { display: grid; gap: var(--space-8); }
@@ -24,7 +26,7 @@
 .foil { padding-bottom: .06em; background: linear-gradient(180deg, #ea5a12, #c2410c); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (forced-colors: active) { .foil { background: none; color: CanvasText; } }
 .description { max-width: 54ch; margin: 18px 0 0; color: var(--text-secondary); font-size: clamp(1.0625rem, 1rem + .3cqi, 1.25rem); line-height: 1.5; text-wrap: pretty; }
-.filters { display: flex; gap: 2px; margin: 0 calc(var(--space-6) * -1); overflow-x: auto; padding: 0 var(--space-6); scrollbar-width: none; }
+.filters { display: flex; gap: 2px; margin: 0 calc(var(--gutter) * -1); overflow-x: auto; padding: 0 var(--gutter); scrollbar-width: none; }
 .filters::-webkit-scrollbar { display: none; }
 .filter { position: relative; isolation: isolate; flex: none; height: 36px; border: 0; border-radius: var(--radius-pill); padding: 0 var(--space-4); background: none; color: var(--text-secondary); font: inherit; font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--duration-fast) var(--ease-standard); }
 .filter[aria-pressed="true"] { color: var(--background); }
@@ -50,5 +52,5 @@
 .readerBody p { margin: 0; color: var(--text-secondary); font-size: var(--text-lg); line-height: 1.65; text-wrap: pretty; }
 .readerBody .lead { color: var(--foreground); font-size: var(--text-xl); line-height: 1.5; }
 .readerBody a { color: var(--foreground); text-underline-offset: 4px; }
-@container blog (max-width: 680px) { .inner { padding: var(--space-12) var(--space-4); } .filters { margin: 0 calc(var(--space-4) * -1); padding: 0 var(--space-4); } .readerBody p { font-size: var(--text-base); } .readerBody .lead { font-size: var(--text-lg); } }
+@container blog (max-width: 680px) { .inner { --gutter: 20px; padding-block: var(--space-12); } .readerBody p { font-size: var(--text-base); } .readerBody .lead { font-size: var(--text-lg); } }
 @media (prefers-reduced-motion: reduce) { .image { transition: none; } }

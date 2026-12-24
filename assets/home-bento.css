@@ -581,3 +581,12 @@ html[data-theme="dark"] .bt-coupon { background: var(--surface-soft); box-shadow
   -webkit-line-clamp: unset;
   min-width: 0;
 }
+
+/* Touch screens show the link line all the time, so the copy sits higher and used to cover the
+   bottom of the picture above it. The tile grows and the picture fades out before the copy starts. */
+@media (max-width: 719px) {
+  :is(.bt-card-updates, .bt-card-support, .bt-card-calendar, .bt-card-deals) .bt-link { min-height: 440px; }
+  .bt-card-recap .bt-link { min-height: 490px; } /* two-line title and a taller sheet */
+  :is(.bt-card-updates, .bt-card-support, .bt-card-calendar) .bt-visual { -webkit-mask-image: linear-gradient(to bottom, #000 176px, transparent 232px); mask-image: linear-gradient(to bottom, #000 176px, transparent 232px); }
+  .bt-card-recap .bt-visual { -webkit-mask-image: linear-gradient(to bottom, #000 214px, transparent 256px); mask-image: linear-gradient(to bottom, #000 214px, transparent 256px); }
+}

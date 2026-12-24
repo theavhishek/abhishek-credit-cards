@@ -67,8 +67,18 @@ html[data-theme="dark"] .arc-tabs--updates { --surface: color-mix(in srgb, var(-
   letter-spacing: -0.01em;
 }
 html[data-theme="dark"] .arc-tabs--nav { --surface: color-mix(in srgb, var(--text) 20%, var(--page)); }
-/* Arrow keys move focus here without switching pages, so show focus as a soft fill instead of a ring. */
-.arc-tabs--nav [role="tab"]:focus-visible:not([data-state="active"]) { background: var(--hd-fill-hover); color: var(--text); }
+/* The navbar's links and the pill behind the open page (built by arc-tabs-loader.js). */
+.arc-nav-list { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--space-1); padding: calc(var(--space-1) + 1px); }
+.arc-nav-tab { position: relative; display: inline-grid; place-items: center; min-width: 5.5rem; min-height: var(--control-height-sm); padding: 0 var(--space-3); border-radius: 999px; color: var(--text-muted); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color var(--duration-fast) var(--ease-standard), scale 140ms var(--ease-standard); }
+.arc-nav-tab:active { color: var(--foreground); }
+.arc-nav-tab[data-active] { color: var(--accent-strong); font-weight: 600; }
+.arc-nav-pill { position: absolute; z-index: -1; inset-block: calc(var(--space-1) + 1px); left: 0; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-resting); transition: transform 320ms var(--ease-standard), width 320ms var(--ease-standard); }
+.arc-nav-pill[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .arc-nav-tab:hover { color: var(--foreground); } }
+/* Keyboard focus shows as a soft fill instead of a ring (no focus ring on these tabs, his request). */
+.arc-nav-tab:focus-visible { outline: none; background: var(--hd-fill-hover); color: var(--text); }
+.arc-nav-tab[data-active]:focus-visible { box-shadow: inset 0 0 0 1.5px var(--hd-link); }
+@media (prefers-reduced-motion: reduce) { .arc-nav-tab, .arc-nav-pill { transition: none; } }
 @media (min-width: 641px) { body.unified-navbar .topbar-links[data-arc-mounted] { display: none !important; } }
 @media (max-width: 900px) { .arc-tabs--nav { --text-sm: 14px; --space-3: 13px; } }
 @media (max-width: 640px) { .arc-tabs--nav { display: none; } }

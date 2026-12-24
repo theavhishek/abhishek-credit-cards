@@ -14,6 +14,84 @@
     }, { once: true });
   }
 
+  // Faster page opens: when the pointer rests on a link to another page here (or a finger goes
+  // down on it), Chrome and Edge fetch that page ahead of the click. Prefetch, not prerender:
+  // the page's scripts don't run early, so analytics only counts real visits.
+  if (HTMLScriptElement.supports?.("speculationrules")) {
+    const rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = JSON.stringify({
+      prefetch: [{
+        where: {
+          and: [
+            { href_matches: "/*" },
+            // Files, the API and the short apply links (redirects to a bank) are never fetched early.
+            { not: { href_matches: ["/api/*", "/assets/*", "/*.xml", "/apply-*", "/*-ltf"] } },
+            { not: { selector_matches: "[target=_blank], [download], [rel~=sponsored]" } },
+          ],
+        },
+        eagerness: "moderate",
+      }],
+    });
+    document.head.append(rules);
+  }
+
+  // Card picture morph: opening a review from its tile, the card picture travels from the tile to
+  // the top of the review, and back again with the Back button. The review side is named in
+  // motion.css; this names the tile. Browsers without page transitions just open the page.
+  if ("onpageswap" in window && !reduceMotion.matches) {
+    const inView = (el) => {
+      const box = el.getBoundingClientRect();
+      return box.width > 0 && box.bottom > 0 && box.top < innerHeight;
+    };
+    const pathOf = (url) => { try { return new URL(url, location.href).pathname.replace(/\.html$/, ""); } catch { return ""; } };
+    const isReview = (path) => /^\/(card-reviews|bank-accounts)\/./.test(path);
+    const tileArt = (path, links) => {
+      for (const link of links) {
+        const img = pathOf(link.href) === path && link.querySelector("img");
+        if (img && img.complete && img.naturalWidth && inView(img)) return img;
+      }
+      return null;
+    };
+    let clicked = null;
+    let named = null;
+    const name = (el, value) => { named = el; el.style.viewTransitionName = value; };
+    const clear = () => { if (named) named.style.viewTransitionName = ""; named = null; };
+
+    document.addEventListener("click", (event) => { clicked = event.target.closest?.("a[href]") ?? null; }, true);
+    addEventListener("pageswap", (event) => {
+      if (!event.viewTransition) return;
+      clear();
+      const hero = document.querySelector(".rv-hero-card > img");
+      // Leaving a review after scrolling past its picture: let the page change without it.
+      if (hero && !inView(hero)) name(hero, "none");
+      const to = pathOf(event.activation?.entry?.url ?? "");
+      if (hero || !clicked || !isReview(to)) return;
+      const art = tileArt(to, [clicked]);
+      if (art) name(art, "card-art");
+    });
+    addEventListener("pagereveal", (event) => {
+      clear(); // a page restored by Back still carries the name it left with
+      const from = pathOf(window.navigation?.activation?.from?.url ?? "");
+      if (!event.viewTransition || document.querySelector(".rv-hero-card") || !isReview(from)) return;
+      const art = tileArt(from, document.querySelectorAll("main a[href]"));
+      if (!art) return;
+      name(art, "card-art");
+      event.viewTransition.finished.finally(clear);
+    });
+  }
+
+  // Pictures that finish loading while you're looking at them fade in instead of popping in.
+  if (!reduceMotion.matches) {
+    document.addEventListener("load", (event) => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement) || img.loading !== "lazy" || img.clientWidth < 120) return;
+      const box = img.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight) return;
+      img.animate({ opacity: [0, getComputedStyle(img).opacity] }, { duration: 320, easing: easeOut });
+    }, true);
+  }
+
   // Theme switch: each page applies the theme in its own change handler. Catch the
   // change first and replay it inside a view transition, so the new theme grows out
   // of the switch instead of snapping.
@@ -188,7 +266,7 @@
   const edge = document.createElement("div");
   edge.className = "pl-edge-blur";
   edge.setAttribute("aria-hidden", "true");
-  edge.innerHTML = "<span></span><span></span><span></span><span></span>";
+  edge.innerHTML = "<span></span><span></span>";
   document.body.appendChild(edge);
 
   // Review hero card: the image leans toward the pointer on a light spring, with a

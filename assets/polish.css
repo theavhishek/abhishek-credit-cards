@@ -163,8 +163,10 @@ html[data-theme] .sp-title-foil {
 .rv-hero-card.is-tilting .pl-glare { opacity: 1; }
 
 /* Bottom edge: content eases into a blur as it scrolls off the screen. motion.js adds
-   the band; four stacked layers (1, 2, 4, 8px) each cover an overlapping slice, so the
-   blur builds gradually with no visible line. On phones it reaches up behind the tab bar. */
+   the band. Two overlapping layers (2px over the whole band, 6px over its lower half), each
+   fading in from nothing, so there is no visible start line. Four stacked layers looked the
+   same but halved the frame rate while scrolling: a backdrop blur is redrawn every frame,
+   so add layers here only after measuring. On phones it reaches up behind the tab bar. */
 .pl-edge-blur {
   position: fixed;
   z-index: 99;
@@ -177,24 +179,15 @@ html[data-theme] .sp-title-foil {
 }
 .pl-edge-blur > span { position: absolute; inset: 0; }
 .pl-edge-blur > span:nth-child(1) {
-  backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 50%, transparent 75%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 50%, transparent 75%);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 55%);
+  mask-image: linear-gradient(to bottom, transparent, #000 55%);
 }
 .pl-edge-blur > span:nth-child(2) {
-  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 25%, #000 50%, #000 75%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 25%, #000 50%, #000 75%, transparent 100%);
-}
-.pl-edge-blur > span:nth-child(3) {
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000 75%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 50%, #000 75%, #000 100%);
-}
-.pl-edge-blur > span:nth-child(4) {
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 75%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 75%, #000 100%);
+  top: 45%;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 80%);
+  mask-image: linear-gradient(to bottom, transparent, #000 80%);
 }
 @media (max-width: 640px) {
   .pl-edge-blur { height: calc(112px + env(safe-area-inset-bottom, 0px)); }

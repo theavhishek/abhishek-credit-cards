@@ -511,7 +511,7 @@ html[data-theme="dark"] .sp-title-foil { background-image: linear-gradient(180de
   .sp-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .sp-guide-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px; }
   /* one rule across the four steps */
-  .sp-guide-steps li { grid-template-columns: minmax(0, 1fr); }
+  .sp-guide-steps li { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .sp-guide-steps li > :not(.sp-guide-num) { grid-column: 1; }
   .sp-guide-num { grid-row: auto; margin-bottom: 8px; }
   .sp-guide-steps li:not(:last-child)::before {

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Tabs, TabsList, TabsTrigger } from "./arc/tabs/tabs";
+import { mountNavTabs } from "./arc-tabs/nav.js";
 import "./arc-tabs/tabs-theme.css";
 
 // Upgrades the site's static tab strips and segmented controls to the uiarc tabs.
@@ -86,6 +87,7 @@ function GroupTabs({ group, items, onMount }: { group: HTMLElement; items: Item[
 }
 
 export function mountArcTabs() {
+  mountNavTabs(); // the navbar links are not uiarc tabs; this marks them as taken
   document.querySelectorAll<HTMLElement>("[data-arc-tabs]").forEach(group => {
     if (group.dataset.arcMounting) return;
     const items = readItems(group);
