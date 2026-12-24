@@ -11,7 +11,7 @@
 
   const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const money = (value) => (value < 0 ? "−" : "") + inr.format(Math.round(Math.abs(value)));
-  const plus = (value) => (value > 0 ? "+" : "") + money(value);
+  const plus = (value) => (Math.round(value) > 0 ? "+" : "") + money(value);
   const group = new Intl.NumberFormat("en-IN");
   const repo = Number(calc.dataset.repo) || 6;
   const extraRate = repo * 0.15 / 100;
@@ -19,82 +19,80 @@
   const capS = Number(calc.dataset.capS) || 500000;
   const markup = Number(calc.dataset.markup) || 0;
 
-  const field = (key) => calc.querySelector(`.ec-row[data-key="${key}"]`);
-  const rows = ["travel", "autopay", "intl", "other", "atom"].map((key) => {
-    const row = field(key);
-    return { key, input: row.querySelector("input"), result: row.querySelector(".ec-result") };
-  });
-  const forex = calc.querySelector("#ss-forex");
+  const rows = ["atom", "travel", "autopay", "intl", "other"].map((key) => ({
+    key,
+    input: calc.querySelector(`.ec-row[data-key="${key}"] input`),
+  }));
+  const zeroForex = calc.querySelector("#ss-zero");
+  const rateSelect = calc.querySelector("#ss-rate");
   const plans = [...calc.querySelectorAll("[data-plan]")];
-  const rates = [...calc.querySelectorAll("[data-rate]")];
-  const presets = [...calc.querySelectorAll("[data-preset]")];
+  const multiples = [...calc.querySelectorAll("[data-x]")];
   const out = (id) => calc.querySelector("#" + id);
 
   const parse = (value) => {
     const n = Number(String(value).replace(/[^\d]/g, ""));
     return Number.isFinite(n) ? Math.min(n, 99999999) : 0;
   };
-  const picked = (buttons, attr) => Number(buttons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset[attr]) || 0;
+  const line = (key, value) => {
+    const row = calc.querySelector(`[data-line="${key}"]`);
+    row.querySelector("dd").textContent = plus(value);
+    return row;
+  };
 
   const update = () => {
     const v = Object.fromEntries(rows.map((r) => [r.key, parse(r.input.value)]));
-    const rate = picked(rates, "rate") / 100;
-    const fee = picked(plans, "plan");
+    const ratePct = Number(rateSelect.value);
+    const rate = ratePct / 100;
+    const fee = Number(plans.find((b) => b.getAttribute("aria-pressed") === "true").dataset.plan);
 
+    // Each line of the bill, before the monthly monies cap.
+    const atom = v.atom * extraRate;
+    const travel = v.travel * 4 * 12 * rate;
+    const autopay = v.autopay * 2 * 12 * rate;
+    const intl = v.intl * 12 * (rate + (zeroForex.checked ? 0 : markup / 100));
+
+    // What the two caps change: slice S lifts the cap, but can also hit its own.
     const without = Math.min(v.travel + v.autopay + v.other, capBase);
     const withS = Math.min(v.travel * 5 + v.autopay * 3 + v.intl + v.other, capS);
-    const moniesYear = (withS - without) * 12 * rate;
-    const forexYear = forex.checked ? v.intl * 12 * markup / 100 : 0;
-    const atomYear = v.atom * extraRate;
-    const gain = moniesYear + forexYear + atomYear;
-    const net = gain - fee;
+    const cap = (withS - without - v.travel * 4 - v.autopay * 2 - v.intl) * 12 * rate;
 
-    const yr = (x) => `<strong>${plus(x)}</strong> a year`;
-    const set = (key, html) => { rows.find((r) => r.key === key).result.innerHTML = html; };
-    set("travel", v.travel ? yr(v.travel * 4 * 12 * rate) : "5X, not 1X");
-    set("autopay", v.autopay ? yr(v.autopay * 2 * 12 * rate) : "3X, not 1X");
-    set("intl", v.intl ? yr(v.intl * 12 * rate + forexYear) : "1X, not 0X");
-    set("other", v.other ? (v.travel + v.autopay + v.other > capBase ? "Higher cap counted" : "1X either way") : "1X either way");
-    set("atom", v.atom ? yr(atomYear) : `${(repo * 1.15).toFixed(1)}%, not ${repo.toFixed(1)}%`);
+    // Round the net once, so the answer, the bill and the break-even agree.
+    const net = Math.round(atom + travel + autopay + intl + cap - fee);
+    const worth = net >= 0;
 
-    out("ss-gain").textContent = money(gain);
-    out("ss-monies").textContent = money(moniesYear);
-    out("ss-atom-out").textContent = money(atomYear);
-    out("ss-fx").textContent = forex.checked ? money(forexYear) : "Not counted";
-    out("ss-fee").textContent = money(-fee);
-    const netEl = out("ss-net");
-    netEl.textContent = plus(net);
-    netEl.dataset.sign = net >= 0 ? "up" : "down";
+    line("atom", atom);
+    line("travel", travel);
+    line("autopay", autopay);
+    line("intl", intl);
+    line("cap", cap).hidden = Math.round(cap) === 0;
+    line("fee", -fee);
+    line("net", net);
 
-    const verdict = out("ss-verdict");
-    if (net >= 0) {
-      verdict.innerHTML = `<strong>Worth it.</strong> You come out ${money(net)} ahead in a year, before tax on the extra interest.`;
-    } else {
+    for (const el of multiples) el.textContent = `${Number(el.dataset.x) * ratePct}%`;
+    out("ss-answer").dataset.sign = worth ? "up" : "down";
+    out("ss-say").textContent = worth ? "Yes, worth it" : "No, skip it";
+    out("ss-why").textContent = net === 0 ? "You’d just get the fee back." : `You’d ${worth ? "gain" : "lose"} ${money(Math.abs(net))} a year.`;
+    const even = out("ss-even");
+    even.hidden = worth;
+    if (!worth) {
       const more = Math.ceil(-net / extraRate / 1000) * 1000;
-      verdict.innerHTML = `<strong>Not worth it.</strong> You lose ${money(-net)} a year. You’d need about ${money(more)} more in atoms, all year, to break even.`;
+      even.innerHTML = `To get the fee back, keep about <strong>${money(more)} more</strong> in atoms all year.`;
     }
-    const capped = v.travel * 5 + v.autopay * 3 + v.intl + v.other > capS;
-    out("ss-cap").hidden = !capped;
   };
 
   const tidy = (input) => {
     const n = parse(input.value);
     input.value = n ? group.format(n) : "";
   };
-  const press = (buttons, button) => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-
-  for (const r of rows) {
-    r.input.addEventListener("input", () => { press(presets, null); update(); });
-    r.input.addEventListener("blur", () => tidy(r.input));
+  for (const { input } of rows) {
+    input.addEventListener("input", update);
+    input.addEventListener("blur", () => tidy(input));
   }
-  forex.addEventListener("change", update);
-  for (const b of plans) b.addEventListener("click", () => { press(plans, b); update(); });
-  for (const b of rates) b.addEventListener("click", () => { press(rates, b); update(); });
-  for (const button of presets) {
-    button.addEventListener("click", () => {
-      const values = button.dataset.preset.split(",").map(Number);
-      rows.forEach((r, i) => { r.input.value = values[i] ? group.format(values[i]) : ""; });
-      press(presets, button);
+  zeroForex.addEventListener("change", update);
+  rateSelect.addEventListener("change", update);
+  for (const b of plans) {
+    b.addEventListener("click", () => {
+      plans.forEach((p) => p.setAttribute("aria-pressed", String(p === b)));
       update();
     });
   }

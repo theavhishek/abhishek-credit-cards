@@ -1,17 +1,54 @@
-/* slice S review: plan and cash-rate choices in the calculator, the net result, and the two cards side by side. */
+/* slice S review: the worth-it calculator's extra settings, answer and bill, and the two cards side by side. */
 .ss-status img { width: 24px; height: 24px; border-radius: 6px; }
 @media (max-width: 560px) {
   .ss-status img { position: absolute; top: 6px; left: 7px; z-index: 1; width: 22px; height: 22px; }
   .pv-status.ss-status span:nth-child(2) { padding-left: 38px; }
 }
-.ss-choice { margin-block-start: 20px; }
-.ss-choice + .ss-choice { margin-block-start: 12px; }
-.ss-choice .ec-presets { margin-block-start: 0; }
-.ss-net[data-sign="up"] { color: #15803d; }
-.ss-net[data-sign="down"] { color: #b91c1c; }
-html[data-theme="dark"] .ss-net[data-sign="up"] { color: #4ade80; }
-html[data-theme="dark"] .ss-net[data-sign="down"] { color: #f87171; }
-.ss-cap { font-size: var(--rv-fs-caption); color: var(--muted); line-height: 1.45; }
+.ec-in > .ec-row:first-child { border-block-start: 0; padding-block-start: 0; }
+.ss-plan { padding-block-start: 16px; margin-block-start: 0; border-block-start: 1px solid var(--line); }
+
+/* Rarely needed inputs stay folded away */
+@media (min-width: 960px) {
+  .ec[data-calc="slice-s"] .ec-layout { grid-template-rows: auto 1fr; row-gap: 16px; }
+  .ec[data-calc="slice-s"] .ec-out { grid-column: 2; grid-row: 1 / span 2; }
+}
+.ss-more { min-width: 0; border: 1px solid var(--line); border-radius: var(--rv-radius-sm); }
+.ss-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding-inline: 14px; font-size: var(--rv-fs-small); font-weight: 600; cursor: pointer; list-style: none; }
+.ss-more summary::-webkit-details-marker { display: none; }
+.ss-more summary:focus-visible, .ss-pick select:focus-visible, .ss-check input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ss-more[open] summary svg { transform: rotate(180deg); }
+.ss-check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-inline: 14px; font-size: var(--rv-fs-small); font-weight: 500; }
+.ss-check input { inline-size: 20px; block-size: 20px; margin: 0; flex: none; accent-color: var(--rv-brand); }
+.ss-pick { display: grid; gap: 6px; padding: 8px 14px 14px; font-size: var(--rv-fs-small); }
+.ss-pick label { font-weight: 500; }
+.ss-pick select { inline-size: 100%; min-height: 44px; padding-inline: 10px; border: 1px solid var(--line-strong); border-radius: var(--rv-radius-sm); background: var(--page); color: var(--text); font: inherit; font-size: 1rem; }
+.ss-more .ec-row { margin-inline: 14px; }
+
+/* Phone: tighter rows so the inputs and the answer fit one screen, with full-size taps */
+@media (max-width: 560px) {
+  .ec[data-calc="slice-s"], .ec[data-calc="slice-s"] .ec-layout { gap: 16px; }
+  .ec[data-calc="slice-s"] .ec-row { padding-block: 9px; }
+  .ss-plan { display: grid; grid-template-columns: 1fr 1fr; padding-block-start: 12px; }
+  .ss-plan > span { display: none; }
+  .ec-presets.ss-plan button { min-height: 44px; padding-inline: 8px; }
+}
+
+/* The answer, then a bill that adds up line by line */
+.ss-answer { --ss-tone: #15803d; }
+.ss-answer[data-sign="down"] { --ss-tone: #b91c1c; }
+html[data-theme="dark"] .ss-answer { --ss-tone: #4ade80; }
+html[data-theme="dark"] .ss-answer[data-sign="down"] { --ss-tone: #f87171; }
+.ss-say strong { display: block; font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--ss-tone); }
+.ss-say span { display: block; margin-block-start: 6px; font-size: 1.0625rem; font-weight: 500; }
+.ec-total .ss-bill { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.ss-bill > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ss-bill > div[hidden] { display: none; }
+.ec-total .ss-bill dt { font-size: var(--rv-fs-small); }
+.ec-total .ss-bill dd { margin: 0; font-size: 1rem; font-weight: 600; white-space: nowrap; }
+.ss-bill > [data-line="net"] { padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+.ec-total .ss-bill [data-line="net"] dt { font-weight: 600; color: var(--text); }
+.ec-total .ss-bill [data-line="net"] dd { font-size: 1.1875rem; font-weight: 700; color: var(--ss-tone); }
+.ss-small { font-size: var(--rv-fs-caption); color: var(--muted); line-height: 1.45; }
 
 /* Two cards, one limit */
 .rv-article .ss-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-inline: 0; margin-block-end: 0; padding: 0; list-style: none; }
@@ -25,7 +62,6 @@ html[data-theme="dark"] .ss-net[data-sign="down"] { color: #f87171; }
 .ss-same { margin-block-start: 14px !important; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
 .ss-same strong { color: var(--text); font-weight: 600; }
 @media (max-width: 520px) {
-  .ss-choice .ec-presets span { flex-basis: 100%; }
   .ss-card { padding: 16px 14px; }
   .ss-card dd { font-size: .875rem; }
 }

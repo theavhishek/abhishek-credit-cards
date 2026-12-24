@@ -73,7 +73,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=6">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=3">
   <link rel="stylesheet" href="/assets/review-viz.css?v=2">
-  <link rel="stylesheet" href="/assets/slice-s-review.css?v=1">
+  <link rel="stylesheet" href="/assets/slice-s-review.css?v=2">
   <link rel="stylesheet" href="/assets/polish.css?v=6">
   <link rel="stylesheet" href="/assets/motion.css?v=8">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -177,93 +177,76 @@
   <section class="rv-calc pv-calc ec" id="calculator" data-calc="slice-s" data-repo="6" data-cap-base="200000" data-cap-s="500000" data-markup="4.13" aria-labelledby="calc-title">
     <div class="rv-calc-intro">
       <h2 id="calc-title">Is slice S worth it for you?</h2>
-      <p>Enter a normal month. The calculator counts only what slice S adds over a free slice account, then takes off the fee.</p>
-      <div class="ec-presets" role="group" aria-label="Example spending">
-        <span>Try an example:</span>
-        <button type="button" data-preset="0,500,0,15000,50000" aria-pressed="false">Light user</button>
-        <button type="button" data-preset="15000,1000,10000,30000,100000" aria-pressed="true">Traveller</button>
-        <button type="button" data-preset="2000,1000,0,20000,500000" aria-pressed="false">Big saver</button>
-      </div>
+      <p>Example numbers. Change them to yours.</p>
     </div>
     <div class="ec-layout">
       <div class="ec-in">
-        <fieldset class="ec-group">
-          <legend>Each month</legend>
-          <div class="ec-row" data-key="travel">
-            <label for="ss-travel">Flights and hotels in the slice app</label>
-            <span class="ec-hint" id="ss-travel-hint">Booked in the app’s travel section, paid with your slice card. <b>5X</b></span>
-            <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-travel" type="text" inputmode="numeric" autocomplete="off" value="15000" aria-describedby="ss-travel-hint"></span>
-            <span class="ec-result"></span>
-          </div>
-          <div class="ec-row" data-key="autopay">
-            <label for="ss-autopay">UPI autopay</label>
-            <span class="ec-hint" id="ss-autopay-hint">Mandates like Netflix or other subscriptions. <b>3X</b></span>
-            <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-autopay" type="text" inputmode="numeric" autocomplete="off" value="1000" aria-describedby="ss-autopay-hint"></span>
-            <span class="ec-result"></span>
-          </div>
-          <div class="ec-row" data-key="intl">
-            <label for="ss-intl">International spends</label>
-            <span class="ec-hint" id="ss-intl-hint">On the Visa card, abroad or on foreign sites. <b>1X</b>, none without slice S</span>
-            <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-intl" type="text" inputmode="numeric" autocomplete="off" value="10000" aria-describedby="ss-intl-hint"></span>
-            <span class="ec-result"></span>
-          </div>
-          <div class="ec-row" data-key="other">
-            <label for="ss-other">Other card spends that earn monies</label>
-            <span class="ec-hint" id="ss-other-hint">Shopping, UPI Scan &amp; Pay and the rest. Matters only past the monthly monies cap</span>
-            <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-other" type="text" inputmode="numeric" autocomplete="off" value="30000" aria-describedby="ss-other-hint"></span>
-            <span class="ec-result"></span>
-          </div>
-        </fieldset>
-        <fieldset class="ec-group">
-          <legend>Savings</legend>
-          <div class="ec-row" data-key="atom">
-            <label for="ss-atom">Average atom balance</label>
-            <span class="ec-hint" id="ss-atom-hint">What you’d keep in atoms through the year. <b>+0.9%</b></span>
-            <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-atom" type="text" inputmode="numeric" autocomplete="off" value="100000" aria-describedby="ss-atom-hint"></span>
-            <span class="ec-result"></span>
-          </div>
-        </fieldset>
-        <div class="ss-choice">
-          <div class="ec-presets" role="group" aria-label="Plan">
-            <span>Plan:</span>
-            <button type="button" data-plan="2999" aria-pressed="true">Yearly, ₹2,999</button>
-            <button type="button" data-plan="3588" aria-pressed="false">Monthly, ₹299</button>
-          </div>
+        <div class="ec-row" data-key="atom">
+          <label for="ss-atom">Kept in atoms</label>
+          <span class="ec-hint" id="ss-atom-hint"><b>6.9%</b>, not 6%</span>
+          <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-atom" type="text" inputmode="numeric" autocomplete="off" value="1,00,000" aria-describedby="ss-atom-hint ss-atom-unit"></span>
+          <span class="ec-result" id="ss-atom-unit">all year</span>
         </div>
-        <div class="ss-choice">
-          <div class="ec-presets" role="group" aria-label="Monies cash rate">
-            <span>Cash rate:</span>
-            <button type="button" data-rate="1" aria-pressed="true">1%</button>
-            <button type="button" data-rate="1.5" aria-pressed="false">1.5%</button>
-            <button type="button" data-rate="2" aria-pressed="false">2%</button>
-            <button type="button" data-rate="3" aria-pressed="false">3%</button>
-          </div>
+        <div class="ec-row" data-key="travel">
+          <label for="ss-travel">Travel booked on slice</label>
+          <span class="ec-hint" id="ss-travel-hint"><b data-x="5">5%</b> back, not <span data-x="1">1%</span></span>
+          <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-travel" type="text" inputmode="numeric" autocomplete="off" value="2,000" aria-describedby="ss-travel-hint ss-travel-unit"></span>
+          <span class="ec-result" id="ss-travel-unit">a month</span>
         </div>
-        <div class="ec-movie">
-          <input id="ss-forex" type="checkbox" checked>
-          <label for="ss-forex">Without slice S, I’d pay a forex markup<span>Counts the 3.5% + GST (4.13%) another card would charge on your international spends. Untick it if you already have a zero forex card.</span></label>
+        <div class="ec-row" data-key="autopay">
+          <label for="ss-autopay">UPI autopay bills</label>
+          <span class="ec-hint" id="ss-autopay-hint"><b data-x="3">3%</b> back, not <span data-x="1">1%</span></span>
+          <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-autopay" type="text" inputmode="numeric" autocomplete="off" value="1,000" aria-describedby="ss-autopay-hint ss-autopay-unit"></span>
+          <span class="ec-result" id="ss-autopay-unit">a month</span>
+        </div>
+        <div class="ec-row" data-key="intl">
+          <label for="ss-intl">Spends abroad</label>
+          <span class="ec-hint" id="ss-intl-hint"><b>No forex fee</b> + <span data-x="1">1%</span> back</span>
+          <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-intl" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="ss-intl-hint ss-intl-unit"></span>
+          <span class="ec-result" id="ss-intl-unit">a month</span>
+        </div>
+        <div class="ec-presets ss-plan" role="group" aria-label="How you pay for slice S">
+          <span>slice S plan:</span>
+          <button type="button" data-plan="2999" aria-pressed="true">₹2,999 a year</button>
+          <button type="button" data-plan="3588" aria-pressed="false">₹299 a month</button>
         </div>
       </div>
 
       <div class="ec-out">
-        <div class="ec-total">
-          <span class="ec-total-label" id="ss-gain-label">slice S adds a year</span>
-          <span class="ec-total-value"><output id="ss-gain" aria-labelledby="ss-gain-label" aria-live="polite">₹0</output></span>
-          <dl>
-            <div><dt>Extra monies</dt><dd id="ss-monies">₹0</dd></div>
-            <div><dt>Extra atom interest</dt><dd id="ss-atom-out">₹0</dd></div>
-            <div><dt>Forex markup saved</dt><dd id="ss-fx">₹0</dd></div>
-            <div><dt>Plan fee</dt><dd id="ss-fee">₹0</dd></div>
-            <div><dt>You gain or lose</dt><dd id="ss-net" class="ss-net">₹0</dd></div>
+        <div class="ec-total ss-answer" id="ss-answer" data-sign="down">
+          <p class="ss-say" aria-live="polite"><strong id="ss-say">No, skip it</strong><span id="ss-why">You’d lose ₹899 a year.</span></p>
+          <dl class="ss-bill">
+            <div data-line="atom"><dt>Extra atom interest</dt><dd>+₹900</dd></div>
+            <div data-line="travel"><dt>Extra on travel</dt><dd>+₹960</dd></div>
+            <div data-line="autopay"><dt>Extra on autopay bills</dt><dd>+₹240</dd></div>
+            <div data-line="intl"><dt>Saved on foreign spends</dt><dd>₹0</dd></div>
+            <div data-line="cap" hidden><dt>Monthly monies cap</dt><dd>₹0</dd></div>
+            <div data-line="fee"><dt>slice S fee</dt><dd>−₹2,999</dd></div>
+            <div data-line="net"><dt>In one year</dt><dd>−₹899</dd></div>
           </dl>
         </div>
-        <p class="ec-waiver" id="ss-verdict"></p>
-        <p class="ss-cap" id="ss-cap" hidden>You’ve hit the 5 lakh monies a month cap, so monies above it aren’t counted.</p>
-        <p class="pv-assume">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 11v5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><circle cx="12" cy="7.75" r="1.1" fill="currentColor"/></svg>
-          <span>An estimate. Monthly figures are repeated 12 times. Interest uses today’s 6% repo rate and is before tax. Instant withdrawal fees, refunds and the non-cash perks aren’t counted. The monthly monies cap (2 lakh, or 5 lakh with slice S) is applied.</span>
-        </p>
+        <p class="ec-waiver" id="ss-even">To get the fee back, keep about <strong>₹1,00,000 more</strong> in atoms all year.</p>
+        <p class="ss-small">An estimate before tax, at today’s 6% repo rate. Perks without a cash value and instant withdrawal fees aren’t counted.</p>
       </div>
+      <details class="ss-more">
+        <summary>More settings<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <label class="ss-check"><input id="ss-zero" type="checkbox"> I already have a zero forex card</label>
+        <div class="ss-pick">
+          <label for="ss-rate">What your monies are worth</label>
+          <select id="ss-rate">
+            <option value="1" selected>1% (up to 3 lakh monies)</option>
+            <option value="1.5">1.5% (over 3 lakh)</option>
+            <option value="2">2% (over 5 lakh)</option>
+            <option value="3">3% (plus ₹5 lakh saved)</option>
+          </select>
+        </div>
+        <div class="ec-row" data-key="other">
+          <label for="ss-other">Other slice spends</label>
+          <span class="ec-hint" id="ss-other-hint">Counts only past 2 lakh monies a month</span>
+          <span class="ec-field"><span aria-hidden="true">₹</span><input id="ss-other" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="ss-other-hint ss-other-unit"></span>
+          <span class="ec-result" id="ss-other-unit">a month</span>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -730,7 +713,7 @@
   <script src="/assets/card-reviews.js?v=4" defer></script>
   <script src="/assets/review-page.js?v=6" defer></script>
   <script src="/assets/preview-page.js?v=6" defer></script>
-  <script src="/assets/slice-s-calc.js?v=1" defer></script>
+  <script src="/assets/slice-s-calc.js?v=2" defer></script>
   <script src="/assets/follow.js?v=1" defer></script>
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
