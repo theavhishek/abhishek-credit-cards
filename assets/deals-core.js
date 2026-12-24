@@ -204,12 +204,13 @@
    *  left (live drops only, `from` = drop start). The browser updates it every second. */
   function timerHTML(target, now, label, at, from) {
     const c = clock(target - now);
-    const unit = (v, u) => `<span class="dl-t"><b data-u="${u}">${v}</b><small>${{ d: c.d === 1 ? "day" : "days", h: "hrs", m: "min", s: "sec" }[u]}</small></span>`;
-    const sep = `<i class="dl-t-sep" aria-hidden="true">:</i>`;
+    // One <i> per digit, so the browser rolls only the digits that change.
+    const unit = (v, u) => `<span class="dl-t"><b data-u="${u}">${[...String(v)].map((n) => `<i>${n}</i>`).join("")}</b><small>${{ d: c.d === 1 ? "day" : "days", h: "hrs", m: "min", s: "sec" }[u]}</small></span>`;
+    const sep = `<span class="dl-t-sep" aria-hidden="true">:</span>`;
     const left = from != null && target > from ? Math.min(1, Math.max(0, (target - now) / (target - from))) : null;
     return `<div class="dl-timer${target - now < 3600e3 ? " is-soon" : ""}" data-dl-timer="${target}"${from != null ? ` data-dl-from="${from}"` : ""}>
           <span class="dl-timer-meta"><span class="dl-timer-label">${label}</span><span class="dl-timer-at">${esc(at)}</span></span>
-          <span class="dl-timer-clock" role="timer" aria-label="${esc(label)} ${fmtLeft(target - now)}">${c.d ? `${unit(c.d, "d")}<i class="dl-t-gap" aria-hidden="true"></i>` : ""}${unit(c.h, "h")}${sep}${unit(c.m, "m")}${sep}${unit(c.s, "s")}</span>
+          <span class="dl-timer-clock" role="timer" aria-label="${esc(label)} ${fmtLeft(target - now)}">${c.d ? `${unit(c.d, "d")}<span class="dl-t-gap" aria-hidden="true"></span>` : ""}${unit(c.h, "h")}${sep}${unit(c.m, "m")}${sep}${unit(c.s, "s")}</span>
           ${left != null ? `<span class="dl-timer-bar" aria-hidden="true"><i style="--left:${left.toFixed(4)}"></i></span>` : ""}
         </div>`;
   }
@@ -220,13 +221,13 @@
     const b = brandOf(deal);
     const f = figureParts(deal, drop);
     const own = deal.ends && end !== dropWindow(drop).end;
-    const meta = [b.cat && CATS[b.cat], deal.value != null && `${inr(deal.value)} gift card`, deal.note].filter(Boolean);
+    // Where an offer works says more than its category, so it takes that line when there is one.
+    const meta = [deal.use || (b.cat && CATS[b.cat]), deal.value != null && `${inr(deal.value)} gift card`, deal.note].filter(Boolean);
     const terms = [
       deal.cap != null && `Up to ${inr(deal.cap)}`,
       deal.min != null && `Min. ${inr(deal.min)}`,
       deal.limit,
       deal.validity && `Card valid ${deal.validity}`,
-      deal.use,
     ].filter(Boolean);
     const flag = deal.soldOut ? '<span class="dl-flag">Sold out</span>'
       : !live ? '<span class="dl-flag">Ended</span>'
@@ -325,7 +326,9 @@
       list.map(([c, n]) => `<button type="button" class="dl-cat" data-cat="${c}" aria-pressed="false">${c === "other" ? "Other" : CATS[c]} <span>${n}</span></button>`).join("");
   }
 
-  /** Ended drops, newest first, grouped by month. The newest month is open. */
+  /** Ended drops, newest first, grouped by month. The newest month is open. Each month shows its
+   *  first PAST_SHOWN drops; the rest are in the page too, behind a "Show all" button (deals.js). */
+  const PAST_SHOWN = 5;
   function archiveHTML(data, now) {
     const list = pastDrops(data, now);
     if (!list.length) return `<p class="dl-past-empty">Nothing here yet. Deals land here once they end.</p>`;
@@ -338,14 +341,15 @@
     return [...months].map(([k, drops], i) => {
       const [y, m] = k.split("-").map(Number);
       const count = drops.reduce((n, d) => n + d.deals.length, 0);
-      return `<details class="dl-month"${i === 0 ? " open" : ""}>
+      return `<details class="dl-month" data-month="${k}"${i === 0 ? " open" : ""}>
       <summary><span>${MONTHS_LONG[m - 1]} ${y}</span><span class="dl-month-count">${count} ${count === 1 ? "deal" : "deals"}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
       <ol class="dl-past">
-        ${drops.map((d) => `<li class="dl-past-row" data-source="${d.source}">
+        ${drops.map((d, j) => `<li class="dl-past-row${j >= PAST_SHOWN ? " is-more" : ""}" data-source="${d.source}">
           <span class="dl-past-when"><img src="/assets/brands/${d.source}.webp" alt="" width="22" height="22" loading="lazy"><span><b>${esc(SOURCES[d.source].name)}</b> <time datetime="${d.date}">${fmtRange(d.date, isoOf(dropWindow(d).end - 1000))}</time></span></span>
-          <ul class="dl-past-deals">${[...d.deals].sort((p, q) => rank(p, d, Infinity) - rank(q, d, Infinity)).map((x) => `<li${isBestDeal(x, d) ? ` class="is-best"` : ""}>${logoHTML(x, 24, "dl-plogo")}<span><b>${esc(x.brand)}</b> <em>${esc(dealHeadline(x, d))}</em>${x.value != null ? ` <small>on ${inr(x.value)}</small>` : x.cap != null ? ` <small>up to ${inr(x.cap)}</small>` : ""}</span></li>`).join("")}</ul>
+          <ul class="dl-past-deals">${[...d.deals].sort((p, q) => rank(p, d, Infinity) - rank(q, d, Infinity)).map((x) => `<li${isBestDeal(x, d) ? ` class="is-best"` : ""}>${logoHTML(x, 32, "dl-plogo")}<span><b>${esc(x.brand)}</b> <span class="dl-past-fig"><em>${esc(dealHeadline(x, d))}</em>${x.value != null ? ` <small>on ${inr(x.value)}</small>` : x.cap != null ? ` <small>up to ${inr(x.cap)}</small>` : ""}</span></span></li>`).join("")}</ul>
         </li>`).join("\n        ")}
       </ol>
+      ${drops.length > PAST_SHOWN ? `<button type="button" class="dl-more">Show all ${count} deals from ${MONTHS_LONG[m - 1]}</button>` : ""}
     </details>`;
     }).join("\n    ");
   }

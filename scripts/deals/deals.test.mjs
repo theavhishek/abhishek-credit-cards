@@ -118,7 +118,7 @@ test("baking puts each app in its column, pinned gift cards then biggest discoun
   assert.ok(cred.indexOf("Domino") < cred.indexOf("Zomato"), "sold out goes last");
   assert.match(cred, /Next Deal of the Day starts in/);
   assert.match(slice, /Swiggy/);
-  assert.match(slice, /data-u="d">4</);
+  assert.match(slice, /data-u="d"><i>4</);
   assert.doesNotMatch(board, /Flipkart/);
   assert.match(past, /Flipkart/);
   assert.match(past, /October 2026/);
