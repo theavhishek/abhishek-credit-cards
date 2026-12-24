@@ -79,7 +79,7 @@ html[data-theme="dark"] .rx-rates li { background: var(--page); }
 .rx-col { position: relative; align-self: stretch; min-height: 54px; overflow: hidden; border-radius: 7px; background: var(--rx-tint); }
 .rx-col i { position: absolute; inset: auto 0 0; height: var(--s, 0%); border-radius: 7px; background: var(--rx-b); transform-origin: bottom; }
 .rx-rate { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; color: var(--rx-ink); font-variant-numeric: tabular-nums; }
-.rx-rate small { font-size: .55em; letter-spacing: -.01em; }
+.rx-rates--long .rx-rate { font-size: 1.5rem; }
 .rx-what { display: grid; gap: 4px; font-size: 1rem; line-height: 1.4; }
 .rx-what strong { font-weight: 600; }
 .rx-what > span { font-size: .9375rem; color: var(--muted); }
@@ -112,7 +112,7 @@ html[data-theme="dark"] .rx-none li { background: var(--surface); }
 .rx-track b small { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
 .rx-bar { width: var(--w); min-width: 3px; height: 16px; border-radius: 4px 8px 8px 4px; background: var(--rx-a); transform-origin: left; }
 .rx-bar--b { background: var(--rx-b); }
-.rx-key { display: flex; margin-block-end: 4px !important; flex-wrap: wrap; gap: 8px 18px; font-size: .875rem; color: var(--muted); }
+.rx-key { display: flex; margin-block-end: 14px !important; flex-wrap: wrap; gap: 8px 18px; font-size: .875rem; color: var(--muted); }
 .rx-key span { display: inline-flex; align-items: center; gap: 7px; }
 .rx-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--rx-a); }
 .rx-dot--b { background: var(--rx-b); }
@@ -158,6 +158,17 @@ html[data-theme="dark"] .rx-tk:not(.rx-tk--free) { --b: var(--surface); }
 .rx-heat td.sw-win[style*="--v"] { background: color-mix(in srgb, var(--rx-b) calc(var(--v) * 70%), transparent); }
 html[data-theme="dark"] .rx-heat td[style*="--v"], html[data-theme="dark"] .rx-heat td.sw-win[style*="--v"] { background: color-mix(in srgb, var(--rx-b) calc(var(--v) * 45%), transparent); }
 
+/* Fill the last row of the icon grid, whatever the count */
+@media (min-width: 720px) {
+  .rv-article .rx-none:has(> li:nth-child(9):last-child) { grid-template-columns: repeat(20, 1fr); }
+  .rx-none:has(> li:nth-child(9):last-child) li { grid-column: span 5; }
+  .rx-none:has(> li:nth-child(9):last-child) li:nth-child(-n + 5) { grid-column: span 4; }
+  .rv-article .rx-none:has(> li:nth-child(10):last-child) { grid-template-columns: repeat(5, 1fr); }
+  .rv-article .rx-none:has(> li:nth-child(13):last-child) { grid-template-columns: repeat(42, 1fr); }
+  .rx-none:has(> li:nth-child(13):last-child) li { grid-column: span 7; }
+  .rx-none:has(> li:nth-child(13):last-child) li:nth-child(-n + 7) { grid-column: span 6; }
+}
+
 @media (min-width: 640px) {
   .rx-rates li { grid-template-columns: 16px 6.5rem minmax(0, 1fr); padding: 16px 20px; gap: 18px; }
   .rx-none { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
@@ -174,7 +185,7 @@ html[data-theme="dark"] .rx-heat td[style*="--v"], html[data-theme="dark"] .rx-h
 @media (max-width: 639px) {
   .rx-rates li { grid-template-columns: 12px minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 6px; }
   .rx-rates .rx-col { grid-row: 1 / 3; }
-  .rx-rates .rx-rate { font-size: 1.625rem; }
+  .rx-rates:not(.rx-rates--long) .rx-rate { font-size: 1.625rem; }
   .rx-track { grid-template-columns: minmax(0, 1fr) 6.25rem; }
   .rx-cols { grid-template-columns: 1fr; gap: 10px; }
   .rx-cols li { grid-template-columns: 2.75rem minmax(0, 1fr) 4.25rem; grid-template-rows: auto auto; align-items: center; column-gap: 10px; row-gap: 0; text-align: start; justify-items: start; }
@@ -183,12 +194,12 @@ html[data-theme="dark"] .rx-heat td[style*="--v"], html[data-theme="dark"] .rx-h
   .rx-cols .rx-c i { width: var(--h); height: 100%; border-radius: 4px 8px 8px 4px; transform-origin: left; }
   .rx-cols b { grid-column: 3; grid-row: 1; }
   .rx-cols li > span:not(.rx-x, .rx-c, .sr-only) { grid-column: 3; grid-row: 2; }
-  .rv-article .rx-flow { grid-template-columns: 1fr; gap: 6px; }
-  .rx-flow li { grid-template-columns: 56px minmax(0, 1fr); justify-items: start; column-gap: 14px; padding: 0; text-align: start; }
-  .rx-flow .rx-ic { grid-row: 1 / 3; margin: 0; }
-  .rx-flow strong { align-self: end; }
-  .rx-flow li + li::before { inset: -14px auto auto 27px; height: 18px; border-block-start: 0; border-inline-start: 2px dashed var(--line-strong); }
-  .rx-flow li { min-height: 62px; }
+  .rv-article .rx-flow { grid-template-columns: 1fr; gap: 30px; margin-block: 32px 36px; }
+  .rx-flow li { grid-template-columns: 48px minmax(0, 1fr); justify-items: start; column-gap: 18px; row-gap: 4px; padding: 0; text-align: start; font-size: .9375rem; line-height: 1.5; }
+  .rx-flow .rx-ic { grid-row: 1 / 3; width: 48px; height: 48px; margin: 0; padding: 13px; }
+  .rx-flow strong { align-self: end; font-size: 1.0625rem; }
+  .rx-flow li + li::before { content: none; }
+  .rx-flow li:not(:last-child)::after { content: ""; position: absolute; inset: 56px auto -22px 23px; border-inline-start: 2px dashed var(--line-strong); }
 }
 
 /* Grow as they scroll into view, where the browser supports it */
@@ -201,3 +212,84 @@ html[data-theme="dark"] .rx-heat td[style*="--v"], html[data-theme="dark"] .rx-h
 }
 @keyframes rx-grow-x { from { transform: scaleX(0); } }
 @keyframes rx-grow-y { from { transform: scaleY(0); } }
+
+/* ---------- Tables and calculator rows, shared by every review ---------- */
+.rv-table caption:has(+ tbody) { padding-block-end: 12px; }
+.rv-table caption + tbody tr:first-child > * { border-block-start: 1px solid var(--line); }
+.rv-facts > div { row-gap: 4px; }
+.rv-facts dd span, .pv-unknowns strong + span { margin-block-start: 2px; }
+
+/* Late fee by bill amount: one bar a slab */
+.rx-late { display: grid; gap: 9px; margin: 12px 0 6px; padding: 0; list-style: none; font-size: .9375rem; font-weight: 400; line-height: 1.35; }
+.rx-late li { display: grid; grid-template-columns: 8.75rem minmax(0, 1fr) ; align-items: center; gap: 12px; }
+.rv-facts dd .rx-late span { display: block; margin: 0; font-size: inherit; color: var(--muted); }
+.rv-facts dd .rx-late span + span { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem; align-items: center; gap: 10px; }
+.rx-late i { width: var(--w); min-width: 3px; height: 12px; border-radius: 3px 6px 6px 3px; background: var(--rx-a); }
+.rx-late b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  /* Row names give their spare width to the values */
+  .rv-article .rv-table tbody th { min-width: 6rem; }
+  .rv-article .rv-table:has(td:nth-child(3)) tbody th { min-width: 4.5rem; }
+  .rv-article .rv-table:has(td:nth-child(4)) :is(th, td) { padding-inline: 10px 6px; }
+
+  /* .rx-duo: the row name sits on its own line and the values share the full width below it.
+     --duo sets the value columns; .rx-duo--one has a single value and hides the column names. */
+  .rv-table-wrap:has(> .rx-duo) { overflow: clip; }
+  .rv-article .rx-duo, .rx-duo tbody { display: block; }
+  .rx-duo caption { display: block; padding-inline: 14px; }
+  .rx-duo tr { display: grid; grid-template-columns: var(--duo, minmax(0, 1fr) minmax(0, 1fr)); gap: 4px 16px; padding: 13px 14px 14px; }
+  .rx-duo--one tr { grid-template-columns: minmax(0, 1fr); }
+  .rv-article .rv-table.rx-duo tr > :is(th, td) { min-width: 0; padding: 0; border: 0; font-size: .9375rem; }
+  .rx-duo tbody tr { border-block-start: 1px solid var(--line); }
+  .rx-duo thead + tbody tr:first-child { border-block-start: 0; }
+  .rv-article .rv-table.rx-duo tbody th { grid-column: 1 / -1; font-size: .875rem; font-weight: 500; line-height: 1.4; color: var(--muted); }
+  .rx-duo td[colspan] { grid-column: 1 / -1; }
+  .rv-article .rx-duo tbody th { inline-size: auto; max-inline-size: none; }
+  .rx-duo .rv-limit { font-weight: 400; }
+  .rx-duo--one thead + tbody tr:first-child { border-block-start: 1px solid var(--line); }
+  .rx-duo--one caption { padding-block-end: 12px; }
+  .rx-duo thead { display: block; position: sticky; inset-block-start: 74px; z-index: 1; border-block-end: 1px solid var(--line); background: var(--surface); }
+  .rx-duo thead tr { padding-block: 10px; }
+  .rv-article .rv-table.rx-duo thead th { font-weight: 600; color: var(--text); }
+  .rx-duo thead th:first-child, .rx-duo--one thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rx-duo--one .rv-codes { margin-block-start: 4px; }
+
+  /* .rx-flip: a wide two-row table turned on its side */
+  .rv-article .rx-flip { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .rx-flip caption { display: block; grid-column: 1 / -1; }
+  .rx-flip :is(thead, tbody, th, td) { display: block; }
+  .rx-flip tr { display: grid; }
+  .rv-article .rx-flip tr > :is(th, td) { min-width: 0; padding: 11px 14px; border: 0; font-size: .9375rem; }
+  .rv-article .rx-flip tr > :is(th, td) + :is(th, td) { border-block-start: 1px solid var(--line); }
+  .rv-article .rx-flip tr > th:first-child { font-size: var(--rv-fs-caption); font-weight: 500; color: var(--muted); }
+
+  /* Fill the last row of the icon grid */
+  .rv-article .rx-none { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .rx-none li { grid-column: span 2; }
+  .rx-none li:nth-last-child(2):nth-child(3n + 1), .rx-none li:last-child:nth-child(3n + 2) { grid-column: span 3; }
+  .rx-none li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; align-items: center; min-height: 56px; }
+}
+
+/* Fee tabs: the text fades out before the arrow instead of running under it */
+.rv-fees .arc-tabs [data-right="true"] > :not(button) { mask-image: linear-gradient(to right, #000 calc(100% - 62px), transparent calc(100% - 34px)); }
+.rv-fees .arc-tabs [data-left="true"] > :not(button) { mask-image: linear-gradient(to left, #000 calc(100% - 62px), transparent calc(100% - 34px)); }
+.rv-fees .arc-tabs [data-left="true"][data-right="true"] > :not(button) { mask-image: linear-gradient(to right, transparent 34px, #000 62px calc(100% - 62px), transparent calc(100% - 34px)); }
+@media (max-width: 560px) { .rv-fees .arc-tabs { --space-3: 9px; } }
+
+/* Calculator rows on phones: the note runs the full width under the amount, not down a thin column */
+@media (max-width: 560px) {
+  .ec:not([data-calc="slice-s"]) .ec-row { grid-template-areas: "label field" "label result" "hint hint"; align-items: start; gap: 4px 16px; padding-block: 14px; }
+  .ec:not([data-calc="slice-s"]) .ec-row label { padding-block-start: 11px; }
+  .ec:not([data-calc="slice-s"]) .ec-hint { line-height: 1.45; }
+}
+
+/* Readable small text on the grey panels in dark theme, and on the pressed tier button */
+html[data-theme="dark"] .ec-movie span,
+html[data-theme="dark"] .bc-mcc output { color: #b4b4ba; }
+html[data-theme="dark"] .rv-article .rv-codes code { color: var(--text); }
+.ec-presets.rz-tiers button span { color: inherit; opacity: .8; }
+html[data-theme="dark"] .rv[data-rx="phonepe"] .rx-pass-stub { background: #8547cf; }
+@media (max-width: 560px) {
+  .ec-total dl > div dd { flex: none; text-align: end; }
+}

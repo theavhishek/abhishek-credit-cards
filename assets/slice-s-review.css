@@ -141,13 +141,6 @@ html[data-theme="dark"] .ss-answer[data-sign="down"] { --ss-tone: #f87171; }
   .ss-ups li, .ss-plans li { padding: 16px 14px; border-radius: 16px; }
   .ss-ups .rx-ic { position: static; width: 34px; height: 34px; padding: 8px; margin-block-end: 8px; }
   .ss-ups b, .ss-plans b { font-size: 1.75rem; }
-  /* Limit steps: room between them, with the dashed line filling the gap */
-  .rv-article .rx-flow { gap: 30px; margin-block: 32px 36px; }
-  .rx-flow li { grid-template-columns: 48px minmax(0, 1fr); column-gap: 18px; row-gap: 4px; min-height: 0; font-size: .9375rem; line-height: 1.5; }
-  .rx-flow .rx-ic { width: 48px; height: 48px; padding: 13px; }
-  .rx-flow strong { font-size: 1.0625rem; }
-  .rx-flow li + li::before { content: none; }
-  .rx-flow li:not(:last-child)::after { content: ""; position: absolute; inset: 56px auto -22px 23px; border-inline-start: 2px dashed var(--line-strong); }
   .ss-ups strong, .ss-plans strong { font-size: .9375rem; }
   .ss-lock { padding: 16px; }
   .ss-lock div span { padding: 10px 12px; font-size: .9375rem; }

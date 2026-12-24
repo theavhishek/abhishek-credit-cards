@@ -196,7 +196,9 @@ html[data-theme="dark"] .p-body { fill: #55555a; }
   .ci-pick--skip .ci-stage { padding-inline: 40px; }
   .ci-rate-name { flex-direction: row; }
   .ci-late li { grid-template-columns: 11rem minmax(0, 1fr); align-items: center; }
-  .ci-none { grid-template-columns: repeat(6, 1fr); }
+  .ci-none { grid-template-columns: repeat(30, 1fr); }
+  .ci-none li { grid-column: span 6; }
+  .ci-none li:nth-child(-n + 6) { grid-column: span 5; }
   .ci-vs tr { grid-template-columns: 1fr 11rem 1fr; align-items: center; }
   .ci-vs tbody th { grid-column: 2; grid-row: 1; padding: 0; font-size: .9375rem; }
   .ci-vs tbody td:nth-child(2), .ci-vs thead th:nth-child(2) { grid-column: 1; grid-row: 1; }
@@ -232,3 +234,10 @@ html[data-theme="dark"] .p-body { fill: #55555a; }
 @keyframes ci-grow-x { from { transform: scaleX(0); } }
 @keyframes ci-grow-y { from { transform: scaleY(0); } }
 .rv-fees.is-tabbed .jl-panel { padding-block-start: 14px; }
+
+/* "Doesn't earn" tiles on phones: three across, last row filled */
+@media (max-width: 639px) {
+  .ci-none { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .ci-none li { grid-column: span 2; }
+  .ci-none li:nth-last-child(-n + 2) { grid-column: span 3; }
+}

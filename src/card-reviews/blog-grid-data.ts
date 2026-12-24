@@ -49,7 +49,7 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "bobcard-cashback-credit-card",
     "title": "BOBCARD Cashback Credit Card",
-    "excerpt": "A ₹499 Mastercard from BOBCARD that pays 5% on domestic online spends and 1% on everything else eligible, credited to the card on its own. The ₹1,500 cap is only on the extra 4%, so a cycle can pay more than ₹1,500.…",
+    "excerpt": "A Mastercard from BOBCARD that pays 5% on domestic online spends and 1% on everything else eligible, credited to the card on its own. The ₹1,500 cap is only on the extra 4%, so a cycle can pay more than ₹1,500. Nine…",
     "category": "Cashback",
     "date": "2026-12-20",
     "readTime": 9,
@@ -86,7 +86,7 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "standard-chartered-simply-cash-credit-card",
     "title": "Standard Chartered Simply Cash Credit Card",
-    "excerpt": "Simply Cash is back as a card for Standard Chartered banking clients: 1.67% back on most spends, 16 lounge visits a year and a BookMyShow buy 1 get 1. Enhanced adds duty-free cashback and golf. The ₹2,500 fee goes…",
+    "excerpt": "Simply Cash is back as a card for Standard Chartered banking clients: 1.67% back on most spends, 16 lounge visits a year and a BookMyShow buy 1 get 1. Enhanced adds duty-free cashback and golf. The ₹2,950 fee goes…",
     "category": "Launched",
     "date": "2026-12-14",
     "readTime": 8,
@@ -127,7 +127,7 @@ export const blogPosts: BlogPost[] = [
     "excerpt": "Turn your credit card bill payments into SBI Rewardz points using a physical or virtual SBI debit card. Earn 0.25% to 1.25% in value back through tier-based rewards, the ₹1 lakh monthly milestone and birthday-month…",
     "category": "Guide",
     "date": "2026-12-11",
-    "readTime": 12,
+    "readTime": 11,
     "author": {
       "name": "Abhishek Meena",
       "role": "Independent card reviewer",
@@ -162,7 +162,7 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "phonepe-hdfc-ultimo-uno-credit-card",
     "title": "PhonePe HDFC Ultimo and Uno Credit Cards",
-    "excerpt": "Two RuPay cards from HDFC Bank, sold only through PhonePe. Ultimo (₹999) pays 10% in reward points on recharges, bills and travel booked in the PhonePe app, 5% at seven online brands and 1% on UPI Scan & Pay. Uno…",
+    "excerpt": "Two RuPay cards from HDFC Bank, sold only through PhonePe. Ultimo (₹1,179) pays 10% in reward points on recharges, bills and travel booked in the PhonePe app, 5% at seven online brands and 1% on UPI Scan & Pay. Uno…",
     "category": "Cashback",
     "date": "2026-11-14",
     "readTime": 10,
@@ -200,7 +200,7 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "unity-bank-vibe-zero-credit-card",
     "title": "Unity Bank Vibe and Zero Credit Cards",
-    "excerpt": "Two RuPay credit cards from Unity Small Finance Bank, both backed by a fixed deposit, with 0% bank forex markup and rewards on UPI. Zero is free and pays up to 1% by category. Vibe costs ₹249 once, pays up to 1.5% on…",
+    "excerpt": "Two RuPay credit cards from Unity Small Finance Bank, both backed by a fixed deposit, with 0% bank forex markup and rewards on UPI. Zero is free and pays up to 1% by category. Vibe costs ₹293.82 once, pays up to 1.5%…",
     "category": "Cashback",
     "date": "2026-11-10",
     "readTime": 10,
@@ -219,7 +219,7 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "eternal-sbi-card",
     "title": "Eternal SBI Credit Card",
-    "excerpt": "A ₹499 card that takes 10% off Zomato, District and Blinkit beauty and electronics, 5% off the rest of Blinkit, and pays cashback on Uber, ixigo, Apollo, Urban Company and everyday spends. Three separate caps decide…",
+    "excerpt": "A card that takes 10% off Zomato, District and Blinkit beauty and electronics, 5% off the rest of Blinkit, and pays cashback on Uber, ixigo, Apollo, Urban Company and everyday spends. Three separate caps decide what…",
     "category": "Launched",
     "date": "2026-11-05",
     "readTime": 9,
@@ -238,7 +238,7 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "swiggy-hdfc-ornge-blck-credit-card",
     "title": "Swiggy HDFC Ornge and BLCK Credit Cards",
-    "excerpt": "HDFC Bank has split the Swiggy card in two. Ornge (₹500) pays 5% on Swiggy and select online shopping, sharing one ₹1,500 monthly cap. BLCK (₹1,000) pays 10% on Swiggy and 5% online, each with its own ₹1,500 cap.…",
+    "excerpt": "HDFC Bank has split the Swiggy card in two. Ornge (₹590) pays 5% on Swiggy and select online shopping, sharing one ₹1,500 monthly cap. BLCK (₹1,180) pays 10% on Swiggy and 5% online, each with its own ₹1,500 cap.…",
     "category": "Cashback",
     "date": "2026-11-01",
     "readTime": 9,
@@ -295,7 +295,7 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "rbl-jalsa-credit-card",
     "title": "RBL Bank Jalsa Credit Card",
-    "excerpt": "A ₹999 RuPay card that pays 5% back on nine food, grocery and shopping apps, capped at ₹50 an order and ₹500 a month. Add a ₹1,000 welcome voucher and a ₹500 voucher at ₹3 lakh a year. Everything else earns nothing.",
+    "excerpt": "A RuPay card that pays 5% back on nine food, grocery and shopping apps, capped at ₹50 an order and ₹500 a month. Add a ₹1,000 welcome voucher and a ₹500 voucher at ₹3 lakh a year. Everything else earns nothing.",
     "category": "Cashback",
     "date": "2026-10-19",
     "readTime": 7,
