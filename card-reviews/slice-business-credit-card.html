@@ -68,6 +68,7 @@
   <link rel="stylesheet" href="/assets/header.css?v=11">
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=6">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=3">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=3">
   <link rel="stylesheet" href="/assets/polish.css?v=6">
   <link rel="stylesheet" href="/assets/motion.css?v=8">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -259,21 +260,21 @@
           <span><span class="pv-chip pv-chip-unknown">Unknown</span> not disclosed yet</span>
         </p>
         <div class="rv-table-wrap" role="region" aria-labelledby="details-caption" tabindex="0">
-          <table class="rv-table pv-benefits">
+          <table class="rv-table pv-benefits rx-duo" role="table" style="--duo:minmax(0,1.6fr) minmax(0,1fr)">
             <caption id="details-caption">Slice Business Credit Card details and how confirmed each one is</caption>
-            <thead><tr><th scope="col">Feature</th><th scope="col">Details</th><th scope="col">Status</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Launch</th><td class="pv-value">December 2026<span class="rv-limit">Exact date not announced</span></td><td><span class="pv-chip pv-chip-confirmed">Confirmed</span></td></tr>
-              <tr><th scope="row">Issuer</th><td class="pv-value">Slice Small Finance Bank</td><td><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
-              <tr><th scope="row">Card type</th><td class="pv-value">Business credit card</td><td><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
-              <tr><th scope="row">Joining and annual fee</th><td class="pv-value">₹0<span class="rv-limit">Lifetime free</span></td><td><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
-              <tr><th scope="row">Cashback</th><td class="pv-value">Up to 2%<span class="rv-limit">Eligible categories not published</span></td><td><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
-              <tr><th scope="row">Forex markup</th><td class="pv-value">0%</td><td><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
-              <tr><th scope="row">Interest-free period</th><td class="pv-value">Up to 45 days</td><td><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
-              <tr><th scope="row">Card networks</th><td class="pv-value">Visa and RuPay<span class="rv-limit">Both shown in promotional images</span></td><td><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
-              <tr><th scope="row">Eligibility</th><td class="pv-value">Sole proprietorships<span class="rv-limit">For the first waitlist</span></td><td><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
-              <tr><th scope="row">Cashback cap</th><td class="pv-value-muted">Not disclosed</td><td><span class="pv-chip pv-chip-unknown">Unknown</span></td></tr>
-              <tr><th scope="row">Interest rate and charges</th><td class="pv-value-muted">Not disclosed</td><td><span class="pv-chip pv-chip-unknown">Unknown</span></td></tr>
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Feature</th><th role="columnheader" scope="col">Details</th><th role="columnheader" scope="col">Status</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">Launch</th><td role="cell" class="pv-value">December 2026<span class="rv-limit">Exact date not announced</span></td><td role="cell"><span class="pv-chip pv-chip-confirmed">Confirmed</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Issuer</th><td role="cell" class="pv-value">Slice Small Finance Bank</td><td role="cell"><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Card type</th><td role="cell" class="pv-value">Business credit card</td><td role="cell"><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Joining and annual fee</th><td role="cell" class="pv-value">₹0<span class="rv-limit">Lifetime free</span></td><td role="cell"><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Cashback</th><td role="cell" class="pv-value">Up to 2%<span class="rv-limit">Eligible categories not published</span></td><td role="cell"><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Forex markup</th><td role="cell" class="pv-value">0%</td><td role="cell"><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Interest-free period</th><td role="cell" class="pv-value">Up to 45 days</td><td role="cell"><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Card networks</th><td role="cell" class="pv-value">Visa and RuPay<span class="rv-limit">Both shown in promotional images</span></td><td role="cell"><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Eligibility</th><td role="cell" class="pv-value">Sole proprietorships<span class="rv-limit">For the first waitlist</span></td><td role="cell"><span class="pv-chip pv-chip-reported">Advertised</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Cashback cap</th><td role="cell" class="pv-value-muted">Not disclosed</td><td role="cell"><span class="pv-chip pv-chip-unknown">Unknown</span></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Interest rate and charges</th><td role="cell" class="pv-value-muted">Not disclosed</td><td role="cell"><span class="pv-chip pv-chip-unknown">Unknown</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -290,10 +291,6 @@
           <li>Whether advertising, software subscriptions and other business costs earn cashback</li>
           <li>Any minimum transaction amount or spend requirement</li>
         </ul>
-        <div class="rv-callout">
-          <h3>Read 2% as a ceiling</h3>
-          <p>Until the terms are out, treat 2% as the most the card could pay, not a rate you’ll get on every transaction.</p>
-        </div>
       </section>
 
       <section id="forex" class="rv-section">
@@ -305,7 +302,7 @@
       <section id="credit" class="rv-section">
         <h2>Up to 45 days of interest-free credit</h2>
         <p>Purchases could get up to 45 days without interest, which helps when your customers pay you after your own expenses are due.</p>
-        <p>The real interest-free period depends on when in the billing cycle you spend and on the payment due date. Interest rates and late-payment charges for this card haven’t been announced.</p>
+        <p>The real interest-free period depends on when in the billing cycle you spend and on the payment due date.</p>
       </section>
 
       <section id="eligibility" class="rv-section">
@@ -318,12 +315,9 @@
         <h2>What’s still unknown</h2>
         <p>Slice hasn’t disclosed these details yet:</p>
         <ul class="pv-unknowns">
-          <li><div><strong>Cashback terms</strong><span>Eligible categories, exclusions, caps and how cashback is credited or redeemed.</span></div></li>
           <li><div><strong>Credit limit and eligibility</strong><span>The limit range and the criteria for approval.</span></div></li>
-          <li><div><strong>Interest rate and charges</strong><span>Finance charges, late-payment fees and other costs.</span></div></li>
           <li><div><strong>RuPay on UPI</strong><span>Whether the RuPay card works on UPI and whether those payments earn cashback.</span></div></li>
           <li><div><strong>Virtual, physical and add-on cards</strong><span>Which card formats will be available.</span></div></li>
-          <li><div><strong>Exact launch date</strong><span>The Slice team has confirmed December 2026, but not the day applications open.</span></div></li>
         </ul>
       </section>
 

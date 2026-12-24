@@ -76,8 +76,8 @@
 
     const annualSpend = spend * 12;
     waiverEl.innerHTML = annualSpend >= waiverAt
-      ? `At about <strong>${money(annualSpend)}</strong> a year, you cross the ${money(waiverAt)} spend that waives the ₹499 renewal fee.`
-      : `At about <strong>${money(annualSpend)}</strong> a year, you’re ${money(waiverAt - annualSpend)} short of the ${money(waiverAt)} spend that waives the ₹499 renewal fee.`;
+      ? `At about <strong>${money(annualSpend)}</strong> a year, you cross the ${money(waiverAt)} spend that waives the ₹588.82 renewal fee.`
+      : `At about <strong>${money(annualSpend)}</strong> a year, you’re ${money(waiverAt - annualSpend)} short of the ${money(waiverAt)} spend that waives the ₹588.82 renewal fee.`;
   };
 
   const tidy = (input) => {
