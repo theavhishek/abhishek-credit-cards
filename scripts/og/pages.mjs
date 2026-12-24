@@ -187,6 +187,15 @@ export const PAGES = [
     card: "hdfc-pixel-times",
   },
   {
+    file: "slice-s-membership.jpg",
+    alt: "slice S membership review by Abhishek Meena: ₹2,999 a year for 6.9% on atom, a Visa card and 5X travel monies. Worth it?",
+    chip: "Membership review",
+    logo: "slice.webp",
+    title: ["*₹2,999* a year.", "Worth it", "for you?"],
+    sub: "slice S, with a calculator.",
+    set: "forest",
+  },
+  {
     file: "indusind-cashin-cashin-plus-credit-card.jpg",
     alt: "IndusInd Cashin and Cashin Plus credit card review by Abhishek Meena: 5% online, 2% UPI, 1% in shops, ₹500 or ₹1,000 cap a cycle",
     chip: "Card review",

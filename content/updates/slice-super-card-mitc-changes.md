@@ -9,6 +9,7 @@ confirmation: official
 published: 2026-12-22
 updated: 2026-12-22
 issuer: Slice
+reviews: [slice-s-membership]
 related: [slice-s-membership-benefits-price]
 cards: [slice super card, slice S Visa credit card]
 tags: [slice, slice super card, slice credit card, mitc, monies, slice monies, monthly cap, reward cap, pay in 3, no cost emi, slice s, visa card, atom backed credit limit, slice atom, february 2027]
