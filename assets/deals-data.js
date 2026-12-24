@@ -55,7 +55,7 @@
  *   ] },
  */
 window.DAILY_DEALS = {
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   drops: [
     // CRED Deal of the Day (gift cards), 1 Oct to 8 Dec 2026, discounts as first posted each day.
     // Source: daily CRED gift card posts on DesiDime, file Abhishek shared 8 Dec (no data for 6 Oct and 30 Oct).
@@ -896,6 +896,17 @@ window.DAILY_DEALS = {
       { brand: "Amazon Pay", discount: 1.5, value: 5000 },
     ] },
 
+    { source: "cred", date: "2026-12-25", deals: [
+      { brand: "Flipkart", discount: 3.5, value: 5000 },
+      { brand: "Cinepolis", discount: 29, value: 1500 },
+      { brand: "District", discount: 5, value: 2000 },
+      { brand: "Google Play", discount: 5, value: 1000 },
+      { brand: "Amazon Shopping Voucher", discount: 3, value: 2000 },
+      { brand: "Zomato", discount: 5, value: 2000 },
+      { brand: "Myntra", discount: 4, value: 2000 },
+      { brand: "Amazon Pay", discount: 1.5, value: 10000 },
+    ] },
+
     // slice Spark (cashback, weekly), 11 Sep to 10 Dec 2026, from the screenshots in DesiDime weekly posts
     // (file Abhishek shared 8 Dec). Dates are the post dates; each week runs 7 days.
     { source: "slice", date: "2026-09-11", note: "Activate the Spark, then pay via slice UPI with your slice credit card", deals: [
@@ -1006,6 +1017,15 @@ window.DAILY_DEALS = {
       { brand: "District Movies", discount: 25, cap: 200, min: 249, limit: "Valid once" },
       { brand: "Tata CLiQ Fashion", discount: 20, cap: 400, min: 1199, use: "App purchases only", limit: "Valid once" },
       { brand: "Flipkart", flat: 75, min: 749, use: "Flipkart Shopping only; not Minutes, Eat-in or Travel", limit: "Valid once" },
+    ] },
+
+    // slice Spark week from 25 Dec: from Abhishek's screenshots in project chat.
+    { source: "slice", date: "2026-12-25", note: "Activate the Spark, then pay via slice UPI with your slice credit card", deals: [
+      { brand: "District Dining", discount: 25, cap: 300, min: 499, use: "District Dining & Dineout only", limit: "Valid once", logo: "district" },
+      { brand: "BookMyShow", discount: 25, cap: 200, min: 249, limit: "Valid once" },
+      { brand: "redBus", discount: 20, cap: 250, min: 799, use: "Buses and trains only", limit: "Valid once" },
+      { brand: "District Stores", discount: 15, cap: 1000, min: 999, use: "District Stores purchases only", limit: "Valid once", logo: "district" },
+      { brand: "Zepto", flat: 50, min: 349, limit: "Valid once" },
     ] },
   ],
 };
