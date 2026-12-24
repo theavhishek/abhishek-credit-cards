@@ -88,6 +88,7 @@ const SETS = {
   premiere: { z: 1.3, x: -290, y: 0, at: [897, 484], veil: ["4,3,4", 0.7], accent: "#ffcf87", dot: "#ffcf87" },
   dinner: { z: 1, x: 0, y: 0, at: [905, 552], veil: ["10,4,1", 0.6], accent: "#ffb45e", dot: "#fc6e20" },
   cafe: { z: 1, x: 0, y: 0, at: [910, 428], veil: ["44,10,12", 0.62], accent: "#ffcf87", dot: "#ffcf87" },
+  forest: { z: 1.47, x: 0, y: -175, veil: ["4,8,6", 0.55], accent: "#ff8cc2", dot: "#ff5fae", prop: true }, // slice’s own slice S artwork, the card already stands on the rock
   graphite: { z: 1.3, x: -278, y: 0, veil: ["16,13,11", 0.5], accent: "#ffb45e", dot: "#fc6e20" },
 };
 // For posts without a "set" of their own.

@@ -9,6 +9,25 @@ export type BlogPost = {
 export const blogCategories = ["Cashback","Launched","Pre-launch","Guide"];
 export const blogPosts: BlogPost[] = [
   {
+    "id": "slice-s-membership",
+    "title": "slice S Membership",
+    "excerpt": "slice S is slice’s paid plan. It gives 6.9% on atom savings, a Visa Signature card on the same limit as your RuPay card, 5X monies on flights and hotels booked in the slice app and 3X on UPI autopay. Put in your own…",
+    "category": "Launched",
+    "date": "2026-12-25",
+    "readTime": 7,
+    "author": {
+      "name": "Abhishek Meena",
+      "role": "Independent card reviewer",
+      "avatar": "/assets/abhishek-face-96.jpg"
+    },
+    "image": {
+      "src": "/assets/reviews/slice-s-membership.jpg",
+      "alt": "slice S Membership credit card",
+      "srcset": "/assets/reviews/slice-s-membership-800.webp 800w, /assets/reviews/slice-s-membership-1200.webp 1200w, /assets/reviews/slice-s-membership.jpg 1600w"
+    },
+    "featured": false
+  },
+  {
     "id": "indusind-cashin-cashin-plus-credit-card",
     "title": "IndusInd Cashin and Cashin Plus Credit Cards",
     "excerpt": "Two new RuPay cashback cards from IndusInd Bank. Both pay 5% online, 2% on UPI Scan & Pay and 1% in shops, straight to your card bill. Plus doubles the monthly cap and adds zero forex markup, free movie tickets and a…",

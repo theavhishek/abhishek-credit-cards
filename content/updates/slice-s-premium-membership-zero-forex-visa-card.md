@@ -9,7 +9,8 @@ confirmation: official
 published: 2026-11-24
 updated: 2026-12-22
 issuer: Slice
-link: /card-reviews/slice-business-credit-card
+link: /card-reviews/slice-s-membership
+reviews: [slice-s-membership]
 related: [slice-s-membership-benefits-price, slice-super-card-mitc-changes, slice-business-credit-card-launch]
 cards: [slice S Visa credit card]
 tags: [slice, slice s, slice atom, premium membership, zero forex, visa signature, travel, monies, repo rate]
