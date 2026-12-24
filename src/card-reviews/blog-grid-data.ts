@@ -14,7 +14,7 @@ export const blogPosts: BlogPost[] = [
     "excerpt": "Two new RuPay cashback cards from IndusInd Bank. Both pay 5% online, 2% on UPI Scan & Pay and 1% in shops, straight to your card bill. Plus doubles the monthly cap and adds zero forex markup, free movie tickets and a…",
     "category": "Cashback",
     "date": "2026-12-24",
-    "readTime": 8,
+    "readTime": 6,
     "author": {
       "name": "Abhishek Meena",
       "role": "Independent card reviewer",
