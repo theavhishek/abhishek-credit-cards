@@ -51,6 +51,10 @@
       ...[...board.querySelectorAll(".dl-row:not(.is-over)")].map((r) => +r.dataset.end));
     apply();
     tick();
+    if (offscreen) {
+      offscreen.disconnect();
+      for (const t of board.querySelectorAll(".dl-timer")) offscreen.observe(t);
+    }
     if (seen) {
       seen.disconnect();
       for (const t of board.querySelectorAll(".dl-timer")) if (!opened.has(t.closest(".dl-drop").id)) seen.observe(t);
@@ -75,7 +79,7 @@
     if (old === value) return;
     opening.get(digit)?.();
     digit.textContent = value;
-    if (still || document.hidden || !digit.animate) return;
+    if (still || document.hidden || !digit.animate || digit.closest("[data-dl-away]")) return;
     const t = { duration: 460, easing: SPRING, fill: "both" };
     const ghost = ghostOf(digit, old);
     const done = () => ghost.remove();
@@ -101,6 +105,11 @@
   // Once per timer, so filtering or a refresh of the list doesn't replay it. A card hidden behind the
   // phone switch plays when it is first shown.
   const opened = new Set();
+  // A timer scrolled out of sight still counts down, but without the roll, so the page isn't
+  // animating digits nobody can see.
+  const offscreen = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.toggleAttribute("data-dl-away", !e.isIntersecting);
+  });
   const seen = !still && "IntersectionObserver" in window && new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
