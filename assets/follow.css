@@ -189,12 +189,12 @@ html[data-theme="dark"] .wa-follow-privacy svg { color: var(--wa-green); }
 .rv-article .rv-follow { margin-top: 56px; }
 .rv-article .rv-follow h2 { font-size: 1.25rem; }
 .reviews-follow {
-  width: min(1180px, 100% - 32px);
+  width: min(1180px, 100% - 40px);
   margin: 8px auto 88px;
   box-sizing: border-box;
 }
-@media (min-width: 900px) {
-  .reviews-follow { width: min(1132px, 100% - 148px); }
+@media (min-width: 681px) {
+  .reviews-follow { width: min(1180px, 100% - 64px); }
 }
 /* Beat the review page's article link styling. */
 .rv-article a.wa-follow-btn,

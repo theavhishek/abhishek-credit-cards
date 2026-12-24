@@ -24,6 +24,20 @@ html:active-view-transition header.topbar { view-transition-name: site-header; }
   from { opacity: 0; transform: translateY(8px); }
 }
 
+/* Card picture morph: a review's card picture grows out of the tile it was opened from
+   (motion.js names the tile). With no tile to pair with, it arrives with the page. */
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition .rv-hero-card > img { view-transition-name: card-art; }
+}
+html.mo-theme-vt .rv-hero-card > img { view-transition-name: none !important; }
+::view-transition-group(card-art) { animation-duration: 460ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+::view-transition-image-pair(card-art) { border-radius: 20px; overflow: clip; }
+::view-transition-old(card-art),
+::view-transition-new(card-art) { width: 100%; height: 100%; object-fit: cover; animation-duration: 300ms; }
+::view-transition-new(card-art):only-child { animation: mo-page-in 280ms var(--ease-out) both; }
+::view-transition-old(card-art):only-child { animation: mo-page-out 140ms ease-out both; }
+@keyframes mo-page-out { to { opacity: 0; } }
+
 /* Theme switch: motion.js grows the new theme out of the switch as a circle. */
 html.mo-theme-vt header.topbar,
 html.mo-theme-vt body.unified-navbar .topbar-links { view-transition-name: none !important; }

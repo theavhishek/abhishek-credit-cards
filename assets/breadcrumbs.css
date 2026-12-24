@@ -47,9 +47,9 @@ html body #card-reviews-root:has(> .site-crumbs) {
   padding-top: var(--crumbs-top);
 }
 #card-reviews-root > .site-crumbs {
-  width: min(1180px, 100%);
+  width: min(1244px, 100%);
   margin: 0 auto var(--crumbs-after);
-  padding-inline: 24px;
+  padding-inline: 32px;
   box-sizing: border-box;
 }
 .reviews-static:has(> .site-crumbs) {
@@ -60,9 +60,9 @@ html body #card-reviews-root:has(> .site-crumbs) {
   padding-block-start: 8px;
 }
 #card-reviews-root > .site-crumbs + .reviews-static {
-  width: min(1180px, 100%);
+  width: min(1244px, 100%);
   margin: 0 auto 80px;
-  padding: 8px 24px 0;
+  padding: 8px 32px 0;
   box-sizing: border-box;
 }
 
@@ -217,10 +217,10 @@ html body.not-found-page main.not-found > .not-found-actions {
 
 @media (max-width: 680px) {
   #card-reviews-root > .site-crumbs {
-    padding-inline: 16px;
+    padding-inline: 20px;
   }
   #card-reviews-root > .site-crumbs + .reviews-static {
-    padding-inline: 16px;
+    padding-inline: 20px;
   }
 }
 
