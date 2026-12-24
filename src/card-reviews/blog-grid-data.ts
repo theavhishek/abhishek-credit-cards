@@ -11,10 +11,10 @@ export const blogPosts: BlogPost[] = [
   {
     "id": "slice-s-membership",
     "title": "slice S Membership",
-    "excerpt": "slice S is slice’s paid plan. It gives 6.9% on atom savings, a Visa Signature card on the same limit as your RuPay card, 5X monies on flights and hotels booked in the slice app and 3X on UPI autopay. Put in your own…",
+    "excerpt": "slice’s paid plan gives more interest on atoms, a zero forex Visa card, and extra monies on travel and autopay. See if that pays back the fee.",
     "category": "Launched",
     "date": "2026-12-25",
-    "readTime": 7,
+    "readTime": 5,
     "author": {
       "name": "Abhishek Meena",
       "role": "Independent card reviewer",

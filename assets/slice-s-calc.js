@@ -3,6 +3,7 @@
 // UPI autopay 3X and international spends on the Visa card 1X (none without slice S). Monthly monies
 // cap: 2 lakh without slice S, 5 lakh with it (slice MITC). Monies are cashed at the picked rate.
 // Atoms: 115% of repo with slice S against 100% without, so the extra is 15% of repo on the balance.
+// Fee: slice's prices already include GST, so nothing is added on top.
 // Forex: optional saving of the markup another card would charge (3.5% + 18% GST).
 // Figures come from slice's slice S page, credit card MITC and cardmember agreement.
 (() => {
@@ -24,8 +25,8 @@
     input: calc.querySelector(`.ec-row[data-key="${key}"] input`),
   }));
   const zeroForex = calc.querySelector("#ss-zero");
-  const rateSelect = calc.querySelector("#ss-rate");
   const plans = [...calc.querySelectorAll("[data-plan]")];
+  const rates = [...calc.querySelectorAll("[data-rate]")];
   const multiples = [...calc.querySelectorAll("[data-x]")];
   const out = (id) => calc.querySelector("#" + id);
 
@@ -39,11 +40,14 @@
     return row;
   };
 
+  const picked = (buttons) => buttons.find((b) => b.getAttribute("aria-pressed") === "true").dataset;
+
   const update = () => {
     const v = Object.fromEntries(rows.map((r) => [r.key, parse(r.input.value)]));
-    const ratePct = Number(rateSelect.value);
+    const { rate: rateText, note } = picked(rates);
+    const ratePct = Number(rateText);
     const rate = ratePct / 100;
-    const fee = Number(plans.find((b) => b.getAttribute("aria-pressed") === "true").dataset.plan);
+    const fee = Number(picked(plans).plan);
 
     // Each line of the bill, before the monthly monies cap.
     const atom = v.atom * extraRate;
@@ -69,6 +73,7 @@
     line("net", net);
 
     for (const el of multiples) el.textContent = `${Number(el.dataset.x) * ratePct}%`;
+    out("ss-rate-note").textContent = note;
     out("ss-answer").dataset.sign = worth ? "up" : "down";
     out("ss-say").textContent = worth ? "Yes, worth it" : "No, skip it";
     out("ss-why").textContent = net === 0 ? "You’d just get the fee back." : `You’d ${worth ? "gain" : "lose"} ${money(Math.abs(net))} a year.`;
@@ -89,12 +94,13 @@
     input.addEventListener("blur", () => tidy(input));
   }
   zeroForex.addEventListener("change", update);
-  rateSelect.addEventListener("change", update);
-  for (const b of plans) {
-    b.addEventListener("click", () => {
-      plans.forEach((p) => p.setAttribute("aria-pressed", String(p === b)));
-      update();
-    });
+  for (const buttons of [plans, rates]) {
+    for (const b of buttons) {
+      b.addEventListener("click", () => {
+        buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === b)));
+        update();
+      });
+    }
   }
 
   rows.forEach((r) => tidy(r.input));
