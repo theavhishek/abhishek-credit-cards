@@ -1,127 +1,154 @@
 /* ==========================================================================
-   Links page (avhishek.in/links): every social account as a brand-colour pill.
-   Site tokens for the page; each pill uses its app's own colour.
+   Links page (avhishek.in/links): every social account as a raised pill in its
+   app's own colour. Site tokens for the page, brand colours for the pills.
    ========================================================================== */
 
+@property --lk-a { syntax: "<angle>"; inherits: false; initial-value: 210deg; }
+
 .lk {
-  width: min(600px, 100% - 40px);
+  width: min(860px, 100% - 40px);
   margin-inline: auto;
-  padding-block: 40px 96px;
+  padding-block: 40px 80px;
 }
 .lk:focus { outline: none; }
 .lk :where(h1, p, ul) { margin: 0; }
 
 /* ---------- Heading ---------- */
-.lk-head { display: grid; justify-items: center; margin-top: 8px; text-align: center; }
+.lk-head { display: grid; justify-items: center; text-align: center; }
+/* Orange light running round the photo, like the homepage pill border. */
+.lk-ring {
+  padding: 5px;
+  border-radius: 50%;
+  background: conic-gradient(from var(--lk-a), #f97316 0 8%, #fdba74 14%, transparent 34% 78%, #f97316), var(--line);
+}
 .lk-avatar {
   display: block;
-  width: 96px;
-  height: 96px;
+  width: 116px;
+  height: 116px;
+  border: 4px solid var(--page);
   border-radius: 50%;
   object-fit: cover;
-  background: var(--surface-muted);
-  box-shadow: 0 0 0 1px var(--line), 0 12px 30px -14px rgb(0 0 0 / 0.4);
 }
 .lk-title {
-  margin-top: 18px !important;
+  margin-top: 16px !important;
   color: var(--text);
-  font-size: clamp(2.125rem, 1.7rem + 1.8vw, 3rem);
+  font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: var(--type-hero-weight);
-  line-height: var(--type-hero-leading);
+  line-height: 1.02;
   letter-spacing: var(--type-hero-tracking);
 }
 .lk-dek {
-  max-width: 34ch;
-  margin-top: 14px !important;
+  margin-top: 12px !important;
   color: var(--muted);
-  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  font-size: 1.1875rem;
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* ---------- Pills ---------- */
-.lk-list { display: grid; gap: 12px; margin-top: 36px !important; padding: 0; list-style: none; }
+.lk-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px !important; padding: 0; list-style: none; }
+.lk-list li:first-child { grid-column: 1 / -1; }
 
 .lk-pill {
-  --br: #111;
+  --br: #17181a;
+  --face: var(--br);
   --ink: #fff;
-  --glyph: var(--br);
+  --lip: color-mix(in srgb, var(--br) 74%, #000);
+  --verb: var(--lip);
+  position: relative;
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
   gap: 14px;
   align-items: center;
-  min-height: 76px;
-  padding: 14px 16px 14px 14px;
+  min-height: 80px;
+  padding: 12px 14px 12px 20px;
   border-radius: 999px;
-  background: var(--br);
+  background: var(--face);
   color: var(--ink);
   text-decoration: none;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    inset 0 -3px 0 rgb(0 0 0 / 0.14),
-    0 10px 24px -16px var(--br);
+    inset 0 1.5px 0 rgb(255 255 255 / 0.38),
+    inset 0 0 0 1px rgb(0 0 0 / 0.06),
+    0 5px 0 var(--lip),
+    0 16px 22px -12px color-mix(in srgb, var(--br) 55%, transparent);
   -webkit-tap-highlight-color: transparent;
-  transition: translate 200ms var(--ease), box-shadow 200ms ease-out, scale 160ms ease-out;
+  transition: translate 160ms ease-out, box-shadow 160ms ease-out;
 }
-.lk-pill[data-brand="whatsapp"] { --br: #25d366; --ink: #05301a; --glyph: #1faa52; }
-.lk-pill[data-brand="instagram"] { --br: #e1306c; }
-.lk-pill[data-brand="youtube"] { --br: #ff0000; }
-.lk-pill[data-brand="telegram"] { --br: #229ed9; }
-.lk-pill[data-brand="desidime"] { --br: #f15a24; }
-.lk-pill[data-brand="technofino"] { --br: #5c5c5c; }
-html[data-theme="dark"] .lk-pill[data-brand="x"] { --br: #f5f5f7; --ink: #0a0b0c; --glyph: #0a0b0c; }
+.lk-pill[data-brand="whatsapp"] { --br: #25d366; --ink: #04331b; --verb: #04331b; }
+.lk-pill[data-brand="instagram"] { --br: #d62566; --face: linear-gradient(90deg, #7a2fd0, #c92a86 42%, #e23a4e 74%, #ee6a2c); }
+.lk-pill[data-brand="x"] { --lip: #000; }
+.lk-pill[data-brand="youtube"] { --br: #e80000; }
+.lk-pill[data-brand="telegram"] { --br: #167bb3; }
+.lk-pill[data-brand="desidime"] { --br: #cf4710; --lip: #96330b; }
+.lk-pill[data-brand="technofino"] { --br: #5a5d63; }
+html[data-theme="dark"] .lk-pill[data-brand="x"] { --br: #f5f5f7; --ink: #0a0b0c; --lip: #a9abb2; }
+html[data-theme="dark"] .lk-pill[data-brand="x"] .lk-verb { background: #0a0b0c; color: #fff; }
 
-/* App logo: white disc with the logo in its own colour, like the app icon. */
-.lk-logo {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
+.lk-logo { display: grid; place-items: center; width: 46px; height: 46px; }
+.lk-logo svg { display: block; width: 36px; height: 36px; }
+/* The two forum logos are coloured images, so they sit on a white disc. */
+.lk-pill:is([data-brand="desidime"], [data-brand="technofino"]) .lk-logo {
+  width: 50px;
+  height: 50px;
+  margin-left: -4px;
   border-radius: 50%;
   background: #fff;
-  color: var(--glyph);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18), inset 0 0 0 1px rgb(0 0 0 / 0.04);
   overflow: hidden;
 }
-html[data-theme="dark"] .lk-pill[data-brand="x"] .lk-logo { background: #0a0b0c; color: #fff; }
-.lk-logo svg { display: block; width: 26px; height: 26px; }
-.lk-logo img { display: block; width: 40px; height: 40px; object-fit: contain; }
-.lk-pill[data-brand="technofino"] .lk-logo img { width: 46px; height: 46px; }
+.lk-logo img { display: block; width: 36px; height: 36px; object-fit: contain; }
+.lk-pill[data-brand="technofino"] .lk-logo img { width: 46px; height: 46px; clip-path: inset(17% 1%); }
 
-.lk-body { display: grid; gap: 3px; min-width: 0; }
-.lk-name { display: flex; align-items: center; gap: 6px; font-size: 1.125rem; font-weight: 700; line-height: 1.2; }
-.lk-tick { flex: none; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.2)); }
-.lk-count { margin-top: 2px; font-size: 0.8125rem; opacity: 0.85; white-space: nowrap; }
-.lk-count b { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lk-body { display: grid; gap: 1px; min-width: 0; }
+.lk-name { display: flex; align-items: center; gap: 6px; font-size: 1.25rem; font-weight: 650; line-height: 1.47; letter-spacing: -0.015em; }
+.lk-tick { flex: none; }
+.lk-count { font-size: 0.9375rem; opacity: 0.95; white-space: nowrap; }
 .lk-verb {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 10px 6px 14px;
+  gap: 5px;
+  padding: 12px 15px 12px 18px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.22);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
-  font-size: 0.8125rem;
+  background: #fff;
+  color: var(--verb);
+  font-size: 0.9375rem;
   font-weight: 700;
   white-space: nowrap;
 }
-.lk-pill[data-brand="whatsapp"] .lk-verb { background: rgb(5 48 26 / 0.12); box-shadow: inset 0 0 0 1px rgb(5 48 26 / 0.18); }
-html[data-theme="dark"] .lk-pill[data-brand="x"] .lk-verb { background: rgb(0 0 0 / 0.07); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
-.lk-go { width: 15px; height: 15px; transition: translate 200ms var(--ease); }
+.lk-go { width: 16px; height: 16px; transition: translate 200ms var(--ease); }
 
+@media (min-width: 701px) {
+  .lk-list li:first-child .lk-pill { min-height: 96px; padding-inline: 26px 20px; }
+  .lk-list li:first-child .lk-name { font-size: 1.5rem; }
+  .lk-list li:first-child .lk-logo svg { width: 44px; height: 44px; }
+  .lk-list li:first-child .lk-verb { padding: 15px 20px 15px 24px; font-size: 1.0625rem; }
+}
+
+/* The pill sinks onto its lip: a little on hover, all the way on press. */
 @media (hover: hover) {
   .lk-pill:hover {
-    translate: 0 -2px;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -3px 0 rgb(0 0 0 / 0.14), 0 16px 30px -16px var(--br);
+    translate: 0 2px;
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.38),
+      inset 0 0 0 1px rgb(0 0 0 / 0.06),
+      0 3px 0 var(--lip),
+      0 10px 16px -10px color-mix(in srgb, var(--br) 55%, transparent);
   }
   .lk-pill:hover .lk-go { translate: 2px -2px; }
 }
-.lk-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) { .lk-pill:active { scale: 0.98; } }
-@media (prefers-reduced-motion: reduce) { .lk-pill, .lk-go { transition: none; } .lk-pill:hover { translate: none; } }
+.lk-pill:active { translate: 0 5px; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.3), 0 0 0 var(--lip); }
+.lk-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 7px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lk-ring { animation: lk-ring 5s linear infinite; }
+  @keyframes lk-ring { to { --lk-a: 570deg; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-pill, .lk-go { transition: none; }
+  .lk-pill:is(:hover, :active), .lk-pill:hover .lk-go { translate: none; }
+}
 
 /* ---------- Share ---------- */
-.lk-share-wrap { display: grid; justify-items: center; gap: 8px; margin-top: 36px; }
+.lk-share-wrap { display: grid; justify-items: center; gap: 8px; margin-top: 40px; }
 .lk-share {
   display: inline-flex;
   align-items: center;
@@ -144,12 +171,17 @@ html[data-theme="dark"] .lk-pill[data-brand="x"] .lk-verb { background: rgb(0 0 
 @media (prefers-reduced-motion: no-preference) { .lk-share:active { scale: 0.96; } }
 .lk-share-status { min-height: 1.3em; color: var(--muted); font-size: 0.875rem; }
 
-@media (max-width: 640px) {
-  .lk { padding-block: 24px 72px; }
-  .lk-pill { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; min-height: 72px; padding: 12px; border-radius: 999px; }
-  .lk-logo { width: 48px; height: 48px; }
-  .lk-logo svg { width: 24px; height: 24px; }
-  .lk-name { font-size: 1.0625rem; }
-  .lk-verb { padding: 6px 8px 6px 12px; }
+@media (max-width: 700px) {
+  .lk { width: calc(100% - 32px); padding-block: 26px 60px; }
+  .lk-avatar { width: 88px; height: 88px; }
+  .lk-title { margin-top: 12px !important; font-size: 2.375rem; }
+  .lk-dek { margin-top: 8px !important; font-size: 1.0625rem; }
+  .lk-list { grid-template-columns: minmax(0, 1fr); gap: 15px; margin-top: 24px !important; }
+  .lk-pill { grid-template-columns: 42px minmax(0, 1fr) auto; gap: 12px; min-height: 68px; padding: 9px 12px 9px 16px; }
+  .lk-logo { width: 42px; }
+  .lk-logo svg { width: 32px; height: 32px; }
+  .lk-name { font-size: 1.125rem; }
+  .lk-count { font-size: 0.875rem; }
+  .lk-verb { padding: 10px 12px 10px 15px; font-size: 0.875rem; }
 }
-@media (max-width: 360px) { .lk-verb { font-size: 0; gap: 0; padding: 8px; } }
+@media (max-width: 360px) { .lk-title { font-size: 2.125rem; } .lk-go { display: none; } .lk-verb { padding-inline: 13px; } }
