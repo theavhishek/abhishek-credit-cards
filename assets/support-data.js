@@ -711,6 +711,235 @@ window.SUPPORT_CONTACTS = {
     contacts["RBL Bank"].care = [...(contacts["RBL Bank"].care || []), "1800-102-6222"];
   }
 
+  /* 24 Dec 2026: every bank re-checked on its own site, MITC or grievance policy.
+     These values replace the ones above where the bank now shows something else.
+     Items the bank no longer shows were removed if they came from the Nov 2026
+     ChatGPT audit; older ones the bank pages don't show any more are kept for now. */
+
+  // Axis: Grievance Redressal Policy (Sept 2026) and the axis.bank.in support page.
+  if (contacts["Axis Bank"]) {
+    contacts["Axis Bank"].care = ["1800-103-5577", "1800-4030", "1800-4080", "1800-8911", "1860-419-5555", "1860-500-5555", "1800-419-0065"];
+    contacts["Axis Bank"].helplineExtras = [
+      { label: "Card block / fraud", values: ["1800-209-5577"] },
+      { label: "Intl", values: ["+91-22-6798-7700"] }
+    ];
+    contacts["Axis Bank"].l2Email = ["nodal.officer@axis.bank.in"];
+    contacts["Axis Bank"].l3Email = ["pno@axis.bank.in"];
+  }
+
+  // American Express: card-wise numbers on americanexpress.com/in/support/contact-us.
+  if (contacts["American Express"]) {
+    contacts["American Express"].helplineExtras = [
+      { label: "Platinum Card", values: ["1800-419-1255"] },
+      { label: "Platinum Reserve", values: ["1800-419-1030"] },
+      { label: "Platinum Travel", values: ["1800-419-2122"] },
+      { label: "Gold Card", values: ["1800-419-1120"] },
+      { label: "Membership Rewards", values: ["1800-419-0167"] },
+      { label: "SmartEarn", values: ["1800-208-1226"] }
+    ];
+  }
+
+  // HDFC Bank: card mailbox on hdfc.bank.in (MITC updated 21 Dec 2026).
+  if (contacts["HDFC Bank"]) {
+    contacts["HDFC Bank"].l1Email = ["customerservices.cards@hdfc.bank.in"];
+    contacts["HDFC Bank"].l1Extras = [{ label: "Mis-selling / harassment", emails: ["cardsales.complaint@hdfc.bank.in"] }];
+  }
+
+  // HSBC India: hsbc.bank.in/help/contact.
+  if (contacts["HSBC India"]) {
+    contacts["HSBC India"].helplineExtras = [
+      { label: "Premier", values: ["1800-266-3456", "1800-120-4722"] },
+      { label: "Intl", values: ["+91-40-6511-8002", "+91-22-7172-8002"] },
+      { label: "Premier, outside India", values: ["+91-40-6511-8001", "+91-22-7172-8001"] }
+    ];
+  }
+
+  // IndusInd Bank: card mailboxes by card (reach-us page, grievance PDF, MITC).
+  if (contacts["IndusInd Bank"]) {
+    contacts["IndusInd Bank"].l1Extras = [
+      { label: "Platinum / Iconia / Platinum Select / Aura", emails: ["premium.care@indusind.com"] },
+      { label: "Pinnacle / Legend / Signature", emails: ["priority.care@indusind.com"] },
+      { label: "Pioneer", emails: ["pioneer@indusind.com"] },
+      { label: "Celesta", emails: ["celesta.care@indusind.com"] },
+      { label: "Indulge", emails: ["indulge.care@indusind.com"] },
+      { label: "Gold / Classic", emails: ["cards.care@indusind.com"] },
+      { label: "Mis-selling", emails: ["ccsalescomplaint@indusind.com"] },
+      { label: "Card closure", emails: ["creditcard.closure@indusind.com"] }
+    ];
+  }
+
+  // Kotak: kotak.bank.in contact and grievance pages, card MITC.
+  if (contacts["Kotak Mahindra Bank"]) {
+    contacts["Kotak Mahindra Bank"].l1Email = ["customersupport@kotak.bank.in", "service.cards@kotak.com"];
+    contacts["Kotak Mahindra Bank"].l1Extras = [{ label: "Mis-selling / collections", emails: ["CCCollections.Misselling@kotak.com"] }];
+    contacts["Kotak Mahindra Bank"].helplineExtras = [{ label: "Fraud / lost card", values: ["1800-209-0000"] }];
+  }
+
+  // PNB: credit card MITC w.e.f. 05.07.2026 uses pnb.bank.in only.
+  if (contacts["Punjab National Bank"]) {
+    contacts["Punjab National Bank"].l1Email = ["creditcardpnb@pnb.bank.in"];
+    contacts["Punjab National Bank"].l1Extras = [{ label: "Disputes", emails: ["creditcarddispute@pnb.bank.in"] }];
+    contacts["Punjab National Bank"].l2Email = ["creditcardho@pnb.bank.in"];
+  }
+
+  // RBL Bank: 1800 102 6222 is the complaints helpline in RBL's grievance PDF.
+  if (contacts["RBL Bank"]) {
+    contacts["RBL Bank"].care = ["+91-22-6232-7777", "+91-22-6115-6300"];
+    contacts["RBL Bank"].helplineExtras = [
+      { label: "Complaints", values: ["1800-102-6222"] },
+      ...(contacts["RBL Bank"].helplineExtras || [])
+    ];
+  }
+
+  // SBI Card: sbicard.com contact page and complaint workflow.
+  if (contacts["SBI Card"]) {
+    contacts["SBI Card"].care = ["1800-180-1290", "1860-180-1290", "1860-500-1290", "+91-22-3902-0202"];
+    contacts["SBI Card"].helplineExtras = [
+      { label: "Escalations", values: ["1860-180-7777"] },
+      { label: "Mis-selling / harassment", values: ["080-3935-6050"] }
+    ];
+  }
+
+  // Union Bank: unionbankofindia.bank.in contact page and card MITC v1.4.
+  if (contacts["Union Bank of India"]) {
+    contacts["Union Bank of India"].care = ["1800-8333", "1800-2333"];
+    contacts["Union Bank of India"].helplineExtras = [
+      { label: "Premium customers", values: ["1800-8331"] },
+      { label: "Fraud / disputes", values: ["1800-8332"] }
+    ];
+    contacts["Union Bank of India"].l3Email = ["pno@unionbankofindia.bank.in"];
+  }
+
+  // DBS and Unity: overseas lines on their own pages.
+  if (contacts["DBS Bank"]) {
+    contacts["DBS Bank"].helplineExtras = [
+      { label: "Credit Card", values: ["1860-267-6789"] },
+      { label: "Credit Card, outside India", values: ["+91-44-6904-6789"] },
+      { label: "Vantage", values: ["1800-209-4555"] }
+    ];
+  }
+  if (contacts["Unity Small Finance Bank"]) {
+    contacts["Unity Small Finance Bank"].helplineExtras = [{ label: "Intl", values: ["+91-22-6870-7700"] }];
+  }
+
+  // OneCard: getonecard.app/contact lists one line and mailbox per issuing bank.
+  if (contacts["OneCard"]) {
+    contacts["OneCard"].care = ["1800-210-9111"];
+    contacts["OneCard"].helplineExtras = [
+      { label: "BOBCARD OneCard", values: ["1800-268-7111"] },
+      { label: "CSB OneCard", values: ["1800-267-9111"] },
+      { label: "Federal OneCard", values: ["1800-268-3111"] },
+      { label: "Indian Bank OneCard", values: ["1800-267-4111"] },
+      { label: "SBM OneCard", values: ["1800-209-2111"] },
+      { label: "South Indian Bank OneCard", values: ["1800-267-2111"] }
+    ];
+    contacts["OneCard"].l1Extras = [
+      { label: "BOBCARD OneCard", emails: ["bobcardone@getonecard.app"] },
+      { label: "CSB OneCard", emails: ["csbone@getonecard.app"] },
+      { label: "Federal OneCard", emails: ["fedone@getonecard.app"] },
+      { label: "Indian Bank OneCard", emails: ["indianbankone@getonecard.app"] },
+      { label: "SBM OneCard", emails: ["sbmone@getonecard.app"] },
+      { label: "South Indian Bank OneCard", emails: ["sibone@getonecard.app"] }
+    ];
+    contacts["OneCard"].l2Extras = [{ label: "BOBCARD OneCard", emails: ["escalations@bobcard.co.in", "onecard@bobcard.co.in"] }];
+    contacts["OneCard"].l3Note = "Use the issuing bank’s principal nodal officer: BOBCARD, CSB, Federal Bank, Indian Bank, SBM or South Indian Bank.";
+  }
+
+  // BOBCARD: bobcard.co.in IVR helplines and grievance pages (now verified).
+  if (contacts["BOBCARD"]) {
+    contacts["BOBCARD"].care = ["1800-2090", "1800-1210"];
+    contacts["BOBCARD"].l1Extras = [
+      { label: "Mis-selling", emails: ["salesgrievance@bobcard.co.in"] },
+      { label: "Lost card", emails: ["lostcard@bobcard.co.in"] },
+      { label: "Card closure", emails: ["closurerequest@bobcard.co.in"] }
+    ];
+  }
+
+  // AU: au.bank.in contact page and grievance PDF (now verified). Card escalations
+  // go to the National Business Head, Credit Card; no grievance.officer@ mailbox.
+  if (contacts["AU Small Finance Bank"]) {
+    contacts["AU Small Finance Bank"].helplineExtras = [
+      { label: "Card services, outside India", values: ["+91-141-7141100"] },
+      { label: "Principal nodal officer", values: ["0141-6660645"] }
+    ];
+    contacts["AU Small Finance Bank"].l2Email = ["head.creditcard@aubank.in"];
+  }
+
+  // YES BANK: yes.bank.in contact page and nodal officer PDF.
+  if (contacts["YES BANK"]) {
+    contacts["YES BANK"].helplineExtras = [
+      { label: "Marquee / Reserv / YES First", values: ["1800-103-6000"] },
+      { label: "Mis-selling / harassment", values: ["+91-22-6893-7300"] },
+      { label: "Cards, outside India", values: ["+91-22-5079-5101"] }
+    ];
+    contacts["YES BANK"].l1Extras = [
+      { label: "Mis-selling", emails: ["ccsalescomplaints@yes.bank.in"] },
+      { label: "Card closure", emails: ["creditcard.closure@yes.bank.in"] }
+    ];
+  }
+
+  // Standard Chartered: sc.bank.in phone banking page and card MITC.
+  if (contacts["Standard Chartered Bank"]) {
+    contacts["Standard Chartered Bank"].helplineExtras = [
+      { label: "Priority / Beyond", values: ["080-4924-8000", "044-4762-8000"] },
+      { label: "Unauthorised transactions", values: ["1800-258-6465"] }
+    ];
+    contacts["Standard Chartered Bank"].l1Extras = [{ label: "Card disputes", emails: ["card.services@sc.com"] }];
+  }
+
+  // Indian Bank: card closure mailbox in its credit card MITC.
+  if (contacts["Indian Bank"]) {
+    contacts["Indian Bank"].l1Extras = [{ label: "Card closure", emails: ["creditcardclosure@indianbank.bank.in"] }];
+  }
+
+  // Canara Bank: credit card MITC. Card desk first, then the head office
+  // customer service section (hocss1); the Principal Nodal Officer has no email.
+  if (contacts["Canara Bank"]) {
+    contacts["Canara Bank"].care = ["1800-1030", "1800-425-0018"];
+    contacts["Canara Bank"].helplineExtras = [
+      { label: "Intl", values: ["+91-80-2206-4232"] },
+      { label: "Mis-selling", values: ["080-2207-3854"] }
+    ];
+    contacts["Canara Bank"].l1Email = ["cpwhelpdesk@canarabank.com"];
+    contacts["Canara Bank"].l1Extras = [{ label: "Mis-selling", emails: ["hocardmissell@canarabank.com"] }];
+    contacts["Canara Bank"].l2Email = ["hocss1@canarabank.com"];
+  }
+
+  // Equitas: equitas.bank.in grievance redressal procedure (mailboxes moved to .bank.in).
+  if (contacts["Equitas Small Finance Bank"]) {
+    contacts["Equitas Small Finance Bank"].helplineExtras = [{ label: "Intl", values: ["+91-44-6965-4600"] }];
+    contacts["Equitas Small Finance Bank"].l1Email = ["customerservice@equitas.bank.in"];
+    contacts["Equitas Small Finance Bank"].l2Email = ["nodalofficer@equitas.bank.in"];
+    contacts["Equitas Small Finance Bank"].l3Email = ["pno@equitas.bank.in"];
+  }
+
+  // CSB Bank: Edge CSB card MITC on jupiter.money. Jupiter first, then CSB
+  // customer care, then the Principal Nodal Officer.
+  if (contacts["CSB Bank"]) {
+    contacts["CSB Bank"].helplineExtras = [{ label: "Edge / Edge+ (Jupiter)", values: ["080-4521-9280"] }];
+    contacts["CSB Bank"].l1Email = ["Edge-csb-support@jupiter.money"];
+    contacts["CSB Bank"].l2Email = ["customercare@csb.bank.in"];
+  }
+
+  // Federal Bank: card MITC page on federal.bank.in (updated 24 Dec 2026) and
+  // Scapia MITC; mailboxes moved to federal.bank.in. Fi cards closed 20 Mar 2026.
+  if (contacts["Federal Bank"]) {
+    contacts["Federal Bank"].helplineExtras = [
+      { label: "Mis-selling", values: ["0484-6754111"] },
+      { label: "Jupiter", values: ["86550-55086"] },
+      { label: "Scapia", values: ["1800-296-1199"] },
+      { label: "Scapia, outside India", values: ["0484-6925000"] }
+    ];
+    contacts["Federal Bank"].l1Email = ["creditcards@federal.bank.in"];
+    contacts["Federal Bank"].l1Extras = [
+      { label: "Scapia", emails: ["scapiafederalcards@federal.bank.in"] },
+      { label: "Mis-selling", emails: ["ccsalessupport@federal.bank.in"] },
+      { label: "Fi (closed 20 Mar 2026, dues only)", emails: ["federalficards@federalbank.co.in"] }
+    ];
+    contacts["Federal Bank"].l2Email = ["creditcardescalation@federal.bank.in"];
+    contacts["Federal Bank"].l3Email = ["support@federal.bank.in"];
+  }
+
   /* 16 Dec 2026: WhatsApp Banking numbers verified by Abhishek.
      number = what the page shows and copies; wa = digits for https://wa.me/<wa>?text=Hi.
      Canara's toll-free 1800 1030 is on canarabank.bank.in with a WhatsApp icon;
