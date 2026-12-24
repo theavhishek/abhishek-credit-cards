@@ -16,12 +16,16 @@ html[data-theme="dark"] .dl {
 .dl-wrap { margin-block: 8px 64px; scroll-margin-top: 96px; }
 .dl-wrap:focus { outline: none; }
 .dl-hero + .dl-wrap { margin-block-start: 28px; }
+.ce-hero.dl-hero .sp-lead { max-width: none; }
 .dl-wrap--past {
   margin-block-end: 24px;
   padding-block-start: clamp(16px, 3vw, 24px);
   border-block-start: 1px solid var(--line);
 }
 .dl-h2 { margin: 0; font-size: 1.5rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
+.dl-past-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; margin-bottom: 18px; }
+.dl-past-head .dl-sub { margin-bottom: 0; }
+.dl-past-head .dl-pastf { margin: 0; }
 .dl-sub { margin: 6px 0 18px; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 
 /* ---------- Category chips ---------- */
@@ -59,14 +63,19 @@ html[data-theme="dark"] .dl {
 .dl-cat:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* ---------- Board: one column per app ---------- */
-.dl-board { display: grid; gap: 20px; align-items: start; }
+/* Both cards end on the same line: rows in the shorter list share out the spare height. Not when
+   filtered, or when a card holds two drops or none, where the rows would grow far too tall. */
+.dl-board { display: grid; gap: 20px; }
+.dl-board.is-filtered, .dl-board:has(.dl-drop + .dl-drop, .dl-empty) { align-items: start; }
 @media (min-width: 900px) { .dl-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dl-app {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 28px;
   background: var(--surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 20px 44px -30px rgb(0 0 0 / 0.22);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 20px -12px rgb(0 0 0 / 0.08), 0 28px 56px -32px rgb(0 0 0 / 0.24);
 }
 html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-app-head {
@@ -104,7 +113,8 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 @keyframes dl-pulse { 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
 
 /* ---------- Timer ---------- */
-.dl-drop { border-top: 1px solid var(--line); }
+.dl-drop { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.dl-drop:last-child { flex: 1; }
 .dl-drop[data-status="upcoming"] { background: var(--dl-fill); }
 .dl-timer {
   display: grid;
@@ -117,51 +127,38 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-timer-label { font-size: 0.875rem; font-weight: 600; color: var(--text); }
 .dl-timer-at { color: var(--muted); font-size: 0.8125rem; white-space: nowrap; }
 .dl-timer-clock { display: flex; align-items: flex-start; }
-.dl-t { display: grid; justify-items: center; gap: 7px; min-width: 1.45em; font-size: 2.25rem; }
+.dl-t { display: grid; justify-items: center; gap: 8px; font-size: 2.375rem; }
 .dl-t b {
-  display: block;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  /* Room for the roll, faded at both ends so digits never get cut by a hard edge. */
+  margin-block: -0.16em;
+  padding-block: 0.16em;
+  -webkit-mask-image: linear-gradient(transparent, #000 0.2em, #000 calc(100% - 0.2em), transparent);
+  mask-image: linear-gradient(transparent, #000 0.2em, #000 calc(100% - 0.2em), transparent);
   font-size: 1em;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
-.dl-t small {
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+.dl-t b i, .dl-t-old { width: 0.6em; font-style: normal; text-align: center; }
+.dl-t-old { position: absolute; }
+.dl-t small { color: var(--muted); font-size: 0.75rem; font-weight: 500; line-height: 1; }
 .dl-t-sep {
-  font-style: normal;
-  font-size: 2.25rem;
+  width: 0.5em;
+  font-size: 2.375rem;
   font-weight: 500;
-  line-height: 0.88;
-  color: color-mix(in srgb, var(--muted) 55%, transparent);
-  padding-inline: 4px;
+  line-height: 0.9;
+  text-align: center;
+  color: color-mix(in srgb, var(--muted) 45%, transparent);
 }
-.dl-t-gap { width: 10px; }
-.dl-arc-clock {
-  width: clamp(9rem, 21vw, 15rem);
-  min-width: 0;
-  --foreground: var(--text);
-  --font-body: var(--site-font);
-  --tracking-body: normal;
-  --tracking-display: -0.045em;
-  --text-xs: 0.6875rem;
-  --text-5xl: 2.25rem;
-  --text-4xl: 1.75rem;
-  --text-muted: var(--muted);
-  --duration-considered: 180ms;
-  --ease-standard: ease-out;
-  --success: var(--dl-ok);
-}
-.dl-timer.is-soon .dl-arc-clock { --foreground: var(--dl-hot); }
+.dl-t-gap { width: 16px; }
 .dl-timer-bar {
   grid-column: 1 / -1;
-  height: 4px;
+  height: 5px;
   border-radius: 99px;
   background: var(--dl-fill);
   overflow: hidden;
@@ -179,19 +176,23 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-timer.is-soon .dl-t b { color: var(--dl-hot); }
 .dl-timer.is-soon .dl-timer-bar i { background: var(--dl-hot); }
 .dl-drop[data-status="upcoming"] .dl-timer-label { color: var(--muted); }
-.dl-drop-note { margin: -4px 22px 12px; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.dl-drop-note { margin: -4px 22px 16px; text-wrap: pretty; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
 .dl-drop-note b { color: var(--text); font-weight: 600; }
 
 /* ---------- Deal rows ---------- */
-.dl-rows { margin: 0; padding: 0 0 6px; list-style: none; }
+.dl-rows { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0 0 6px; list-style: none; }
 .dl-row {
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
+  position: relative;
   padding: 14px 22px;
-  border-top: 1px dashed var(--line);
+  transition: background-color 160ms ease-out;
 }
+/* Hairline from the text edge, so the logos read as one clean column. */
+.dl-row:not([hidden]) ~ .dl-row::before { content: ""; position: absolute; inset: 0 22px auto 88px; border-top: 1px solid var(--line); }
 .dl-row[hidden] { display: none; }
 .dl-row.is-over { opacity: 0.5; }
 .dl-logo {
@@ -201,20 +202,25 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   border-radius: 14px;
   object-fit: cover;
   background: #fff;
-  box-shadow: 0 0 0 1px var(--line);
+  box-shadow: 0 0 0 1px var(--line), 0 4px 10px -5px rgb(0 0 0 / 0.28);
+  transition: transform 220ms var(--ease);
+}
+@media (hover: hover) {
+  .dl-row:not(.is-over):hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
+  .dl-row:not(.is-over):hover .dl-logo { transform: scale(1.06); }
 }
 .dl-logo--text { display: grid; place-items: center; background: var(--dl-fill); color: var(--text); font-size: 1.25rem; font-weight: 700; }
-.dl-row-copy { display: grid; gap: 3px; min-width: 0; }
+.dl-row-copy { display: grid; gap: 4px; min-width: 0; }
 .dl-brand { overflow: hidden; font-size: 1.0625rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; text-overflow: ellipsis; }
-.dl-meta { color: var(--muted); font-size: 0.8125rem; line-height: 1.35; }
-.dl-terms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
-.dl-terms span { padding: 2px 8px; border-radius: 999px; background: var(--dl-fill); color: var(--muted); font-size: 0.75rem; font-weight: 500; line-height: 1.5; }
+.dl-meta { color: var(--muted); font-size: 0.875rem; line-height: 1.35; }
+.dl-terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.dl-terms span { padding: 2px 9px; border-radius: 999px; background: var(--dl-fill); color: var(--text); font-size: 0.8125rem; font-weight: 500; line-height: 1.5; }
 .dl-terms .dl-flag { font-weight: 650; }
 .dl-terms .dl-flag--best { background: color-mix(in srgb, var(--dl-ok) 14%, transparent); color: var(--dl-ok); }
 .dl-terms .dl-flag--soon { color: var(--dl-hot); }
 .dl-fig { display: grid; justify-items: end; text-align: right; }
-.dl-fig b { color: var(--dl-ok); font-size: 1.875rem; font-weight: 750; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
-.dl-fig small { margin-top: 3px; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+.dl-fig b { color: var(--dl-ok); font-size: 2rem; font-weight: 750; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.dl-fig small { margin-top: 3px; color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
 .dl-row.is-over .dl-fig b { color: var(--muted); }
 .dl-none { margin: 0; padding: 18px 22px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 0.9375rem; }
 .dl-none[hidden] { display: none; }
@@ -245,20 +251,43 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-past { margin: 0 0 14px; padding: 0; list-style: none; }
 .dl-past-row {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 8px 18px;
-  padding: 14px 0;
-  border-top: 1px dashed var(--line);
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px 18px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
 }
 .dl-past-row:first-child { border-top: 0; }
-.dl-past-when { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dl-past-row:focus { outline: none; }
+/* The rest of a month waits behind its button; without JavaScript everything shows. */
+html.dl-js .dl-month:not(.is-all) .is-more { display: none; }
+.dl-more {
+  display: none;
+  min-height: 44px;
+  margin: 0 0 20px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+html.dl-js .dl-month:not(.is-all) .dl-more { display: inline-flex; align-items: center; }
+@media (hover: hover) { .dl-more:hover { border-color: var(--text); } }
+.dl-more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dl-past-when { display: flex; align-items: center; min-height: 34px; align-self: start; gap: 8px; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .dl-past-when img { border-radius: 6px; }
 .dl-past-when b { color: var(--text); font-weight: 650; }
-.dl-past-deals { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; }
-.dl-past-deals li { display: flex; align-items: center; gap: 8px; }
-.dl-past-deals b { font-weight: 600; }
+.dl-past-deals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 20px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.3; }
+.dl-past-deals li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dl-past-deals li > span:last-child { display: grid; gap: 2px; min-width: 0; line-height: 1.3; }
+.dl-past-deals b { overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.dl-past-fig { color: var(--muted); font-size: 0.875rem; line-height: 1.3; }
+.dl-past-fig em { color: var(--text); font-weight: 550; font-variant-numeric: tabular-nums; }
 .dl-past-deals small { color: var(--muted); font-size: 0.8125rem; }
-.dl-plogo { display: block; flex: none; width: 24px; height: 24px; border-radius: 7px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+.dl-plogo { display: block; flex: none; width: 34px; height: 34px; border-radius: 9px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
 .dl-plogo--text { display: grid; place-items: center; background: var(--dl-fill); font-size: 0.75rem; font-weight: 700; }
 
 @media (max-width: 640px) {
@@ -266,7 +295,10 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   .dl-app-head { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; padding: 16px; }
   .dl-app-icon { width: 44px; height: 44px; border-radius: 12px; }
   .dl-timer { padding: 16px; gap: 12px; }
-  .dl-t, .dl-t-sep { font-size: 1.75rem; }
+  .dl-row:not([hidden]) ~ .dl-row::before { inset-inline: 72px 16px; }
+  .dl-meta { font-size: 0.8125rem; }
+  .dl-terms { gap: 4px; }
+  .dl-terms span { padding-inline: 7px; font-size: 0.75rem; }
   .dl-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; }
   .dl-logo { width: 44px; height: 44px; border-radius: 12px; }
   .dl-fig b { font-size: 1.5rem; }
@@ -276,7 +308,7 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dl-live::before { animation: none; }
-  .dl-month summary svg, .dl-cat, .dl-timer-bar i { transition: none; }
+  .dl-month summary svg, .dl-cat, .dl-timer-bar i, .dl-row, .dl-logo { transition: none; }
 }
 @media (max-width: 640px) {
   .dl-app-name h2 { font-size: 1.125rem; }
@@ -353,21 +385,21 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 html.dl-js .dl-pastf { display: flex; }
 .dl-past-deals em { font-style: normal; }
 .dl-past-deals .is-best em { color: var(--dl-ok); font-weight: 650; }
+@media (min-width: 641px) and (max-width: 899px) { .dl-past-deals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
-  .dl-past-deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; font-size: 0.875rem; }
-  .dl-past-deals li { align-items: flex-start; min-width: 0; }
-  .dl-past-deals li > span { display: grid; min-width: 0; line-height: 1.3; }
-  .dl-past-deals b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .dl-past-deals small { font-size: 0.75rem; }
+  .dl-past-deals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; font-size: 0.875rem; }
+  .dl-past-row { gap: 10px; padding: 16px 0; }
+  .dl-past-deals li { align-items: flex-start; gap: 8px; }
+  .dl-plogo { width: 30px; height: 30px; border-radius: 8px; }
+  .dl-past-deals b { white-space: normal; }
+  .dl-past-fig { display: grid; }
+  .dl-past-fig, .dl-past-deals small { font-size: 0.8125rem; }
 }
 @media (prefers-reduced-motion: reduce) { .dl-sw { transition: none; } }
 /* Narrow phones: label and end time on one line, clock full width under it. */
 @media (max-width: 480px) {
   .dl-timer { grid-template-columns: minmax(0, 1fr); }
-  .dl-arc-clock { width: 100%; }
   .dl-timer-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .dl-timer-clock { justify-content: space-between; }
-  .dl-t, .dl-t-sep { font-size: 2.25rem; }
-  .dl-t { flex: 1 1 0; }
-  .dl-t-gap { display: none; }
+  .dl-timer-clock { justify-content: center; }
+  .dl-t, .dl-t-sep { font-size: 2.75rem; }
 }

@@ -25,19 +25,16 @@
       }
       drop.querySelector(".dl-none").hidden = shown > 0;
     }
+    board.classList.toggle("is-filtered", cat !== "all");
   }
 
   let nextChange = Infinity;
-  let mountCountdowns;
-  let unmountCountdowns;
-
-  function upgradeCountdowns() {
-    unmountCountdowns = mountCountdowns?.(board, tick);
-  }
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const allOf = new Set(); // past months shown in full
 
   function render() {
     const now = Date.now();
-    unmountCountdowns?.();
     board.innerHTML = C.boardHTML(data, now);
     if (sw) sw.innerHTML = C.switchHTML(data, now, app);
     cats.innerHTML = C.catsHTML(data, now);
@@ -48,15 +45,30 @@
     if (open.size) for (const m of past.querySelectorAll(".dl-month")) m.open = open.has(m.querySelector("summary span").textContent);
     const first = past.querySelector(".dl-month");
     if (first && !past.querySelector(".dl-month[open]")) first.open = true;
+    for (const m of past.querySelectorAll(".dl-month")) m.classList.toggle("is-all", allOf.has(m.dataset.month));
     // The next moment anything starts or ends: a timer target or a single deal's own end.
     nextChange = Math.min(Infinity, ...[...board.querySelectorAll("[data-dl-timer]")].map((t) => +t.dataset.dlTimer),
       ...[...board.querySelectorAll(".dl-row:not(.is-over)")].map((r) => +r.dataset.end));
     apply();
-    upgradeCountdowns();
     tick();
   }
 
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /** Roll one digit: the old one leaves upwards while the new one comes in from below. */
+  function roll(digit, value) {
+    const old = digit.textContent;
+    if (old === value) return;
+    digit.textContent = value;
+    if (still || document.hidden || !digit.animate) return;
+    const ghost = document.createElement("span");
+    ghost.textContent = old;
+    ghost.className = "dl-t-old";
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.style.left = `${digit.offsetLeft}px`;
+    digit.after(ghost);
+    digit.animate([{ transform: "translateY(70%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: EASE });
+    ghost.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-70%)", opacity: 0 }], { duration: 420, easing: EASE, fill: "forwards" }).finished.then(() => ghost.remove(), () => ghost.remove());
+  }
+
   function tick() {
     const now = Date.now();
     if (now >= nextChange) return render();
@@ -67,10 +79,9 @@
         const c = C.clock(left);
         for (const b of clockEl.querySelectorAll("b[data-u]")) {
           const v = String(c[b.dataset.u]);
-          if (b.textContent !== v) {
-            b.textContent = v;
-            if (!still && b.animate) b.animate([{ transform: "translateY(-0.35em)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
-          }
+          const digits = b.querySelectorAll("i");
+          if (digits.length !== v.length) b.innerHTML = [...v].map((n) => `<i>${n}</i>`).join("");
+          else digits.forEach((d, i) => roll(d, v[i]));
         }
         const label = `${t.querySelector(".dl-timer-label").textContent} ${C.fmtLeft(left)}`;
         if (clockEl.getAttribute("aria-label") !== label) clockEl.setAttribute("aria-label", label);
@@ -98,18 +109,25 @@
   cats.addEventListener("click", (e) => {
     const b = e.target.closest(".dl-cat");
     if (!b) return;
+    if (cat === b.dataset.cat) return;
     cat = b.dataset.cat;
     apply();
+    if (still) return;
+    for (const list of board.querySelectorAll(".dl-rows")) {
+      [...list.querySelectorAll(".dl-row:not([hidden])")].forEach((r, i) => r.animate?.([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: Math.min(i, 6) * 25, easing: EASE, fill: "backwards" }));
+    }
+  });
+  past.addEventListener("click", (e) => {
+    const b = e.target.closest(".dl-more");
+    if (!b) return;
+    const m = b.closest(".dl-month");
+    allOf.add(m.dataset.month);
+    m.classList.add("is-all");
+    // The button is gone now, so keyboard focus moves to the first day it revealed.
+    const row = m.querySelector(".is-more");
+    if (row) { row.tabIndex = -1; row.focus({ preventScroll: true }); }
   });
   render();
-  if (board.querySelector("[data-dl-timer]")) {
-    import("./deals-countdown.js?v=1").then((module) => {
-      mountCountdowns = module.mountCountdowns;
-      upgradeCountdowns();
-    }).catch(() => {
-      // The baked timer stays functional if the enhancement fails to load.
-    });
-  }
   setInterval(tick, 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 })();
