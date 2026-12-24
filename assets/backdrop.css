@@ -2,7 +2,7 @@
    Site backdrop: paper grain (2026-12-24). A fine, still grain over the plain
    page colour (--page in site.css: #fafafa light, #0a0b0c dark), like premium
    card stock. One 128px tile per theme (~5 KB), no script, nothing animates.
-   It sits at z-index -2, behind the holiday snow canvas (-1) and all content.
+   It sits at z-index -2, behind all content.
    Earlier backdrops (membrane grid, silk lines) live in git history.
    ========================================================================== */
 html::before {
