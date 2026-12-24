@@ -71,6 +71,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -128,7 +129,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="zepto" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -320,28 +321,31 @@
 
       <section id="earn" class="rv-section">
         <h2>Cashback by spend</h2>
-        <div class="rv-table-wrap" role="region" aria-labelledby="earn-caption" tabindex="0">
-          <table class="rv-table rv-rates">
-            <caption id="earn-caption">Kotak × Zepto Credit Card cashback rates and caps</caption>
-            <thead><tr><th scope="col">Rate</th><th scope="col">Where, and the cap</th></tr></thead>
-            <tbody>
-              <tr><td class="rv-rate">15%</td><td>Zepto orders with Zepto Club<span class="rv-limit">10% from the card plus 5% from Club. Depends on Club’s conditions</span></td></tr>
-              <tr><td class="rv-rate">10%</td><td>Eligible Zepto orders<span class="rv-limit">Not listed under the ₹1,500 cap. Kotak hasn’t said whether it has its own</span></td></tr>
-              <tr><td class="rv-rate">5%</td><td>Top partner brands<span class="rv-limit">Shares the ₹1,500 monthly cap</span></td></tr>
-              <tr><td class="rv-rate">1%</td><td>Other eligible spends<span class="rv-limit">Shares the ₹1,500 monthly cap</span></td></tr>
-              <tr><td class="rv-rate">0.5%</td><td>Eligible UPI spends<span class="rv-limit">Shares the ₹1,500 monthly cap</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="earn-caption">
+          <figcaption id="earn-caption">Kotak × Zepto Credit Card cashback rates and caps</figcaption>
+          <ul class="rx-rates">
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">15%</span><span class="rx-what"><strong>Zepto orders with Zepto Club</strong><span>10% from the card plus 5% from Club. Depends on Club’s conditions</span></span></li>
+            <li style="--s:67%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">10%</span><span class="rx-what"><strong>Eligible Zepto orders</strong><span>Not listed under the ₹1,500 cap. Kotak hasn’t said whether it has its own</span></span></li>
+            <li style="--s:33%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>Top partner brands</strong><span>Shares the ₹1,500 monthly cap</span></span></li>
+            <li style="--s:7%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">1%</span><span class="rx-what"><strong>Other eligible spends</strong><span>Shares the ₹1,500 monthly cap</span></span></li>
+            <li style="--s:3%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0.5%</span><span class="rx-what"><strong>Eligible UPI spends</strong><span>Shares the ₹1,500 monthly cap</span></span></li>
+          </ul>
+        </figure>
         <p class="rv-fineprint"><strong>Which partner brands?</strong> The launch details just say “top partner brands”. Early reports from the app screens name ixigo, Adani One, PVR, Nykaa and Urban Company. Kotak hasn’t confirmed the list.</p>
       </section>
 
       <section id="cap" class="rv-section">
         <h2>The ₹1,500 cap</h2>
+        <figure class="rx-panel">
+          <figcaption>Spend that fills the ₹1,500 cap on its own</figcaption>
+          <ul class="rx-bars">
+            <li><span class="rx-bar-name">5% on partner brands</span><span class="rx-track"><i class="rx-bar rx-bar--b" style="--w:10%"></i><b>₹30,000</b></span></li>
+            <li><span class="rx-bar-name">1% on other spends</span><span class="rx-track"><i class="rx-bar" style="--w:50%"></i><b>₹1.5 lakh</b></span></li>
+            <li><span class="rx-bar-name">0.5% on UPI</span><span class="rx-track"><i class="rx-bar" style="--w:100%"></i><b>₹3 lakh</b></span></li>
+          </ul>
+          <p class="rx-note"><strong>One cap, three rates.</strong> Partner brands, other spends and UPI all count towards the same ₹1,500 a month. Fill it with partner brands and 1% and UPI spends earn nothing more that month. At 1% the cap is out of reach for most people, so it mostly matters if you spend big on partner brands.</p>
+        </figure>
         <ul class="pv-unknowns">
-          <li><div><strong>One cap, three rates</strong><span>5% partner brands, 1% other spends and 0.5% UPI all count towards the same ₹1,500 a month.</span></div></li>
-          <li><div><strong>Partner brands alone can fill it</strong><span>₹30,000 at 5% is ₹1,500. After that, 1% and UPI spends earn nothing more that month.</span></div></li>
-          <li><div><strong>Only 1%? You’d need ₹1.5 lakh</strong><span>At 1% the cap is out of reach for most people, so it mostly matters if you spend big on partner brands.</span></div></li>
           <li><div><strong>Zepto’s 10% isn’t in this list</strong><span>The cap is stated for the 5%, 1% and 0.5% categories. Whether Zepto cashback has a cap of its own isn’t stated yet.</span></div></li>
         </ul>
       </section>
@@ -358,10 +362,11 @@
 
       <section id="movie" class="rv-section">
         <h2>Free movie ticket</h2>
-        <dl class="rv-facts">
-          <div><dt>What you get</dt><dd>1 free PVR INOX ticket a month<span>Worth up to ₹250.</span></dd></div>
-          <div><dt>What it takes</dt><dd>₹5,000 of spend in the month<span>₹250 on ₹5,000 is up to 5% extra, if you watch a film every month.</span></dd></div>
-        </dl>
+        <div class="rx-tix">
+          <p class="rx-tk rx-tk--free"><span>Every month</span><strong>1 free ticket</strong><small>PVR INOX, worth up to ₹250</small></p>
+          <p class="rx-tk"><span>What it takes</span><strong>₹5,000</strong><small>of spend in the month</small></p>
+        </div>
+        <p class="rx-note">₹250 on ₹5,000 is up to 5% extra, if you watch a film every month.</p>
       </section>
 
       <section id="fees" class="rv-section">

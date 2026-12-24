@@ -68,6 +68,7 @@
   <link rel="stylesheet" href="/assets/header.css?v=11">
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -125,7 +126,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="kredit" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -214,19 +215,16 @@
       <section id="earn" class="rv-section">
         <h2>Earn rates at a glance</h2>
         <p>As advertised by Kredit.Pe. Cashback is on eligible transactions only, and lands as Kredit.Pe cashback.</p>
-        <div class="rv-table-wrap" role="region" aria-labelledby="earn-caption" tabindex="0">
-          <table class="rv-table rv-rates">
-            <caption id="earn-caption">Kredit.Pe YES BANK Max advertised cashback</caption>
-            <thead><tr><th scope="col">Cashback</th><th scope="col">Where, and the limit</th></tr></thead>
-            <tbody>
-              <tr><td class="rv-rate">5%</td><td>Online and offline spends<span class="rv-limit">Monthly cap and merchant exclusions not published yet</span></td></tr>
-              <tr><td class="rv-rate">3%</td><td>UPI, up to ₹20,000 a month<span class="rv-limit">Through Kredit.Pe UPI. Another UPI app may not earn the same</span></td></tr>
-              <tr><td class="rv-rate">5%</td><td>UPI above ₹20,000 a month<span class="rv-limit">How the 5% tier is worked out isn’t clear yet</span></td></tr>
-              <tr><td class="rv-rate">5%</td><td>Gold and silver<span class="rv-limit">On eligible purchases</span></td></tr>
-              <tr><td class="rv-rate">0</td><td>Spends above your credit limit<span class="rv-limit">The promo says no cashback on monthly spend beyond the card limit</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="earn-caption">
+          <figcaption id="earn-caption">Kredit.Pe YES BANK Max advertised cashback</figcaption>
+          <ul class="rx-rates">
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>Online and offline spends</strong><span>Monthly cap and merchant exclusions not published yet</span></span></li>
+            <li style="--s:60%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">3%</span><span class="rx-what"><strong>UPI, up to ₹20,000 a month</strong><span>Through Kredit.Pe UPI. Another UPI app may not earn the same</span></span></li>
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>UPI above ₹20,000 a month</strong><span>How the 5% tier is worked out isn’t clear yet</span></span></li>
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>Gold and silver</strong><span>On eligible purchases</span></span></li>
+            <li class="rx-zero" style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0</span><span class="rx-what"><strong>Spends above your credit limit</strong><span>The promo says no cashback on monthly spend beyond the card limit</span></span></li>
+          </ul>
+        </figure>
         <div class="rv-table-wrap" role="region" aria-labelledby="math-caption" tabindex="0">
           <table class="rv-table">
             <caption id="math-caption">What 5% looks like on paper: earned cashback, not net savings</caption>
@@ -267,20 +265,17 @@
           </table>
         </div>
         <h3>Redemption options today</h3>
-        <div class="rv-table-wrap" role="region" aria-labelledby="redeem-caption" tabindex="0">
-          <table class="rv-table rv-rates">
-            <caption id="redeem-caption">How much of a voucher you can pay with Kredit.Pe cashback, as of 24 October 2026. Before redemption and premium voucher charges</caption>
-            <thead><tr><th scope="col">Cashback</th><th scope="col">Vouchers</th></tr></thead>
-            <tbody>
-              <tr><td class="rv-rate">4%</td><td>Amazon Shopping, Amazon Pay</td></tr>
-              <tr><td class="rv-rate">5%</td><td>Flipkart, Blinkit, Zomato, Croma</td></tr>
-              <tr><td class="rv-rate">7%</td><td>Myntra, Instamart, BigBasket, Swiggy, Decathlon, District</td></tr>
-              <tr><td class="rv-rate">10%</td><td>Nykaa, Uber, JioHotstar, FirstCry, BookMyShow, AJIO, Max Fashion, Reliance Trends</td></tr>
-              <tr><td class="rv-rate">20%</td><td>EatSure, MakeMyTrip Hotels, GIVA, Tata CLiQ, Apollo Pharmacy, Lenskart, Bata</td></tr>
-              <tr><td class="rv-rate">30%</td><td>Domino’s, ZEE5, PVR, Amazon Prime</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="redeem-caption">
+          <figcaption id="redeem-caption">How much of a voucher you can pay with Kredit.Pe cashback, as of 24 October 2026. Before redemption and premium voucher charges</figcaption>
+          <ul class="rx-rates">
+            <li style="--s:13%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">4%</span><span class="rx-what"><strong>Amazon Shopping, Amazon Pay</strong></span></li>
+            <li style="--s:17%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>Flipkart, Blinkit, Zomato, Croma</strong></span></li>
+            <li style="--s:23%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">7%</span><span class="rx-what"><strong>Myntra, Instamart, BigBasket, Swiggy, Decathlon, District</strong></span></li>
+            <li style="--s:33%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">10%</span><span class="rx-what"><strong>Nykaa, Uber, JioHotstar, FirstCry, BookMyShow, AJIO, Max Fashion, Reliance Trends</strong></span></li>
+            <li style="--s:67%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">20%</span><span class="rx-what"><strong>EatSure, MakeMyTrip Hotels, GIVA, Tata CLiQ, Apollo Pharmacy, Lenskart, Bata</strong></span></li>
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">30%</span><span class="rx-what"><strong>Domino’s, ZEE5, PVR, Amazon Prime</strong></span></li>
+          </ul>
+        </figure>
         <p class="rv-fineprint">A voucher discount isn’t your return on card spend. That depends on how much cashback you use, the fees and how much you have to buy to redeem it.</p>
         <div class="rv-callout">
           <h3>You may lose other rewards too</h3>

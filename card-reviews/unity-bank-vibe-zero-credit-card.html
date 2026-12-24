@@ -73,6 +73,7 @@
   <link rel="stylesheet" href="/assets/header.css?v=11">
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -130,7 +131,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="unity" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -391,23 +392,23 @@
         <h2>Rewards by category</h2>
         <p>Unity’s reward point tables turned into percentages. Each category is a list of MCCs in the terms; an MCC listed in a category earns that category’s rate.</p>
         <div class="rv-table-wrap" role="region" aria-labelledby="rewards-caption" tabindex="0">
-          <table class="rv-table un-rates">
+          <table class="rv-table un-rates rx-heat">
             <caption id="rewards-caption">Reward rate by category on Zero and the three Vibe plans</caption>
             <thead><tr><th scope="col">Category</th><th scope="col">Zero</th><th scope="col">Vibe Budget Balancer</th><th scope="col">Vibe Shopaholic</th><th scope="col">Vibe Wanderer</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Dining</th><td>0.75%</td><td>1%</td><td class="sw-win">1.25%</td><td class="sw-win">1.25%</td></tr>
-              <tr><th scope="row">Utilities</th><td>0.75%</td><td class="sw-win">1%</td><td>0.5%</td><td>0.5%</td></tr>
-              <tr><th scope="row">Grocery</th><td>0.75%</td><td class="sw-win">1%</td><td>0.5%</td><td>0.5%</td></tr>
-              <tr><th scope="row">Medical</th><td>0.75%</td><td class="sw-win">1.25%</td><td>0.5%</td><td>0.5%</td></tr>
-              <tr><th scope="row">Rent</th><td>0.75%</td><td class="sw-win">1.5%</td><td>0.5%</td><td>0.5%</td></tr>
-              <tr><th scope="row">Shopping</th><td>1%</td><td>0.5%</td><td class="sw-win">1.5%</td><td>0.5%</td></tr>
-              <tr><th scope="row">Electronics</th><td>1%</td><td>0.5%</td><td class="sw-win">1.5%</td><td class="sw-win">1.5%</td></tr>
-              <tr><th scope="row">Jewellery</th><td>1%</td><td>0.5%</td><td class="sw-win">1.5%</td><td>0.5%</td></tr>
-              <tr><th scope="row">Wallet loads (MCC 6540)</th><td>1%</td><td class="sw-win">1.5%</td><td>1.25%</td><td class="sw-win">1.5%</td></tr>
-              <tr><th scope="row">Travel and stays</th><td>0.25%*</td><td>0.5%</td><td>0.5%</td><td class="sw-win">1.5%</td></tr>
-              <tr><th scope="row">Fuel</th><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
-              <tr><th scope="row">Other eligible MCCs</th><td>0.25%</td><td>0.5%</td><td>0.5%</td><td>0.5%</td></tr>
-              <tr><th scope="row">U-Deals gift cards</th><td>1.5%</td><td>2%</td><td>2%</td><td>2%</td></tr>
+              <tr><th scope="row">Dining</th><td style="--v:0.375">0.75%</td><td style="--v:0.5">1%</td><td class="sw-win" style="--v:0.625">1.25%</td><td class="sw-win" style="--v:0.625">1.25%</td></tr>
+              <tr><th scope="row">Utilities</th><td style="--v:0.375">0.75%</td><td class="sw-win" style="--v:0.5">1%</td><td style="--v:0.25">0.5%</td><td style="--v:0.25">0.5%</td></tr>
+              <tr><th scope="row">Grocery</th><td style="--v:0.375">0.75%</td><td class="sw-win" style="--v:0.5">1%</td><td style="--v:0.25">0.5%</td><td style="--v:0.25">0.5%</td></tr>
+              <tr><th scope="row">Medical</th><td style="--v:0.375">0.75%</td><td class="sw-win" style="--v:0.625">1.25%</td><td style="--v:0.25">0.5%</td><td style="--v:0.25">0.5%</td></tr>
+              <tr><th scope="row">Rent</th><td style="--v:0.375">0.75%</td><td class="sw-win" style="--v:0.75">1.5%</td><td style="--v:0.25">0.5%</td><td style="--v:0.25">0.5%</td></tr>
+              <tr><th scope="row">Shopping</th><td style="--v:0.5">1%</td><td style="--v:0.25">0.5%</td><td class="sw-win" style="--v:0.75">1.5%</td><td style="--v:0.25">0.5%</td></tr>
+              <tr><th scope="row">Electronics</th><td style="--v:0.5">1%</td><td style="--v:0.25">0.5%</td><td class="sw-win" style="--v:0.75">1.5%</td><td class="sw-win" style="--v:0.75">1.5%</td></tr>
+              <tr><th scope="row">Jewellery</th><td style="--v:0.5">1%</td><td style="--v:0.25">0.5%</td><td class="sw-win" style="--v:0.75">1.5%</td><td style="--v:0.25">0.5%</td></tr>
+              <tr><th scope="row">Wallet loads (MCC 6540)</th><td style="--v:0.5">1%</td><td class="sw-win" style="--v:0.75">1.5%</td><td style="--v:0.625">1.25%</td><td class="sw-win" style="--v:0.75">1.5%</td></tr>
+              <tr><th scope="row">Travel and stays</th><td style="--v:0.125">0.25%*</td><td style="--v:0.25">0.5%</td><td style="--v:0.25">0.5%</td><td class="sw-win" style="--v:0.75">1.5%</td></tr>
+              <tr><th scope="row">Fuel</th><td style="--v:0">0%</td><td style="--v:0">0%</td><td style="--v:0">0%</td><td style="--v:0">0%</td></tr>
+              <tr><th scope="row">Other eligible MCCs</th><td style="--v:0.125">0.25%</td><td style="--v:0.25">0.5%</td><td style="--v:0.25">0.5%</td><td style="--v:0.25">0.5%</td></tr>
+              <tr><th scope="row">U-Deals gift cards</th><td style="--v:0.75">1.5%</td><td style="--v:1">2%</td><td style="--v:1">2%</td><td style="--v:1">2%</td></tr>
             </tbody>
           </table>
         </div>

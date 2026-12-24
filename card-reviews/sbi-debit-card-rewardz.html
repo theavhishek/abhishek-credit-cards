@@ -77,6 +77,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -134,7 +135,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="sbi-debit" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -359,17 +360,14 @@
           <li><strong>Per payment:</strong> one payment earns at most 1,000 points, birthday bonus included.</li>
         </ol>
         <p>Each point is worth ₹0.25 on the Rewardz catalogue. You can earn up to 1,000 points on one payment and 10,000 points in a month.</p>
-        <div class="rv-table-wrap" role="region" aria-labelledby="earn-caption" tabindex="0">
-          <table class="rv-table rv-rates">
-            <caption id="earn-caption">SBI Rewardz earn rate by tier, on regular debit card spends</caption>
-            <thead><tr><th scope="col">Rate</th><th scope="col">Tier, points and value</th></tr></thead>
-            <tbody>
-              <tr><td class="rv-rate">0.25%</td><td>Dreamer, 1×<span class="rv-limit">2 RP per ₹200. Everyone starts here</span></td></tr>
-              <tr><td class="rv-rate">0.375%</td><td>Affluent, 1.5×<span class="rv-limit">3 RP per ₹200: 2 base + 1 tier bonus</span></td></tr>
-              <tr><td class="rv-rate">0.50%</td><td>Elite, 2×<span class="rv-limit">4 RP per ₹200: 2 base + 2 tier bonus</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="earn-caption">
+          <figcaption id="earn-caption">SBI Rewardz earn rate by tier, on regular debit card spends</figcaption>
+          <ul class="rx-rates">
+            <li style="--s:50%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0.25%</span><span class="rx-what"><strong>Dreamer, 1×</strong><span>2 RP per ₹200. Everyone starts here</span></span></li>
+            <li style="--s:75%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate"><small>0.375%</small></span><span class="rx-what"><strong>Affluent, 1.5×</strong><span>3 RP per ₹200: 2 base + 1 tier bonus</span></span></li>
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0.50%</span><span class="rx-what"><strong>Elite, 2×</strong><span>4 RP per ₹200: 2 base + 2 tier bonus</span></span></li>
+          </ul>
+        </figure>
         <p class="rv-fineprint"><strong>The maths:</strong> 2 RP × ₹0.25 = ₹0.50 on every ₹200, which is 0.25%. The multiplier applies to Bank Points (base, birthday, fuel and international points), not to the activation bonus, the milestone bonus or partner-brand points.</p>
       </section>
 

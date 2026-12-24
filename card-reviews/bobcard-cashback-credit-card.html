@@ -73,6 +73,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -130,7 +131,7 @@
   </header>
 
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="bobcard" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -345,18 +346,15 @@
 
       <section id="rewards" class="rv-section">
         <h2>Cashback and the ₹1,500 cap</h2>
-        <div class="rv-table-wrap" role="region" aria-labelledby="rewards-caption" tabindex="0">
-          <table class="rv-table">
-            <caption id="rewards-caption">BOBCARD Cashback rates by type of spend</caption>
-            <thead><tr><th scope="col">Spend</th><th scope="col">Base</th><th scope="col">Extra</th><th scope="col">Total</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Domestic online</th><td>1%</td><td>4%, up to ₹1,500 a statement</td><td><strong>5%</strong></td></tr>
-              <tr><th scope="row">Domestic offline (POS)</th><td>1%</td><td>None</td><td>1%</td></tr>
-              <tr><th scope="row">International, online or offline</th><td>1%</td><td>None</td><td>1%</td></tr>
-              <tr><th scope="row">Excluded MCCs, fuel, cash, quasi-cash, under ₹100</th><td>0%</td><td>None</td><td>0%</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="rx-panel" aria-labelledby="rewards-caption">
+          <figcaption id="rewards-caption">BOBCARD Cashback rates by type of spend</figcaption>
+          <ul class="rx-rates">
+            <li class="rx-top" style="--s:100%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">5%</span><span class="rx-what"><strong>Domestic online</strong><span>1% base plus 4% extra. The extra 4% is capped at ₹1,500 a statement.</span></span></li>
+            <li style="--s:20%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">1%</span><span class="rx-what"><strong>Domestic offline (POS)</strong><span>1% base, no extra</span></span></li>
+            <li style="--s:20%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">1%</span><span class="rx-what"><strong>International, online or offline</strong><span>1% base, no extra</span></span></li>
+            <li class="rx-zero" style="--s:0%"><span class="rx-col" aria-hidden="true"><i></i></span><span class="rx-rate">0%</span><span class="rx-what"><strong>Excluded MCCs, fuel, cash, quasi-cash, under ₹100</strong></span></li>
+          </ul>
+        </figure>
       </section>
 
       <section id="rules" class="rv-section">

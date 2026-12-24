@@ -73,6 +73,7 @@
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=5">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=2">
   <link rel="stylesheet" href="/assets/calc-max.css?v=1">
+  <link rel="stylesheet" href="/assets/review-viz.css?v=1">
   <link rel="stylesheet" href="/assets/polish.css?v=5">
   <link rel="stylesheet" href="/assets/motion.css?v=6">
   <link rel="stylesheet" href="/assets/icon-motion.css?v=1">
@@ -130,7 +131,7 @@
     </div>
   </header>
 
-<main id="reviews" class="rv" tabindex="-1">
+<main id="reviews" class="rv" data-rx="swiggy" tabindex="-1">
   <nav class="site-crumbs" aria-label="Breadcrumb" data-slot="breadcrumb">
     <ol data-slot="breadcrumb-list">
       <li data-slot="breadcrumb-item">
@@ -374,22 +375,17 @@
       <section id="exclusions" class="rv-section">
         <h2>No cashback on these</h2>
         <p>Excluded from all cashback on both cards, per section 2.5 of the terms. Smartpay, SmartBuy, cash advances, traveller’s cheques and foreign currency purchases earn nothing either.</p>
-        <div class="rv-table-wrap" role="region" aria-labelledby="excl-caption" tabindex="0">
-          <table class="rv-table">
-            <caption id="excl-caption">Categories and MCCs that earn no cashback on Swiggy Ornge and BLCK</caption>
-            <tbody>
-              <tr><th scope="row">Fuel</th><td><span class="rv-codes"><code>5172</code><code>5541</code><code>5542</code><code>5983</code></span></td></tr>
-              <tr><th scope="row">Rent</th><td><span class="rv-codes"><code>6513</code></span></td></tr>
-              <tr><th scope="row">Wallets</th><td><span class="rv-codes"><code>6540</code></span></td></tr>
-              <tr><th scope="row">Jewellery</th><td><span class="rv-codes"><code>5094</code><code>5944</code></span></td></tr>
-              <tr><th scope="row">Government</th><td><span class="rv-codes"><code>9211</code><code>9222</code><code>9223</code><code>9311</code><code>9399</code><code>9402</code><code>9405</code><code>9950</code></span></td></tr>
-              <tr><th scope="row">Gift cards</th><td><span class="rv-codes"><code>5947</code></span></td></tr>
-              <tr><th scope="row">Gaming</th><td><span class="rv-codes"><code>5816</code><code>7995</code></span></td></tr>
-              <tr><th scope="row">Education</th><td><span class="rv-codes"><code>8211</code><code>8220</code><code>8241</code><code>8244</code><code>8249</code><code>8299</code></span></td></tr>
-              <tr><th scope="row">EMI</th><td>All EMI types, any code</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <ul class="rx-none" aria-label="Categories and MCCs that earn no cashback on Swiggy Ornge and BLCK">
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#fuel"/></svg><span>Fuel<small>5172 5541 5542 5983</small></span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#home"/></svg><span>Rent<small>6513</small></span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#wallet"/></svg><span>Wallets<small>6540</small></span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#gem"/></svg><span>Jewellery<small>5094 5944</small></span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#gov"/></svg><span>Government<small>9211 9222 9223 9311 9399 9402 9405 9950</small></span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#gift"/></svg><span>Gift cards<small>5947</small></span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#game"/></svg><span>Gaming<small>5816 7995</small></span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#school"/></svg><span>Education<small>8211 8220 8241 8244 8249 8299</small></span></li>
+          <li><svg class="rx-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/review-icons.svg#cal"/></svg><span>EMI<small>All EMI types, any code</small></span></li>
+        </ul>
         <p class="rv-fineprint">The terms list gaming as 5816; the 1% cashback sheets list 7995. Both are shown.</p>
       </section>
 
