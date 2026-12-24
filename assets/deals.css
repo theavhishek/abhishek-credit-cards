@@ -145,7 +145,8 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   color: var(--text);
 }
 .dl-t b i, .dl-t-old { width: 0.6em; font-style: normal; text-align: center; }
-.dl-t-old { position: absolute; }
+.dl-t-old { position: absolute; top: 0.16em; }
+.dl-t-old > span { display: block; height: 1.3em; }
 .dl-t small { color: var(--muted); font-size: 0.75rem; font-weight: 500; line-height: 1; }
 .dl-t-sep {
   width: 0.5em;

@@ -51,23 +51,64 @@
       ...[...board.querySelectorAll(".dl-row:not(.is-over)")].map((r) => +r.dataset.end));
     apply();
     tick();
+    if (seen) {
+      seen.disconnect();
+      for (const t of board.querySelectorAll(".dl-timer")) if (!opened.has(t.closest(".dl-drop").id)) seen.observe(t);
+    }
   }
 
-  /** Roll one digit: the old one leaves upwards while the new one comes in from below. */
+  const SPRING = "cubic-bezier(0.3, 1.35, 0.5, 1)"; // settles with a hint of bounce
+  const ghostOf = (digit, html) => {
+    const g = document.createElement("span");
+    g.className = "dl-t-old";
+    g.setAttribute("aria-hidden", "true");
+    g.innerHTML = html;
+    g.style.left = `${digit.offsetLeft}px`;
+    digit.after(g);
+    return g;
+  };
+  const opening = new WeakMap(); // digit -> stop its opening roll
+
+  /** Roll one digit down a step, like a wheel: the old one leaves below, the new one comes from above. */
   function roll(digit, value) {
     const old = digit.textContent;
     if (old === value) return;
+    opening.get(digit)?.();
     digit.textContent = value;
     if (still || document.hidden || !digit.animate) return;
-    const ghost = document.createElement("span");
-    ghost.textContent = old;
-    ghost.className = "dl-t-old";
-    ghost.setAttribute("aria-hidden", "true");
-    ghost.style.left = `${digit.offsetLeft}px`;
-    digit.after(ghost);
-    digit.animate([{ transform: "translateY(70%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: EASE });
-    ghost.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-70%)", opacity: 0 }], { duration: 420, easing: EASE, fill: "forwards" }).finished.then(() => ghost.remove(), () => ghost.remove());
+    const t = { duration: 460, easing: SPRING, fill: "both" };
+    const ghost = ghostOf(digit, old);
+    const done = () => ghost.remove();
+    digit.animate([{ transform: "translateY(-1em)", opacity: 0, filter: "blur(2px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }], { ...t, fill: "none" });
+    ghost.animate([{ transform: "none", opacity: 1, filter: "blur(0)" }, { transform: "translateY(1em)", opacity: 0, filter: "blur(2px)" }], t).finished.then(done, done);
   }
+
+  /** First time a timer comes on screen: every wheel spins from 0 to its digit and the bar runs down. */
+  function openTimer(timer) {
+    timer.querySelectorAll(".dl-t b i").forEach((digit, n) => {
+      const d = +digit.textContent;
+      if (!d) return;
+      const strip = ghostOf(digit, Array.from({ length: d + 1 }, (_, k) => `<span>${d - k}</span>`).join(""));
+      digit.style.opacity = "0";
+      const a = strip.animate([{ transform: `translateY(${-d * 1.3}em)` }, { transform: "none" }], { duration: 620, delay: n * 45, easing: EASE, fill: "both" });
+      const done = () => { strip.remove(); digit.style.opacity = ""; opening.delete(digit); };
+      opening.set(digit, () => { a.cancel(); done(); });
+      a.finished.then(done, () => {});
+    });
+    const bar = timer.querySelector(".dl-timer-bar i");
+    if (bar) bar.animate([{ transform: "scaleX(1)" }, { transform: `scaleX(${bar.style.getPropertyValue("--left") || 1})` }], { duration: 900, easing: EASE });
+  }
+  // Once per timer, so filtering or a refresh of the list doesn't replay it. A card hidden behind the
+  // phone switch plays when it is first shown.
+  const opened = new Set();
+  const seen = !still && "IntersectionObserver" in window && new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      seen.unobserve(e.target);
+      opened.add(e.target.closest(".dl-drop").id);
+      openTimer(e.target);
+    }
+  }, { threshold: 0.6 });
 
   function tick() {
     const now = Date.now();
