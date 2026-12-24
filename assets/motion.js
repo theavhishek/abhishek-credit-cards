@@ -318,6 +318,64 @@
     });
   }
 
+  // Theme switch runway lights: swap the box-shadow loop (a repaint every frame on every page)
+  // for three opacity-faded dots that look the same. Styles in plane-switch-home.css.
+  document.querySelectorAll(".plane-switch").forEach((sw) => {
+    const track = sw.querySelector("input + div");
+    if (!track || sw.classList.contains("ps-lit")) return;
+    // Keep each page's own speed (2s, or 8s where inner-page-refinement.css slows it), and
+    // leave the switch alone where the loop is off (reduced motion).
+    const lights = getComputedStyle(track, "::after");
+    if (lights.animationName === "none") return;
+    for (let i = 0; i < 3; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = `ps-light ps-l${i}`;
+      dot.setAttribute("aria-hidden", "true");
+      dot.style.animationDuration = lights.animationDuration;
+      track.insertBefore(dot, track.firstChild);
+    }
+    sw.classList.add("ps-lit");
+  });
+
+  // Entrance animations that only say where they start (hero headline, copy, card, the deals
+  // bar's new face and digits) end on the element's own style, but a finished animation that
+  // still "fills" keeps its own compositor layer and makes the page re-layer on every scroll.
+  // Once one has finished, drop it: the element looks exactly the same.
+  const settled = new Set(["pl-hero-in", "pl-panel-in", "db-rise", "db-digit-in", "db-fade"]);
+  const settle = (anim) => {
+    if (anim.playState === "finished" && settled.has(anim.animationName)) anim.cancel();
+  };
+  addEventListener("animationend", (event) => {
+    if (!settled.has(event.animationName)) return;
+    event.target.getAnimations().forEach(settle);
+  }, true);
+  addEventListener("load", () => setTimeout(() => document.getAnimations().forEach(settle), 1200), { once: true });
+
+  // Looping animations (sheens, spins, pulses, the hero wall) keep the browser repainting every
+  // frame, even after they scroll out of sight. Hold each loop while its element is off screen
+  // and let it carry on when it comes back, so nothing looks different but the page stays quiet.
+  // The hold is a data attribute (rule in motion.css), so pages that pause loops with
+  // animation-play-state (hover, in-view) keep working. New loops are picked up every few seconds.
+  if ("IntersectionObserver" in window && document.getAnimations) {
+    const watched = new WeakSet();
+    const away = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.toggleAttribute("data-mo-away", !entry.isIntersecting);
+    }, { rootMargin: "120px 0px" });
+    const scan = () => {
+      for (const anim of document.getAnimations()) {
+        const el = anim.effect?.target;
+        if (!el || watched.has(el) || anim.effect.getTiming().iterations !== Infinity) continue;
+        if (el.closest("#navbarShell, .pl-edge-blur")) continue; // always on screen
+        watched.add(el);
+        away.observe(el);
+      }
+    };
+    addEventListener("load", () => {
+      scan();
+      setInterval(() => { if (document.visibilityState === "visible") scan(); }, 3000);
+    }, { once: true });
+  }
+
   // Scroll reveal: only content that starts below the fold, once, with a short stagger.
   if (!("IntersectionObserver" in window)) return;
   const selectors = [

@@ -143,3 +143,9 @@ html.mo-theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: n
   .mo-roll-s { transition: none; }
   .rv-hero-card .mo-sheen { display: none; }
 }
+
+/* motion.js marks a looping element that is off screen; its loop waits there until it is back.
+   The theme switch's clouds are see-through at night, so they rest then too. */
+[data-mo-away], [data-mo-away]::before, [data-mo-away]::after { animation-play-state: paused !important; }
+.plane-switch input:not(:checked) + div span.cloud { animation-play-state: paused; }
+

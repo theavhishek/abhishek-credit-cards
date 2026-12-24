@@ -41,7 +41,7 @@
   let tickTimer = 0;
   let left = INTERVAL;
   let startedAt = 0;
-  const paused = { hover: false, focus: false, hidden: document.visibilityState === "hidden" };
+  const paused = { hover: false, focus: false, hidden: document.visibilityState === "hidden", away: false };
 
   function faceHTML(d, i, total) {
     const app = APPS[d.source];
@@ -101,7 +101,7 @@
   const sig = (arr) => arr.map((d) => d.source + d.start).join();
   function tick() {
     clearTimeout(tickTimer);
-    if (bar.hidden || bar.classList.contains("is-closing")) return;
+    if (bar.hidden || bar.classList.contains("is-closing") || paused.away) return;
     const now = Date.now();
     if (sig(liveNow(now)) !== sig(list)) { build(now); return; }
     if (face) for (const el of face.querySelectorAll(".db-time")) renderTime(el, now);
@@ -139,7 +139,7 @@
   }
 
   const rotating = () => list.length > 1 && !reduced.matches;
-  const running = () => !bar.hidden && !bar.classList.contains("is-closing") && rotating() && !paused.hover && !paused.focus && !paused.hidden;
+  const running = () => !bar.hidden && !bar.classList.contains("is-closing") && rotating() && !paused.hover && !paused.focus && !paused.hidden && !paused.away;
   function stop() {
     clearTimeout(rotateTimer);
     rotateTimer = 0;
@@ -183,6 +183,17 @@
     pause("hidden", document.visibilityState === "hidden");
     if (document.visibilityState === "visible") tick();
   });
+
+  // Scrolled out of sight, the bar stops its countdown and rotation (each tick rebuilds digits
+  // and makes the page restyle), then catches up the moment it is back on screen.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      const away = !entries[entries.length - 1].isIntersecting;
+      pause("away", away);
+      if (away) clearTimeout(tickTimer);
+      else if (face) tick();
+    }).observe(bar);
+  }
 
   fetch("/assets/deals-bar.json", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : null))
