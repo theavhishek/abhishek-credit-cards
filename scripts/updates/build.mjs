@@ -995,17 +995,34 @@ function recapComing(item) {
   for (const line of recapBody(item).split("\n")) {
     if (line.startsWith("## ")) { inside = /^## Coming in /.test(line); continue; }
     if (!inside || !line.startsWith("|") || /^\|\s*-/.test(line)) continue;
-    const cells = line.split("|").slice(1, -1).map((c) => plain(c));
+    const raw = line.split("|").slice(1, -1);
+    const cells = raw.map((c) => plain(c));
     if (cells[0] === "Date") continue;
-    rows.push({ date: cells[0], text: cells[1] });
+    const link = /\]\((\/[^)\s]+)\)/.exec(raw[1] || "");
+    rows.push({ date: cells[0], text: cells[1], href: link ? link[1] : "" });
   }
   return rows;
 }
-const ARROW_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-function recapStatsHtml(stats, cls, indent) {
-  return `<ul class="${cls}">\n` + RECAP_KINDS.filter(([k]) => stats.counts[k]).map(([k, label]) =>
-    `${indent}  <li data-kind="${k}"><strong>${stats.counts[k]}</strong><span>${label}</span></li>`).join("\n") + `\n${indent}</ul>`;
+// Rows of the "<Month> in one line each" table: Best news, Worst cut and so on.
+function recapHighlights(item) {
+  const part = recapBody(item).replace(/\r\n?/g, "\n").split(/\n(?=## )/).find((p) => /^## .*in one line/i.test(p));
+  return part ? tableRows(part.split("\n").slice(1)).slice(1).map((r) => ({ label: plain(r[0]), who: r[1] || "", why: r[2] || "" })) : [];
 }
+// The banks behind a month's changes, by logo, in the order they first appear.
+function recapLogos(item) {
+  const cells = recapBody(item).split("\n").filter((l) => l.startsWith("|") && RECAP_KINDS.some(([, , names]) => names.includes(l.split("|").at(-2)?.trim())));
+  return [...new Set(cells.map((l) => RECAP_LOGOS.find(([re]) => re.test(splitEntry(l.split("|")[2].trim()).who))?.[1]).filter(Boolean))];
+}
+const ARROW_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+// Each count opens the recap already filtered to that kind (assets/recap.js reads the #show- part).
+function recapCountsHtml(stats, href) {
+  return `<ul class="rc-counts">\n` + RECAP_KINDS.filter(([k]) => stats.counts[k]).map(([k, label]) => {
+    const n = stats.counts[k];
+    const word = n === 1 ? ONE_KIND[k] : label;
+    return `          <li data-kind="${k}"><a href="${esc(href)}#show-${k}"><strong>${n}</strong><span>${word}</span></a></li>`;
+  }).join("\n") + `\n        </ul>`;
+}
+const ONE_KIND = { devaluation: "Devaluation", revaluation: "Revaluation", launch: "Launch", offer: "Offer", other: "Other change" };
 // Recap pages and the hub mark "Monthly recap" in the Explore menu, not Updates.
 function recapNav(html) {
   return html
@@ -1183,23 +1200,32 @@ function buildRecapHub() {
     const next = nextMonthOf(latest);
     const month = recapMonth(latest);
     const monthWord = month.split(" ")[0];
-    body = `<div class="rc-feature">
-      <a class="rc-card" href="${esc(core.pagePath(latest))}">
-        <span class="rc-card-top"><span class="rc-month">${esc(month)}</span><span class="rc-latest">Latest</span></span>
-        <span class="rc-card-title">${esc(latest.title)}</span>
-        <span class="rc-card-sum">${esc(latest.summary)}</span>
-        ${recapStatsHtml(stats, "rc-stats", "        ")}
-        <span class="rc-go">Read the ${esc(monthWord)} recap${ARROW_SVG}</span>
-      </a>${coming.length && next ? `
+    const href = core.pagePath(latest);
+    const highlights = recapHighlights(latest);
+    const nextIso = next ? recapIso(next.out.replace(/^(\d+ [A-Za-z]{3}).*/, "$1"), latest) : "";
+    body = `<div class="rc-feature${coming.length && next ? "" : " is-single"}">
+      <article class="rc-poster" aria-labelledby="rc-latest-title">
+        <span class="rc-poster-art" aria-hidden="true"><img src="/assets/recap-wall.webp" alt="" width="1520" height="800" fetchpriority="high" decoding="async"></span>
+        <h2 id="rc-latest-title" class="rc-poster-title">${esc(monthWord)} <span class="rc-foil">${esc(month.split(" ")[1] || "")}</span></h2>
+        <p class="rc-poster-sub"><strong>${stats.total} changes</strong> in Indian credit cards</p>
+        ${recapCountsHtml(stats, href)}${highlights.length ? `
+        <dl class="rc-lines">
+${highlights.map((h) => `          <div data-kind="${(HIGHLIGHT_KIND.find(([re]) => re.test(h.label)) || [null, "other"])[1]}">
+            <dt>${esc(h.label)}</dt>
+            <dd>${recapLogo(h.who)}<span><strong>${inline(h.who)}</strong>${inline(h.why)}</span></dd>
+          </div>`).join("\n")}
+        </dl>` : ""}
+        <a class="rc-read" href="${esc(href)}">Read the ${esc(monthWord)} recap${ARROW_SVG}</a>
+      </article>${coming.length && next ? `
       <section class="rc-next" aria-labelledby="rc-next-title">${(() => {
         // Split by IST date at build time; assets/lifecycle.js moves items again as days pass.
         const today = lifecycle.todayIST(NOW);
         const rows = coming.map((r) => ({ ...r, iso: recapIso(r.date, latest) }));
-        const li = (r) => `          <li data-life data-life-on="${esc(r.iso)}"><span class="rc-next-date">${esc(r.date)}</span><span>${esc(r.text)}</span></li>`;
+        const li = (r) => `          <li data-life data-life-on="${esc(r.iso)}">${recapLogo(r.text)}<div><p class="rc-next-text">${r.href ? `<a href="${esc(r.href)}">${esc(r.text)}</a>` : esc(r.text)}</p><p class="rc-next-when"><time datetime="${esc(r.iso)}">${esc(r.date)}</time><span class="rc-when" data-countdown="${esc(r.iso)}"></span></p></div></li>`;
         const open = rows.filter((r) => !r.iso || r.iso >= today);
         const done = rows.filter((r) => r.iso && r.iso < today).reverse();
         return `
-        <div data-life-open${open.length ? "" : " hidden"}>
+        <div class="rc-open" data-life-open${open.length ? "" : " hidden"}>
         <h2 id="rc-next-title">Coming in ${esc(next.short)}</h2>
         <ol data-life-split="#rc-done-list">
 ${open.map(li).join("\n")}
@@ -1218,10 +1244,12 @@ ${done.map(li).join("\n")}
     <section class="rc-all" aria-labelledby="rc-all-title">
       <h2 id="rc-all-title">Every recap</h2>
       <ol class="rc-months">${next ? `
-        <li class="rc-month-card is-next" aria-label="${esc(next.label)} recap, out on ${esc(next.out)}"><span class="rc-month-name">${esc(next.label)}</span><span class="rc-month-meta">Out on ${esc(next.out)}</span></li>` : ""}
+        <li class="rc-month is-next"><span class="rc-month-name">${esc(next.label)}</span><span class="rc-month-meta">Out on ${esc(next.out)}<span class="rc-when" data-countdown="${nextIso}"></span></span></li>` : ""}
 ${recaps.map((r) => {
   const st = recapStats(r);
-  return `        <li><a class="rc-month-card" href="${esc(core.pagePath(r))}"><span class="rc-month-name">${esc(recapMonth(r))}</span><span class="rc-month-meta">${st.total} changes · ${st.counts.devaluation} devaluations</span>${ARROW_SVG}</a></li>`;
+  const logos = recapLogos(r);
+  const shown = logos.slice(0, 6);
+  return `        <li class="rc-month"><a href="${esc(core.pagePath(r))}"><span class="rc-month-name">${esc(recapMonth(r))}</span><span class="rc-month-meta">${st.total} changes, ${st.counts.devaluation} ${st.counts.devaluation === 1 ? "devaluation" : "devaluations"}</span><span class="rc-month-logos" aria-hidden="true">${shown.map((src) => `<span class="rc-logo"><img src="${src}" alt="" width="40" height="40" loading="lazy" decoding="async"></span>`).join("")}${logos.length > shown.length ? `<span class="rc-more">+${logos.length - shown.length}</span>` : ""}</span>${ARROW_SVG}</a></li>`;
 }).join("\n")}
       </ol>
     </section>`;
@@ -1246,7 +1274,6 @@ ${recaps.map((r) => {
   const main = `<main id="recap" class="up rc" tabindex="-1">
 ${breadcrumbHtml([["Monthly recap"]])}
     <header class="up-hero">
-      <p class="up-eyebrow">Monthly recap</p>
       <h1>The month in cards<span class="up-dot">.</span></h1>
       <p class="up-dek">Every credit card launch, devaluation, revaluation and offer from the month, on one page. A new recap goes up on the last day of each month.</p>
     </header>
@@ -1274,7 +1301,7 @@ ${breadcrumbHtml([["Monthly recap"]])}
     main,
     coreVersion: assetVersions.core,
     lifecycleVersion: assetVersions.lifecycle,
-    scripts: "",
+    scripts: `  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n`,
   });
   return previewise(recapNav(html));
 }
