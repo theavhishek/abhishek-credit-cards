@@ -281,9 +281,9 @@
     const src = SOURCES[source];
     return `<div class="dl-open-wrap">
         <a class="dl-open dl-open--${source}" href="${esc(src.app)}" target="_blank" rel="sponsored noopener noreferrer">
-          <img src="/assets/brands/${source}.webp" alt="" width="30" height="30" loading="lazy" decoding="async">
+          <span class="dl-open-icon"><img src="/assets/brands/${source}.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
           <span class="dl-open-copy"><b>Open ${src.name}</b><small>${esc(src.cta)}</small></span>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          <span class="dl-open-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
         </a>
       </div>`;
   }
