@@ -1,5 +1,6 @@
-/* Monthly recap article (/recap/<month>-<year>): type filters and "in N days" countdowns.
-   The page reads fine without it; this only adds the filter buttons' behaviour and the countdown text. */
+/* Monthly recap: type filters on the article (/recap/<month>-<year>) and "in N days" countdowns there and on /recap.
+   The pages read fine without it; this only adds the filter buttons' behaviour and the countdown text.
+   /recap links to an article already filtered: /recap/november-2026#show-devaluation. */
 (() => {
   const buttons = [...document.querySelectorAll(".rc-filter")];
   const items = [...document.querySelectorAll(".rc-item")];
@@ -24,6 +25,14 @@
     const filter = b.getAttribute("aria-pressed") === "true" && b.dataset.filter !== "all" ? "all" : b.dataset.filter;
     apply(filter);
   }));
+  const applyHash = () => {
+    const wanted = /^#show-([a-z]+)$/.exec(location.hash);
+    if (!wanted || !buttons.some((b) => b.dataset.filter === wanted[1])) return;
+    apply(wanted[1]);
+    document.getElementById("glance")?.scrollIntoView();
+  };
+  applyHash();
+  addEventListener("hashchange", applyHash);
 
   // Countdown, in Indian time: "Today", "Tomorrow", "In 5 days", "Started".
   const todayIST = () => {
