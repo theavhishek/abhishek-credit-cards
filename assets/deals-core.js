@@ -8,8 +8,10 @@
   const DAY = 864e5;
   // CRED Deal of the Day runs one day; slice Spark runs a week. A drop can set its own `ends`.
   const SOURCES = {
-    cred: { name: "CRED", program: "Deal of the Day", cadence: "Daily", days: 1, kind: "off" },
-    slice: { name: "slice", program: "Spark", cadence: "Weekly", days: 7, kind: "cashback" },
+    cred: { name: "CRED", program: "Deal of the Day", cadence: "Daily", days: 1, kind: "off",
+      app: "https://app.cred.club/spQx/uj5s193e", cta: "Buy today’s gift cards" },
+    slice: { name: "slice", program: "Spark", cadence: "Weekly", days: 7, kind: "cashback",
+      app: "https://slice.bank.in/t?c=voDr9ya&ic=ABHIS1430853", cta: "Activate this week’s Sparks" },
   };
   const CATS = {
     food: "Food", groceries: "Groceries", shopping: "Shopping", fashion: "Fashion", beauty: "Beauty", electronics: "Electronics",
@@ -274,6 +276,18 @@
   const liveDrops = (data, now) => data.drops.filter((d) => dropStatus(d, now) !== "ended").sort(sortLive);
   const pastDrops = (data, now) => data.drops.filter((d) => dropStatus(d, now) === "ended").sort(sortPast);
 
+  /** "Open app" button at the foot of an app column. Referral links: rel=sponsored, like Apply buttons. */
+  function openHTML(source) {
+    const src = SOURCES[source];
+    return `<div class="dl-open-wrap">
+        <a class="dl-open dl-open--${source}" href="${esc(src.app)}" target="_blank" rel="sponsored noopener noreferrer">
+          <img src="/assets/brands/${source}.webp" alt="" width="30" height="30" loading="lazy" decoding="async">
+          <span class="dl-open-copy"><b>Open ${src.name}</b><small>${esc(src.cta)}</small></span>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </div>`;
+  }
+
   /** One app column: icon + name header, then its live and upcoming drops, or an empty note. */
   function appHTML(data, source, now) {
     const src = SOURCES[source];
@@ -295,6 +309,7 @@
       </header>
       ${live.length ? "" : empty}
       ${drops.map((d) => dropHTML(d, now)).join("\n      ")}
+      ${openHTML(source)}
     </article>`;
   }
   const boardHTML = (data, now) => ["cred", "slice"].map((s) => appHTML(data, s, now)).join("\n    ");
