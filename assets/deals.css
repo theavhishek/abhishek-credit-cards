@@ -231,7 +231,7 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-empty b { color: var(--text); font-weight: 600; }
 
 /* ---------- Open the app: one button at the foot of each column ---------- */
-/* CRED in its black (white at night), slice in its violet. Both cards end level, so on desktop the
+/* CRED in its black (white at night), slice in the purple of its app icon. Both cards end level, so on desktop the
    two buttons sit on one line; on phones the button follows that app's deals. */
 .dl-open-wrap { padding: 16px 22px 22px; border-top: 1px solid var(--line); }
 .dl-open {
@@ -252,7 +252,7 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
   transition: translate 160ms var(--ease, ease), scale 160ms var(--ease, ease), box-shadow 160ms var(--ease, ease);
   -webkit-tap-highlight-color: transparent;
 }
-.dl-open--slice { --dl-open-bg: #7a2ff4; }
+.dl-open--slice { --dl-open-bg: #9f2bd0; }
 html[data-theme="dark"] .dl-open--cred {
   --dl-open-bg: #f4f4f5;
   --dl-open-fg: #0b0b0c;
