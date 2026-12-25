@@ -90,8 +90,10 @@
     cardField: $("cardField"), card: $("card"), cardLabel: $("cardLabel"), cardHint: $("cardHint"), cardErr: $("card-err"),
     amount: $("amount"), amountErr: $("amount-err"),
     vpa: $("vpa"), vpaState: $("vpaState"), bankName: $("bankName"), bankLogo: $("bankLogo"),
-    qr: $("qr"), copy: $("btnCopy"), pay: $("btnPay"), save: $("btnSave"), status: $("status"),
-    facts: $("bankFacts")
+    picker: document.querySelector(".ui-picker"), qr: $("qr"), copy: $("btnCopy"), pay: $("btnPay"), save: $("btnSave"), status: $("status"),
+    facts: $("bankFacts"),
+    dock: $("uiDock"), dockVpa: $("dockVpa"), dockLogo: $("dockLogo"), dockCopy: $("dockCopy"), dockJump: $("dockJump"),
+    slip: document.querySelector(".ui-slip")
   };
   const digits = v => String(v || "").replace(/\D/g, "");
   const luhn = num => {
@@ -125,6 +127,7 @@
     els.card.closest(".ce-input").classList.remove("is-invalid");
     els.bankName.textContent = bank.name;
     els.bankLogo.src = `/assets/bank-logos/${marks[bank.name] || ""}`;
+    if (els.dockLogo) els.dockLogo.src = els.bankLogo.src;
     renderFacts();
     update();
     if (focus) (mobile ? els.mobile : els.card).focus({ preventScroll: true });
@@ -190,6 +193,13 @@
     els.vpaState.textContent = id ? "Ready to pay" : (errs.mobile || errs.card) ? "Check the highlighted field" : `Add ${need.join(" and ")}`;
     els.vpaState.dataset.state = id ? "ready" : (errs.mobile || errs.card) ? "error" : "pending";
     [els.copy, els.save].forEach(b => { b.disabled = !id; });
+    const mSlot = bank.parts.find(p => p.key === "mobile");
+    els.mobileField.classList.toggle("is-done", !!mSlot && v.mobile.length === 10 && !errs.mobile);
+    els.cardField.classList.toggle("is-done", !!slot && v.card.length === slot.len && !errs.card);
+    els.amount.closest(".ce-field").classList.toggle("is-done", amount > 0);
+    els.picker.closest(".ce-field").classList.add("is-done");
+    if (els.dockVpa) els.dockVpa.textContent = id;
+    syncDock();
     if (id) {
       els.pay.href = payLink(id, amount);
       els.pay.removeAttribute("aria-disabled");
@@ -399,10 +409,28 @@
     flashTimer = setTimeout(() => { btn.classList.remove("is-done"); els.status.textContent = ""; }, 2600);
   }
 
-  // Keep only digits while typing; only rewrite the value when it changed, so the caret stays put.
+  // Keep only digits while typing. The mobile number shows as 98765 43210 so it's easy to check;
+  // card numbers stay unspaced, as the banks' own hints ask. The caret stays after the same digit.
+  const groupsFor = (input, n) => (input === els.mobile && n <= 10 ? [5, 5] : null);
+  const group = (d, sizes) => {
+    if (!sizes) return d;
+    const out = [];
+    let i = 0;
+    for (const size of sizes) { if (i >= d.length) break; out.push(d.slice(i, i + size)); i += size; }
+    if (i < d.length) out.push(d.slice(i));
+    return out.join(" ");
+  };
   const clean = (input, max) => () => {
-    const next = digits(input.value).slice(0, max);
-    if (next !== input.value) input.value = next;
+    const caret = input.selectionStart ?? input.value.length;
+    const before = digits(input.value.slice(0, caret)).length;
+    const d = digits(input.value).slice(0, max);
+    const next = group(d, groupsFor(input, d.length));
+    if (next !== input.value) {
+      input.value = next;
+      let pos = 0, seen = 0;
+      while (pos < next.length && seen < before) { if (/\d/.test(next[pos])) seen++; pos++; }
+      if (document.activeElement === input) input.setSelectionRange(pos, pos);
+    }
     update();
   };
   els.mobile.addEventListener("input", clean(els.mobile, 13));
@@ -419,8 +447,39 @@
   els.save.addEventListener("click", saveQr);
   els.pay.addEventListener("click", e => { if (!ready) e.preventDefault(); });
 
-  // Opening a UPI link only does something on a phone with a UPI app.
-  if (window.matchMedia("(pointer: coarse)").matches) els.pay.hidden = false;
+  // Opening a UPI link only does something on a phone with a UPI app, so there it is the main action.
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    els.pay.hidden = false;
+    els.pay.classList.add("ui-main");
+    els.copy.classList.remove("ui-main");
+    els.pay.after(els.copy);
+  }
+
+  // Phones: once the UPI ID is complete and the slip is scrolled away, a small dock above the
+  // tab bar keeps it one tap away (copy, or jump back to the QR).
+  let slipSeen = true;
+  function syncDock() {
+    if (!els.dock) return;
+    const typing = form.contains(document.activeElement) && document.activeElement.matches("input[type=text]");
+    const on = !!ready && !slipSeen && !typing;
+    els.dock.classList.toggle("is-on", on);
+    els.dock.inert = !on;
+  }
+  if (els.dock && els.slip && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { slipSeen = e.isIntersecting; syncDock(); }, { threshold: 0.25 }).observe(els.slip);
+    els.dockCopy.addEventListener("click", async () => {
+      await copyId();
+      els.dockCopy.classList.add("is-done");
+      els.dockCopy.textContent = "Copied";
+      setTimeout(() => { els.dockCopy.classList.remove("is-done"); els.dockCopy.textContent = "Copy"; }, 2000);
+    });
+    form.addEventListener("focusin", syncDock);
+    form.addEventListener("focusout", () => setTimeout(syncDock, 0));
+    els.dockJump.addEventListener("click", () => {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      els.slip.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    });
+  }
 
   const wanted = new URLSearchParams(location.search).get("bank");
   const start = bySlug[wanted] || banks[0];
