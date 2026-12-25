@@ -661,9 +661,9 @@ function buildArticle(item) {
   const hasXEmbed = item.bodyHtml.includes('class="up-x-embed"');
   const xWidget = hasXEmbed
     ? '  <script>for (const post of document.querySelectorAll(".twitter-tweet")) post.dataset.theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";</script>\n  <script src="https://platform.twitter.com/widgets.js" defer></script>\n' : "";
-  const recapView = item.category === "recap" ? recapArticle(item) : null;
-  const main = `<main id="article" class="rv up-article${recapView ? " rc-art" : ""}" tabindex="-1">
-${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [recapMonth(item)]]) : breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])}
+  const recapView = item.category === "recap" ? recapArticle(item, { byline, followAside }) : null;
+  const main = recapView || `<main id="article" class="rv up-article" tabindex="-1">
+${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])}
 
     <header class="rv-hero">
       <div class="rv-hero-copy">
@@ -685,27 +685,26 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     </header>
     ${figure}${nextHtml}
 
-    <div class="rv-body">${recapView ? recapView.toc : ""}
+    <div class="rv-body">
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
-        ${recapView ? recapView.body : `<section class="rv-section up-prose">
+        <section class="rv-section up-prose">
           ${withValueCalc(item, withRewardCalc(item, withCompare(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
             : item.bodyHtml)))))))}
-        </section>`}
+        </section>
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>
           <ul class="rv-sources">
             ${onSite.join("\n            ")}
           </ul>
         </section>` : ""}
-        ${recapView ? `<section class="rv-section" aria-label="Disclaimer">
-          <p class="rv-fineprint">This site` : `<section id="sources" class="rv-section" aria-labelledby="sources-title">
+        <section id="sources" class="rv-section" aria-labelledby="sources-title">
           <h2 id="sources-title">Sources</h2>
           <ul class="rv-sources">
             ${item.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}<span class="rv-tag">${s.kind === "official" ? "Official" : s.kind === "report" ? "Report" : "Community"}</span><span class="sr-only"> (opens in a new tab)</span></a></li>`).join("\n            ")}
           </ul>
-          <p class="rv-fineprint">${fine}This site`} is independent and not affiliated with ${item.issuer ? esc(item.issuer) + " or any other bank" : "any bank"}. Nothing here is financial advice.</p>
+          <p class="rv-fineprint">${fine}This site is independent and not affiliated with ${item.issuer ? esc(item.issuer) + " or any other bank" : "any bank"}. Nothing here is financial advice.</p>
         </section>
         <section class="rv-section" aria-label="Share this update">
           ${shareBar(item)}
@@ -769,7 +768,7 @@ ${item.category === "recap" ? breadcrumbHtml([["Monthly recap", "/recap"], [reca
     main,
     coreVersion: assetVersions.core,
     lifecycleVersion: assetVersions.lifecycle,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/review-page.js?v=6" defer></script>\n  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }
@@ -1032,28 +1031,42 @@ function recapNav(html) {
 
 
 /* Recap article: the Markdown tables become a filterable timeline, highlight cards and a countdown list. */
+// The third value is the short name on the "Find your bank" buttons.
 const RECAP_LOGOS = [
-  [/amex|american express/i, "/assets/bank-logos/americanexpress.svg"],
-  [/amazon pay/i, "/assets/email/brands/amazon-pay.png"],
-  [/flipkart/i, "/assets/email/brands/flipkart.png"],
-  [/kotak/i, "/assets/bank-logos/kkbk.svg"],
-  [/hdfc|tata neu/i, "/assets/bank-logos/hdfc.svg"],
-  [/icici/i, "/assets/bank-logos/icic.svg"],
-  [/axis/i, "/assets/bank-logos/utib.svg"],
-  [/\bpnb\b/i, "/assets/bank-logos/punb.svg"],
-  [/hsbc/i, "/assets/bank-logos/hsbc.svg"],
-  [/bobcard|bank of baroda/i, "/assets/bank-logos/barb.svg"],
-  [/\bsbi\b/i, "/assets/bank-logos/sbin.svg"],
-  [/equitas/i, "/assets/bank-logos/esfb.svg"],
-  [/yes bank/i, "/assets/bank-logos/yesb.svg"],
-  [/indusind/i, "/assets/bank-logos/indb.svg"],
-  [/\brbl\b/i, "/assets/bank-logos/ratn.svg"],
+  [/amex|american express/i, "/assets/bank-logos/americanexpress.svg", "Amex"],
+  [/amazon pay/i, "/assets/email/brands/amazon-pay.png", "Amazon"],
+  [/flipkart/i, "/assets/email/brands/flipkart.png", "Flipkart"],
+  [/kotak/i, "/assets/bank-logos/kkbk.svg", "Kotak"],
+  [/hdfc|tata neu/i, "/assets/bank-logos/hdfc.svg", "HDFC"],
+  [/icici/i, "/assets/bank-logos/icic.svg", "ICICI"],
+  [/axis/i, "/assets/bank-logos/utib.svg", "Axis"],
+  [/\bpnb\b/i, "/assets/bank-logos/punb.svg", "PNB"],
+  [/hsbc/i, "/assets/bank-logos/hsbc.svg", "HSBC"],
+  [/bobcard|bank of baroda/i, "/assets/bank-logos/barb.svg", "BOBCARD"],
+  [/\bsbi\b/i, "/assets/bank-logos/sbin.svg", "SBI"],
+  [/equitas/i, "/assets/bank-logos/esfb.svg", "Equitas"],
+  [/yes bank/i, "/assets/bank-logos/yesb.svg", "YES BANK"],
+  [/indusind/i, "/assets/bank-logos/indb.svg", "IndusInd"],
+  [/\brbl\b/i, "/assets/bank-logos/ratn.svg", "RBL"],
+  [/\bslice\b/i, "/assets/bank-logos/slice.webp", "slice"],
+  [/\bau\b/i, "/assets/bank-logos/aubl.svg", "AU"],
+  [/federal bank/i, "/assets/bank-logos/fdrl.svg", "Federal"],
+  [/idfc/i, "/assets/bank-logos/idfb.svg", "IDFC FIRST"],
+  [/onecard/i, "/assets/bank-logos/onecard.svg", "OneCard"],
+  [/standard chartered/i, "/assets/bank-logos/scbl.svg", "SC Bank"],
+  [/scapia/i, "/assets/bank-logos/scapia.webp", "Scapia"],
+  [/rupay/i, "/assets/bank-logos/rupay.svg", "RuPay"],
 ];
 function recapLogo(name) {
   const hit = RECAP_LOGOS.find(([re]) => re.test(name));
   return hit
     ? `<span class="rc-logo"><img src="${hit[1]}" alt="" width="40" height="40" decoding="async"></span>`
     : `<span class="rc-logo rc-logo-letter" aria-hidden="true">${esc(plain(name).charAt(0).toUpperCase())}</span>`;
+}
+// Which bank a row belongs to; a name with no logo gets its own button with a letter.
+function recapBank(name) {
+  const label = RECAP_LOGOS.find(([re]) => re.test(name))?.[2] || plain(name);
+  return { id: slugify(label), label };
 }
 const kindOf = (type) => (RECAP_KINDS.find(([, , names]) => names.includes(type)) || ["other"])[0];
 const MON3 = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
@@ -1068,124 +1081,184 @@ function recapIso(dateText, item) {
 }
 const tableRows = (lines) => lines.filter((l) => l.startsWith("|") && !/^\|\s*:?-/.test(l))
   .map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
-// Splits "**Bank**: what changed. [My post](/updates/x)" into who, text and the trailing link.
+// Splits "**Bank**: what changed. [My post](/updates/x) [Update: what happened later](/updates/y)"
+// into the bank, the text, the post link and the later update (both links optional).
 function splitEntry(cell) {
-  const link = /\s*\[([^\]]+)\]\(([^)\s]+)\)\s*$/.exec(cell);
-  const rest = link ? cell.slice(0, link.index) : cell;
+  let rest = cell.trim();
+  const links = [];
+  for (let m; (m = /\s*\[([^\]]+)\]\(([^)\s]+)\)$/.exec(rest)); rest = rest.slice(0, m.index)) links.unshift({ label: m[1], href: m[2] });
   const who = /^\*\*([^*]+)\*\*/.exec(rest);
-  return { who: who ? who[1] : "", rest, link: link ? { label: link[1], href: link[2] } : null };
+  return {
+    who: who ? who[1] : "",
+    rest,
+    text: who ? rest.slice(who[0].length).replace(/^\s*:?\s*/, "") : rest,
+    link: links.find((l) => !/^Update:/.test(l.label)) || null,
+    update: links.find((l) => /^Update:/.test(l.label)) || null,
+  };
 }
 function recapCta(link) {
   if (!link) return "";
   const own = link.href.startsWith("/");
   const label = own ? (/review/i.test(link.label) ? "Read my review" : "Read my post") : `Source: ${link.label === "Report" ? "news report" : link.label}`;
   return own
-    ? `<a class="rc-cta is-own" href="${esc(link.href)}">${esc(label)}${ARROW_SVG}</a>`
-    : `<a class="rc-cta" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>`;
+    ? `<a class="rc-cta" href="${esc(link.href)}">${esc(label)}${ARROW_SVG}</a>`
+    : `<a class="rc-cta" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="sr-only"> (opens in a new tab)</span></a>`;
 }
 const HIGHLIGHT_KIND = [[/best|good/i, "revaluation"], [/worst|cut/i, "devaluation"], [/mess|controvers/i, "mess"], [/watch|upcoming/i, "launch"]];
 
-function recapArticle(item) {
-  const text = recapBody(item).replace(/\r\n?/g, "\n");
-  const parts = text.split(/\n(?=## )/);
-  const intro = parts[0].startsWith("## ") ? "" : parts.shift();
+/* The recap article. Everything comes from the Markdown file:
+   the paragraph on top (its first sentence is the intro, the rest is the note above the list),
+   the tables with a Type column (the list, one part per heading), "… in one line each" (the
+   highlight cards) and "Coming in <Month>". assets/recap.js adds the bank and type filters. */
+const CHECK_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const SHARE_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg>';
+function recapArticle(item, { byline, followAside }) {
+  const parts = recapBody(item).replace(/\r\n?/g, "\n").split(/\n(?=## )/);
+  const intro = parts[0].startsWith("## ") ? "" : parts.shift().trim();
+  const [, lead, note] = /^([\s\S]*?[.!?])(?:\s+([\s\S]*))?$/.exec(intro) || [null, intro, ""];
   const stats = recapStats(item);
+  const month = recapMonth(item);
+  const monthWord = month.split(" ")[0];
+  const at = recaps.indexOf(item);
+  const newer = recaps[at - 1];
+  const older = recaps[at + 1];
   const next = nextMonthOf(item);
-  const toc = [["glance", "At a glance"]];
-  const out = [];
-  const glance = `<section id="glance" class="rv-section rc-glance-wrap" aria-labelledby="glance-title">
-          ${intro.trim() ? renderMarkdown(intro.trim()).html : ""}
-          <h2 id="glance-title" class="sr-only">At a glance</h2>
-          <div class="rc-glance" role="group" aria-label="Show changes by type">
-            <button type="button" class="rc-filter" data-filter="all" aria-pressed="true"><strong>${stats.total}</strong><span>All changes</span></button>
-${RECAP_KINDS.filter(([k]) => stats.counts[k]).map(([k, label]) => `            <button type="button" class="rc-filter" data-filter="${k}" data-kind="${k}" aria-pressed="false"><strong>${stats.counts[k]}</strong><span>${label}</span></button>`).join("\n")}
-          </div>
-          <p class="rc-filter-note" aria-live="polite" hidden></p>
-        </section>`;
-  out.push(glance);
+
+  const periods = [];
+  const banks = new Map();
+  let highlights = "";
+  let coming = "";
+  const extra = [];
   for (const part of parts) {
     const lines = part.split("\n");
     const heading = lines[0].replace(/^##\s+/, "").trim();
     const id = (/^\d/.test(slugify(heading)) ? "days-" : "") + slugify(heading);
     const rows = tableRows(lines.slice(1));
     const head = rows[0] || [];
-    toc.push([id, heading]);
     if (head.length && head[head.length - 1] === "Type") {
-      const items = rows.slice(1).map((r) => {
+      const list = rows.slice(1).map((r) => {
         const e = splitEntry(r[1] || "");
         const kind = kindOf(r[r.length - 1]);
         const iso = recapIso(r[0], item);
         const [day, mon] = plain(r[0]).split(" ");
-        return `            <li class="rc-item" data-kind="${kind}">
-              <time class="rc-date" datetime="${iso}"><span class="rc-day">${esc(day)}</span><span class="rc-mon">${esc(mon || "")}</span></time>
-              ${recapLogo(e.who || r[1])}
-              <div class="rc-item-body">
-                <span class="rc-badge" data-kind="${kind}">${esc(r[r.length - 1])}</span>
-                <p class="rc-text">${inline(e.rest.trim())}</p>
-                ${recapCta(e.link)}
-              </div>
-            </li>`;
+        const bank = recapBank(e.who || r[1]);
+        if (!banks.has(bank.id)) banks.set(bank.id, { ...bank, logo: recapLogo(e.who || r[1]), n: 0 });
+        banks.get(bank.id).n += 1;
+        return `              <li class="rc-item" data-kind="${kind}" data-bank="${esc(bank.id)}">
+                <time class="rc-date" datetime="${iso}"><span class="rc-day">${esc(day)}</span><span class="rc-mon">${esc(mon || "")}</span></time>
+                <div class="rc-item-body">
+                  <h4 class="rc-who">${recapLogo(e.who || r[1])}<span>${esc(plain(e.who || r[1]))}</span></h4>
+                  <p class="rc-text">${inline(e.text)}</p>${e.update ? `
+                  <a class="rc-later" href="${esc(e.update.href)}"><span><strong>Update:</strong> ${esc(e.update.label.replace(/^Update:\s*/, ""))}</span></a>` : ""}
+                </div>
+                <div class="rc-item-foot"><span class="rc-badge">${esc(r[r.length - 1])}</span>${recapCta(e.link)}</div>
+              </li>`;
       });
-      out.push(`<section id="${id}" class="rv-section rc-period" aria-labelledby="${id}-title">
-          <h2 id="${id}-title">${esc(heading)}<span class="rc-count">${items.length} changes</span></h2>
-          <ol class="rc-timeline">
-${items.join("\n")}
-          </ol>
-        </section>`);
+      periods.push(`<section id="${id}" class="rc-period" aria-labelledby="${id}-title">
+            <h3 id="${id}-title">${esc(heading)}<span class="rc-count">${list.length} ${list.length === 1 ? "change" : "changes"}</span></h3>
+            <ol class="rc-timeline">
+${list.join("\n")}
+            </ol>
+          </section>`);
     } else if (/in one line/i.test(heading)) {
       const cards = rows.slice(1).map((r) => {
-        const label = plain(r[0]);
-        const kind = (HIGHLIGHT_KIND.find(([re]) => re.test(label)) || [null, "other"])[1];
-        return `            <li class="rc-hl" data-kind="${kind}">
-              <span class="rc-hl-label">${esc(label)}</span>
-              <span class="rc-hl-who">${recapLogo(r[1])}<strong>${inline(r[1])}</strong></span>
-              <p>${inline(r[2] || "")}</p>
-            </li>`;
+        const kind = (HIGHLIGHT_KIND.find(([re]) => re.test(plain(r[0]))) || [null, "other"])[1];
+        // Each card opens the list on that bank (assets/recap.js reads the #bank- part).
+        return `          <li data-kind="${kind}"><a class="rc-hl" href="#bank-${esc(recapBank(r[1]).id)}">
+            <span class="rc-hl-label">${esc(plain(r[0]))}</span>
+            <span class="rc-hl-who">${recapLogo(r[1])}<strong>${inline(r[1])}</strong></span>
+            <span class="rc-hl-why">${inline(r[2] || "")}</span>
+          </a></li>`;
       });
-      out.push(`<section id="${id}" class="rv-section" aria-labelledby="${id}-title">
-          <h2 id="${id}-title">${esc(heading)}</h2>
-          <ul class="rc-highlights">
+      highlights = `
+    <section id="${id}" class="rc-block" aria-labelledby="${id}-title">
+      <h2 id="${id}-title">${esc(heading)}</h2>
+      <ul class="rc-highlights">
 ${cards.join("\n")}
-          </ul>
-        </section>`);
+      </ul>
+    </section>`;
     } else if (/^Coming in /i.test(heading)) {
-      const list = rows.slice(1).map((r) => {
-        const iso = recapIso(r[0], item);
-        return `            <li data-date="${iso}">
-              <time class="rc-up-date" datetime="${iso}">${esc(plain(r[0]))}</time>
-              <span class="rc-up-text">${inline(r[1] || "")}</span>
-              <span class="rc-up-when" data-countdown="${iso}"></span>
-            </li>`;
+      const list = recapComing(item).map((r) => {
+        const iso = recapIso(r.date, item);
+        const [day, mon] = r.date.split(" ");
+        return `        <li data-life data-life-on="${iso}">
+          <time class="rc-date" datetime="${iso}"><span class="rc-day">${esc(day)}</span><span class="rc-mon">${esc(mon || "")}</span></time>
+          ${recapLogo(r.text)}
+          <div><p class="rc-next-text">${r.href ? `<a href="${esc(r.href)}">${esc(r.text)}</a>` : esc(r.text)}</p><span class="rc-when" data-countdown="${iso}"></span><span class="rc-passed" data-life-show="past" hidden>${CHECK_SVG}Done</span></div>
+        </li>`;
       });
-      out.push(`<section id="${id}" class="rv-section" aria-labelledby="${id}-title">
-          <h2 id="${id}-title">${esc(heading)}</h2>
-          <ol class="rc-upcoming">
+      coming = `
+    <section id="${id}" class="rc-block" aria-labelledby="${id}-title">
+      <h2 id="${id}-title">${esc(heading)}</h2>
+      <ol class="rc-coming">
 ${list.join("\n")}
-          </ol>
-        </section>`);
+      </ol>
+    </section>`;
     } else {
-      out.push(`<section id="${id}" class="rv-section up-prose rc-prose" aria-labelledby="${id}-title">
-          <h2 id="${id}-title">${esc(heading)}</h2>
-          ${renderMarkdown(lines.slice(1).join("\n").trim()).html}
-        </section>`);
+      extra.push(`
+    <section id="${id}" class="rc-block up-prose rc-prose" aria-labelledby="${id}-title">
+      <h2 id="${id}-title">${esc(heading)}</h2>
+      ${renderMarkdown(lines.slice(1).join("\n").trim()).html}
+    </section>`);
     }
   }
-  out.push(`<nav class="rv-section rc-pager" aria-label="More recaps">
-          <a class="rc-pager-link" href="/recap"><span>All monthly recaps</span>${ARROW_SVG}</a>${next ? `
-          <p class="rc-pager-next"><span>Next up</span>${esc(next.label)} recap, out on ${esc(next.out)}</p>` : ""}
-        </nav>`);
-  const tocHtml = `
-      <aside class="rv-toc" aria-labelledby="toc-title">
-        <details class="rv-toc-box" open>
-          <summary id="toc-title">On this page</summary>
-          <nav aria-label="On this page">
-            <ol>
-${toc.map(([id, label]) => `              <li><a href="#${id}">${esc(label)}</a></li>`).join("\n")}
-            </ol>
-          </nav>
-        </details>
-      </aside>`;
-  return { toc: tocHtml, body: out.join("\n        ") };
+
+  // Most-changed banks first; ties keep the order they appear in.
+  const byCount = [...banks.values()].sort((a, b) => b.n - a.n);
+  const kinds = RECAP_KINDS.filter(([k]) => stats.counts[k]);
+  const kindButton = (k, label, n) => `<button type="button" class="rc-chip" data-filter="${k}"${k === "all" ? "" : ` data-kind="${k}" data-one="${ONE_KIND[k].toLowerCase()}" data-many="${label.toLowerCase()}"`} aria-pressed="${k === "all"}"><span>${label}</span><b>${n}</b></button>`;
+  const restOfTitle = item.title.startsWith(month) ? item.title.slice(month.length).trim() : "";
+  const monthCard = (label, r) => `<a class="rc-pager-link" href="${esc(core.pagePath(r))}"><span>${label}</span><strong>${esc(recapMonth(r))}</strong>${ARROW_SVG}</a>`;
+
+  return `<main id="article" class="up rc rc-art" tabindex="-1">
+${breadcrumbHtml([["Monthly recap", "/recap"], [month]])}
+    <header class="rc-hero">
+      <span class="rc-hero-art" aria-hidden="true"><img src="/assets/recap-wall.webp" alt="" width="1520" height="800" fetchpriority="high" decoding="async"></span>
+      <h1>${restOfTitle ? `<span class="rc-hero-month">${esc(monthWord)} <span class="rc-foil">${esc(month.split(" ")[1] || "")}</span></span> <span class="rc-hero-rest">${esc(restOfTitle)}</span>` : esc(item.title)}</h1>
+      ${lead ? `<p class="rc-hero-lead">${inline(lead)}</p>` : ""}
+      <div class="rc-hero-foot">
+        <p class="rv-byline"><img src="/assets/abhishek-face-96.jpg" alt="" width="44" height="44"><span class="rv-byline-copy">${byline}</span></p>
+        <button type="button" class="rc-share" data-share="${esc(core.itemUrl(item))}" data-title="${esc(item.title)}" hidden>${SHARE_SVG}<span aria-live="polite">Share</span></button>
+      </div>
+    </header>${highlights}
+    <section id="changes" class="rc-block" aria-labelledby="changes-title">
+      <h2 id="changes-title">Every change in ${esc(monthWord)}</h2>${note ? `
+      <p class="rc-note">${inline(note)}</p>` : ""}
+      <div class="rc-log">
+        <div class="rc-tools">
+          <div class="rc-banks">
+            <h3 id="rc-banks-title">Find your bank</h3>
+            <ul class="rc-bank-list" aria-labelledby="rc-banks-title">
+${byCount.map((b) => `              <li><button type="button" class="rc-bank" data-bank="${esc(b.id)}" aria-pressed="false">${b.logo}<span class="rc-bank-name">${esc(b.label)}</span><span class="sr-only">, ${b.n} ${b.n === 1 ? "change" : "changes"}</span></button></li>`).join("\n")}
+            </ul>
+          </div>
+          <div class="rc-bar">
+            <label class="rc-pick"><span class="sr-only">Bank</span><select data-bank-select>
+              <option value="">All banks</option>
+${[...byCount].sort((a, b) => a.label.localeCompare(b.label, "en", { sensitivity: "base" })).map((b) => `              <option value="${esc(b.id)}">${esc(b.label)}</option>`).join("\n")}
+            </select></label>
+            <div class="rc-chips" role="group" aria-label="Type of change">
+              ${[kindButton("all", "All", stats.total), ...kinds.map(([k, label]) => kindButton(k, label, stats.counts[k]))].join("\n              ")}
+            </div>
+          </div>
+        </div>
+        <div class="rc-list">
+          <p class="rc-status"><span role="status"></span><button type="button" data-clear hidden>Show all</button></p>
+          ${periods.join("\n          ")}
+        </div>
+      </div>
+    </section>${coming}${extra.join("")}
+    <nav class="rc-block rc-pager" aria-label="More recaps">
+      ${newer ? monthCard("Next recap", newer) : next ? `<p class="rc-pager-next"><span>Next recap</span><strong>${esc(next.label)}</strong><span>Out on ${esc(next.out)}</span></p>` : ""}
+      ${older ? monthCard("Previous recap", older) : ""}
+      <a class="rc-pager-link" href="/recap"><span>All months</span><strong>Every recap</strong>${ARROW_SVG}</a>
+    </nav>
+    <section class="rc-block rc-end" aria-label="Share this recap">
+      ${shareBar(item)}
+      <p class="rc-fineprint">This site is independent and not affiliated with any bank. Nothing here is financial advice.</p>
+    </section>
+    ${followAside}
+  </main>`;
 }
 
 function buildRecapHub() {

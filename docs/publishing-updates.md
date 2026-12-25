@@ -111,7 +111,7 @@ offer:
 ### Categories
 
 News: `launch`, `devaluation`, `revaluation` (a change in cardholders' favour), `banking`, `regulatory` (RBI and regulation),
-`rewards` (rewards and benefits changes), `announcement`, `recap` (the monthly roundup: one file per month named like `november-2026.md`; it is published at /recap/<month>-<year>, the /recap hub and the homepage tile count the Type column of its tables, "## <Month> in one line each" fills the lines on the hub's poster, and "## Coming in <Month>" feeds the hub's next-month list).
+`rewards` (rewards and benefits changes), `announcement`, `recap` (the monthly roundup: one file per month named like `november-2026.md`; it is published at /recap/<month>-<year>, the /recap hub and the homepage tile count the Type column of its tables, "## <Month> in one line each" fills the lines on the hub's poster, and "## Coming in <Month>" feeds the hub's next-month list; the article adds bank and type filters by itself from the bold name that starts each row, so begin every row with **Bank or card name**; a new bank needs a line in `RECAP_LOGOS` in `scripts/updates/build.mjs`. When something changes after the recap is out, keep the row and add `[Update: what changed](/updates/<slug>)` after its other link: it shows as a note under the text).
 
 Offers: `card-offer`, `gift-card`, `cashback`, `spend-offer` (spend a target, earn a bonus), `shopping`, `travel`,
 `limited` (limited-time promotions).
