@@ -114,7 +114,7 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 
 /* ---------- Timer ---------- */
 .dl-drop { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.dl-drop:last-child { flex: 1; }
+.dl-drop:last-of-type { flex: 1; }
 .dl-drop[data-status="upcoming"] { background: var(--dl-fill); }
 .dl-timer {
   display: grid;
@@ -229,6 +229,101 @@ html[data-theme="dark"] .dl-app { box-shadow: none; }
 .dl-empty { padding: 0 22px 22px; }
 .dl-empty p { margin: 0; padding: 18px; border: 1px dashed var(--line-strong); border-radius: 18px; color: var(--muted); font-size: 0.9375rem; line-height: 1.55; text-wrap: pretty; }
 .dl-empty b { color: var(--text); font-weight: 600; }
+
+/* ---------- Open the app: one button at the foot of each column ---------- */
+/* CRED in its black (white at night), slice in the purple of its app icon. The app icon sits on a
+   white ring so it never melts into a button of its own colour; the arrow sits in a round chip; a
+   soft light sweeps across now and then. Both cards end level, so on desktop the two buttons sit
+   on one line; on phones the button follows that app's deals. */
+.dl-open-wrap { padding: 16px 22px 22px; border-top: 1px solid var(--line); }
+.dl-open {
+  --dl-open-bg: #111113;
+  --dl-open-bg2: #000;
+  --dl-open-fg: #fff;
+  --dl-open-chip: rgb(255 255 255 / 0.14);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 12px 14px 12px 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--dl-open-bg), var(--dl-open-bg2));
+  color: var(--dl-open-fg);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 -3px 0 rgb(0 0 0 / 0.25),
+    0 1px 2px rgb(0 0 0 / 0.14),
+    0 12px 24px -14px color-mix(in srgb, var(--dl-open-bg2) 80%, transparent);
+  transition: translate 180ms var(--ease, ease), scale 180ms var(--ease, ease), box-shadow 180ms var(--ease, ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.dl-open--slice { --dl-open-bg: #ad3ddc; --dl-open-bg2: #8a1fbd; }
+html[data-theme="dark"] .dl-open--cred {
+  --dl-open-bg: #fff;
+  --dl-open-bg2: #e7e7ea;
+  --dl-open-fg: #0b0b0c;
+  --dl-open-chip: rgb(0 0 0 / 0.07);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.5);
+}
+html[data-theme="dark"] .dl-open--slice { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -3px 0 rgb(0 0 0 / 0.28), 0 1px 2px rgb(0 0 0 / 0.5); }
+/* The light that crosses the button every few seconds. */
+.dl-open::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 40%;
+  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.22) 50%, transparent);
+  translate: -120% 0;
+  animation: dl-open-sheen 5s var(--ease, ease) 1.2s infinite;
+  pointer-events: none;
+}
+html[data-theme="dark"] .dl-open--cred::after { background: linear-gradient(105deg, transparent, rgb(0 0 0 / 0.06) 50%, transparent); }
+.dl-open--slice::after { animation-delay: 2.2s; }
+@keyframes dl-open-sheen { 0% { translate: -120% 0; } 22%, 100% { translate: 320% 0; } }
+.dl-open-icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+}
+html[data-theme="dark"] .dl-open--cred .dl-open-icon { background: #0b0b0c; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); }
+.dl-open-icon img { display: block; width: 40px; height: 40px; border-radius: 11px; }
+.dl-open-copy { display: grid; gap: 2px; min-width: 0; line-height: 1.25; }
+.dl-open-copy b { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; }
+.dl-open-copy small { font-size: 0.8125rem; font-weight: 500; opacity: 0.75; }
+.dl-open-go {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--dl-open-chip);
+}
+.dl-open-go svg { transition: translate 220ms var(--ease, ease); }
+@media (hover: hover) and (pointer: fine) {
+  .dl-open:hover { translate: 0 -2px; }
+  .dl-open:hover .dl-open-go svg { translate: 2px -2px; }
+}
+.dl-open:active { scale: 0.98; translate: 0 1px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), inset 0 -1px 0 rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.14); }
+.dl-open:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .dl-open-wrap { padding: 14px 16px 16px; }
+  .dl-open { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-open, .dl-open-go svg { transition: none; }
+  .dl-open::after { animation: none; display: none; }
+  .dl-open:hover, .dl-open:hover .dl-open-go svg, .dl-open:active { translate: none; scale: none; }
+}
 
 /* ---------- Past deals ---------- */
 .dl-past-empty { margin: 0; color: var(--muted); }
