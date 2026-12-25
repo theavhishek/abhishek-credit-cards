@@ -8,8 +8,7 @@ window.SUPPORT_CONTACTS = {
       "1800-419-0065"
     ],
     "l1Email": [
-      "customer.services@axisbank.com",
-      "creditcards@axisbank.com"
+      "customer.services@axisbank.com"
     ],
     "l2Email": [
       "nodal.officer@axisbank.com"
