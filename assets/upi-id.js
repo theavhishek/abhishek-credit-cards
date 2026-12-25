@@ -90,8 +90,10 @@
     cardField: $("cardField"), card: $("card"), cardLabel: $("cardLabel"), cardHint: $("cardHint"), cardErr: $("card-err"),
     amount: $("amount"), amountErr: $("amount-err"),
     vpa: $("vpa"), vpaState: $("vpaState"), bankName: $("bankName"), bankLogo: $("bankLogo"),
-    qr: $("qr"), copy: $("btnCopy"), pay: $("btnPay"), save: $("btnSave"), status: $("status"),
-    facts: $("bankFacts")
+    picker: document.querySelector(".ui-picker"), qr: $("qr"), copy: $("btnCopy"), pay: $("btnPay"), save: $("btnSave"), status: $("status"),
+    facts: $("bankFacts"),
+    dock: $("uiDock"), dockVpa: $("dockVpa"), dockLogo: $("dockLogo"), dockCopy: $("dockCopy"), dockJump: $("dockJump"),
+    slip: document.querySelector(".ui-slip")
   };
   const digits = v => String(v || "").replace(/\D/g, "");
   const luhn = num => {
@@ -125,6 +127,7 @@
     els.card.closest(".ce-input").classList.remove("is-invalid");
     els.bankName.textContent = bank.name;
     els.bankLogo.src = `/assets/bank-logos/${marks[bank.name] || ""}`;
+    if (els.dockLogo) els.dockLogo.src = els.bankLogo.src;
     renderFacts();
     update();
     if (focus) (mobile ? els.mobile : els.card).focus({ preventScroll: true });
@@ -190,6 +193,13 @@
     els.vpaState.textContent = id ? "Ready to pay" : (errs.mobile || errs.card) ? "Check the highlighted field" : `Add ${need.join(" and ")}`;
     els.vpaState.dataset.state = id ? "ready" : (errs.mobile || errs.card) ? "error" : "pending";
     [els.copy, els.save].forEach(b => { b.disabled = !id; });
+    const mSlot = bank.parts.find(p => p.key === "mobile");
+    els.mobileField.classList.toggle("is-done", !!mSlot && v.mobile.length === 10 && !errs.mobile);
+    els.cardField.classList.toggle("is-done", !!slot && v.card.length === slot.len && !errs.card);
+    els.amount.closest(".ce-field").classList.toggle("is-done", amount > 0);
+    els.picker.closest(".ce-field").classList.add("is-done");
+    if (els.dockVpa) els.dockVpa.textContent = id;
+    syncDock();
     if (id) {
       els.pay.href = payLink(id, amount);
       els.pay.removeAttribute("aria-disabled");
@@ -307,87 +317,191 @@
     do { ctx.font = font.replace("{px}", px); px -= 1; } while (ctx.measureText(text).width > max && px > 14);
   }
 
+  // The site's own wordmark (the navbar SVG), as an image for the canvas.
+  function wordmarkImage(ink) {
+    const svg = document.querySelector(".wordmark .brand-logo-svg");
+    if (!svg) return Promise.resolve(null);
+    const markup = svg.outerHTML
+      .replace(/currentColor/g, ink)
+      .replace(/<svg([^>]*?)\swidth="[^"]*"/, "<svg$1")
+      .replace(/<svg([^>]*?)\sheight="[^"]*"/, "<svg$1")
+      .replace("<svg", `<svg width="4131" height="783"`);
+    return loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(markup));
+  }
+  // Draw an image into a box, keeping its shape; returns the drawn width.
+  function drawFit(ctx, img, x, y, maxW, h, align = "left") {
+    if (!img) return 0;
+    const ratio = (img.naturalWidth || img.width) / (img.naturalHeight || img.height) || 1;
+    let w = h * ratio, hh = h;
+    if (w > maxW) { w = maxW; hh = w / ratio; }
+    const dx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+    ctx.drawImage(img, dx, y + (h - hh) / 2, w, hh);
+    return w;
+  }
+
+  // Saved QR: a 4K-class PNG (3240 px wide) made to look sharp when shared on WhatsApp.
+  // The QR itself is drawn last in raw device pixels: exact modules, whole-pixel module size,
+  // a white quiet zone, and nothing on or around the code but its white plate.
+  const APPS = [
+    ["PhonePe", "/assets/upi-apps/phonepe.svg"],
+    ["Google Pay", "/assets/upi-apps/google-pay.svg"],
+    ["Paytm", "/assets/upi-apps/paytm.svg"],
+    ["CRED", "/assets/brands/cred.webp"],
+    ["BHIM", "/assets/upi-apps/bhim.svg"]
+  ];
   async function saveQr() {
     if (!ready || !lastQr) return;
+    const S = 3;
     const sans = "Geist, system-ui, -apple-system, 'Segoe UI', sans-serif";
+    const head = "'Bricolage Grotesque', Geist, system-ui, sans-serif";
     const mono = "'Geist Mono', ui-monospace, Menlo, monospace";
-    try { await document.fonts.ready; } catch (e) { /* draw with fallbacks */ }
-    const logo = marks[bank.name] ? await loadImage(`/assets/bank-logos/${marks[bank.name]}`) : null;
+    try {
+      await Promise.all([document.fonts.load(`700 52px 'Bricolage Grotesque'`), document.fonts.load(`600 38px 'Geist Mono'`), document.fonts.load(`500 26px Geist`)]);
+      await document.fonts.ready;
+    } catch (e) { /* draw with fallbacks */ }
+    const ORANGE = "#fc6e20", INK = "#18181b", MUTED = "#71717a", LINE = "#e4e4e7";
+    const [logo, upiLogo, brandIcon, word, ...apps] = await Promise.all([
+      marks[bank.name] ? loadImage(`/assets/bank-logos/${marks[bank.name]}`) : null,
+      loadImage("/assets/upi-apps/upi.svg"),
+      loadImage("/assets/brand-icon.svg"),
+      wordmarkImage(INK),
+      ...APPS.map(([, src]) => loadImage(src))
+    ]);
+    const amount = parseAmount();
 
-    const W = 1080, pad = 72, cardX = 48, cardW = W - 96;
+    // Layout in 1080-wide units; everything is drawn at S×.
+    const W = 1080, cardX = 48, cardY = 48, cardW = W - 96, inner = cardX + 64, innerW = cardW - 128;
     const n = lastQr.getModuleCount();
     const quiet = 4;
-    const scale = Math.floor(600 / (n + quiet * 2));
-    const qrPx = scale * (n + quiet * 2);
-    const qrY = 270, idY = qrY + qrPx + 84, noteY = idY + 52, footY = noteY + 72;
-    const H = footY + 150 + 48;
+    const mod = Math.floor((560 * S) / (n + quiet * 2));   // device pixels per module
+    const qrDev = mod * (n + quiet * 2);
+    const qrPx = qrDev / S;
+    const bandH = 196;
+    const upiY = cardY + bandH + 56, upiH = 58;
+    const scanY = upiY + upiH + 52;
+    const plateY = scanY + 50, platePad = 20, plateS = qrPx + platePad * 2;
+    const appsY = plateY + plateS + 58, appsH = 40;
+    let y = appsY + appsH + 56;
+    const amountY = amount ? y : 0;
+    if (amount) y += 108;
+    const idY = y, idH = 128;
+    const warnY = idY + idH + 20, warnH = 76;
+    const footY = warnY + warnH + 48;
+    const H = Math.ceil(footY + 112 + cardY);
+
     const c = document.createElement("canvas");
-    c.width = W; c.height = H;
+    c.width = W * S; c.height = H * S;
     const ctx = c.getContext("2d");
+    ctx.scale(S, S);
+    ctx.imageSmoothingQuality = "high";
+    ctx.textBaseline = "alphabetic";
 
     // Page and card
-    ctx.fillStyle = "#f5f5f7"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#f4f4f5"; ctx.fillRect(0, 0, W, H);
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.08)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
-    roundRect(ctx, cardX, 48, cardW, H - 96, 48); ctx.fillStyle = "#fff"; ctx.fill();
-    ctx.restore();
-    ctx.save();
-    roundRect(ctx, cardX, 48, cardW, H - 96, 48); ctx.clip();
-    ctx.fillStyle = "#fc6e20"; ctx.fillRect(cardX, 48, cardW, 10);
+    ctx.shadowColor = "rgba(0,0,0,0.10)"; ctx.shadowBlur = 48 * S; ctx.shadowOffsetY = 16 * S;
+    roundRect(ctx, cardX, cardY, cardW, H - cardY * 2, 48); ctx.fillStyle = "#fff"; ctx.fill();
     ctx.restore();
 
-    // Bank header
-    let y = 130;
+    // Dark bank band with an orange rule under it
+    ctx.save();
+    roundRect(ctx, cardX, cardY, cardW, H - cardY * 2, 48); ctx.clip();
+    ctx.fillStyle = "#111214"; ctx.fillRect(cardX, cardY, cardW, bandH);
+    ctx.fillStyle = ORANGE; ctx.fillRect(cardX, cardY + bandH, cardW, 8);
+    ctx.restore();
+    const logoS = 104, logoY = cardY + (bandH - logoS) / 2;
     if (logo) {
-      roundRect(ctx, pad + 24, y - 6, 84, 84, 20); ctx.fillStyle = "#fff"; ctx.fill();
-      ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2; ctx.stroke();
-      const r = Math.min(56 / logo.width, 56 / logo.height);
-      ctx.drawImage(logo, pad + 24 + (84 - logo.width * r) / 2, y - 6 + (84 - logo.height * r) / 2, logo.width * r, logo.height * r);
+      roundRect(ctx, inner, logoY, logoS, logoS, 26); ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.save(); ctx.translate(inner + logoS / 2, logoY + logoS / 2);
+      drawFit(ctx, logo, 0, -35, 70, 70, "center");
+      ctx.restore();
     }
-    const tx = logo ? pad + 128 : pad + 24;
-    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#6e6e73"; ctx.font = `500 26px ${sans}`;
-    ctx.fillText("Credit card bill · Pay to UPI ID", tx, y + 26);
-    ctx.fillStyle = "#1d1d1f"; fitText(ctx, bank.name, cardW - (tx - cardX) - 40, `700 {px}px ${sans}`, 44);
-    ctx.fillText(bank.name, tx, y + 72);
+    const tx = logo ? inner + logoS + 32 : inner;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#a1a1aa"; ctx.font = `500 26px ${sans}`;
+    ctx.fillText("Credit card bill payment", tx, cardY + bandH / 2 - 14);
+    ctx.fillStyle = "#fff"; fitText(ctx, bank.name, cardX + cardW - 64 - tx, `700 {px}px ${head}`, 54);
+    ctx.fillText(bank.name, tx, cardY + bandH / 2 + 42);
 
-    // QR code: exact modules, integer scale, white quiet zone
-    y = qrY;
-    const qx = Math.round((W - qrPx) / 2);
-    ctx.fillStyle = "#fff"; ctx.fillRect(qx, y, qrPx, qrPx);
+    // UPI mark and scan prompt
+    drawFit(ctx, upiLogo, W / 2, upiY, 300, upiH, "center");
+    ctx.textAlign = "center";
+    ctx.fillStyle = INK; ctx.font = `650 34px ${sans}`;
+    ctx.fillText("Scan to pay with any UPI app", W / 2, scanY);
+
+    // QR plate with orange corner marks outside it
+    const px = Math.round(((W - plateS) / 2) * S) / S;
+    roundRect(ctx, px, plateY, plateS, plateS, 28); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.stroke();
+    const gap = 18, arm = 54, bx0 = px - gap, by0 = plateY - gap, bx1 = px + plateS + gap, by1 = plateY + plateS + gap;
+    ctx.strokeStyle = ORANGE; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    [[bx0, by0, 1, 1], [bx1, by0, -1, 1], [bx0, by1, 1, -1], [bx1, by1, -1, -1]].forEach(([x, yy, dx, dy]) => {
+      ctx.beginPath(); ctx.moveTo(x, yy + dy * arm); ctx.lineTo(x, yy + dy * 14);
+      ctx.quadraticCurveTo(x, yy, x + dx * 14, yy); ctx.lineTo(x + dx * arm, yy); ctx.stroke();
+    });
+
+    // UPI apps row
+    const appGap = 40, appW = apps.map(img => img ? appsH * ((img.naturalWidth || img.width) / (img.naturalHeight || img.height)) : 0);
+    const rowW = appW.reduce((a, b) => a + b, 0) + appGap * (apps.filter(Boolean).length - 1);
+    let ax = (W - rowW) / 2;
+    apps.forEach((img, i) => {
+      if (!img) return;
+      if (APPS[i][0] === "CRED") {
+        ctx.save(); roundRect(ctx, ax, appsY, appsH, appsH, 10); ctx.clip();
+        ctx.drawImage(img, ax, appsY, appsH, appsH); ctx.restore();
+      } else ctx.drawImage(img, ax, appsY, appW[i], appsH);
+      ax += appW[i] + appGap;
+    });
+
+    // Amount, when given
+    if (amount) {
+      ctx.textAlign = "center";
+      ctx.fillStyle = MUTED; ctx.font = `500 24px ${sans}`;
+      ctx.fillText("Amount", W / 2, amountY + 4);
+      ctx.fillStyle = INK; ctx.font = `700 56px ${head}`;
+      ctx.fillText(`₹${amount.toLocaleString("en-IN", { minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 })}`, W / 2, amountY + 68);
+    }
+
+    // UPI ID box
+    ctx.textAlign = "center";
+    roundRect(ctx, inner, idY, innerW, idH, 24); ctx.fillStyle = "#f4f4f5"; ctx.fill();
+    ctx.fillStyle = MUTED; ctx.font = `500 22px ${sans}`;
+    ctx.fillText("UPI ID", W / 2, idY + 42);
+    ctx.fillStyle = INK; fitText(ctx, ready, innerW - 64, `600 {px}px ${mono}`, 40);
+    ctx.fillText(ready, W / 2, idY + 96);
+
+    // Payee check
+    const warn = `Before you pay, check the payee shows ${bank.name}`;
+    roundRect(ctx, inner, warnY, innerW, warnH, 20); ctx.fillStyle = "#fff4e5"; ctx.fill();
+    ctx.fillStyle = "#9a4a06"; fitText(ctx, warn, innerW - 64, `600 {px}px ${sans}`, 25);
+    ctx.fillText(warn, W / 2, warnY + warnH / 2 + 9);
+
+    // Footer: the site's icon and wordmark, and the link
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(inner, footY); ctx.lineTo(inner + innerW, footY); ctx.stroke();
+    const iconS = 52, fy = footY + 30;
+    let fx = inner;
+    if (brandIcon) { ctx.drawImage(brandIcon, fx, fy, iconS, iconS); fx += iconS + 16; }
+    if (word) drawFit(ctx, word, fx, fy + 10, 220, 34);
+    else { ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.font = `700 38px ${sans}`; ctx.fillText("abhishek.", fx, fy + 40); }
+    ctx.textAlign = "right"; ctx.fillStyle = MUTED; ctx.font = `500 24px ${sans}`;
+    ctx.fillText(PAGE_URL.replace("https://", ""), inner + innerW, fy + 35);
+
+    // QR code: exact modules in device pixels
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const qx = Math.round((px + platePad) * S), qy = Math.round((plateY + platePad) * S);
+    ctx.fillStyle = "#fff"; ctx.fillRect(qx, qy, qrDev, qrDev);
     ctx.fillStyle = "#000";
     for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
-      if (lastQr.isDark(r, col)) ctx.fillRect(qx + (col + quiet) * scale, y + (r + quiet) * scale, scale, scale);
+      if (lastQr.isDark(r, col)) ctx.fillRect(qx + (col + quiet) * mod, qy + (r + quiet) * mod, mod, mod);
     }
-    ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2;
-    roundRect(ctx, qx - 1, y - 1, qrPx + 2, qrPx + 2, 24); ctx.stroke();
 
-    // UPI ID and amount
-    y = idY;
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#1d1d1f"; fitText(ctx, ready, cardW - 120, `600 {px}px ${mono}`, 40);
-    ctx.fillText(ready, W / 2, y);
-    const amount = parseAmount();
-    y = noteY;
-    ctx.fillStyle = "#6e6e73"; ctx.font = `500 26px ${sans}`;
-    ctx.fillText(amount ? `Amount ₹${amount.toLocaleString("en-IN", { maximumFractionDigits: 2 })} · Scan with any UPI app` : "Scan with any UPI app and check the payee name before you pay", W / 2, y);
-
-    // Footer: brand and link back to the tool
-    const fy = footY;
-    ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cardX + 48, fy); ctx.lineTo(cardX + cardW - 48, fy); ctx.stroke();
-    ctx.font = `700 40px ${sans}`;
-    const word = "abhishek", ww = ctx.measureText(word).width, dot = ctx.measureText(".").width;
-    const bx = W / 2 - (ww + dot) / 2;
-    ctx.textAlign = "left"; ctx.fillStyle = "#1d1d1f"; ctx.fillText(word, bx, fy + 62);
-    ctx.fillStyle = "#fc6e20"; ctx.fillText(".", bx + ww, fy + 62);
-    ctx.textAlign = "center"; ctx.fillStyle = "#6e6e73"; ctx.font = `500 26px ${sans}`;
-    ctx.fillText("Make your card’s UPI ID at " + PAGE_URL, W / 2, fy + 108, cardW - 80);
-
+    const blob = await new Promise(res => c.toBlob(res, "image/png"));
     const a = document.createElement("a");
     a.download = `upi-${bank.slug}.png`;
-    a.href = c.toDataURL("image/png");
+    a.href = blob ? URL.createObjectURL(blob) : c.toDataURL("image/png");
     a.click();
+    if (blob) setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     flash(els.save, "QR saved. It shows part of your card number, so keep it to yourself.");
   }
 
@@ -399,10 +513,28 @@
     flashTimer = setTimeout(() => { btn.classList.remove("is-done"); els.status.textContent = ""; }, 2600);
   }
 
-  // Keep only digits while typing; only rewrite the value when it changed, so the caret stays put.
+  // Keep only digits while typing. The mobile number shows as 98765 43210 so it's easy to check;
+  // card numbers stay unspaced, as the banks' own hints ask. The caret stays after the same digit.
+  const groupsFor = (input, n) => (input === els.mobile && n <= 10 ? [5, 5] : null);
+  const group = (d, sizes) => {
+    if (!sizes) return d;
+    const out = [];
+    let i = 0;
+    for (const size of sizes) { if (i >= d.length) break; out.push(d.slice(i, i + size)); i += size; }
+    if (i < d.length) out.push(d.slice(i));
+    return out.join(" ");
+  };
   const clean = (input, max) => () => {
-    const next = digits(input.value).slice(0, max);
-    if (next !== input.value) input.value = next;
+    const caret = input.selectionStart ?? input.value.length;
+    const before = digits(input.value.slice(0, caret)).length;
+    const d = digits(input.value).slice(0, max);
+    const next = group(d, groupsFor(input, d.length));
+    if (next !== input.value) {
+      input.value = next;
+      let pos = 0, seen = 0;
+      while (pos < next.length && seen < before) { if (/\d/.test(next[pos])) seen++; pos++; }
+      if (document.activeElement === input) input.setSelectionRange(pos, pos);
+    }
     update();
   };
   els.mobile.addEventListener("input", clean(els.mobile, 13));
@@ -419,8 +551,35 @@
   els.save.addEventListener("click", saveQr);
   els.pay.addEventListener("click", e => { if (!ready) e.preventDefault(); });
 
-  // Opening a UPI link only does something on a phone with a UPI app.
+  // Opening a UPI link only does something on a phone with a UPI app, and some apps block links
+  // opened from a web page, so it stays a secondary button under Copy UPI ID.
   if (window.matchMedia("(pointer: coarse)").matches) els.pay.hidden = false;
+
+  // Phones: once the UPI ID is complete and the slip is scrolled away, a small dock above the
+  // tab bar keeps it one tap away (copy, or jump back to the QR).
+  let slipSeen = true;
+  function syncDock() {
+    if (!els.dock) return;
+    const typing = form.contains(document.activeElement) && document.activeElement.matches("input[type=text]");
+    const on = !!ready && !slipSeen && !typing;
+    els.dock.classList.toggle("is-on", on);
+    els.dock.inert = !on;
+  }
+  if (els.dock && els.slip && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { slipSeen = e.isIntersecting; syncDock(); }, { threshold: 0.25 }).observe(els.slip);
+    els.dockCopy.addEventListener("click", async () => {
+      await copyId();
+      els.dockCopy.classList.add("is-done");
+      els.dockCopy.textContent = "Copied";
+      setTimeout(() => { els.dockCopy.classList.remove("is-done"); els.dockCopy.textContent = "Copy"; }, 2000);
+    });
+    form.addEventListener("focusin", syncDock);
+    form.addEventListener("focusout", () => setTimeout(syncDock, 0));
+    els.dockJump.addEventListener("click", () => {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      els.slip.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    });
+  }
 
   const wanted = new URLSearchParams(location.search).get("bank");
   const start = bySlug[wanted] || banks[0];
