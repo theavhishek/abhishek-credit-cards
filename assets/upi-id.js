@@ -317,8 +317,41 @@
     do { ctx.font = font.replace("{px}", px); px -= 1; } while (ctx.measureText(text).width > max && px > 14);
   }
 
+  // The site's own wordmark (the navbar SVG), as an image for the canvas.
+  function wordmarkImage(ink) {
+    const svg = document.querySelector(".wordmark .brand-logo-svg");
+    if (!svg) return Promise.resolve(null);
+    const markup = svg.outerHTML
+      .replace(/currentColor/g, ink)
+      .replace(/<svg([^>]*?)\swidth="[^"]*"/, "<svg$1")
+      .replace(/<svg([^>]*?)\sheight="[^"]*"/, "<svg$1")
+      .replace("<svg", `<svg width="4131" height="783"`);
+    return loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(markup));
+  }
+  // Draw an image into a box, keeping its shape; returns the drawn width.
+  function drawFit(ctx, img, x, y, maxW, h, align = "left") {
+    if (!img) return 0;
+    const ratio = (img.naturalWidth || img.width) / (img.naturalHeight || img.height) || 1;
+    let w = h * ratio, hh = h;
+    if (w > maxW) { w = maxW; hh = w / ratio; }
+    const dx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+    ctx.drawImage(img, dx, y + (h - hh) / 2, w, hh);
+    return w;
+  }
+
+  // Saved QR: a 4K-class PNG (3240 px wide) made to look sharp when shared on WhatsApp.
+  // The QR itself is drawn last in raw device pixels: exact modules, whole-pixel module size,
+  // a white quiet zone, and nothing on or around the code but its white plate.
+  const APPS = [
+    ["PhonePe", "/assets/upi-apps/phonepe.svg"],
+    ["Google Pay", "/assets/upi-apps/google-pay.svg"],
+    ["Paytm", "/assets/upi-apps/paytm.svg"],
+    ["CRED", "/assets/brands/cred.webp"],
+    ["BHIM", "/assets/upi-apps/bhim.svg"]
+  ];
   async function saveQr() {
     if (!ready || !lastQr) return;
+    const S = 3;
     const sans = "Geist, system-ui, -apple-system, 'Segoe UI', sans-serif";
     const head = "'Bricolage Grotesque', Geist, system-ui, sans-serif";
     const mono = "'Geist Mono', ui-monospace, Menlo, monospace";
@@ -326,36 +359,47 @@
       await Promise.all([document.fonts.load(`700 52px 'Bricolage Grotesque'`), document.fonts.load(`600 38px 'Geist Mono'`), document.fonts.load(`500 26px Geist`)]);
       await document.fonts.ready;
     } catch (e) { /* draw with fallbacks */ }
-    const logo = marks[bank.name] ? await loadImage(`/assets/bank-logos/${marks[bank.name]}`) : null;
-    const amount = parseAmount();
     const ORANGE = "#fc6e20", INK = "#18181b", MUTED = "#71717a", LINE = "#e4e4e7";
+    const [logo, upiLogo, brandIcon, word, ...apps] = await Promise.all([
+      marks[bank.name] ? loadImage(`/assets/bank-logos/${marks[bank.name]}`) : null,
+      loadImage("/assets/upi-apps/upi.svg"),
+      loadImage("/assets/brand-icon.svg"),
+      wordmarkImage(INK),
+      ...APPS.map(([, src]) => loadImage(src))
+    ]);
+    const amount = parseAmount();
 
-    // Layout, top to bottom. The QR keeps exact modules, an integer scale and a white quiet zone.
+    // Layout in 1080-wide units; everything is drawn at S×.
     const W = 1080, cardX = 48, cardY = 48, cardW = W - 96, inner = cardX + 64, innerW = cardW - 128;
     const n = lastQr.getModuleCount();
     const quiet = 4;
-    const scale = Math.floor(560 / (n + quiet * 2));
-    const qrPx = scale * (n + quiet * 2);
+    const mod = Math.floor((560 * S) / (n + quiet * 2));   // device pixels per module
+    const qrDev = mod * (n + quiet * 2);
+    const qrPx = qrDev / S;
     const bandH = 196;
-    const scanY = cardY + bandH + 76;
-    const plateY = scanY + 104, platePad = 20, plateS = qrPx + platePad * 2;
-    let y = plateY + plateS + 68;
+    const upiY = cardY + bandH + 56, upiH = 58;
+    const scanY = upiY + upiH + 52;
+    const plateY = scanY + 50, platePad = 20, plateS = qrPx + platePad * 2;
+    const appsY = plateY + plateS + 58, appsH = 40;
+    let y = appsY + appsH + 56;
     const amountY = amount ? y : 0;
     if (amount) y += 108;
     const idY = y, idH = 128;
     const warnY = idY + idH + 20, warnH = 76;
     const footY = warnY + warnH + 48;
-    const H = footY + 110 + cardY;
+    const H = Math.ceil(footY + 112 + cardY);
 
     const c = document.createElement("canvas");
-    c.width = W; c.height = H;
+    c.width = W * S; c.height = H * S;
     const ctx = c.getContext("2d");
+    ctx.scale(S, S);
+    ctx.imageSmoothingQuality = "high";
     ctx.textBaseline = "alphabetic";
 
     // Page and card
     ctx.fillStyle = "#f4f4f5"; ctx.fillRect(0, 0, W, H);
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.10)"; ctx.shadowBlur = 48; ctx.shadowOffsetY = 16;
+    ctx.shadowColor = "rgba(0,0,0,0.10)"; ctx.shadowBlur = 48 * S; ctx.shadowOffsetY = 16 * S;
     roundRect(ctx, cardX, cardY, cardW, H - cardY * 2, 48); ctx.fillStyle = "#fff"; ctx.fill();
     ctx.restore();
 
@@ -368,8 +412,9 @@
     const logoS = 104, logoY = cardY + (bandH - logoS) / 2;
     if (logo) {
       roundRect(ctx, inner, logoY, logoS, logoS, 26); ctx.fillStyle = "#fff"; ctx.fill();
-      const r = Math.min(70 / logo.width, 70 / logo.height);
-      ctx.drawImage(logo, inner + (logoS - logo.width * r) / 2, logoY + (logoS - logo.height * r) / 2, logo.width * r, logo.height * r);
+      ctx.save(); ctx.translate(inner + logoS / 2, logoY + logoS / 2);
+      drawFit(ctx, logo, 0, -35, 70, 70, "center");
+      ctx.restore();
     }
     const tx = logo ? inner + logoS + 32 : inner;
     ctx.textAlign = "left";
@@ -378,23 +423,16 @@
     ctx.fillStyle = "#fff"; fitText(ctx, bank.name, cardX + cardW - 64 - tx, `700 {px}px ${head}`, 54);
     ctx.fillText(bank.name, tx, cardY + bandH / 2 + 42);
 
-    // Scan prompt
+    // UPI mark and scan prompt
+    drawFit(ctx, upiLogo, W / 2, upiY, 300, upiH, "center");
     ctx.textAlign = "center";
     ctx.fillStyle = INK; ctx.font = `650 34px ${sans}`;
     ctx.fillText("Scan to pay with any UPI app", W / 2, scanY);
-    ctx.fillStyle = MUTED; ctx.font = `500 24px ${sans}`;
-    ctx.fillText("PhonePe  ·  Google Pay  ·  Paytm  ·  CRED  ·  BHIM", W / 2, scanY + 40);
 
-    // QR plate with orange corner marks outside it (nothing touches the code or its quiet zone)
-    const px = Math.round((W - plateS) / 2);
+    // QR plate with orange corner marks outside it
+    const px = Math.round(((W - plateS) / 2) * S) / S;
     roundRect(ctx, px, plateY, plateS, plateS, 28); ctx.fillStyle = "#fff"; ctx.fill();
     ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.stroke();
-    const qx = px + platePad, qy = plateY + platePad;
-    ctx.fillStyle = "#fff"; ctx.fillRect(qx, qy, qrPx, qrPx);
-    ctx.fillStyle = "#000";
-    for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
-      if (lastQr.isDark(r, col)) ctx.fillRect(qx + (col + quiet) * scale, qy + (r + quiet) * scale, scale, scale);
-    }
     const gap = 18, arm = 54, bx0 = px - gap, by0 = plateY - gap, bx1 = px + plateS + gap, by1 = plateY + plateS + gap;
     ctx.strokeStyle = ORANGE; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.lineJoin = "round";
     [[bx0, by0, 1, 1], [bx1, by0, -1, 1], [bx0, by1, 1, -1], [bx1, by1, -1, -1]].forEach(([x, yy, dx, dy]) => {
@@ -402,8 +440,22 @@
       ctx.quadraticCurveTo(x, yy, x + dx * 14, yy); ctx.lineTo(x + dx * arm, yy); ctx.stroke();
     });
 
+    // UPI apps row
+    const appGap = 40, appW = apps.map(img => img ? appsH * ((img.naturalWidth || img.width) / (img.naturalHeight || img.height)) : 0);
+    const rowW = appW.reduce((a, b) => a + b, 0) + appGap * (apps.filter(Boolean).length - 1);
+    let ax = (W - rowW) / 2;
+    apps.forEach((img, i) => {
+      if (!img) return;
+      if (APPS[i][0] === "CRED") {
+        ctx.save(); roundRect(ctx, ax, appsY, appsH, appsH, 10); ctx.clip();
+        ctx.drawImage(img, ax, appsY, appsH, appsH); ctx.restore();
+      } else ctx.drawImage(img, ax, appsY, appW[i], appsH);
+      ax += appW[i] + appGap;
+    });
+
     // Amount, when given
     if (amount) {
+      ctx.textAlign = "center";
       ctx.fillStyle = MUTED; ctx.font = `500 24px ${sans}`;
       ctx.fillText("Amount", W / 2, amountY + 4);
       ctx.fillStyle = INK; ctx.font = `700 56px ${head}`;
@@ -411,6 +463,7 @@
     }
 
     // UPI ID box
+    ctx.textAlign = "center";
     roundRect(ctx, inner, idY, innerW, idH, 24); ctx.fillStyle = "#f4f4f5"; ctx.fill();
     ctx.fillStyle = MUTED; ctx.font = `500 22px ${sans}`;
     ctx.fillText("UPI ID", W / 2, idY + 42);
@@ -418,26 +471,37 @@
     ctx.fillText(ready, W / 2, idY + 96);
 
     // Payee check
+    const warn = `Before you pay, check the payee shows ${bank.name}`;
     roundRect(ctx, inner, warnY, innerW, warnH, 20); ctx.fillStyle = "#fff4e5"; ctx.fill();
-    ctx.fillStyle = "#9a4a06";
-    fitText(ctx, `Before you pay, check the payee shows ${bank.name}`, innerW - 64, `600 {px}px ${sans}`, 25);
-    ctx.fillText(`Before you pay, check the payee shows ${bank.name}`, W / 2, warnY + warnH / 2 + 9);
+    ctx.fillStyle = "#9a4a06"; fitText(ctx, warn, innerW - 64, `600 {px}px ${sans}`, 25);
+    ctx.fillText(warn, W / 2, warnY + warnH / 2 + 9);
 
-    // Footer: wordmark left, link right
+    // Footer: the site's icon and wordmark, and the link
     ctx.strokeStyle = LINE; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(inner, footY); ctx.lineTo(inner + innerW, footY); ctx.stroke();
-    const fy = footY + 66;
-    ctx.textAlign = "left"; ctx.font = `700 38px ${sans}`;
-    const word = "abhishek", ww = ctx.measureText(word).width;
-    ctx.fillStyle = INK; ctx.fillText(word, inner, fy);
-    ctx.fillStyle = ORANGE; ctx.fillText(".", inner + ww, fy);
+    const iconS = 52, fy = footY + 30;
+    let fx = inner;
+    if (brandIcon) { ctx.drawImage(brandIcon, fx, fy, iconS, iconS); fx += iconS + 16; }
+    if (word) drawFit(ctx, word, fx, fy + 10, 220, 34);
+    else { ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.font = `700 38px ${sans}`; ctx.fillText("abhishek.", fx, fy + 40); }
     ctx.textAlign = "right"; ctx.fillStyle = MUTED; ctx.font = `500 24px ${sans}`;
-    ctx.fillText(PAGE_URL.replace("https://", ""), inner + innerW, fy - 6);
+    ctx.fillText(PAGE_URL.replace("https://", ""), inner + innerW, fy + 35);
 
+    // QR code: exact modules in device pixels
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const qx = Math.round((px + platePad) * S), qy = Math.round((plateY + platePad) * S);
+    ctx.fillStyle = "#fff"; ctx.fillRect(qx, qy, qrDev, qrDev);
+    ctx.fillStyle = "#000";
+    for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
+      if (lastQr.isDark(r, col)) ctx.fillRect(qx + (col + quiet) * mod, qy + (r + quiet) * mod, mod, mod);
+    }
+
+    const blob = await new Promise(res => c.toBlob(res, "image/png"));
     const a = document.createElement("a");
     a.download = `upi-${bank.slug}.png`;
-    a.href = c.toDataURL("image/png");
+    a.href = blob ? URL.createObjectURL(blob) : c.toDataURL("image/png");
     a.click();
+    if (blob) setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     flash(els.save, "QR saved. It shows part of your card number, so keep it to yourself.");
   }
 
