@@ -55,7 +55,7 @@
  *   ] },
  */
 window.DAILY_DEALS = {
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   drops: [
     // CRED Deal of the Day (gift cards), 1 Oct to 8 Dec 2026, discounts as first posted each day.
     // Source: daily CRED gift card posts on DesiDime, file Abhishek shared 8 Dec (no data for 6 Oct and 30 Oct).
@@ -896,6 +896,16 @@ window.DAILY_DEALS = {
       { brand: "Amazon Pay", discount: 1.5, value: 5000 },
     ] },
 
+    { source: "cred", date: "2026-12-26", deals: [
+      { brand: "Flipkart", discount: 3.5, value: 3000 },
+      { brand: "Amazon Prime", discount: 20, value: 1499, note: "12-month membership" },
+      { brand: "PVR INOX", discount: 22, value: 2000 },
+      { brand: "Swiggy", discount: 4, value: 2000 },
+      { brand: "District", discount: 4.5, value: 2000 },
+      { brand: "MakeMyTrip", discount: 7.5, value: 10000 },
+      { brand: "Blinkit", discount: 2.75, value: 2500 },
+      { brand: "Amazon Pay", discount: 1.5, value: 5000 },
+    ] },
     { source: "cred", date: "2026-12-25", deals: [
       { brand: "Flipkart", discount: 3.5, value: 5000 },
       { brand: "Cinepolis", discount: 29, value: 1500 },
