@@ -487,13 +487,9 @@
   els.save.addEventListener("click", saveQr);
   els.pay.addEventListener("click", e => { if (!ready) e.preventDefault(); });
 
-  // Opening a UPI link only does something on a phone with a UPI app, so there it is the main action.
-  if (window.matchMedia("(pointer: coarse)").matches) {
-    els.pay.hidden = false;
-    els.pay.classList.add("ui-main");
-    els.copy.classList.remove("ui-main");
-    els.pay.after(els.copy);
-  }
+  // Opening a UPI link only does something on a phone with a UPI app, and some apps block links
+  // opened from a web page, so it stays a secondary button under Copy UPI ID.
+  if (window.matchMedia("(pointer: coarse)").matches) els.pay.hidden = false;
 
   // Phones: once the UPI ID is complete and the slip is scrolled away, a small dock above the
   // tab bar keeps it one tap away (copy, or jump back to the QR).

@@ -381,7 +381,7 @@ html[data-theme="dark"] .ui-actions .ce-btn.ui-main.is-done { color: #0a0b0c; }
   /* Actions first, full width; QR below them (handy for saving or showing another phone). */
   .ui-slip-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .ui-actions { order: -1; grid-template-columns: 1fr 1fr; justify-items: stretch; }
-  .ui-actions .ce-btn { justify-content: center; min-height: 48px; font-size: 0.875rem; }
+  .ui-actions .ce-btn { justify-content: center; min-height: 48px; padding-inline: 10px; font-size: 0.875rem; white-space: nowrap; }
   .ui-actions .ce-btn.ui-main,
   .ui-actions .ce-status { grid-column: 1 / -1; }
   .ui-actions .ce-status { max-inline-size: none; text-align: center; }
