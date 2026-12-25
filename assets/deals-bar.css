@@ -83,14 +83,17 @@ html[data-theme="dark"] .deals-bar {
 }
 .db-time {
   display: inline-flex;
-  align-items: baseline;
+  /* Centre, not baseline: Safari puts the baseline of a clipped digit cell at its bottom edge,
+   * which dropped the "d" and the colons below the digits. Every piece is one line tall. */
+  align-items: center;
   color: var(--text);
   font-family: var(--site-mono, inherit);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
 }
-.db-digit { position: relative; display: inline-block; overflow: hidden; overflow: clip; text-align: center; }
+.db-time > [data-g] { display: flex; }
+.db-digit { position: relative; display: block; height: 1.15em; overflow: hidden; overflow: clip; text-align: center; }
 .db-digit > .db-sizer { visibility: hidden; }
 .db-digit > .db-df { position: absolute; inset: 0; display: block; }
 .db-sep { padding-inline: 1px; color: var(--db-muted); font-weight: 400; }
