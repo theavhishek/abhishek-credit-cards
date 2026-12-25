@@ -46,7 +46,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   };
   fill("checked", ui.listHTML(data, "checked", asOf));
   fill("listed", ui.listHTML(data, "listed", asOf));
-  fill("banks", ui.banksHTML(data));
+  fill("banks", ui.banksHTML(data, asOf));
   fill("updated", `<time datetime="${asOf}">${core.fmtDate(asOf)}</time>`);
   // Keep the year in titles and the page's dateModified in step with the data.
   const year = asOf.slice(0, 4);

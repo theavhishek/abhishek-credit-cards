@@ -332,3 +332,31 @@ test("16 Dec 2026 verified update: representative bookings", () => {
   // No YES Private credit BIN is assigned to one variant
   assert.ok(!by["bms-yes-yes-private-bogo"].bins && !by["bms-yes-private-prime-bogo"].bins);
 });
+
+test("card text: the note never repeats the headline, and quick facts never repeat the note", () => {
+  assert.equal(C.cardNote(offer({ kind: "bogo", capTxn: 500, benefit: "Buy 1 ticket, get 1 free, up to ₹500 off" })), "");
+  assert.equal(C.cardNote(offer({ kind: "percent", percent: 25, benefit: "25% off movie tickets, up to ₹100" })), "");
+  assert.equal(C.cardNote(offer({ kind: "bogo", capTxn: 500, benefit: "Buy 1 ticket, get 1 free at INOX, up to ₹500 off" })), "Buy 1 ticket, get 1 free at INOX, up to ₹500 off");
+  assert.equal(C.cardNote(offer({ kind: "flat", status: "listed", benefit: "Flat ₹100 off" })), "Flat ₹100 off", "a listed offer always shows its own words");
+  const free = offer({ kind: "free", freeTickets: 2, capTicket: 250, uses: { count: 1, per: "month" }, benefit: "2 free tickets a month, up to ₹250 each" });
+  assert.equal(C.quickFacts(free, C.cardNote(free)).length, 0);
+  assert.equal(C.quickFacts(free).length, 2);
+});
+
+test("nothing is lost when a card is short: every figure is still in the baked offer", () => {
+  const html = ui.listHTML(data, "checked", TODAY) + ui.listHTML(data, "listed", TODAY);
+  const text = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const items = Object.fromEntries(html.split('<li class="mo-item"').slice(1).map((h) => [h.match(/data-id="([^"]+)"/)[1], h]));
+  for (const o of data.offers.filter((x) => C.isShown(C.effectiveStatus(x, TODAY)))) {
+    const h = items[o.id];
+    const need = [o.benefit, o.terms, o.conflict, o.code, o.cinemas, o.spend?.text, C.usesText(o), o.source.url, o.end && C.fmtDate(o.end), o.minAmount && C.inr(o.minAmount), ...o.cards, ...(o.bins || []), ...(o.changes || []).map((c) => c.text)];
+    for (const n of need.filter(Boolean)) assert.ok(h.includes(text(n)), `${o.id} is missing "${n}"`);
+  }
+});
+
+test("default order: the first offers come from different banks", () => {
+  const list = C.spread(data.offers.filter((o) => C.isChecked(C.effectiveStatus(o, TODAY))), data, TODAY);
+  const first = list.slice(0, 18).map((o) => o.issuer);
+  assert.equal(new Set(first).size, first.length);
+  assert.equal(list.length, new Set(list.map((o) => o.id)).size);
+});

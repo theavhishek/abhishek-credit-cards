@@ -107,6 +107,46 @@
     }
   }
 
+  /** The offer line on a card, only when it says more than the headline already does ("" otherwise). */
+  function cardNote(o, status = o.status) {
+    const b = o.benefit;
+    if (status === "listed" || !headline(o)) return b;
+    const repeats = {
+      bogo: /^Buy 1 ticket, get 1 free(, up to ₹[\d,]+ off( a ticket)?)?$/,
+      percent: /^[\d.]+% (off( (movie )?tickets| your booking)?|instant discount on District bookings)(, up to ₹[\d,]+( a booking)?)?$/,
+      flat: /^(Flat )?₹[\d,]+ off( movie tickets)?$/,
+    }[o.kind];
+    return repeats && repeats.test(b) ? "" : b;
+  }
+  /** The conditions that decide whether an offer suits you, in a few words each, skipping any the note already states.
+   *  Everything is also listed in full under Full terms. */
+  function quickFacts(o, note = "") {
+    const cap = (n) => n != null && !note.includes(inr(n));
+    const often = /( a (month|quarter|year|billing cycle)|every (month|6 months|quarter))\b/.test(note);
+    return [
+      (o.kind === "percent" || o.kind === "cashback") && cap(o.capTxn) && `Up to ${inr(o.capTxn)} a booking`,
+      o.kind === "free" && cap(o.capTicket) && `Up to ${inr(o.capTicket)} a ticket`,
+      !often && usesText(o),
+      o.minTickets > 1 && !/\b2 or more\b/.test(note) && `${o.minTickets} tickets or more`,
+      o.minAmount && `${inr(o.minAmount)} or more`,
+      daysText(o.days) && `${daysText(o.days)} shows`,
+      daysText(o.bookDays) && `Book on ${daysText(o.bookDays)}`,
+    ].filter(Boolean);
+  }
+
+  /** Default order: each bank's best offer, then each bank's second best, and so on. Best = what it takes off a typical
+   *  booking (2 tickets at ₹250, the booking panel's starting values), then the biggest stated amount. */
+  function spread(offers, data, today) {
+    const typical = new Map(offers.map((o) => {
+      const r = evaluate(o, { price: 250, tickets: 2, platform: "", category: "movies", date: "", today });
+      return [o.id, r && r.eligible && r.instant && !o.conflict ? r.discount || 0 : -1];
+    }));
+    const best = (a, b) => typical.get(b.id) - typical.get(a.id) || !!a.spend - !!b.spend || (maxPerBooking(b) ?? -1) - (maxPerBooking(a) ?? -1) || a.id.localeCompare(b.id);
+    const seen = {};
+    return [...offers].sort(best).map((o) => [o, (seen[o.issuer] = (seen[o.issuer] || 0) + 1)])
+      .sort(([a, x], [b, y]) => x - y || best(a, b)).map(([o]) => o);
+  }
+
   function searchWords(o, data) {
     const iss = data.issuers[o.issuer] || { name: o.issuer };
     const base = [iss.name, ...(iss.aliases || []), o.cards.join(" "), o.benefit, PLATFORM_WORDS[o.platform], KIND_WORDS[o.kind] || "",
@@ -310,7 +350,7 @@
   const api = {
     KINDS, CATEGORIES, NETWORKS, STATUSES, DAY_LONG, ENDING_SOON_DAYS, INSTANT,
     inr, esc, norm, fmtDate, todayIST, addDays, weekday, effectiveStatus, isChecked, isShown, endingSoon,
-    daysText, usesText, maxPerBooking, maxPerMonth, headline, searchWords, queryTerms, binQuery, binMatch, binExact, binTooLong, evaluate, rank, validate, cardArt,
+    daysText, usesText, maxPerBooking, maxPerMonth, headline, cardNote, quickFacts, spread, searchWords, queryTerms, binQuery, binMatch, binExact, binTooLong, evaluate, rank, validate, cardArt,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MovieOffersCore = api;
