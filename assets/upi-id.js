@@ -320,79 +320,119 @@
   async function saveQr() {
     if (!ready || !lastQr) return;
     const sans = "Geist, system-ui, -apple-system, 'Segoe UI', sans-serif";
+    const head = "'Bricolage Grotesque', Geist, system-ui, sans-serif";
     const mono = "'Geist Mono', ui-monospace, Menlo, monospace";
-    try { await document.fonts.ready; } catch (e) { /* draw with fallbacks */ }
+    try {
+      await Promise.all([document.fonts.load(`700 52px 'Bricolage Grotesque'`), document.fonts.load(`600 38px 'Geist Mono'`), document.fonts.load(`500 26px Geist`)]);
+      await document.fonts.ready;
+    } catch (e) { /* draw with fallbacks */ }
     const logo = marks[bank.name] ? await loadImage(`/assets/bank-logos/${marks[bank.name]}`) : null;
+    const amount = parseAmount();
+    const ORANGE = "#fc6e20", INK = "#18181b", MUTED = "#71717a", LINE = "#e4e4e7";
 
-    const W = 1080, pad = 72, cardX = 48, cardW = W - 96;
+    // Layout, top to bottom. The QR keeps exact modules, an integer scale and a white quiet zone.
+    const W = 1080, cardX = 48, cardY = 48, cardW = W - 96, inner = cardX + 64, innerW = cardW - 128;
     const n = lastQr.getModuleCount();
     const quiet = 4;
-    const scale = Math.floor(600 / (n + quiet * 2));
+    const scale = Math.floor(560 / (n + quiet * 2));
     const qrPx = scale * (n + quiet * 2);
-    const qrY = 270, idY = qrY + qrPx + 84, noteY = idY + 52, footY = noteY + 72;
-    const H = footY + 150 + 48;
+    const bandH = 196;
+    const scanY = cardY + bandH + 76;
+    const plateY = scanY + 104, platePad = 20, plateS = qrPx + platePad * 2;
+    let y = plateY + plateS + 68;
+    const amountY = amount ? y : 0;
+    if (amount) y += 108;
+    const idY = y, idH = 128;
+    const warnY = idY + idH + 20, warnH = 76;
+    const footY = warnY + warnH + 48;
+    const H = footY + 110 + cardY;
+
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
     const ctx = c.getContext("2d");
+    ctx.textBaseline = "alphabetic";
 
     // Page and card
-    ctx.fillStyle = "#f5f5f7"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#f4f4f5"; ctx.fillRect(0, 0, W, H);
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.08)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
-    roundRect(ctx, cardX, 48, cardW, H - 96, 48); ctx.fillStyle = "#fff"; ctx.fill();
-    ctx.restore();
-    ctx.save();
-    roundRect(ctx, cardX, 48, cardW, H - 96, 48); ctx.clip();
-    ctx.fillStyle = "#fc6e20"; ctx.fillRect(cardX, 48, cardW, 10);
+    ctx.shadowColor = "rgba(0,0,0,0.10)"; ctx.shadowBlur = 48; ctx.shadowOffsetY = 16;
+    roundRect(ctx, cardX, cardY, cardW, H - cardY * 2, 48); ctx.fillStyle = "#fff"; ctx.fill();
     ctx.restore();
 
-    // Bank header
-    let y = 130;
+    // Dark bank band with an orange rule under it
+    ctx.save();
+    roundRect(ctx, cardX, cardY, cardW, H - cardY * 2, 48); ctx.clip();
+    ctx.fillStyle = "#111214"; ctx.fillRect(cardX, cardY, cardW, bandH);
+    ctx.fillStyle = ORANGE; ctx.fillRect(cardX, cardY + bandH, cardW, 8);
+    ctx.restore();
+    const logoS = 104, logoY = cardY + (bandH - logoS) / 2;
     if (logo) {
-      roundRect(ctx, pad + 24, y - 6, 84, 84, 20); ctx.fillStyle = "#fff"; ctx.fill();
-      ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2; ctx.stroke();
-      const r = Math.min(56 / logo.width, 56 / logo.height);
-      ctx.drawImage(logo, pad + 24 + (84 - logo.width * r) / 2, y - 6 + (84 - logo.height * r) / 2, logo.width * r, logo.height * r);
+      roundRect(ctx, inner, logoY, logoS, logoS, 26); ctx.fillStyle = "#fff"; ctx.fill();
+      const r = Math.min(70 / logo.width, 70 / logo.height);
+      ctx.drawImage(logo, inner + (logoS - logo.width * r) / 2, logoY + (logoS - logo.height * r) / 2, logo.width * r, logo.height * r);
     }
-    const tx = logo ? pad + 128 : pad + 24;
-    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#6e6e73"; ctx.font = `500 26px ${sans}`;
-    ctx.fillText("Credit card bill · Pay to UPI ID", tx, y + 26);
-    ctx.fillStyle = "#1d1d1f"; fitText(ctx, bank.name, cardW - (tx - cardX) - 40, `700 {px}px ${sans}`, 44);
-    ctx.fillText(bank.name, tx, y + 72);
+    const tx = logo ? inner + logoS + 32 : inner;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#a1a1aa"; ctx.font = `500 26px ${sans}`;
+    ctx.fillText("Credit card bill payment", tx, cardY + bandH / 2 - 14);
+    ctx.fillStyle = "#fff"; fitText(ctx, bank.name, cardX + cardW - 64 - tx, `700 {px}px ${head}`, 54);
+    ctx.fillText(bank.name, tx, cardY + bandH / 2 + 42);
 
-    // QR code: exact modules, integer scale, white quiet zone
-    y = qrY;
-    const qx = Math.round((W - qrPx) / 2);
-    ctx.fillStyle = "#fff"; ctx.fillRect(qx, y, qrPx, qrPx);
+    // Scan prompt
+    ctx.textAlign = "center";
+    ctx.fillStyle = INK; ctx.font = `650 34px ${sans}`;
+    ctx.fillText("Scan to pay with any UPI app", W / 2, scanY);
+    ctx.fillStyle = MUTED; ctx.font = `500 24px ${sans}`;
+    ctx.fillText("PhonePe  ·  Google Pay  ·  Paytm  ·  CRED  ·  BHIM", W / 2, scanY + 40);
+
+    // QR plate with orange corner marks outside it (nothing touches the code or its quiet zone)
+    const px = Math.round((W - plateS) / 2);
+    roundRect(ctx, px, plateY, plateS, plateS, 28); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.stroke();
+    const qx = px + platePad, qy = plateY + platePad;
+    ctx.fillStyle = "#fff"; ctx.fillRect(qx, qy, qrPx, qrPx);
     ctx.fillStyle = "#000";
     for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
-      if (lastQr.isDark(r, col)) ctx.fillRect(qx + (col + quiet) * scale, y + (r + quiet) * scale, scale, scale);
+      if (lastQr.isDark(r, col)) ctx.fillRect(qx + (col + quiet) * scale, qy + (r + quiet) * scale, scale, scale);
     }
-    ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2;
-    roundRect(ctx, qx - 1, y - 1, qrPx + 2, qrPx + 2, 24); ctx.stroke();
+    const gap = 18, arm = 54, bx0 = px - gap, by0 = plateY - gap, bx1 = px + plateS + gap, by1 = plateY + plateS + gap;
+    ctx.strokeStyle = ORANGE; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    [[bx0, by0, 1, 1], [bx1, by0, -1, 1], [bx0, by1, 1, -1], [bx1, by1, -1, -1]].forEach(([x, yy, dx, dy]) => {
+      ctx.beginPath(); ctx.moveTo(x, yy + dy * arm); ctx.lineTo(x, yy + dy * 14);
+      ctx.quadraticCurveTo(x, yy, x + dx * 14, yy); ctx.lineTo(x + dx * arm, yy); ctx.stroke();
+    });
 
-    // UPI ID and amount
-    y = idY;
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#1d1d1f"; fitText(ctx, ready, cardW - 120, `600 {px}px ${mono}`, 40);
-    ctx.fillText(ready, W / 2, y);
-    const amount = parseAmount();
-    y = noteY;
-    ctx.fillStyle = "#6e6e73"; ctx.font = `500 26px ${sans}`;
-    ctx.fillText(amount ? `Amount ₹${amount.toLocaleString("en-IN", { maximumFractionDigits: 2 })} · Scan with any UPI app` : "Scan with any UPI app and check the payee name before you pay", W / 2, y);
+    // Amount, when given
+    if (amount) {
+      ctx.fillStyle = MUTED; ctx.font = `500 24px ${sans}`;
+      ctx.fillText("Amount", W / 2, amountY + 4);
+      ctx.fillStyle = INK; ctx.font = `700 56px ${head}`;
+      ctx.fillText(`₹${amount.toLocaleString("en-IN", { minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 })}`, W / 2, amountY + 68);
+    }
 
-    // Footer: brand and link back to the tool
-    const fy = footY;
-    ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cardX + 48, fy); ctx.lineTo(cardX + cardW - 48, fy); ctx.stroke();
-    ctx.font = `700 40px ${sans}`;
-    const word = "abhishek", ww = ctx.measureText(word).width, dot = ctx.measureText(".").width;
-    const bx = W / 2 - (ww + dot) / 2;
-    ctx.textAlign = "left"; ctx.fillStyle = "#1d1d1f"; ctx.fillText(word, bx, fy + 62);
-    ctx.fillStyle = "#fc6e20"; ctx.fillText(".", bx + ww, fy + 62);
-    ctx.textAlign = "center"; ctx.fillStyle = "#6e6e73"; ctx.font = `500 26px ${sans}`;
-    ctx.fillText("Make your card’s UPI ID at " + PAGE_URL, W / 2, fy + 108, cardW - 80);
+    // UPI ID box
+    roundRect(ctx, inner, idY, innerW, idH, 24); ctx.fillStyle = "#f4f4f5"; ctx.fill();
+    ctx.fillStyle = MUTED; ctx.font = `500 22px ${sans}`;
+    ctx.fillText("UPI ID", W / 2, idY + 42);
+    ctx.fillStyle = INK; fitText(ctx, ready, innerW - 64, `600 {px}px ${mono}`, 40);
+    ctx.fillText(ready, W / 2, idY + 96);
+
+    // Payee check
+    roundRect(ctx, inner, warnY, innerW, warnH, 20); ctx.fillStyle = "#fff4e5"; ctx.fill();
+    ctx.fillStyle = "#9a4a06";
+    fitText(ctx, `Before you pay, check the payee shows ${bank.name}`, innerW - 64, `600 {px}px ${sans}`, 25);
+    ctx.fillText(`Before you pay, check the payee shows ${bank.name}`, W / 2, warnY + warnH / 2 + 9);
+
+    // Footer: wordmark left, link right
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(inner, footY); ctx.lineTo(inner + innerW, footY); ctx.stroke();
+    const fy = footY + 66;
+    ctx.textAlign = "left"; ctx.font = `700 38px ${sans}`;
+    const word = "abhishek", ww = ctx.measureText(word).width;
+    ctx.fillStyle = INK; ctx.fillText(word, inner, fy);
+    ctx.fillStyle = ORANGE; ctx.fillText(".", inner + ww, fy);
+    ctx.textAlign = "right"; ctx.fillStyle = MUTED; ctx.font = `500 24px ${sans}`;
+    ctx.fillText(PAGE_URL.replace("https://", ""), inner + innerW, fy - 6);
 
     const a = document.createElement("a");
     a.download = `upi-${bank.slug}.png`;
