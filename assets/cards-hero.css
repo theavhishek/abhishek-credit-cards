@@ -15,11 +15,7 @@
   gap: 40px;
   width: min(1180px, 100% - 2 * var(--ch-gutter));
   margin-inline: auto;
-  padding-block: 28px 72px;
-}
-/* Below the two-column layout the fanned cards can reach the screen edge. */
-@media (max-width: 959px) {
-  .ch-hero { overflow-x: clip; }
+  padding-block: 28px var(--cs-section, 72px);
 }
 
 /* ---------- The card stage ---------- */
@@ -327,13 +323,22 @@ html[data-theme="dark"] .ch-title-foil {
   font-variant-numeric: tabular-nums;
 }
 
-.legend { container-type: inline-size; }
-@container (min-width: 70rem) {
-  .legend-items { column-gap: 12px; }
-  .legend-items > span + span {
-    padding-inline-start: 10px;
-    border-inline-start: 1px solid var(--line);
+/* ---------- Narrow screens: one centred column ---------- */
+/* One column: everything sits on the centre line. The hero spans the screen, so
+   the glow behind the cards fades out instead of being cut at the text column. */
+@media (max-width: 959px) {
+  .ch-hero {
+    width: auto;
+    padding-inline: var(--ch-gutter);
+    overflow-x: clip;
+    justify-items: center;
+    text-align: center;
   }
+  .ch-stage, .ch-copy { width: 100%; }
+  /* Sized so "I actually manage." stays on one line down to 320px screens. */
+  .ch-title { max-width: none; font-size: min(var(--type-hero), 10.4vw); }
+  .ch-lead { margin-inline: auto; text-wrap: balance; }
+  .ch-actions, .ch-stats { justify-content: center; }
 }
 
 /* ---------- Wide screens: card left, copy right ---------- */
@@ -343,9 +348,15 @@ html[data-theme="dark"] .ch-title-foil {
     align-items: center;
     gap: clamp(40px, 6vw, 96px);
     min-height: min(860px, calc(100svh - 84px));
-    padding-block: 32px 80px;
+    padding-block: 32px var(--cs-section, 88px);
   }
-  .ch-stage { --cw: clamp(300px, 27vw, 372px); padding-block: 24px 0; padding-inline-start: 28px; }
+  /* The fan is 1.555 card widths across, measured from its left corner to the mirror
+     of it. The inset makes that corner meet the page's left edge, not pass it. */
+  .ch-stage {
+    --cw: clamp(272px, 26vw, 352px);
+    padding-block: 24px 0;
+    padding-inline-start: max(0px, calc(1.555 * var(--cw) - 100%));
+  }
   .ch-stats > div + div { position: relative; }
   .ch-stats > div + div::before {
     content: "";
@@ -361,13 +372,15 @@ html[data-theme="dark"] .ch-title-foil {
 
 /* ---------- Phones ---------- */
 @media (max-width: 559px) {
-  .ch-hero { gap: 32px; padding-block: 16px 56px; }
-  .ch-stage { --cw: min(262px, (100vw - 2 * var(--ch-gutter)) * 0.74); }
+  .ch-hero { gap: 28px; padding-block: 12px var(--cs-section, 64px); }
+  .ch-stage { --cw: min(232px, 62vw); gap: 18px; }
   .ch-card { transform-origin: 50% 50%; }
   .ch-card[data-pos="1"] { rotate: -5deg; translate: -10% 1.5%; }
   .ch-card[data-pos="2"] { rotate: 4.5deg; translate: 9.5% 2.5%; }
   .ch-actions .ch-btn { flex: 1 1 100%; }
-  .ch-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; }
+  .ch-lead { margin-top: 16px; }
+  .ch-actions { margin-top: 24px; }
+  .ch-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 8px; margin-top: 32px; }
   .ch-stats dt { font-size: 0.75rem; }
 }
 
