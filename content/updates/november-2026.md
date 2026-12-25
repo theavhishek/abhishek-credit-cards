@@ -52,10 +52,10 @@ November had a bit of everything: one big U-turn, two cuts I'd already written a
 | 13 Nov | **PhonePe HDFC Uno and Ultimo**: lifetime free till 31 Dec (extended from 12 Dec). [My review](/card-reviews/phonepe-hdfc-ultimo-uno-credit-card) | Offer |
 | 15 Nov | **Amex**: points no longer pooled, each basic card gets its own balance. | Devaluation |
 | 15 Nov | **Axis Bank**: Priority Pass and hotel memberships renew only if you say yes. | Change |
-| 17 Nov | **HDFC BizBlack**: rewards, 5X and milestones cut from 21 Dec. | Devaluation |
+| 17 Nov | **HDFC BizBlack**: rewards, 5X and milestones cut from 21 Dec. [My post](/updates/hdfc-bizblack-credit-card-devaluation-december-2026) | Devaluation |
 | 17 Nov | **Kotak × Zepto card** shows up in the Zepto app: 10% on Zepto. [My review](/card-reviews/kotak-zepto-credit-card) | Launch |
 | 19 Nov | **Titan SBI**: free Fastrack smart eyewear voucher if you pay the ₹2,999 joining fee. | Offer |
-| 22 Nov | **Equitas SELFE**: top-tier points now worth half (₹1 to ₹0.50). [My post](/updates/equitas-selfe-diamond-tier-point-value-cut) | Devaluation |
+| 22 Nov | **Equitas SELFE**: top-tier points now worth half (₹1 to ₹0.50). [My post](/updates/equitas-selfe-diamond-tier-point-value-cut) [Update: pushed back to 1 February 2027](/updates/equitas-credit-card-devaluation-february-2027) | Devaluation |
 
 ## 21 to 30 November
 
@@ -88,5 +88,5 @@ November had a bit of everything: one big U-turn, two cuts I'd already written a
 | 11 Dec | [ICICI](/updates/icici-credit-card-changes-december-2026) card replacement goes to ₹300 + GST |
 | 15 Dec | [ICICI](/updates/icici-credit-card-changes-december-2026) INOX and insurance perks end |
 | 15 Dec | Axis Vistara cards stop working for new spends |
-| 21 Dec | HDFC BizBlack reward changes start |
+| 21 Dec | [HDFC BizBlack](/updates/hdfc-bizblack-credit-card-devaluation-december-2026) reward changes start |
 | 31 Dec | [PhonePe HDFC](/card-reviews/phonepe-hdfc-ultimo-uno-credit-card) lifetime free offer ends (extended from 12 Dec) |
