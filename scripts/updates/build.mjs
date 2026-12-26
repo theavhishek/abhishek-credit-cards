@@ -1379,7 +1379,7 @@ ${breadcrumbHtml([["Monthly recap"]])}
   return previewise(recapNav(html));
 }
 
-// Homepage: a wide "Monthly recap" tile at the top of the What's new bento.
+// Homepage: a wide "Monthly recap" tile in the What's new bento, below Card reviews and News and offers.
 function buildHomeRecap(html) {
   const latest = recaps[0];
   if (!latest || !html.includes("<!-- recap:home:start -->")) return html;
