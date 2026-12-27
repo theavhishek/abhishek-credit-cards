@@ -154,6 +154,28 @@ Updates image. Fixed pages' preview images are set in `scripts/og/pages.mjs`
 (raise the image's `?v=` in the page when it changes); `pnpm check:og` fails
 when any image is out of date.
 
+### Social share title and scratch card
+
+`socialTitle` and `socialDescription` (optional) replace the title and description
+that WhatsApp, X, Telegram and LinkedIn show for the article; search still uses
+`seoTitle` / `seoDescription`.
+
+A promo code can sit under a scratch card. Add a `scratch:` block and put
+`{{scratch}}` on its own line in the body. The code is in the page HTML, so it
+reads without JavaScript; `assets/updates-scratch.js` lays the latex strip over it
+(keyboard: Enter reveals it), then shows a copy button.
+
+```yaml
+scratch:
+  code: TUCINFCS30POK           # required
+  brand: CIBIL                  # required; alt text when there's a logo
+  logo: /assets/updates/cibil-wordmark-white.png   # optional, white on transparent
+  tag: Premium, 12 months       # optional, top right
+  label: Scratch to reveal your code
+  revealedLabel: 30% off, tap the code to copy
+  color: "#0a8fb8"              # card metal colour (brand colour)
+```
+
 ### Fee calculator
 
 A devaluation that adds a percentage fee above a threshold can carry a slider
