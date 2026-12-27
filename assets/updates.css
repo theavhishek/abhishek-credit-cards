@@ -1546,3 +1546,74 @@ html[data-theme="dark"] .dc-row-logo { box-shadow: inset 0 1px 0 rgb(255 255 255
   .dc-day, .dc-sheet, .dc-row { border: 1px solid CanvasText; }
   .dc-dots span, .dc-row-dot { background: CanvasText; }
 }
+
+/* Scratch card over a promo code ({{scratch}} in an update body; assets/updates-scratch.js).
+   Vanilla port of the ScratchCard component Abhishek sent on 2026-12-27. */
+.up-scratch { margin: 28px 0; }
+.usc-card {
+  position: relative; width: 320px; max-width: 100%; aspect-ratio: 320 / 202; border-radius: 13px;
+  font-family: var(--site-font);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--metal), black 38%), 0 2px 0 color-mix(in oklab, var(--metal), black 55%), 0 3px 4px rgba(0,0,0,.22), 0 18px 30px -10px rgba(0,0,0,.38);
+}
+.usc-metal { position: absolute; inset: 0; isolation: isolate; overflow: hidden; border-radius: inherit; }
+.usc-metal > i { position: absolute; inset: 0; }
+.usc-base { background: linear-gradient(118deg, color-mix(in oklab, var(--metal), black 26%) 0%, var(--metal) 30%, color-mix(in oklab, var(--metal), white 11%) 52%, var(--metal) 72%, color-mix(in oklab, var(--metal), black 22%) 100%); }
+.usc-print { background: color-mix(in oklab, var(--metal), black 42%); opacity: .38; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.usc-grain { background-size: 90px 90px; mix-blend-mode: overlay; opacity: .3; }
+.usc-flake { background-size: 84px 84px; mix-blend-mode: screen; opacity: .2; }
+.usc-sheen { transform: translateX(-100%); background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.45) 50%, transparent 75%); mix-blend-mode: soft-light; }
+.usc-edge { border-radius: inherit; box-shadow: inset 0 .75px .5px rgba(255,255,255,.55), inset .75px 0 .5px rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.28), inset -.75px 0 .5px rgba(0,0,0,.16); }
+.usc-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 20px;
+  color: #fff; text-shadow: 0 .5px 1px rgba(0,0,0,.5), 0 0 7px rgba(0,0,0,.22);
+}
+.usc-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 0; }
+.usc-brand b { font-size: 20px; letter-spacing: -.01em; line-height: 1; }
+.usc-brand img { display: block; height: 28px; width: auto; filter: drop-shadow(0 .5px 1px rgba(0,0,0,.35)); }
+.usc-brand span { font-size: 12px; font-weight: 600; opacity: .9; }
+.usc-labels { display: grid; margin-bottom: 8px; font-size: 12px; line-height: 16px; font-weight: 500; }
+.usc-labels > span { grid-area: 1 / 1; transition: opacity .3s ease-out, filter .3s ease-out; }
+.usc-l1 { display: none; }
+.up-scratch.is-ready .usc-l1 { display: block; }
+.up-scratch.is-ready .usc-l2 { opacity: 0; filter: blur(3px); }
+.up-scratch[data-revealed] .usc-l1 { opacity: 0; filter: blur(3px); }
+.up-scratch[data-revealed] .usc-l2 { opacity: 1; filter: none; transition-delay: .15s; }
+.usc-strip {
+  position: relative; height: 50px; overflow: hidden; border-radius: 5px; background: #f3f2ee; color: #1b1b1b; text-shadow: none;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.28), 0 .5px 0 rgba(255,255,255,.25);
+}
+.usc-under {
+  position: absolute; inset: 0; opacity: .2;
+  background: linear-gradient(90deg, var(--metal) 5%, color-mix(in srgb, var(--metal) 40%, transparent) 14% 86%, var(--metal) 95%);
+  -webkit-mask-position: center; mask-position: center;
+}
+.usc-code { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit; outline: none; }
+.usc-text { font-family: var(--site-mono); font-size: 21px; line-height: 1; font-weight: 500; letter-spacing: .02em; white-space: nowrap; user-select: all; transition: filter .5s ease-out, opacity .5s ease-out; }
+.up-scratch.is-ready:not([data-revealed]) .usc-text { opacity: .8; filter: blur(.8px); }
+.usc-copy {
+  display: none; position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer;
+  border-radius: inherit; color: rgba(0,0,0,.45); outline: none;
+}
+.up-scratch.is-ready .usc-copy { display: block; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.up-scratch[data-revealed] .usc-copy { opacity: 1; pointer-events: auto; transition-delay: .3s; }
+.usc-copy:hover { color: rgba(0,0,0,.8); }
+.usc-copy:focus-visible { box-shadow: inset 0 0 0 2px rgba(0,0,0,.5); }
+.usc-copy > span {
+  position: absolute; top: 0; bottom: 0; right: 6px; margin: auto 0; width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 10px; transition: background-color .15s, transform .15s;
+}
+.usc-copy:hover > span { background: rgba(0,0,0,.05); }
+.usc-copy:active > span { transform: scale(.95); }
+.usc-copy svg { grid-area: 1 / 1; width: 16px; height: 16px; transition: opacity .2s ease-out, transform .2s ease-out, filter .2s ease-out; }
+.usc-copy svg + svg, .usc-copy.is-copied svg:first-child { opacity: 0; transform: scale(.5); filter: blur(2px); }
+.usc-copy.is-copied svg + svg { opacity: 1; transform: none; filter: none; }
+.usc-latex {
+  position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none;
+}
+.usc-latex:active { cursor: grabbing; }
+.usc-latex canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 .5px .4px rgba(0,0,0,.5)); }
+.usc-latex:focus-visible::after { content: ""; position: absolute; inset: 3px; border-radius: 3px; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+.up-scratch[data-revealed] .usc-latex { pointer-events: none; opacity: 0; transition: opacity .4s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .usc-labels > span, .usc-text, .usc-copy, .usc-copy svg, .up-scratch[data-revealed] .usc-latex { transition: none; }
+}

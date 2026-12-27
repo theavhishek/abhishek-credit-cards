@@ -23,6 +23,7 @@ const TOP_KEYS = new Set([
   "type", "title", "seoTitle", "summary", "seoDescription", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer", "section",
   "calculator", "limitChecker", "converter", "compare", "rewardCalc", "valueCalc", "reviews", "offers", "effective",
+  "scratch", "socialTitle", "socialDescription",
 ]);
 const EFFECTIVE_KEYS = new Set(["date", "label"]);
 const EFFECTIVE_LABEL_MAX = 70;
@@ -49,6 +50,8 @@ const VALUE_PERK_KEYS = new Set(["label", "each", "max", "value", "unit"]);
 const VALUE_MARKER = "{{value}}";
 const COMPARE_KEYS = new Set(["title", "beforeLabel", "before", "beforeAmount", "afterLabel", "after", "afterAmount", "note"]);
 const COMPARE_MARKER = "{{compare}}";
+const SCRATCH_KEYS = new Set(["code", "brand", "logo", "tag", "label", "revealedLabel", "color"]);
+const SCRATCH_MARKER = "{{scratch}}";
 const TILE_FIGURE_MAX = 6;
 const TILE_CAPTION_MAX = 20;
 
@@ -741,6 +744,22 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
         }
       }
     }
+    // Scratch card over a promo code, placed where the body has {{scratch}}.
+    let scratch = null;
+    if (d.scratch != null) {
+      const c = d.scratch;
+      if (typeof c !== "object" || Array.isArray(c)) fail(`"scratch" must be a block with a code.`);
+      else {
+        for (const k of Object.keys(c)) if (!SCRATCH_KEYS.has(k)) fail(`scratch has an unknown field "${k}".`);
+        for (const k of ["code", "brand"]) if (typeof c[k] !== "string" || !c[k].trim()) fail(`scratch.${k} is required.`);
+        if (c.color != null && !/^#[0-9a-f]{6}$/i.test(String(c.color))) fail(`scratch.color must be a hex colour like #0f8f5b.`);
+        if (c.logo != null && (typeof c.logo !== "string" || !c.logo.startsWith("/assets/"))) fail(`scratch.logo must be a path under /assets/.`);
+        scratch = { code: c.code, brand: c.brand, logo: c.logo || null, tag: c.tag || "", label: c.label || "Scratch to reveal your code", revealedLabel: c.revealedLabel || "Your code", color: c.color || "#0f8f5b" };
+      }
+    }
+    if (parsed.body.includes(SCRATCH_MARKER) && d.scratch == null) fail(`The body has ${SCRATCH_MARKER} but there's no "scratch" block.`);
+    if (d.scratch != null && !parsed.body.includes(SCRATCH_MARKER)) fail(`"scratch" is set but the body has no ${SCRATCH_MARKER} line to place it.`);
+    for (const k of ["socialTitle", "socialDescription"]) if (d[k] != null && (typeof d[k] !== "string" || !d[k].trim())) fail(`"${k}" must be text.`);
     // Rewards calculator: tax and other-spend sliders, points before and after a reward change.
     let rewardCalc = null;
     if (d.rewardCalc != null) {
@@ -875,6 +894,8 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       seoTitle: d.seoTitle || null,
       summary: d.summary,
       seoDescription: d.seoDescription || null,
+      socialTitle: d.socialTitle || null,
+      socialDescription: d.socialDescription || null,
       category: d.category,
       published: d.published,
       updated: d.updated || null,
@@ -901,6 +922,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       limitChecker,
       converter,
       compare,
+      scratch,
       rewardCalc,
       valueCalc,
       words,

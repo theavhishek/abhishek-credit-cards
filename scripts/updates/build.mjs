@@ -84,6 +84,7 @@ const assetVersions = {
   convert: hash(read("assets/updates-convert.js")),
   rewards: hash(read("assets/updates-rewards.js")),
   value: hash(read("assets/updates-value.js")),
+  scratch: hash(read("assets/updates-scratch.js")),
 };
 
 const lastChanged = (item) => item.updated || item.published;
@@ -337,6 +338,30 @@ function withOffers(item, html) {
   const cards = item.offers.map((name) => OFFER_CARDS.find((c) => c.name === name));
   const list = `<ul class="ofs-inline" aria-label="Card offers">\n${cards.map((c) => offerBanner(c, "            ")).join("\n")}\n          </ul>`;
   return html.replace("<p>{{offers}}</p>", list);
+}
+// Scratch card over a promo code, where the body has {{scratch}}. The code is in the HTML,
+// so it reads without JavaScript; assets/updates-scratch.js lays the latex strip over it.
+const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+function withScratch(item, html) {
+  const c = item.scratch;
+  if (!c) return html;
+  const card = `<figure class="up-scratch" data-code="${esc(c.code)}" style="--metal:${esc(c.color)}">
+            <div class="usc-card">
+              <div class="usc-metal" aria-hidden="true"><i class="usc-base"></i><i class="usc-print"></i><i class="usc-grain"></i><i class="usc-flake"></i><i class="usc-sheen"></i><i class="usc-edge"></i></div>
+              <div class="usc-face">
+                <div class="usc-brand">${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.brand)}" height="28">` : `<b>${esc(c.brand)}</b>`}${c.tag ? `<span>${esc(c.tag)}</span>` : ""}</div>
+                <div>
+                  <div class="usc-labels"><span class="usc-l1">${esc(c.label)}</span><span class="usc-l2">${esc(c.revealedLabel)}</span></div>
+                  <div class="usc-strip">
+                    <i class="usc-under" aria-hidden="true"></i>
+                    <div class="usc-code" tabindex="-1"><span class="usc-text">${esc(c.code)}</span><button type="button" class="usc-copy" aria-label="Copy code"><span>${COPY_ICON}${CHECK_ICON}</span></button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>`;
+  return html.replace("<p>{{scratch}}</p>", card);
 }
 // Before/after bar card, where the body has {{compare}}. Bars are sized against the larger amount.
 function withCompare(item, html) {
@@ -689,9 +714,9 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         <section class="rv-section up-prose">
-          ${withValueCalc(item, withRewardCalc(item, withCompare(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
+          ${withValueCalc(item, withRewardCalc(item, withCompare(item, withScratch(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml)))))))}
+            : item.bodyHtml))))))))}
         </section>
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>
@@ -750,8 +775,9 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
     source: item.file.replaceAll("\\", "/"),
     robots: "index, follow",
     description: esc(item.seoDescription || item.summary),
+    ogDescription: esc(item.socialDescription || item.seoDescription || item.summary),
     ogType: "article",
-    ogTitle: esc(item.title),
+    ogTitle: esc(item.socialTitle || item.title),
     canonical,
     ogImage: absolute(og.src),
     ogImageWidth: String(og.width),
@@ -768,7 +794,7 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
     main,
     coreVersion: assetVersions.core,
     lifecycleVersion: assetVersions.lifecycle,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}${item.scratch ? `  <script src="/assets/updates-scratch.js?v=${assetVersions.scratch}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }
@@ -806,6 +832,7 @@ ${breadcrumbHtml([["Updates", "/updates"], ["Archive"]])}
     robots: "noindex, follow",
     description: "Every credit card news item and offer published on avhishek.in, including offers that have ended.",
     ogType: "website",
+    ogDescription: "Every credit card news item and offer published on avhishek.in, including offers that have ended.",
     ogTitle: "Updates archive | Avhishek",
     canonical: `${SITE}/updates/archive`,
     ogImage: absolute(DEFAULT_OG.src),
@@ -1357,6 +1384,7 @@ ${breadcrumbHtml([["Monthly recap"]])}
     robots: "index, follow",
     description: "Every Indian credit card launch, devaluation, revaluation and offer of the month, on one page. A new recap on the last day of each month.",
     ogType: "website",
+    ogDescription: "Every Indian credit card launch, devaluation, revaluation and offer of the month, on one page. A new recap on the last day of each month.",
     ogTitle: "Monthly credit card recap | Avhishek",
     canonical,
     ogImage: absolute(og.src),
