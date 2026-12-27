@@ -20,6 +20,7 @@ export const UPDATES = {
   "au-kosmo-kiwi-credit-card-reward-changes-january-2027": { title: ["KOSMO goes", "up to *1%*", "rewards."], sub: "On eligible spends of ₹1,000 or more.", set: "teal", card: "au-kosmo", chip: "Revaluation, from 14 Jan 2027" },
   "axis-magnus-burgundy-atlas-changes-2027": { title: ["Up to *75%*", "fewer miles", "on Atlas."], sub: "Magnus for Burgundy gets cut too.", card: "axis-atlas" },
   "bank-minimum-balance-penalties-fy26": { title: ["Banks took", "*₹7,087 crore*", "from low balances."], sub: "Minimum balance charges in FY26.", set: "piggy" },
+  "cibil-subscription-30-percent-off-coupon": { title: ["*30%* off", "your CIBIL", "subscription."], sub: "Code TUCINFCS30POK, till 30 April 2027.", set: "score", chip: "Offer, until 30 Apr 2027" },
   "bobcard-airport-lounge-list-33": { title: ["BOBCARD’s", "lounge list is", "down to *33*."], sub: "Reports say it had 83 before.", set: "lounge" },
   "bobcard-credit-card-changes-january-2027": { title: ["Fewer points,", "new fees at", "BOBCARD."], sub: "Eterna’s milestone jumps to ₹8 lakh." },
   "equitas-credit-card-devaluation-february-2027": { title: ["Equitas cuts", "wait until", "*1 February*."], sub: "The devaluation is postponed, not cancelled." },
