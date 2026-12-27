@@ -902,6 +902,7 @@ window.DAILY_DEALS = {
       { brand: "Domino's", discount: 18, value: 1000 },
       { brand: "Decathlon", discount: 6.2, value: 2000 },
       { brand: "Blinkit", discount: 2.75, value: 2500 },
+      { brand: "Lenskart", discount: 12, value: 1000 },
       { brand: "Reliance Smart Bazaar", discount: 3.5, value: 5000 },
       { brand: "Amazon Pay", discount: 1.5, value: 10000 },
     ] },
