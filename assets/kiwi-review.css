@@ -134,3 +134,15 @@ html[data-theme="dark"] .kw-points { background: #4a1219; }
   .kw-mcc dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .kw-points dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+
+/* Calculator checks and notes (audit, 28 Dec 2026) */
+.kw-answer[data-pick="none"] { --kw-tone: var(--muted); }
+.ec-result.kw-bad { color: #b42318; font-weight: 600; }
+html[data-theme="dark"] .ec-result.kw-bad { color: #ff8a80; }
+.ec-row input[aria-invalid="true"] { color: #b42318; }
+html[data-theme="dark"] .ec-row input[aria-invalid="true"] { color: #ff8a80; }
+.ec-waiver > span { display: block; }
+.ec-waiver > span + span { margin-block-start: 6px; }
+.kw-bill .kw-small dt, .kw-bill .kw-small dd { color: var(--muted); }
+.ec-total .kw-bill .kw-small dd { font-size: var(--rv-fs-small); font-weight: 600; }
+html[data-theme="dark"] .kw-answer[data-pick="none"] { --kw-tone: var(--muted); }
