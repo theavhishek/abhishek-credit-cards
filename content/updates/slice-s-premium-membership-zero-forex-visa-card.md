@@ -41,8 +41,6 @@ video:
 
 slice started teasing slice S, its premium membership, in November. slice support confirmed it was launching soon. This is what the teaser said, with what we've learned since.
 
-{{video}}
-
 ## What slice S offers
 
 | Benefit | What slice says |

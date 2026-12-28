@@ -32,8 +32,6 @@ video:
 ---
 slice emailed super card holders today about an updated MITC (most important terms and conditions). There are four changes. I checked each one against the MITC and cardmember agreement on slice's website.
 
-{{video}}
-
 ## What's changing
 
 | Change | What it means |

@@ -339,20 +339,17 @@ function withOffers(item, html) {
   const list = `<ul class="ofs-inline" aria-label="Card offers">\n${cards.map((c) => offerBanner(c, "            ")).join("\n")}\n          </ul>`;
   return html.replace("<p>{{offers}}</p>", list);
 }
-// My YouTube video where the body has {{video}}: a local poster that loads the
+// My YouTube video, right under the title and above the image: a local poster that loads the
 // youtube-nocookie player on tap (assets/yt-facade.js). Without JS it opens YouTube.
 function videoHtml(v) {
-  return `<figure class="yt-video">
-            <a class="yt-video-play" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" data-yt="${esc(v.youtube)}" data-yt-title="${esc(v.title)}" target="_blank" rel="noopener noreferrer">
-              <img src="${esc(v.poster)}" alt="" width="${v.width}" height="${v.height}" loading="lazy" decoding="async">
-              <span class="yt-video-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path class="yt-video-btn-bg" d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z"/><path fill="#fff" d="M27 34.5 45 24 27 13.5v21Z"/></svg></span>
-              <span class="sr-only">Play video: ${esc(v.title)}</span>
-            </a>
-            <figcaption>Watch on YouTube: ${esc(v.title)}</figcaption>
-          </figure>`;
-}
-function withVideo(item, html) {
-  return item.video ? html.replace("<p>{{video}}</p>", videoHtml(item.video)) : html;
+  return `<figure class="yt-video yt-video-lead">
+      <a class="yt-video-play" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" data-yt="${esc(v.youtube)}" data-yt-title="${esc(v.title)}" target="_blank" rel="noopener noreferrer">
+        <img src="${esc(v.poster)}" alt="" width="${v.width}" height="${v.height}" loading="lazy" decoding="async">
+        <span class="yt-video-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path class="yt-video-btn-bg" d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z"/><path fill="#fff" d="M27 34.5 45 24 27 13.5v21Z"/></svg></span>
+        <span class="sr-only">Play video: ${esc(v.title)}</span>
+      </a>
+      <figcaption>Watch on YouTube: ${esc(v.title)}</figcaption>
+    </figure>`;
 }
 // Scratch card over a promo code, where the body has {{scratch}}. The code is in the HTML,
 // so it reads without JavaScript; assets/updates-scratch.js lays the latex strip over it.
@@ -723,15 +720,15 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
         </div>` : ""}
       </div>
     </header>
-    ${figure}${nextHtml}
+    ${item.video ? videoHtml(item.video) + "\n    " : ""}${figure}${nextHtml}
 
     <div class="rv-body">
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         <section class="rv-section up-prose">
-          ${withVideo(item, withValueCalc(item, withRewardCalc(item, withCompare(item, withScratch(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
+          ${withValueCalc(item, withRewardCalc(item, withCompare(item, withScratch(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml)))))))))}
+            : item.bodyHtml))))))))}
         </section>
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>

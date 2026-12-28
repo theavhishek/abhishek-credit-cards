@@ -29,3 +29,6 @@
 .yt-video-play:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .yt-video figcaption { margin-block-start: 8px; font-size: 0.8125rem; color: var(--muted); }
 @media (max-width: 640px) { .yt-video { margin: 22px 0; } }
+/* Right under the title of a post or review, above the image or calculator. */
+.yt-video-lead { max-width: 860px; margin: 32px 0 48px; }
+.up-article .yt-video-lead { margin-block-end: 0; }

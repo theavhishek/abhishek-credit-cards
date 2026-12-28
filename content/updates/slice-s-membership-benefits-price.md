@@ -48,8 +48,6 @@ video:
 ---
 slice has published a slice S page, a slice S section in its credit card agreement and MITC, and 13 help-centre FAQs on slice S atoms. It's a paid membership, a lot like Kiwi Neon: you pay a fee and get better rewards, more interest and a second card. Everything below comes from those official sources.
 
-{{video}}
-
 ## What slice confirms
 
 | Benefit | What you get |

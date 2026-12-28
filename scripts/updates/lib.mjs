@@ -53,7 +53,6 @@ const COMPARE_MARKER = "{{compare}}";
 const SCRATCH_KEYS = new Set(["code", "brand", "logo", "tag", "label", "revealedLabel", "color"]);
 const SCRATCH_MARKER = "{{scratch}}";
 const VIDEO_KEYS = new Set(["youtube", "title", "poster"]);
-const VIDEO_MARKER = "{{video}}";
 const TILE_FIGURE_MAX = 6;
 const TILE_CAPTION_MAX = 20;
 
@@ -761,7 +760,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     }
     if (parsed.body.includes(SCRATCH_MARKER) && d.scratch == null) fail(`The body has ${SCRATCH_MARKER} but there's no "scratch" block.`);
     if (d.scratch != null && !parsed.body.includes(SCRATCH_MARKER)) fail(`"scratch" is set but the body has no ${SCRATCH_MARKER} line to place it.`);
-    // My YouTube video, click-to-load (assets/yt-facade.js), placed where the body has {{video}}.
+    // My YouTube video, click-to-load (assets/yt-facade.js), shown right under the title, above the image.
     let video = null;
     if (d.video != null) {
       const v = d.video;
@@ -779,8 +778,6 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
         }
       }
     }
-    if (parsed.body.includes(VIDEO_MARKER) && d.video == null) fail(`The body has ${VIDEO_MARKER} but there's no "video" block.`);
-    if (d.video != null && !parsed.body.includes(VIDEO_MARKER)) fail(`"video" is set but the body has no ${VIDEO_MARKER} line to place it.`);
     for (const k of ["socialTitle", "socialDescription"]) if (d[k] != null && (typeof d[k] !== "string" || !d[k].trim())) fail(`"${k}" must be text.`);
     // Rewards calculator: tax and other-spend sliders, points before and after a reward change.
     let rewardCalc = null;
