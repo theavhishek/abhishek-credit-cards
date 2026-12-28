@@ -51,5 +51,6 @@ export const UPDATES = {
   "slice-s-membership-benefits-price": { title: ["slice S costs", "*₹299*", "a month."], sub: "With a zero forex Visa Signature card.", set: "purple", logo: "slice.webp" },
   "slice-s-premium-membership-zero-forex-visa-card": { title: ["slice S brings", "a *zero forex*", "Visa card."], sub: "And 5x monies on travel.", set: "purple", logo: "slice.webp" },
   "slice-super-card-mitc-changes": { title: ["slice caps", "monies at", "*2 lakh*."], sub: "A month, or 5 lakh with slice S.", set: "purple", logo: "slice.webp", card: "slice-super-card", chip: "Rewards, from 1 Feb 2027" },
+  "south-korea-visa-premium-credit-card-itr-exemption": { title: ["Korea visa,", "*no ITR*", "needed."], sub: "For Infinia, Emeralde, Aurum.", set: "hanok", logo: null, chip: "Visa news, from 4 Jan 2027" },
   "standard-chartered-simply-cash-enhanced-credit-card-2026": { title: ["Simply Cash", "is back with", "*1.67%*."], sub: "On most spends, with 16 lounge visits.", set: "teal", card: "sc-simply-cash" },
 };
