@@ -194,6 +194,7 @@ export const PAGES = [
     title: ["*1.5%* on UPI.", "Up to *5%*", "with Neon."],
     sub: "IndusInd Kiwi, lifetime free.",
     set: "kiwi",
+    card: "indusind-kiwi",
   },
   {
     file: "slice-s-membership.jpg",
