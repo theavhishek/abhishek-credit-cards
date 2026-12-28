@@ -279,7 +279,7 @@
   <!-- updates:start -->
   <url>
     <loc>https://avhishek.in/updates</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -288,6 +288,12 @@
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://avhishek.in/updates/south-korea-visa-premium-credit-card-itr-exemption</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://avhishek.in/updates/cibil-premium-subscription-30-percent-off</loc>
