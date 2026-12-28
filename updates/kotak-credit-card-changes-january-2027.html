@@ -43,7 +43,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"Happy new year from Kotak: pay ₹99 to redeem your own reward points","description":"Kotak's new year gifts from 10 January 2027 are a ₹99 + GST fee per redemption, 1% on railway and toll spends above ₹25,000 a cycle, and points taken back on purchases that got an instant discount. Ten spend types stop counting for fee waivers too.","url":"https://avhishek.in/updates/kotak-credit-card-changes-january-2027","mainEntityOfPage":"https://avhishek.in/updates/kotak-credit-card-changes-january-2027","image":"https://avhishek.in/assets/og/updates/kotak-credit-card-changes-january-2027.jpg?v=5b0c3a7c","datePublished":"2026-12-01T09:00:00+05:30","dateModified":"2026-12-03T09:00:00+05:30","inLanguage":"en-IN","articleSection":"Devaluation","author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"publisher":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"isBasedOn":["https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf","https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/KFS-Indian-Oil.pdf","https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/mitc-and-ca.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://avhishek.in/updates"},{"@type":"ListItem","position":3,"name":"Happy new year from Kotak: pay ₹99 to redeem your own reward points","item":"https://avhishek.in/updates/kotak-credit-card-changes-january-2027"}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -453,7 +453,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>

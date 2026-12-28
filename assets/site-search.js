@@ -384,3 +384,45 @@
     else if (event.key === "/" && !typing && !event.defaultPrevented && !document.getElementById("homeSearch") && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); open(); }
   });
 })();
+
+/* Day or night mode: one choice for the whole site.
+   The choice lives in localStorage (per site) and in a cookie shared by avhishek.in and
+   cards.avhishek.in, which the head script of every page reads first. This keeps the cookie
+   in step, and also updates a page restored by the Back button or open in another tab. */
+(() => {
+  const KEY = "abhishek-card-stack-theme";
+  const COOKIE = /(?:^|; )abhishek-theme=(dark|light)/;
+  const root = document.documentElement;
+  const domain = /(^|\.)avhishek\.in$/.test(location.hostname) ? "; domain=avhishek.in" : "";
+  const local = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const cookie = () => document.cookie.match(COOKIE)?.[1] || null;
+  const writeCookie = (theme) => { document.cookie = `abhishek-theme=${theme}; path=/; max-age=31536000; SameSite=Lax${domain}`; };
+  const apply = (theme) => {
+    if ((theme !== "dark" && theme !== "light") || theme === root.dataset.theme) return;
+    const dark = theme === "dark";
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+    const sw = document.querySelector("#themeSwitch");
+    if (sw) {
+      sw.checked = !dark;
+      sw.setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
+    }
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", dark ? "#0a0b0c" : "#fafafa"));
+  };
+
+  // A choice made on the other site wins (the head script already showed it); save it here too.
+  const shared = cookie();
+  if (shared) {
+    if (shared !== local()) { try { localStorage.setItem(KEY, shared); } catch {} }
+    apply(shared);
+  } else if (local() === "dark" || local() === "light") writeCookie(local());
+
+  // The switch saves to localStorage after it sets data-theme; copy that into the cookie.
+  new MutationObserver(() => {
+    const theme = root.dataset.theme;
+    if ((theme === "dark" || theme === "light") && local() === theme && cookie() !== theme) writeCookie(theme);
+  }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+  addEventListener("pageshow", (event) => { if (event.persisted) apply(cookie() || local()); });
+  addEventListener("storage", (event) => { if (event.key === KEY) apply(event.newValue); });
+})();

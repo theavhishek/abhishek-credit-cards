@@ -38,7 +38,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://avhishek.in/#website","url":"https://avhishek.in/","name":"Avhishek","description":"Free tools for credit card users in India: a bank helpline and complaint directory for 26 banks, honest card reviews, and Abhishek Meena’s own card collection.","inLanguage":"en-IN","publisher":{"@id":"https://avhishek.in/#author"}},{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about","sameAs":["https://x.com/the_avhishek","https://whatsapp.com/channel/0029VbDBLDNL7UVPt9IYC914","https://www.desidime.com/profile/the.avhishek","https://technofino.in/community/members/the-avhishek.6612/#recent-content","https://github.com/theavhishek","https://www.instagram.com/avhishek.in/","https://www.youtube.com/@avhishekin","https://t.me/avhishekin"]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -759,7 +759,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
 </body>
 </html>

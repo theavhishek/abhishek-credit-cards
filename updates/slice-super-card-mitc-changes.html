@@ -43,7 +43,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"slice super card MITC changes: monies capped at 2 lakh a month from 1 Feb 2027","description":"slice has updated the MITC of its super credit card. From 1 Feb 2027 you can earn up to 2 lakh monies a month, or 5 lakh with slice S. Pay in 3 now starts at ₹1,500, and slice S adds a Visa card and an atom-backed limit.","url":"https://avhishek.in/updates/slice-super-card-mitc-changes","mainEntityOfPage":"https://avhishek.in/updates/slice-super-card-mitc-changes","image":["https://avhishek.in/assets/og/updates/slice-super-card-mitc-changes.jpg?v=1b37b256","https://avhishek.in/assets/updates/slice-super-card-mitc-changes.jpg"],"datePublished":"2026-12-22T09:00:00+05:30","dateModified":"2026-12-22T09:00:00+05:30","inLanguage":"en-IN","articleSection":"Rewards change","author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"publisher":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"isBasedOn":["https://slice.bank.in/cc-mitc","https://slice.bank.in/cc-terms"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://avhishek.in/updates"},{"@type":"ListItem","position":3,"name":"slice super card MITC changes: monies capped at 2 lakh a month from 1 Feb 2027","item":"https://avhishek.in/updates/slice-super-card-mitc-changes"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does the slice monies cap start?","acceptedAnswer":{"@type":"Answer","text":"1 February 2027, according to slice's email. The MITC on slice's website already lists the limit."}},{"@type":"Question","name":"Does the monies cap apply if I don't have slice S?","acceptedAnswer":{"@type":"Answer","text":"Yes. Without slice S you can earn up to 2,00,000 monies a month. With an active slice S plan, the limit is 5,00,000."}},{"@type":"Question","name":"What's the minimum for Pay in 3 on the slice super card?","acceptedAnswer":{"@type":"Answer","text":"₹1,500, down from ₹2,000. The spend has to be on the super card, and your last statement must be paid in full."}}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -455,7 +455,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>

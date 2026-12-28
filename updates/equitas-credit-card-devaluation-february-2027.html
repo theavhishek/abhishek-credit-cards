@@ -43,7 +43,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"Equitas backtracks: credit card devaluation pushed to 1 February 2027","description":"Equitas Bank has postponed its credit card reward devaluation to 1 February 2027 after customer complaints. Here are the revised redemption rates for SELFE, Tiga and PowerMiles, the reward caps, and the benefit cuts coming on 1 April 2027.","url":"https://avhishek.in/updates/equitas-credit-card-devaluation-february-2027","mainEntityOfPage":"https://avhishek.in/updates/equitas-credit-card-devaluation-february-2027","image":"https://avhishek.in/assets/og/updates/equitas-credit-card-devaluation-february-2027.jpg?v=c5bd5d97","datePublished":"2026-12-04T09:00:00+05:30","dateModified":"2026-12-04T09:00:00+05:30","inLanguage":"en-IN","articleSection":"Devaluation","author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"publisher":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"isBasedOn":["https://equitas.bank.in/strapi-dev/uploads/12_b_Privilege_Program_T_and_C_30_Nov_26_78381f4ef7.pdf","https://xchange.equitas.bank.in/privileges"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://avhishek.in/updates"},{"@type":"ListItem","position":3,"name":"Equitas backtracks: credit card devaluation pushed to 1 February 2027","item":"https://avhishek.in/updates/equitas-credit-card-devaluation-february-2027"}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -458,7 +458,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>

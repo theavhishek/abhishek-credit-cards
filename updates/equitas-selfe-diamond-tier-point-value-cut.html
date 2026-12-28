@@ -43,7 +43,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"Equitas SELFE devalued: top-tier points are now worth half","description":"On the SELFE credit card, a Diamond-tier point now gets ₹0.50 on flights, hotels and vouchers, down from ₹1, and ₹0.30 as cashback, down from ₹0.50. That takes the top tier from about 10% valueback to 5%.","url":"https://avhishek.in/updates/equitas-selfe-diamond-tier-point-value-cut","mainEntityOfPage":"https://avhishek.in/updates/equitas-selfe-diamond-tier-point-value-cut","image":["https://avhishek.in/assets/og/updates/equitas-selfe-diamond-tier-point-value-cut.jpg?v=cdc6bdb1","https://avhishek.in/assets/updates/equitas-selfe-diamond-tier-point-value-cut.jpg"],"datePublished":"2026-11-22T09:00:00+05:30","dateModified":"2026-11-22T09:00:00+05:30","inLanguage":"en-IN","articleSection":"Devaluation","author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"publisher":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"isBasedOn":["https://equitas.bank.in/strapi-dev/uploads/Privilege_Program_T_and_C_19_Nov_26_6693aa8344.pdf","https://xchange.equitas.bank.in/privileges","https://equitas.bank.in/personal-banking/pay/credit-cards/selfe-credit-card"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://avhishek.in/updates"},{"@type":"ListItem","position":3,"name":"Equitas SELFE devalued: top-tier points are now worth half","item":"https://avhishek.in/updates/equitas-selfe-diamond-tier-point-value-cut"}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -447,7 +447,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>
