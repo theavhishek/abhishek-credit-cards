@@ -43,7 +43,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"Amex Membership Rewards points now transfer to Air India Maharaja Club","description":"American Express India cardholders can move Membership Rewards points to Air India Maharaja Club. Platinum, Centurion and Platinum Corporate cards get 5:2; every other Amex card gets 3:1.","url":"https://avhishek.in/updates/amex-membership-rewards-air-india-maharaja-club","mainEntityOfPage":"https://avhishek.in/updates/amex-membership-rewards-air-india-maharaja-club","image":["https://avhishek.in/assets/og/updates/amex-membership-rewards-air-india-maharaja-club.jpg?v=fc75031c","https://avhishek.in/assets/updates/amex-air-india-maharaja-club-lounge.jpg"],"datePublished":"2026-12-08T09:00:00+05:30","dateModified":"2026-12-08T09:00:00+05:30","inLanguage":"en-IN","articleSection":"Announcement","author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"publisher":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"isBasedOn":["https://www.airindia.com/in/en/maharaja-club/partner-offers/american-express.html","https://www.americanexpress.com/content/dam/amex/in/benefits/MRTermsandConditions_App.pdf"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://avhishek.in/updates"},{"@type":"ListItem","position":3,"name":"Amex Membership Rewards points now transfer to Air India Maharaja Club","item":"https://avhishek.in/updates/amex-membership-rewards-air-india-maharaja-club"}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -483,7 +483,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>

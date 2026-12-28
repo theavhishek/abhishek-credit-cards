@@ -38,7 +38,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://avhishek.in/"}, {"@type": "ListItem", "position": 2, "name": "Pay your credit card bill", "item": "https://avhishek.in/pay-credit-card-bill"}], "@id": "https://avhishek.in/pay-credit-card-bill#breadcrumbs"}, {"@type": "WebPage", "@id": "https://avhishek.in/pay-credit-card-bill#webpage", "url": "https://avhishek.in/pay-credit-card-bill", "name": "Pay your credit card bill by NEFT, IMPS or UPI", "description": "NEFT and IMPS IFSC codes, UPI ID formats and posting times for paying your credit card bill from another bank: HDFC, SBI Card, ICICI, Axis and 22 more.", "dateModified": "2026-10-13", "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "@id": "https://avhishek.in/#website", "url": "https://avhishek.in/", "name": "Avhishek"}, "breadcrumb": {"@id": "https://avhishek.in/pay-credit-card-bill#breadcrumbs"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://avhishek.in/assets/og/pay-credit-card-bill.jpg?v=3", "width": 1200, "height": 630}, "author": {"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"}}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -1564,7 +1564,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>

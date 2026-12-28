@@ -38,7 +38,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://avhishek.in/credit-card-upi-id#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Pay your credit card bill","item":"https://avhishek.in/pay-credit-card-bill"},{"@type":"ListItem","position":3,"name":"Credit card UPI ID generator","item":"https://avhishek.in/credit-card-upi-id"}]},{"@type":"WebApplication","@id":"https://avhishek.in/credit-card-upi-id#app","name":"Credit card bill UPI ID generator","url":"https://avhishek.in/credit-card-upi-id","description":"Generate a credit card bill payment UPI ID for ICICI Bank, Axis Bank, Equitas Bank, AU Bank, SBI Card, IDFC FIRST Bank and American Express, with a QR code. Private and browser-based.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en-IN","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"}},{"@type":"WebPage","@id":"https://avhishek.in/credit-card-upi-id#webpage","url":"https://avhishek.in/credit-card-upi-id","name":"Credit card bill UPI ID generator","description":"Generate a credit card bill payment UPI ID for ICICI Bank, Axis Bank, Equitas Bank, AU Bank, SBI Card, IDFC FIRST Bank and American Express, with a QR code. Private and browser-based.","dateModified":"2026-10-22","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","@id":"https://avhishek.in/#website","url":"https://avhishek.in/","name":"Avhishek"},"breadcrumb":{"@id":"https://avhishek.in/credit-card-upi-id#breadcrumbs"},"mainEntity":{"@id":"https://avhishek.in/credit-card-upi-id#app"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://avhishek.in/assets/og/credit-card-upi-id.jpg?v=2","width":1200,"height":630},"author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"}}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -514,7 +514,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script type="module">/* Hero demo shows only at 900px and wider: phones skip the download */ const ssq = matchMedia("(min-width: 900px)"); const ssLoad = () => { if (ssq.matches) { import("/assets/stageshow-demos.js?v=4"); ssq.removeEventListener("change", ssLoad); } }; ssLoad(); ssq.addEventListener("change", ssLoad);</script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>

@@ -43,7 +43,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"ICICI drops INOX and insurance perks, card replacement now costs ₹300","description":"ICICI is taking away INOX movie offers and free insurance on several cards, and losing your card or Priority Pass will now cost ₹300 + GST. The changes kick in between 25 November and 15 December 2026.","url":"https://avhishek.in/updates/icici-credit-card-changes-december-2026","mainEntityOfPage":"https://avhishek.in/updates/icici-credit-card-changes-december-2026","image":"https://avhishek.in/assets/og/updates/icici-credit-card-changes-december-2026.jpg?v=668c4758","datePublished":"2026-11-11T09:00:00+05:30","dateModified":"2026-11-11T09:00:00+05:30","inLanguage":"en-IN","articleSection":"Devaluation","author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"publisher":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"isBasedOn":["https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/credit-card-charges-updated-notice.pdf"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://avhishek.in/updates"},{"@type":"ListItem","position":3,"name":"ICICI drops INOX and insurance perks, card replacement now costs ₹300","item":"https://avhishek.in/updates/icici-credit-card-changes-december-2026"}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -443,7 +443,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>

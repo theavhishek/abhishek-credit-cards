@@ -38,7 +38,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://avhishek.in/cred-slice-deals#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Daily deals","item":"https://avhishek.in/cred-slice-deals"}]},{"@type":"CollectionPage","@id":"https://avhishek.in/cred-slice-deals#webpage","url":"https://avhishek.in/cred-slice-deals","name":"CRED Deal of the Day and slice Spark deals","description":"Today’s CRED Deal of the Day and slice Spark deals in one place, with when each one ends, plus every past deal.","dateModified":"2026-12-29","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","@id":"https://avhishek.in/#website","url":"https://avhishek.in/","name":"Avhishek"},"breadcrumb":{"@id":"https://avhishek.in/cred-slice-deals#breadcrumbs"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://avhishek.in/assets/og/deals.jpg?v=2","width":1200,"height":630},"author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"}}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -1017,7 +1017,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>
 </html>

@@ -43,7 +43,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"PNB credit card charges rise from 1 November 2026: utility fee, ₹99 redemption fee, higher late fees","description":"From 1 November 2026, PNB charges 1% on utility payments above ₹50,000 a cycle, ₹99 + GST per reward redemption, and late fees of up to ₹1,200 (was ₹750). Applies to PNB Visa and RuPay cards.","url":"https://avhishek.in/updates/pnb-credit-card-charges-revised-november-2026","mainEntityOfPage":"https://avhishek.in/updates/pnb-credit-card-charges-revised-november-2026","image":"https://avhishek.in/assets/og/updates/pnb-credit-card-charges-revised-november-2026.jpg?v=145ee039","datePublished":"2026-10-22T09:00:00+05:30","dateModified":"2026-10-22T09:00:00+05:30","inLanguage":"en-IN","articleSection":"Devaluation","author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"publisher":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"isBasedOn":["https://creditcard.pnb.bank.in/Documents/revised-charges.pdf"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://avhishek.in/updates"},{"@type":"ListItem","position":3,"name":"PNB credit card charges rise from 1 November 2026: utility fee, ₹99 redemption fee, higher late fees","item":"https://avhishek.in/updates/pnb-credit-card-charges-revised-november-2026"}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -450,7 +450,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>

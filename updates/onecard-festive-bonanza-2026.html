@@ -43,7 +43,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"OneCard Festive Bonanza gives extra 2.5% valueback on spends","description":"Selected OneCard users get an extra 2.5% valueback on total eligible spends from 25 to 31 October 2026 after a personalised spend target (₹50,000 here). Capped at 15,000 points (₹1,500), credited on 15 December 2026.","url":"https://avhishek.in/updates/onecard-festive-bonanza-2026","mainEntityOfPage":"https://avhishek.in/updates/onecard-festive-bonanza-2026","image":["https://avhishek.in/assets/og/updates/onecard-festive-bonanza-2026.jpg?v=ec879589","https://avhishek.in/assets/updates/onecard-festive-bonanza-2026-poster.png"],"datePublished":"2026-10-26T09:00:00+05:30","dateModified":"2026-10-29T09:00:00+05:30","inLanguage":"en-IN","articleSection":"Spend-based offer","author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"publisher":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"isBasedOn":["https://www.getonecard.app/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://avhishek.in/updates"},{"@type":"ListItem","position":3,"name":"OneCard Festive Bonanza gives extra 2.5% valueback on spends","item":"https://avhishek.in/updates/onecard-festive-bonanza-2026"}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -450,7 +450,7 @@
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>
-  <script src="/assets/site-search.js?v=5" defer></script>
+  <script src="/assets/site-search.js?v=6" defer></script>
   <script src="/assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>

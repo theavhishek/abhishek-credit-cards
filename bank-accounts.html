@@ -40,7 +40,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://avhishek.in/bank-accounts#webpage","url":"https://avhishek.in/bank-accounts","name":"Bank account reviews","description":"Independent bank account reviews by Abhishek Meena: savings, salary and premium banking accounts in India, with eligibility, charges and the catches.","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","@id":"https://avhishek.in/#website","url":"https://avhishek.in/","name":"Avhishek"},"breadcrumb":{"@id":"https://avhishek.in/bank-accounts#breadcrumbs"},"author":{"@type":"Person","@id":"https://avhishek.in/#author","name":"Abhishek Meena","url":"https://avhishek.in/about"},"hasPart":[{"@type":"Article","headline":"HSBC One Account Review","url":"https://avhishek.in/bank-accounts/hsbc-one"},{"@type":"Article","headline":"HSBC One vs HSBC Premier","url":"https://avhishek.in/bank-accounts/hsbc-one-vs-premier"}]},{"@type":"BreadcrumbList","@id":"https://avhishek.in/bank-accounts#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avhishek.in/"},{"@type":"ListItem","position":2,"name":"Bank Accounts","item":"https://avhishek.in/bank-accounts"}]}]}</script>
   <script>
     (() => {
-      const saved = localStorage.getItem("abhishek-card-stack-theme");
+      const saved = document.cookie.match(/(?:^|; )abhishek-theme=(dark|light)/)?.[1] || localStorage.getItem("abhishek-card-stack-theme");
       const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
     })();
@@ -399,7 +399,7 @@
   <script src="assets/follow.js?v=1" defer></script>
   <script type="module" src="assets/glass-buttons.js?v=2"></script>
   <script src="assets/motion.js?v=10" defer></script>
-  <script src="assets/site-search.js?v=5" defer></script>
+  <script src="assets/site-search.js?v=6" defer></script>
   <script src="assets/deals-bar.js?v=4" defer></script>
   <script src="/assets/offer-banners.js?v=76294f07" defer></script>
 </body>
