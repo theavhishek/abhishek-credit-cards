@@ -898,12 +898,12 @@ window.DAILY_DEALS = {
 
     { source: "cred", date: "2026-12-29", deals: [
       { brand: "Flipkart", discount: 3.5, value: 3000 },
-      { brand: "Uber", discount: 5.5, value: 1500 },
       { brand: "Croma", discount: 3.5, value: 5000 },
       { brand: "Zomato", discount: 5, value: 2000 },
       { brand: "bigbasket", discount: 3.5, value: 1000 },
       { brand: "Google Play", discount: 5, value: 1000 },
       { brand: "MakeMyTrip", discount: 7.5, value: 10000 },
+      { brand: "Amazon Shopping Voucher", discount: 3, value: 3000 },
       { brand: "Amazon Pay", discount: 1.25, value: 5000 },
     ] },
     { source: "cred", date: "2026-12-28", deals: [
