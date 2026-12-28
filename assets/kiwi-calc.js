@@ -97,8 +97,8 @@
     const neonNet = neon - fee;
     const gap = Math.round(neonNet) - Math.round(free);
 
-    results.qr.textContent = v.qr ? exact(Math.min(qrEarns * 0.015, cap)) + " a month" : "";
-    results.online.textContent = v.online ? exact(onlineEarns * 0.005) + " a month" : "";
+    results.qr.textContent = v.qr ? exact(Math.min(qrEarns * 0.015, cap)) + " back a month" : "";
+    results.online.textContent = v.online ? exact(onlineEarns * 0.005) + " back a month" : "";
     results.limit.textContent = "Cap " + exact(cap) + " a month";
     results.size.textContent = v.size < 100 ? "Earns nothing" : Math.round((Math.floor(v.size / 100) * 100 / v.size) * 1000) / 10 + "% of each earns";
 
