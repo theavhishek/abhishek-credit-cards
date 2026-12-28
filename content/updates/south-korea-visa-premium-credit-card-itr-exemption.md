@@ -10,6 +10,8 @@ published: 2026-12-28
 issuer: Korea Visa Application Center
 cards: [HDFC Infinia, ICICI Emeralde, SBI Aurum]
 tags: [south korea, korea, korea visa, korean visa, kvac, korea visa application center, short-term visa, tourist visa, visa documents, itr, income tax return, bank statement, premium credit card, hdfc infinia, infinia, icici emeralde, emeralde, sbi aurum, aurum, travel]
+image: /assets/updates/south-korea-visa-premium-credit-card-itr-exemption.jpg
+imageAlt: "South Korea short-term visa from 4 Jan 2027: skip the ITR and bank statements if you hold an HDFC Infinia, ICICI Emeralde or SBI Aurum credit card. Apply in person, give 3 months of card statements and a card copy, and pay the visa fee with the same card. The three cards are shown on the right."
 tile:
   figure: "3"
   caption: cards skip ITR
