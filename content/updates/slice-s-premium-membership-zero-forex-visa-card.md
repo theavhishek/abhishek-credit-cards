@@ -32,6 +32,10 @@ sources:
   - label: slice, slice S coming soon page
     url: https://slice.bank.in/t?c=slice-s
     kind: official
+video:
+  youtube: T2XPM7paKJ4
+  title: "slice S Review: ₹2,999 Worth It? Full Hisaab in Hindi"
+  poster: /assets/videos/slice-s-review.webp
 ---
 **Update, 12 December 2026:** slice S is now rolling out. It costs ₹299 a month or ₹2,999 a year, GST included, and the card is confirmed as Visa Signature. [Read the full breakdown](/updates/slice-s-membership-benefits-price).
 

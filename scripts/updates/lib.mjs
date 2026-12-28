@@ -23,7 +23,7 @@ const TOP_KEYS = new Set([
   "type", "title", "seoTitle", "summary", "seoDescription", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer", "section",
   "calculator", "limitChecker", "converter", "compare", "rewardCalc", "valueCalc", "reviews", "offers", "effective",
-  "scratch", "socialTitle", "socialDescription",
+  "scratch", "video", "socialTitle", "socialDescription",
 ]);
 const EFFECTIVE_KEYS = new Set(["date", "label"]);
 const EFFECTIVE_LABEL_MAX = 70;
@@ -52,6 +52,7 @@ const COMPARE_KEYS = new Set(["title", "beforeLabel", "before", "beforeAmount", 
 const COMPARE_MARKER = "{{compare}}";
 const SCRATCH_KEYS = new Set(["code", "brand", "logo", "tag", "label", "revealedLabel", "color"]);
 const SCRATCH_MARKER = "{{scratch}}";
+const VIDEO_KEYS = new Set(["youtube", "title", "poster"]);
 const TILE_FIGURE_MAX = 6;
 const TILE_CAPTION_MAX = 20;
 
@@ -759,6 +760,24 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
     }
     if (parsed.body.includes(SCRATCH_MARKER) && d.scratch == null) fail(`The body has ${SCRATCH_MARKER} but there's no "scratch" block.`);
     if (d.scratch != null && !parsed.body.includes(SCRATCH_MARKER)) fail(`"scratch" is set but the body has no ${SCRATCH_MARKER} line to place it.`);
+    // My YouTube video, click-to-load (assets/yt-facade.js), shown right under the title, above the image.
+    let video = null;
+    if (d.video != null) {
+      const v = d.video;
+      if (typeof v !== "object" || Array.isArray(v)) fail(`"video" must be a block with youtube, title and poster.`);
+      else {
+        for (const k of Object.keys(v)) if (!VIDEO_KEYS.has(k)) fail(`video has an unknown field "${k}".`);
+        if (!/^[\w-]{11}$/.test(String(v.youtube || ""))) fail(`video.youtube must be the 11-character video id, like T2XPM7paKJ4.`);
+        if (typeof v.title !== "string" || !v.title.trim()) fail(`video.title is required.`);
+        if (typeof v.poster !== "string" || !v.poster.startsWith("/assets/")) fail(`video.poster must be an image under /assets/.`);
+        else if (!fs.existsSync(path.join(ROOT, v.poster))) fail(`video.poster ${v.poster} doesn't exist.`);
+        else {
+          const size = imageSize(path.join(ROOT, v.poster));
+          if (!size) fail(`Couldn't read the size of ${v.poster}; use JPEG, PNG or WebP.`);
+          else video = { youtube: String(v.youtube), title: v.title, poster: v.poster, ...size };
+        }
+      }
+    }
     for (const k of ["socialTitle", "socialDescription"]) if (d[k] != null && (typeof d[k] !== "string" || !d[k].trim())) fail(`"${k}" must be text.`);
     // Rewards calculator: tax and other-spend sliders, points before and after a reward change.
     let rewardCalc = null;
@@ -923,6 +942,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       converter,
       compare,
       scratch,
+      video,
       rewardCalc,
       valueCalc,
       words,

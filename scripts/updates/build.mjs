@@ -339,6 +339,18 @@ function withOffers(item, html) {
   const list = `<ul class="ofs-inline" aria-label="Card offers">\n${cards.map((c) => offerBanner(c, "            ")).join("\n")}\n          </ul>`;
   return html.replace("<p>{{offers}}</p>", list);
 }
+// My YouTube video, right under the title and above the image: a local poster that loads the
+// youtube-nocookie player on tap (assets/yt-facade.js). Without JS it opens YouTube.
+function videoHtml(v) {
+  return `<figure class="yt-video yt-video-lead">
+      <a class="yt-video-play" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" data-yt="${esc(v.youtube)}" data-yt-title="${esc(v.title)}" target="_blank" rel="noopener noreferrer">
+        <img src="${esc(v.poster)}" alt="" width="${v.width}" height="${v.height}" loading="lazy" decoding="async">
+        <span class="yt-video-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path class="yt-video-btn-bg" d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z"/><path fill="#fff" d="M27 34.5 45 24 27 13.5v21Z"/></svg></span>
+        <span class="sr-only">Play video: ${esc(v.title)}</span>
+      </a>
+      <figcaption>Watch on YouTube: ${esc(v.title)}</figcaption>
+    </figure>`;
+}
 // Scratch card over a promo code, where the body has {{scratch}}. The code is in the HTML,
 // so it reads without JavaScript; assets/updates-scratch.js lays the latex strip over it.
 const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
@@ -708,7 +720,7 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
         </div>` : ""}
       </div>
     </header>
-    ${figure}${nextHtml}
+    ${item.video ? videoHtml(item.video) + "\n    " : ""}${figure}${nextHtml}
 
     <div class="rv-body">
       <article class="rv-article">
@@ -786,7 +798,7 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
     articleMeta: `  <meta property="article:published_time" content="${articleDateTime(item.published)}">\n  <meta property="article:modified_time" content="${articleDateTime(modified)}">\n`,
     title: esc(title),
     jsonld: json(graph),
-    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=20261214">\n  <link rel="stylesheet" href="/assets/follow.css?v=5">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=3">\n' + (hasXEmbed ? `  <link rel="stylesheet" href="/assets/update-x-embed.css?v=${hash(read("assets/update-x-embed.css"))}">\n` : "") + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : ""),
+    styles: '  <link rel="stylesheet" href="/assets/review-page.css?v=20261214">\n  <link rel="stylesheet" href="/assets/follow.css?v=5">\n  <link rel="stylesheet" href="/assets/breadcrumbs.css?v=3">\n' + (hasXEmbed ? `  <link rel="stylesheet" href="/assets/update-x-embed.css?v=${hash(read("assets/update-x-embed.css"))}">\n` : "") + (recapView ? `  <link rel="stylesheet" href="/assets/recap.css?v=${hash(read("assets/recap.css"))}">\n` : "") + (item.video ? `  <link rel="stylesheet" href="/assets/yt-video.css?v=${hash(read("assets/yt-video.css"))}">\n` : ""),
     cssVersion: assetVersions.css,
     bodyClass: "reviews-page up-page",
     skipTarget: "article",
@@ -794,7 +806,7 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
     main,
     coreVersion: assetVersions.core,
     lifecycleVersion: assetVersions.lifecycle,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}${item.scratch ? `  <script src="/assets/updates-scratch.js?v=${assetVersions.scratch}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}${item.scratch ? `  <script src="/assets/updates-scratch.js?v=${assetVersions.scratch}" defer></script>\n` : ""}${item.video ? `  <script src="/assets/yt-facade.js?v=${hash(read("assets/yt-facade.js"))}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }
