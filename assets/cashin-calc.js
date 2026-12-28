@@ -1,7 +1,7 @@
 // IndusInd Cashin vs Cashin Plus: cashback for one statement cycle on both cards, side by side.
 // From IndusInd's product pages (checked 24 Dec 2026): 5% online (e-commerce), 2% UPI Scan & Pay,
 // 1% in-store (POS). One total cap a statement cycle: ₹500 on Cashin, ₹1,000 on Cashin Plus.
-// Renewal fee (product value charts): Cashin ₹499, waived above ₹2.5 lakh a year; Plus ₹1,499,
+// Renewal fee (product value charts): Cashin ₹499, waived at ₹2.5 lakh or more a year (MITC); Plus ₹1,499,
 // waived at ₹5 lakh in the anniversary year. 18% GST on fees.
 // Forex markup: 0% on Plus (product page); Cashin isn't named in the MITC, whose rate for
 // "all other cards" is 3.5% + GST. Spends abroad aren't counted for cashback: IndusInd doesn't say.
@@ -56,7 +56,7 @@
     for (const [k, c] of Object.entries(CARDS)) {
       const cashback = Math.min(raw, c.cap);
       const forex = v.intl * c.forex;
-      const waived = k === "cashin" ? spendYear > c.waiver : spendYear >= c.waiver;
+      const waived = spendYear >= c.waiver;
       const extras = k === "plus" && movies.checked ? MOVIES_YEAR : 0;
       const year = (cashback - forex) * 12 + extras - (waived ? 0 : c.fee);
       out[k] = { cashback, forex, waived, year };
