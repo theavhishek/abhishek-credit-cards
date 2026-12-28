@@ -8,6 +8,7 @@ socialTitle: "CIBIL Premium for ₹1,049.50 – New 30% OFF Coupon Code"
 socialDescription: "Save 30% on your annual CIBIL Premium subscription with a new coupon code shared through Raj Shamani's podcast featuring TransUnion CIBIL CEO Bhavesh Jain."
 category: limited
 published: 2026-12-27
+updated: 2026-12-28
 issuer: TransUnion CIBIL
 merchant: CIBIL
 tags: [CIBIL coupon code, CIBIL discount code 2026, CIBIL subscription offer, CIBIL Premium coupon code, CIBIL 30% off promo code, CIBIL coupon code 2027, CIBIL annual subscription discount, cibil score, credit report, TUCINFCS30POK, TUCINFCR30HAG, raj shamani, bhavesh jain]
@@ -26,7 +27,7 @@ scratch:
 offer:
   value: 30% off CIBIL Premium (12 months)
   ends: 2027-04-30
-  eligibility: Anyone buying CIBIL Premium on myscore.cibil.com
+  eligibility: New buyers, and existing Premium members extending their plan, on myscore.cibil.com
   link: https://myscore.cibil.com
   terms: https://myscore.cibil.com/CreditView/creditInformationLegalTerms_NewUX.page?enterprise=CIBIL
   verified: 2026-12-27
@@ -46,14 +47,25 @@ The code came out with the 26 December 2026 episode of Figuring Out, where Bhave
 
 {{scratch}}
 
+## What you get with Premium
+
+- Daily CIBIL score and report refresh
+- 24×7 credit monitoring
+- Instant alerts for credit enquiries, changes in credit utilisation and other credit profile updates
+- Score simulator
+- Historical score tracking
+- Score comparison with other users
+
 ## How to use it
 
 1. Open [myscore.cibil.com](https://myscore.cibil.com) and pick Premium for 12 months.
 2. Paste the code under "Enter discount code".
 3. Wait for "Discount code successfully applied!" before you pay.
 
+Already a Premium member? You can use the code too and extend your plan.
+
 Run a business? The same episode has a separate code, TUCINFCR30HAG, for CIBIL Rank, the credit rank CIBIL gives companies. The one above is for your personal score.
 
 ## What I'd do
 
-Every credit bureau has to give you one full report free each year, and plenty of apps show your score for nothing. Premium makes sense only if you want to watch your report closely for a while, say in the months before a home loan or a big card application. If that's you, this is the cheapest way in until the end of April.
+If these features are useful to you, go for the membership. Personally, I find it worth paying for, and this code is the cheapest way in until the end of April.
