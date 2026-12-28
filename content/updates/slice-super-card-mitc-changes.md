@@ -25,8 +25,14 @@ sources:
   - label: slice, Cardmember Agreement, slice S Services section
     url: https://slice.bank.in/cc-terms
     kind: official
+video:
+  youtube: T2XPM7paKJ4
+  title: "slice S Review: ₹2,999 Worth It? Full Hisaab in Hindi"
+  poster: /assets/videos/slice-s-review.webp
 ---
 slice emailed super card holders today about an updated MITC (most important terms and conditions). There are four changes. I checked each one against the MITC and cardmember agreement on slice's website.
+
+{{video}}
 
 ## What's changing
 
