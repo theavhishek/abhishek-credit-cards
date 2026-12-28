@@ -144,6 +144,7 @@ const shortName = (p) => ({
   "bobcard-cashback-credit-card":"BOBCARD Cashback",
   "indusind-cashin-cashin-plus-credit-card":"IndusInd Cashin and Cashin Plus",
   "slice-s-membership":"slice S membership",
+  "indusind-kiwi-credit-card":"IndusInd Kiwi",
   "hsbc-one":"HSBC One account",
   "hsbc-one-vs-premier":"HSBC One vs Premier"
 }[p.id] || p.title.replace(/ Credit Card$/," Card"));

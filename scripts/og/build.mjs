@@ -92,6 +92,7 @@ const SETS = {
   score: { z: 1.6, x: -600, y: -18, at: [890, 507], veil: ["4,22,14", 0.62], accent: "#ffd27a", dot: "#ffd27a" }, // credit score room: gauge on the wall, plinth by a lit arch
   hanok: { z: 1, x: 0, y: -10, at: [799, 300], veil: ["6,10,30", 0.55], accent: "#ffcf87", dot: "#ffcf87" }, // Korean hanok room at night: lit paper doors over a city, plinth, passport on a side table
   graphite: { z: 1.3, x: -278, y: 0, veil: ["16,13,11", 0.5], accent: "#ffb45e", dot: "#fc6e20" },
+  kiwi: { z: 1, x: 0, y: 0, at: [840, 464], veil: ["12,10,4", 0.72], accent: "#c8f57d", dot: "#a3d63a" }, // fruit shop with kiwis and a UPI QR standee, plinth on the counter
 };
 // For posts without a "set" of their own.
 const CATEGORY_SET = { devaluation: "black", revaluation: "teal", launch: "purple", cashback: "burgundy", "spend-offer": "blue", announcement: "graphite", banking: "burgundy", recap: "graphite" };

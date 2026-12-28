@@ -9,6 +9,25 @@ export type BlogPost = {
 export const blogCategories = ["Cashback","Launched","Pre-launch","Guide"];
 export const blogPosts: BlogPost[] = [
   {
+    "id": "indusind-kiwi-credit-card",
+    "title": "IndusInd Bank Kiwi Credit Card",
+    "excerpt": "Kiwi’s newest card, now issued by IndusInd Bank. It’s lifetime free and built for UPI: 1.5% back when you scan a shop’s QR in the Kiwi app, up to 5% with the paid Neon membership, and IndusInd points when you pay…",
+    "category": "Cashback",
+    "date": "2026-12-28",
+    "readTime": 6,
+    "author": {
+      "name": "Abhishek Meena",
+      "role": "Independent card reviewer",
+      "avatar": "/assets/abhishek-face-96.jpg"
+    },
+    "image": {
+      "src": "/assets/reviews/indusind-kiwi-credit-card.jpg",
+      "alt": "IndusInd Bank Kiwi credit card",
+      "srcset": "/assets/reviews/indusind-kiwi-credit-card-800.webp 800w, /assets/reviews/indusind-kiwi-credit-card-1200.webp 1200w, /assets/reviews/indusind-kiwi-credit-card.jpg 1600w"
+    },
+    "featured": false
+  },
+  {
     "id": "slice-s-membership",
     "title": "slice S Membership",
     "excerpt": "slice’s paid plan gives more interest on atoms, a zero forex Visa card, and extra monies on travel and autopay. See if that pays back the fee.",

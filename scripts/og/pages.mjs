@@ -187,6 +187,16 @@ export const PAGES = [
     card: "hdfc-pixel-times",
   },
   {
+    file: "indusind-kiwi-credit-card.jpg",
+    alt: "IndusInd Bank Kiwi RuPay credit card review by Abhishek Meena: lifetime free, 1.5% on UPI Scan and Pay, up to 5% with Kiwi Neon",
+    chip: "Card review",
+    logo: "indb.svg",
+    title: ["*1.5%* on UPI.", "Up to *5%*", "with Neon."],
+    sub: "IndusInd Kiwi, lifetime free.",
+    set: "kiwi",
+    card: "indusind-kiwi",
+  },
+  {
     file: "slice-s-membership.jpg",
     alt: "slice S membership review by Abhishek Meena: ₹2,999 a year for 6.9% on atom, a Visa card and 5X travel monies. Worth it?",
     chip: "Membership review",
