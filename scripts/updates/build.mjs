@@ -1095,6 +1095,8 @@ const RECAP_LOGOS = [
   [/standard chartered/i, "/assets/bank-logos/scbl.svg", "SC Bank"],
   [/scapia/i, "/assets/bank-logos/scapia.webp", "Scapia"],
   [/rupay/i, "/assets/bank-logos/rupay.svg", "RuPay"],
+  [/indigo/i, "/assets/bank-logos/indigo.png", "IndiGo"],
+  [/ixigo/i, "/assets/bank-logos/ixigo.png", "ixigo"],
 ];
 function recapLogo(name) {
   const hit = RECAP_LOGOS.find(([re]) => re.test(name));
