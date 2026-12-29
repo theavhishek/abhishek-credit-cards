@@ -1069,6 +1069,8 @@ function recapNav(html) {
 }
 
 
+// A month can have its own card wall (assets/recap/<slug>-wall.webp, cards from that month's news); otherwise the shared one.
+const recapWall = (item) => fs.existsSync(path.join(ROOT, `assets/recap/${item.slug}-wall.webp`)) ? `/assets/recap/${item.slug}-wall.webp` : "/assets/recap-wall.webp";
 /* Recap article: the Markdown tables become a filterable timeline, highlight cards and a countdown list. */
 // The third value is the short name on the "Find your bank" buttons.
 const RECAP_LOGOS = [
@@ -1259,7 +1261,7 @@ ${list.join("\n")}
   return `<main id="article" class="up rc rc-art" tabindex="-1">
 ${breadcrumbHtml([["Monthly recap", "/recap"], [month]])}
     <header class="rc-hero">
-      <span class="rc-hero-art" aria-hidden="true"><img src="/assets/recap-wall.webp" alt="" width="1520" height="800" fetchpriority="high" decoding="async"></span>
+      <span class="rc-hero-art" aria-hidden="true"><img src="${recapWall(item)}" alt="" width="1520" height="800" fetchpriority="high" decoding="async"></span>
       <h1>${restOfTitle ? `<span class="rc-hero-month">${esc(monthWord)} <span class="rc-foil">${esc(month.split(" ")[1] || "")}</span></span> <span class="rc-hero-rest">${esc(restOfTitle)}</span>` : esc(item.title)}</h1>
       ${lead ? `<p class="rc-hero-lead">${inline(lead)}</p>` : ""}
       <div class="rc-hero-foot">
@@ -1324,7 +1326,7 @@ function buildRecapHub() {
     const nextIso = next ? recapIso(next.out.replace(/^(\d+ [A-Za-z]{3}).*/, "$1"), latest) : "";
     body = `<div class="rc-feature${coming.length && next ? "" : " is-single"}">
       <article class="rc-poster" aria-labelledby="rc-latest-title">
-        <span class="rc-poster-art" aria-hidden="true"><img src="/assets/recap-wall.webp" alt="" width="1520" height="800" fetchpriority="high" decoding="async"></span>
+        <span class="rc-poster-art" aria-hidden="true"><img src="${recapWall(latest)}" alt="" width="1520" height="800" fetchpriority="high" decoding="async"></span>
         <h2 id="rc-latest-title" class="rc-poster-title">${esc(monthWord)} <span class="rc-foil">${esc(month.split(" ")[1] || "")}</span></h2>
         <p class="rc-poster-sub"><strong>${stats.total} changes</strong> in Indian credit cards</p>
         ${recapCountsHtml(stats, href)}${highlights.length ? `
