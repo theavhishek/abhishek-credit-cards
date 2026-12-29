@@ -1072,6 +1072,8 @@ function recapNav(html) {
 /* Recap article: the Markdown tables become a filterable timeline, highlight cards and a countdown list. */
 // The third value is the short name on the "Find your bank" buttons.
 const RECAP_LOGOS = [
+  [/south korea|korea visa/i, "/assets/bank-logos/south-korea.svg", "South Korea"],
+  [/\bcibil\b/i, "/assets/brands/cibil.webp", "CIBIL"],
   [/amex|american express/i, "/assets/bank-logos/americanexpress.svg", "Amex"],
   [/amazon pay/i, "/assets/email/brands/amazon-pay.png", "Amazon"],
   [/flipkart/i, "/assets/email/brands/flipkart.png", "Flipkart"],
