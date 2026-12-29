@@ -40,6 +40,7 @@ export const UPDATES = {
   "instinct-ai-whatsapp-india-december-14": { title: ["Instinct AI", "leaves", "WhatsApp."], sub: "In India, from 14 December.", set: "graphite" },
   "ixigo-yatra-online-acquisition": { title: ["ixigo is", "buying", "Yatra."], sub: "A deal worth up to ₹1,408 crore.", set: "orange" },
   "kotak-credit-card-changes-january-2027": { title: ["Pay *₹99* to", "redeem your", "own points."], sub: "Kotak’s new year gift, plus GST.", card: "kotak-cashback-plus", chip: "Devaluation, from 10 Jan 2027" },
+  "december-2026": { title: ["Everything", "that changed in", "*December*."], sub: "Credit card recap, 2026.", set: "newsroom", logo: null, chip: "Monthly recap" },
   "november-2026": { title: ["Everything", "that changed in", "*November*."], sub: "Credit card recap, 2026.", set: "graphite", logo: null, chip: "Monthly recap" },
   "onecard-festive-bonanza-2026": { title: ["An extra *2.5%*", "back from", "OneCard."], sub: "For selected users only.", set: "diyas", chip: "Offer, 25–31 Oct 2026" },
   "pnb-christmas-bonus-reward-points": { title: ["PNB changed", "its Christmas", "offer midway."], sub: "Needs one ₹10,000 transaction.", set: "christmas" },

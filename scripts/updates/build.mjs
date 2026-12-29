@@ -1072,6 +1072,11 @@ function recapNav(html) {
 /* Recap article: the Markdown tables become a filterable timeline, highlight cards and a countdown list. */
 // The third value is the short name on the "Find your bank" buttons.
 const RECAP_LOGOS = [
+  [/south korea|korea visa/i, "/assets/bank-logos/south-korea.svg", "South Korea"],
+  [/\bcibil\b/i, "/assets/brands/cibil.webp", "CIBIL"],
+  [/\brbi\b|reserve bank/i, "/assets/bank-logos/rbi.png", "RBI"],
+  [/instinct/i, "/assets/updates/instinct-ai-whatsapp-india.png", "Instinct AI"],
+  [/^banks$/i, "/assets/bank-logos/banks.svg", "Banks"],
   [/amex|american express/i, "/assets/bank-logos/americanexpress.svg", "Amex"],
   [/amazon pay/i, "/assets/email/brands/amazon-pay.png", "Amazon"],
   [/flipkart/i, "/assets/email/brands/flipkart.png", "Flipkart"],
@@ -1095,6 +1100,8 @@ const RECAP_LOGOS = [
   [/standard chartered/i, "/assets/bank-logos/scbl.svg", "SC Bank"],
   [/scapia/i, "/assets/bank-logos/scapia.webp", "Scapia"],
   [/rupay/i, "/assets/bank-logos/rupay.svg", "RuPay"],
+  [/indigo/i, "/assets/bank-logos/indigo.png", "IndiGo"],
+  [/ixigo/i, "/assets/bank-logos/ixigo.png", "ixigo"],
 ];
 function recapLogo(name) {
   const hit = RECAP_LOGOS.find(([re]) => re.test(name));
