@@ -93,7 +93,7 @@ December was the month banks sent their new year gifts early: big cuts from Axis
 
 | | Who | Why |
 |---|---|---|
-| **Best news** | AU KOSMO (Kiwi) | Rewards double to 1% while most banks cut |
+| **Best news** | HSBC | Apple Pay arrives on its Visa and Mastercard credit cards |
 | **Worst cut** | Axis Bank | Up to 75% fewer miles on its two travel cards |
 | **Biggest mess** | Equitas | Announced a cut, then pushed it to 1 Feb after complaints |
 | **Card to watch** | IndusInd Cashin | 5% online, 2% on UPI and 1% in shops |
