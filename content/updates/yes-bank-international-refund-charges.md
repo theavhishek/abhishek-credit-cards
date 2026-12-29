@@ -7,6 +7,7 @@ seoDescription: "YES BANK credit cards: from 1 Feb 2027 forex markup + GST is no
 category: devaluation
 confirmation: official
 published: 2026-12-29
+updated: 2026-12-29
 effective:
   - date: 2027-02-01
     label: "Forex markup kept + 1% fee on international refunds"
@@ -23,6 +24,21 @@ imageAlt: "YES BANK notice: Update to International Refund Transaction Charges o
 sources:
   - label: YES BANK, Update to International Refund Transaction Charges (notice, PDF)
     url: https://res.custcom.yes.bank.in/res/yesbank_mid_prod1/HTML_Group_2_All_Final.pdf
+    kind: official
+  - label: Axis Bank, credit cards MITC (page 23, refund fee)
+    url: https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf#page=23
+    kind: official
+  - label: ICICI Bank, credit cards MITC (page 10, refund mark-up)
+    url: https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf#page=10
+    kind: official
+  - label: SBI Card, Most Important Terms and Conditions
+    url: https://www.sbicard.com/en/most-important-terms-and-conditions.page
+    kind: official
+  - label: Federal Bank, Edge credit card MITC (page 9)
+    url: https://www.federal.bank.in/documents/d/guest/edge-mitc-23032026#page=9
+    kind: official
+  - label: CSB Bank, Edge RuPay credit card MITC (page 8)
+    url: https://www.csb.bank.in/pdf/Edge_CSB_Bank_RuPay_Credit_Card-MITC.pdf#page=8
     kind: official
 ---
 YES BANK will now charge you for getting a refund on an international transaction. Its notice to cardholders says the change starts on **1 February 2027** and covers YES BANK credit cards.
@@ -45,6 +61,30 @@ Say you book a ₹1 lakh hotel or flight abroad on a card with a 3.5% forex mark
 | **Total you lose** | **₹5,310 (5.31%)** |
 
 That's ₹5,310 gone even after a full refund, before any exchange rate movement between the spend and the refund. On a card with a lower markup the first line shrinks, but the 1% + GST refund fee applies on every international refund.
+
+## YES BANK isn't the only one
+
+After reading YES BANK's notice, I went back to the MITCs of other banks. Honestly, it's worse than I thought. Most of us assume a refund means you get your money back. In the fine print, it often doesn't.
+
+| Bank | Forex markup on a refund | Extra refund fee |
+|---|---|---|
+| **YES BANK** | Kept (from 1 Feb 2027) | 1% + GST |
+| **Axis Bank** | Not stated | 3.5%, if you start the refund |
+| **ICICI Bank** | Not stated | 3.5%, if you start the refund |
+| **SBI Card** | Kept | Not stated |
+| **Federal Bank Edge** | Kept | Not stated |
+| **CSB Bank Edge RuPay** | Kept | Not stated |
+
+- **Axis Bank** (MITC, page 23): a refund of a foreign transaction "initiated by the customer" attracts an additional 3.5% fee.
+- **ICICI Bank** (MITC, page 10): a customer-initiated refund on a foreign currency transaction attracts a 3.5% mark-up fee. ICICI also charges a DCC fee on such refunds.
+- **SBI Card**: its MITC says the foreign currency transaction fee, and the DCC markup, are not reversed on refunds.
+- **Federal Bank Edge and CSB Bank Edge RuPay**: if a transaction is *reversed*, the markup and GST come back. If it's *refunded*, you only get the transaction amount, in rupees at the refund day's rate.
+
+So on Axis or ICICI, cancel a ₹1 lakh foreign hotel booking yourself and the refund alone can cost ₹3,500. Their MITCs don't say clearly whether the original markup also stays, so I'm not adding the two together. YES BANK is the only one that spells out both charges.
+
+Think about it. You cancel on time, the hotel refunds every rupee, and the bank still keeps a cut for "processing" money it never lost. That's not a service charge, it's a penalty for changing your plans.
+
+Zero-forex and premium cards can have their own rules, so check your card's MITC before you book.
 
 ## What I'd do
 
