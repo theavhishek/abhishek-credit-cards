@@ -666,56 +666,28 @@ html[data-theme="dark"] .sp-verified.sp-date-pill { --pill-bg: #111113; --pill-e
 .sp-kit-sources { margin-top: 18px !important; color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) { .sp-kit-item > summary::after { transition: none; } }
 
-/* ---------- RBI Ombudsman video (click to load YouTube) ---------- */
-.sp-video-frame {
-  position: relative;
-  width: min(340px, 100%);
-  margin-top: 28px;
-  aspect-ratio: 9 / 16;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--surface-muted);
+/* ---------- RBI Ombudsman video (click to load YouTube, assets/yt-video.css) ----------
+   Text on the left, a big 16:9 video card on the right; stacked on phones. */
+.sp-video .sp-video-card {
+  margin: 28px 0 0;
+  padding: 18px;
   border: 1px solid var(--line);
+  border-radius: calc(var(--radius-lg) + 8px);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
-.sp-video-play,
-.sp-video-frame iframe {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.sp-video-play img { width: 100%; height: 100%; object-fit: cover; }
-.sp-video-btn {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  width: 68px;
-  height: 48px;
-  translate: -50% -50%;
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.3));
-}
-.sp-video-btn svg { display: block; width: 100%; height: 100%; }
-.sp-video-btn-bg { fill: #ff0000; transition: fill 0.2s var(--ease); }
-@media (hover: hover) { .sp-video-play:hover .sp-video-btn-bg { fill: #e00000; } }
-.sp-video-play:focus-visible .sp-video-btn-bg { fill: #ff0000; fill-opacity: 1; }
-@media (hover: none) { .sp-video-btn-bg { fill: #ff0000; fill-opacity: 1; } }
-.sp-video-play:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--radius-lg); }
+.sp-video-card .yt-video-play { box-shadow: none; }
 @media (max-width: 640px) {
-  .sp-video-frame { width: min(300px, 100%); margin-top: 20px; }
+  .sp-video .sp-video-card { margin-top: 20px; padding: 12px; border-radius: calc(var(--radius-lg) + 4px); }
 }
-@media (min-width: 780px) {
+@media (min-width: 900px) {
   .sp-video {
     display: grid;
-    grid-template-columns: minmax(0, 560px) 340px;
-    grid-template-rows: auto 1fr;
-    column-gap: 64px;
-    align-items: start;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: 56px;
+    align-items: center;
   }
-  .sp-video .sp-guide-head { grid-column: 1; grid-row: 1; }
-  .sp-video .sp-video-frame { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .sp-video .sp-video-card { margin-top: 0; }
 }
 .sp-video-accent {
   display: inline-block;
