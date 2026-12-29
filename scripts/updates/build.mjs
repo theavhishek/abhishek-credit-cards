@@ -1074,6 +1074,9 @@ function recapNav(html) {
 const RECAP_LOGOS = [
   [/south korea|korea visa/i, "/assets/bank-logos/south-korea.svg", "South Korea"],
   [/\bcibil\b/i, "/assets/brands/cibil.webp", "CIBIL"],
+  [/\brbi\b|reserve bank/i, "/assets/bank-logos/rbi.png", "RBI"],
+  [/instinct/i, "/assets/updates/instinct-ai-whatsapp-india.png", "Instinct AI"],
+  [/^banks$/i, "/assets/bank-logos/banks.svg", "Banks"],
   [/amex|american express/i, "/assets/bank-logos/americanexpress.svg", "Amex"],
   [/amazon pay/i, "/assets/email/brands/amazon-pay.png", "Amazon"],
   [/flipkart/i, "/assets/email/brands/flipkart.png", "Flipkart"],
