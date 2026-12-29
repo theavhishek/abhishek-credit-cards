@@ -91,6 +91,7 @@ const SETS = {
   forest: { z: 1.47, x: 0, y: -175, veil: ["4,8,6", 0.55], accent: "#ff8cc2", dot: "#ff5fae", prop: true }, // slice’s own slice S artwork, the card already stands on the rock
   score: { z: 1.6, x: -600, y: -18, at: [890, 507], veil: ["4,22,14", 0.62], accent: "#ffd27a", dot: "#ffd27a" }, // credit score room: gauge on the wall, plinth by a lit arch
   hanok: { z: 1, x: 0, y: -10, at: [799, 300], veil: ["6,10,30", 0.55], accent: "#ffcf87", dot: "#ffcf87" }, // Korean hanok room at night: lit paper doors over a city, plinth, passport on a side table
+  runway: { z: 1.3, x: -20, y: 0, at: [873, 466], veil: ["10,4,4", 0.6], accent: "#ff5a4a", dot: "#ff3b3b" }, // airport lounge at night: runway through the glass, plinth, suitcase and passport by a side table
   graphite: { z: 1.3, x: -278, y: 0, veil: ["16,13,11", 0.5], accent: "#ffb45e", dot: "#fc6e20" },
   kiwi: { z: 1, x: 0, y: 0, at: [840, 464], veil: ["12,10,4", 0.72], accent: "#c8f57d", dot: "#a3d63a" }, // fruit shop with kiwis and a UPI QR standee, plinth on the counter
 };

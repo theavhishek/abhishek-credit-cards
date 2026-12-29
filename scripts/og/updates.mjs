@@ -53,4 +53,5 @@ export const UPDATES = {
   "slice-super-card-mitc-changes": { title: ["slice caps", "monies at", "*2 lakh*."], sub: "A month, or 5 lakh with slice S.", set: "purple", logo: "slice.webp", card: "slice-super-card", chip: "Rewards, from 1 Feb 2027" },
   "south-korea-visa-premium-credit-card-itr-exemption": { title: ["Korea visa,", "*no ITR*", "needed."], sub: "For Infinia, Emeralde, Aurum.", set: "hanok", logo: null, chip: "Visa news, from 4 Jan 2027" },
   "standard-chartered-simply-cash-enhanced-credit-card-2026": { title: ["Simply Cash", "is back with", "*1.67%*."], sub: "On most spends, with 16 lounge visits.", set: "teal", card: "sc-simply-cash" },
+  "yes-bank-international-refund-charges": { title: ["Refunded?", "You still lose", "*5.31%*."], sub: "YES BANK card, 3.5% forex markup, full refund.", set: "runway", chip: "Devaluation, from 1 Feb 2027" },
 };
