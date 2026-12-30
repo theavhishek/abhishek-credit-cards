@@ -9,6 +9,25 @@ export type BlogPost = {
 export const blogCategories = ["Cashback","Launched","Pre-launch","Guide"];
 export const blogPosts: BlogPost[] = [
   {
+    "id": "axis-bank-cashback-credit-card",
+    "title": "Axis Bank Cashback Credit Card",
+    "excerpt": "Up to 7% back on online shopping at any website, 0.75% everywhere else, credited to your bill every month. The 7% is real, but it only starts after ₹40,000 of online spends in a month. Here’s who should get it, and…",
+    "category": "Cashback",
+    "date": "2026-12-31",
+    "readTime": 8,
+    "author": {
+      "name": "Abhishek Meena",
+      "role": "Independent card reviewer",
+      "avatar": "/assets/abhishek-face-96.jpg"
+    },
+    "image": {
+      "src": "/assets/reviews/axis-bank-cashback-credit-card.jpg",
+      "alt": "Axis Bank Cashback credit card",
+      "srcset": "/assets/reviews/axis-bank-cashback-credit-card-800.webp 800w, /assets/reviews/axis-bank-cashback-credit-card-1200.webp 1200w, /assets/reviews/axis-bank-cashback-credit-card.jpg 1600w"
+    },
+    "featured": false
+  },
+  {
     "id": "indusind-kiwi-credit-card",
     "title": "IndusInd Bank Kiwi Credit Card",
     "excerpt": "Kiwi’s newest card, now issued by IndusInd Bank. It’s lifetime free and built for UPI: 1.5% back when you scan a shop’s QR in the Kiwi app, up to 5% with the paid Neon membership, and IndusInd points when you pay…",
