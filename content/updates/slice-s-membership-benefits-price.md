@@ -75,7 +75,7 @@ Both plans renew automatically until you cancel. The monthly plan means at least
 
 ## What the monies are worth
 
-slice gives 1 slice money per ₹1 on eligible spends, and pays them out as cash at 1%. So with slice S you get:
+slice gives 1 slice money per ₹1 on eligible spends, and pays them out as cashback at 1%. So with slice S you get:
 
 | Spend | Monies per ₹1 | Cashback |
 |---|---|---|
