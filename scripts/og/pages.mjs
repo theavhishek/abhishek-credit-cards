@@ -187,6 +187,16 @@ export const PAGES = [
     card: "hdfc-pixel-times",
   },
   {
+    file: "axis-bank-cashback-credit-card.jpg",
+    alt: "Axis Bank Cashback credit card review by Abhishek Meena: up to 7% on online spends, capped at ₹4,000 a month, with a calculator",
+    chip: "Card review",
+    logo: "utib.svg",
+    title: ["Up to *7%*", "online.", "*₹4,000* a month."],
+    sub: "Axis Cashback, with a calculator.",
+    set: "parcels",
+    card: "axis-cashback",
+  },
+  {
     file: "indusind-kiwi-credit-card.jpg",
     alt: "IndusInd Bank Kiwi RuPay credit card review by Abhishek Meena: lifetime free, 1.5% on UPI Scan and Pay, up to 5% with Kiwi Neon",
     chip: "Card review",

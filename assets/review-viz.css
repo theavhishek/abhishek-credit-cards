@@ -21,6 +21,7 @@
 .rv[data-rx="slice-s"] { --rx-a: #5e0b2a; --rx-b: #e0177f; --rx-tint: #fbe4ef; --rx-ink: #a30f55; --rx-on-b: #fff; }
 .rv[data-rx="unity"] { --rx-a: #121212; --rx-b: #3fd43f; --rx-tint: #e5f8e2; --rx-ink: #1d7a1d; --rx-on-b: #0b2a0b; }
 .rv[data-rx="kiwi"] { --rx-a: #4a8a1c; --rx-b: #a3d63a; --rx-tint: #edf7dd; --rx-ink: #3b7114; --rx-on-b: #1a2e05; }
+.rv[data-rx="axis-cb"] { --rx-a: #1c0f18; --rx-b: #a3185f; --rx-tint: #fbe6ef; --rx-ink: #97124f; --rx-on-b: #fff; }
 
 html[data-theme="dark"] .rv { --rx-tint: #2a2826; --rx-ink: #f2f2f2; --rx-a: #3a3a3e; }
 html[data-theme="dark"] .rv[data-rx="bobcard"] { --rx-a: #3a3326; --rx-tint: #2e2717; --rx-ink: #e6c77a; }
@@ -39,6 +40,7 @@ html[data-theme="dark"] .rv[data-rx="swiggy"] { --rx-b: #f2f2f2; --rx-on-b: #141
 html[data-theme="dark"] .rv[data-rx="slice-s"] { --rx-a: #8c1d48; --rx-tint: #3a1427; --rx-ink: #ff8cc2; }
 html[data-theme="dark"] .rv[data-rx="unity"] { --rx-a: #2f3a2f; --rx-tint: #17301a; --rx-ink: #8ef08e; }
 html[data-theme="dark"] .rv[data-rx="kiwi"] { --rx-a: #5fa42d; --rx-tint: #1b2a10; --rx-ink: #b4ec78; }
+html[data-theme="dark"] .rv[data-rx="axis-cb"] { --rx-a: #4a3242; --rx-b: #d23f86; --rx-tint: #3a1428; --rx-ink: #ff9ccb; }
 
 .rx-ic {
   flex: none;

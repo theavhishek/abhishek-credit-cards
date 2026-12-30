@@ -1,0 +1,162 @@
+/* Axis Bank Cashback review: black card with the burgundy Axis swirl. Shared graphics are in review-viz.css (data-rx="axis-cb"). */
+.ac-status img { width: 24px; height: 24px; border-radius: 6px; background: #fff; }
+@media (max-width: 560px) {
+  .ac-status img { position: absolute; top: 6px; left: 7px; z-index: 1; width: 22px; height: 22px; }
+  .pv-status.ac-status span:nth-child(2) { padding-left: 38px; }
+}
+
+/* Calculator answer */
+.ac-answer { --ac-tone: #97124f; }
+html[data-theme="dark"] .ac-answer { --ac-tone: #ff9ccb; }
+.ac-answer[data-state="low"], .ac-answer[data-state="none"] { --ac-tone: var(--muted); }
+.ac-say strong { display: block; font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--ac-tone); font-variant-numeric: tabular-nums; }
+.ac-say span { display: block; margin-block-start: 6px; font-size: 1.0625rem; font-weight: 500; }
+.ec-total .ac-bill { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.ac-bill > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ec-total .ac-bill dt { font-size: var(--rv-fs-small); }
+.ec-total .ac-bill dd { margin: 0; font-size: 1rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ac-bill > .ac-net { padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+.ec-total .ac-bill .ac-net dt { font-weight: 600; color: var(--text); }
+.ec-total .ac-bill .ac-net dd { font-size: 1.1875rem; font-weight: 700; }
+.ac-bill .ac-small dt, .ac-bill .ac-small dd { color: var(--muted); }
+.ec-total .ac-bill .ac-small dd { font-size: var(--rv-fs-small); font-weight: 600; }
+.ec-waiver[hidden] { display: none; }
+.ec-waiver > span { display: block; }
+.ec-waiver > span + span { margin-block-start: 6px; }
+.ec-result.ac-bad { color: #b42318; font-weight: 600; }
+html[data-theme="dark"] .ec-result.ac-bad { color: #ff8a80; }
+.ec-row input[aria-invalid="true"] { color: #b42318; }
+html[data-theme="dark"] .ec-row input[aria-invalid="true"] { color: #ff8a80; }
+
+/* Online meter: 2% to ₹5,000, 5% to ₹40,000, 7% to the cap at ₹70,715 */
+.ac-meter { --fill: 0%; display: grid; gap: 8px; margin-block: 18px 2px; }
+.ac-meter-track { position: relative; display: grid; grid-template-columns: 7.07fr 49.49fr 43.44fr; gap: 3px; height: 14px; }
+.ac-meter-track > span { border-radius: 4px; background: var(--rx-tint); }
+.ac-meter-track::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--fill); border-radius: 4px; background: linear-gradient(90deg, var(--rx-a), var(--rx-b)); transition: width .3s var(--rv-ease, ease-out); }
+.ac-meter-scale { display: grid; grid-template-columns: 7.07fr 49.49fr 43.44fr; gap: 3px; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ac-meter-scale span { white-space: nowrap; }
+.ac-meter-scale span:first-child { overflow: visible; }
+.ac-meter-label { font-size: var(--rv-fs-small); font-weight: 600; }
+html[data-theme="dark"] .ac-meter-track::after { background: linear-gradient(90deg, #7a2a58, var(--rx-b)); }
+@media (prefers-reduced-motion: reduce) { .ac-meter-track::after { transition: none; } }
+
+/* Verdict: three picks */
+.ac-picks { display: grid; gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+.ac-pick { overflow: hidden; padding: 0 20px 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.ac-stage { display: grid; place-items: center; height: 160px; margin-inline: -20px; background: #f6e3ec; }
+.ac-stage img { width: 186px; height: auto; border-radius: 10px; transform: rotate(-6deg); box-shadow: 0 14px 26px -10px rgba(60, 10, 35, .6); }
+.ac-pick--pair .ac-stage { background: #1c0f18; }
+.ac-pair-tag { display: grid; justify-items: center; gap: 2px; font-size: .8125rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #f3b9d4; }
+.ac-pair-tag b { font-size: 3.25rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; text-transform: none; color: #ff6fae; }
+.ac-pick--skip .ac-stage { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 10px; padding-inline: 70px; background: var(--surface-muted); }
+.ac-pick--skip .ac-stage span { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--surface); color: var(--muted); }
+.ac-pick--skip .ac-stage span::after { content: ""; position: absolute; width: 50px; height: 2px; border-radius: 2px; background: #dc2626; transform: rotate(-45deg); }
+.rv-section .ac-pick h3 { margin-block: 18px 6px; }
+.rv-section .ac-pick p { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.ac-pick p strong { color: var(--text); }
+html[data-theme="dark"] .ac-stage { background: #2c1622; }
+html[data-theme="dark"] .ac-pick--pair .ac-stage { background: #120a10; }
+html[data-theme="dark"] .ac-pick--skip .ac-stage { background: var(--page); }
+
+/* Good and bad */
+.ac-gb { display: grid; gap: 14px; margin-block-start: 22px; }
+.ac-gb > div { padding: 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.ac-gb h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.ac-gb h3 .rx-ic { width: 26px; height: 26px; padding: 4px; border-radius: 50%; }
+.ac-good h3 .rx-ic { background: #dcfce7; color: #15803d; }
+.ac-bad-list h3 .rx-ic { background: #fee2e2; color: #b91c1c; }
+html[data-theme="dark"] .ac-good h3 .rx-ic { background: #12301d; color: #86efac; }
+html[data-theme="dark"] .ac-bad-list h3 .rx-ic { background: #3a1616; color: #fca5a5; }
+.ac-gb ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ac-gb li { position: relative; padding-inline-start: 18px; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.ac-gb li::before { content: ""; position: absolute; top: .62em; left: 2px; width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+.ac-bad-list li::before { background: #dc2626; }
+.ac-gb li strong { color: var(--text); }
+
+/* Scores */
+.rv-section .ac-scores { margin-block: 22px 0; }
+.ac-score-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ac-score-list li { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 1.5rem; align-items: center; gap: 12px; font-size: .9375rem; }
+.ac-score-list i { position: relative; height: 10px; overflow: hidden; border-radius: 6px; background: var(--rx-tint); }
+.ac-score-list i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 6px; background: var(--rx-b); }
+.ac-score-list b { font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
+.ac-score-list .ac-score-all { padding-block-start: 12px; border-block-start: 1px solid var(--line); font-weight: 600; }
+.ac-score-list .ac-score-all i::before { background: var(--rx-a); }
+html[data-theme="dark"] .ac-score-list .ac-score-all i::before { background: #f2f2f2; }
+.ac-score-list .ac-score-all b { font-size: 1.25rem; color: var(--rx-ink); }
+
+.ac-take { margin-block-start: 18px; padding: 18px 20px; border-radius: 18px; background: var(--rx-tint); }
+.rv-section .ac-take p { margin: 0; font-size: 1rem; line-height: 1.55; }
+.ac-take strong { display: block; margin-block-end: 4px; color: var(--rx-ink); }
+
+/* The staircase: three bands of online cashback */
+.ac-stairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ac-stairs li { display: grid; align-content: end; gap: 4px; min-height: var(--h); padding: 16px 14px; border-radius: 14px 14px 6px 6px; background: var(--rx-tint); color: var(--rx-ink); }
+.ac-stairs li:nth-child(2) { background: color-mix(in srgb, var(--rx-b) 55%, var(--rx-tint)); color: #fff; }
+.ac-stairs li:nth-child(3) { background: var(--rx-a); color: #fff; }
+.ac-stairs b { font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.ac-stairs span { font-size: .875rem; font-weight: 600; line-height: 1.3; }
+.ac-stairs small { font-size: .8125rem; line-height: 1.35; opacity: .85; }
+html[data-theme="dark"] .ac-stairs li:nth-child(2) { background: #7a2453; }
+html[data-theme="dark"] .ac-stairs li:nth-child(3) { background: var(--rx-b); }
+
+/* Same booking, different rates */
+.rv-section .ac-same { margin-block: 18px 0; }
+.ac-ways { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ac-ways li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: var(--surface-muted); font-size: .9375rem; }
+.ac-ways .rx-ic { color: var(--rx-ink); }
+.ac-ways b { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ac-ways li.ac-win { background: var(--rx-tint); }
+.ac-ways li.ac-win b { color: var(--rx-ink); }
+html[data-theme="dark"] .ac-ways li:not(.ac-win) { background: var(--page); }
+
+/* Ticks under graphics */
+.ac-ticks { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.ac-ticks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; font-size: .9375rem; line-height: 1.5; }
+.ac-ticks .rx-ic { margin-block-start: 1px; color: var(--rx-ink); }
+
+/* Comparison table winners */
+.ac-vs td { font-variant-numeric: tabular-nums; }
+.rv-article .ac-vs td.ac-win { font-weight: 700; color: var(--rx-ink); background: var(--rx-tint); }
+
+/* Fee and waiver panel */
+.ac-fee { display: grid; gap: 18px; padding: 24px; border-radius: 22px; background: var(--rx-a); color: #fff; }
+.rv-section .ac-fee p { margin: 0; }
+.ac-fee-big { display: flex; align-items: center; gap: 16px; }
+.ac-fee-big b { font-size: 3.5rem; font-weight: 800; line-height: .9; letter-spacing: -.04em; color: #ff8fc2; font-variant-numeric: tabular-nums; }
+.ac-fee-big span { font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
+.ac-fee dl { display: grid; margin: 0; }
+.ac-fee dl div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; padding-block: 10px; border-block-start: 1px solid rgba(255, 255, 255, .18); font-size: .9375rem; line-height: 1.45; }
+.ac-fee dt { color: #f0bfd6; }
+.ac-fee dd { margin: 0; font-weight: 600; }
+html[data-theme="dark"] .ac-fee { background: #2a1322; }
+
+/* Fee tiles and bars */
+.ac-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-block: 0 14px; }
+.ac-tiles > div { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.ac-tiles strong { display: block; font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.ac-tiles span { display: block; margin-block-start: 6px; font-size: .9375rem; line-height: 1.4; color: var(--muted); }
+.jl-panel .rx-panel { margin-block: 0 14px; }
+.ac-late { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ac-late li { display: grid; gap: 4px; font-size: .9375rem; }
+.ac-late li > span:first-child { color: var(--muted); }
+
+.ac-apply { margin-block-start: 22px; }
+
+@media (min-width: 640px) {
+  .ac-picks { grid-template-columns: repeat(3, 1fr); }
+  .ac-pick { padding-inline: 18px; }
+  .ac-stage { margin-inline: -18px; height: 150px; }
+  .ac-stage img { width: 160px; }
+  .ac-pick--skip .ac-stage { padding-inline: 36px; }
+  .ac-gb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-late li { grid-template-columns: 11rem minmax(0, 1fr); align-items: center; }
+  .ac-fee { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; padding: 28px; }
+}
+@media (max-width: 639px) {
+  .ac-score-list li { grid-template-columns: minmax(0, 1fr) 1.5rem; row-gap: 6px; }
+  .ac-score-list i { grid-column: 1 / -1; grid-row: 2; }
+  .ac-fee dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ac-stairs li { padding: 12px 10px; }
+  .ac-stairs small { font-size: .75rem; }
+}
