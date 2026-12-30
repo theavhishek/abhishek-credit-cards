@@ -1081,7 +1081,6 @@ window.DAILY_DEALS = {
 
     // slice Spark week from 25 Dec: from Abhishek's screenshots in project chat.
     { source: "slice", date: "2026-12-25", note: "Activate the Spark, then pay via slice UPI with your slice credit card", deals: [
-      { brand: "District Dining", discount: 25, cap: 300, min: 499, use: "District Dining & Dineout only", limit: "Valid once", logo: "district" },
       { brand: "BookMyShow", discount: 25, cap: 200, min: 249, limit: "Valid once" },
       { brand: "redBus", discount: 20, cap: 250, min: 799, use: "Buses and trains only", limit: "Valid once" },
       { brand: "District Stores", discount: 15, cap: 1000, min: 999, use: "District Stores purchases only", limit: "Valid once", logo: "district" },
