@@ -35,7 +35,8 @@
     "build:deals": "node scripts/deals/build.mjs && node scripts/sitemap/build.mjs",
     "check:deals": "node scripts/deals/build.mjs --check",
     "preview:deals": "node scripts/deals/build.mjs --preview && PREVIEW_ROOT=.preview node preview-server.mjs",
-    "test:deals": "node --test scripts/deals/deals.test.mjs"
+    "test:deals": "node --test scripts/deals/deals.test.mjs",
+    "build:dock": "esbuild src/arc-dock/index.ts --bundle --format=esm --target=es2020 --minify --legal-comments=none --banner:js=\"/*! Arc dock adapted from beUI (c) Saurabh, MIT license, github.com/starc007/ui-components */\" --outfile=assets/arc-dock.js"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",

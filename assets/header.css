@@ -354,6 +354,15 @@ html[data-theme] body.unified-navbar .nav-tools-menu:focus-visible { outline: 2p
 
 }
 
+/* Phones with scripts: the arc dock (assets/arc-dock.js, src/arc-dock) takes the tab bar's place.
+   The old bar stays hidden while it loads, and comes back if the dock can't start (.arc-dock-off).
+   The Explore sheet opens from the dock's fan, above the taller dock. */
+@media (max-width: 640px) and (scripting: enabled) {
+  html[data-theme]:not(.arc-dock-off) body.unified-navbar .topbar-links { display: none; }
+  html[data-theme]:not(.arc-dock-off) body.unified-navbar { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  html[data-theme]:not(.arc-dock-off) body.unified-navbar .nav-tools-sheet { inset-block-end: calc(100px + env(safe-area-inset-bottom, 0px)); }
+}
+
 /* Four tabs: narrow them on small phones so the bar never overflows. */
 @media (max-width: 400px) {
   html[data-theme] body.unified-navbar .topbar-links .collection-link { width: 76px !important; }

@@ -214,6 +214,8 @@ The envelope newsletter signup on [/updates](https://avhishek.in/updates) is por
 
 The devaluation calendar on the Devaluations tab of [/updates](https://avhishek.in/updates?view=devaluations), the Date filter calendar on /updates and the updates calendar tile on the homepage are ported from the subscription-calendar component by [Rare UI](https://rareui.com) (© 2026 Swami Malode, MIT + Commons Clause + Attribution).
 
+The phone navbar (the arc dock at the foot of the screen) is ported to plain JavaScript from the Arc Dock component by [beUI](https://beui.dev) (© Saurabh, MIT, [starc007/ui-components](https://github.com/starc007/ui-components)).
+
 ## Independence and accuracy
 
 avhishek.in is maintained independently by Abhishek Meena. It is not affiliated with, endorsed by or sponsored by any bank, card issuer or payment network it mentions, and nothing on it is financial advice. Some pages may carry affiliate links on their “Apply” buttons and the “Card offers” banners shown across the site, as explained in the [disclaimer](https://avhishek.in/disclaimer).
