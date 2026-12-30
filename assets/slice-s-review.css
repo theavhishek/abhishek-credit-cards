@@ -66,6 +66,11 @@ html[data-theme="dark"] .ss-answer[data-sign="down"] { --ss-tone: #f87171; }
 .ec-total .ss-bill [data-line="net"] dt { font-weight: 600; color: var(--text); }
 .ec-total .ss-bill [data-line="net"] dd { font-size: 1.1875rem; font-weight: 700; color: var(--ss-tone); }
 .ss-small { font-size: var(--rv-fs-caption); color: var(--muted); line-height: 1.45; }
+.ss-howto { font-size: var(--rv-fs-caption); color: var(--muted); line-height: 1.45; }
+.ss-howto summary { display: inline-flex; min-height: 24px; align-items: center; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.ss-howto summary::-webkit-details-marker { display: none; }
+.ss-howto summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.ss-howto p { margin: 6px 0 0; }
 
 /* What pays back the fee: slice's maroon with its bonsai artwork */
 .ss-pays { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; overflow: hidden; border-radius: 24px; background: #3a0a1e; color: #fff; }
