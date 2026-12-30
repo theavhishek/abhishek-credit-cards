@@ -83,7 +83,7 @@ slice gives 1 slice money per ₹1 on eligible spends, and pays them out as cash
 | UPI autopay | 3 | 3% |
 | International (Visa card) and other spends | 1 | 1% |
 
-The cash rate goes up only if you hold a lot of monies: 1.5% above 3 lakh monies, 2% above 5 lakh, and 3% above 5 lakh if you also keep a ₹5 lakh average balance across slice savings and atoms over the last 90 days. That top rate is where slice's "up to 3% cashback" and its own savings calculator figures come from. Buying slice S alone doesn't unlock it. From 1 Feb 2027, slice S members can earn up to 5 lakh monies a month ([details](/updates/slice-super-card-mitc-changes)).
+The cashback rate goes up only if you hold a lot of monies: 1.5% above 3 lakh monies, 2% above 5 lakh, and 3% above 5 lakh if you also keep a ₹5 lakh average balance across slice savings and atoms over the last 90 days. That top rate is where slice's "up to 3% cashback" and its own savings calculator figures come from. Buying slice S alone doesn't unlock it. From 1 Feb 2027, slice S members can earn up to 5 lakh monies a month ([details](/updates/slice-super-card-mitc-changes)).
 
 ## The 6.9% atom, in practice
 
