@@ -74,16 +74,6 @@ html[data-theme="dark"] .ac-bad-list h3 .rx-ic { background: #3a1616; color: #fc
 .ac-gb li strong { color: var(--text); }
 
 /* Scores */
-.rv-section .ac-scores { margin-block: 22px 0; }
-.ac-score-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.ac-score-list li { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 1.5rem; align-items: center; gap: 12px; font-size: .9375rem; }
-.ac-score-list i { position: relative; height: 10px; overflow: hidden; border-radius: 6px; background: var(--rx-tint); }
-.ac-score-list i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 6px; background: var(--rx-b); }
-.ac-score-list b { font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
-.ac-score-list .ac-score-all { padding-block-start: 12px; border-block-start: 1px solid var(--line); font-weight: 600; }
-.ac-score-list .ac-score-all i::before { background: var(--rx-a); }
-html[data-theme="dark"] .ac-score-list .ac-score-all i::before { background: #f2f2f2; }
-.ac-score-list .ac-score-all b { font-size: 1.25rem; color: var(--rx-ink); }
 
 .ac-take { margin-block-start: 18px; padding: 18px 20px; border-radius: 18px; background: var(--rx-tint); }
 .rv-section .ac-take p { margin: 0; font-size: 1rem; line-height: 1.55; }
@@ -143,6 +133,29 @@ html[data-theme="dark"] .ac-fee { background: #2a1322; }
 
 .ac-apply { margin-block-start: 22px; }
 
+/* Axis vs SBI: Axis pink, SBI blue like its card */
+.ac-cmp { --ac-axis: #c21f6f; --ac-sbi: #2b59c3; }
+html[data-theme="dark"] .ac-cmp { --ac-axis: #e0458f; --ac-sbi: #6f9bff; }
+.ac-cmp .rx-bar, .ac-cmp .rx-dot { background: var(--ac-axis); }
+.ac-cmp .rx-bar--b, .ac-cmp .rx-dot--b { background: var(--ac-sbi); }
+
+/* Where to buy gift cards */
+.ac-gc { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.ac-gc li { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.ac-gc li.ac-gc-best { border-color: transparent; background: var(--rx-tint); }
+.ac-gc-tag { justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; background: var(--surface-muted); color: var(--muted); }
+.ac-gc-best .ac-gc-tag { background: var(--rx-b); color: var(--rx-on-b); }
+.ac-gc strong { font-size: 1.125rem; }
+.ac-gc li > span:last-child { font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.ac-gc-best > span:last-child { color: var(--text); }
+.ac-gc b { font-family: var(--site-mono); font-weight: 600; color: var(--rx-ink); }
+.ac-caution { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; margin-block-start: 14px; padding: 16px 18px; border-radius: 16px; background: #fff4e0; color: #4a2c00; }
+.ac-caution .rx-ic { width: 24px; height: 24px; color: #b45d00; }
+.ac-caution p { margin: 0; font-size: .9375rem; line-height: 1.55; }
+.ac-caution strong { color: #8a4300; }
+html[data-theme="dark"] .ac-caution { background: #2e2210; color: #f2dfc0; }
+html[data-theme="dark"] .ac-caution .rx-ic, html[data-theme="dark"] .ac-caution strong { color: #ffb45e; }
+
 @media (min-width: 640px) {
   .ac-picks { grid-template-columns: repeat(3, 1fr); }
   .ac-pick { padding-inline: 18px; }
@@ -150,12 +163,11 @@ html[data-theme="dark"] .ac-fee { background: #2a1322; }
   .ac-stage img { width: 160px; }
   .ac-pick--skip .ac-stage { padding-inline: 36px; }
   .ac-gb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-gc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ac-late li { grid-template-columns: 11rem minmax(0, 1fr); align-items: center; }
   .ac-fee { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; padding: 28px; }
 }
 @media (max-width: 639px) {
-  .ac-score-list li { grid-template-columns: minmax(0, 1fr) 1.5rem; row-gap: 6px; }
-  .ac-score-list i { grid-column: 1 / -1; grid-row: 2; }
   .ac-fee dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .ac-stairs li { padding: 12px 10px; }
   .ac-stairs small { font-size: .75rem; }
