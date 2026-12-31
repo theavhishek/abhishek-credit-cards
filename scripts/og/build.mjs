@@ -94,6 +94,7 @@ const SETS = {
   runway: { z: 1.3, x: -20, y: 0, at: [873, 466], veil: ["10,4,4", 0.6], accent: "#ff5a4a", dot: "#ff3b3b" }, // airport lounge at night: runway through the glass, plinth, suitcase and passport by a side table
   graphite: { z: 1.3, x: -278, y: 0, veil: ["16,13,11", 0.5], accent: "#ffb45e", dot: "#fc6e20" },
   kiwi: { z: 1, x: 0, y: 0, at: [840, 464], veil: ["12,10,4", 0.72], accent: "#c8f57d", dot: "#a3d63a" }, // fruit shop with kiwis and a UPI QR standee, plinth on the counter
+  boutique: { z: 1.1, x: -20, y: -20, at: [846, 379], veil: ["14,10,6", 0.62], accent: "#ffcf87", dot: "#ffb02e" }, // boutique on a weekend evening: lit shelves with handbags, marble plinth, shopping bags
   parcels: { z: 1, x: 0, y: 0, at: [910, 384], veil: ["20,6,12", 0.68], accent: "#ff9ccb", dot: "#e0458f" }, // home at dusk, online-shopping parcels on the floor, plinth on a console table
 };
 // For posts without a "set" of their own.
