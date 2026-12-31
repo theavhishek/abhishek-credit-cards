@@ -55,7 +55,7 @@
  *   ] },
  */
 window.DAILY_DEALS = {
-  updated: "2026-12-31",
+  updated: "2027-01-01",
   drops: [
     // CRED Deal of the Day (gift cards), 1 Oct to 8 Dec 2026, discounts as first posted each day.
     // Source: daily CRED gift card posts on DesiDime, file Abhishek shared 8 Dec (no data for 6 Oct and 30 Oct).
@@ -1086,6 +1086,16 @@ window.DAILY_DEALS = {
       { brand: "District Stores", discount: 15, cap: 1000, min: 999, use: "District Stores purchases only", limit: "Valid once", logo: "district" },
       { brand: "Zepto", flat: 50, min: 349, limit: "Valid once" },
       { brand: "Snitch", discount: 20, cap: 400, min: 999, use: "Online and offline purchases", limit: "Valid once" },
+    ] },
+
+    // slice Spark week from 1 Jan 2027: from Abhishek's screenshots in project chat.
+    { source: "slice", date: "2027-01-01", note: "Activate the Spark, then pay via slice UPI with your slice credit card", deals: [
+      { brand: "Urban Company", discount: 20, cap: 1000, min: 99, use: "Online purchases only", limit: "Valid once" },
+      { brand: "Apollo 24|7", discount: 30, cap: 100, min: 149, use: "Online purchases only", limit: "Valid once" },
+      { brand: "Zomato & Swiggy", discount: 20, cap: 75, min: 199, use: "Food orders on 1 Jan 2027 only", limit: "Valid once", cat: "food", logo: "slice", ends: "2027-01-01 23:59" },
+      { brand: "bigbasket", discount: 20, cap: 75, min: 199, use: "App purchases only", limit: "Valid once" },
+      { brand: "Nykaa Fashion", discount: 15, cap: 300, min: 1199, use: "App purchases only", limit: "Valid once" },
+      { brand: "Mobile prepaid recharge", flat: 50, min: 399, use: "Jio, Airtel, BSNL and Vi prepaid; pay in slice Recharge & bills", limit: "Valid once", cat: "bills", logo: "slice" },
     ] },
   ],
 };
