@@ -41,6 +41,7 @@
  *   ends      this deal ends earlier or later than the drop
  *   soldOut   true once the app shows it sold out
  *   best      true to show the "Best deal" tag even below the usual threshold
+ *   logos     ["swiggy", "zomato"]: two or more logos that take turns in the tile (multi-brand offers)
  *   logo      file name in assets/brands/ (without .webp) if the brand name doesn't match one.
  *             143 brands have an official app icon there; a new brand needs one added
  *             (128px webp) and a line in BRANDS in assets/deals-core.js.
@@ -1101,7 +1102,7 @@ window.DAILY_DEALS = {
     { source: "slice", date: "2027-01-01", note: "Activate the Spark, then pay via slice UPI with your slice credit card", deals: [
       { brand: "Urban Company", discount: 20, cap: 1000, min: 99, use: "Online purchases only", limit: "Valid once" },
       { brand: "Apollo 24|7", discount: 30, cap: 100, min: 149, use: "Online purchases only", limit: "Valid once" },
-      { brand: "Zomato & Swiggy", discount: 20, cap: 75, min: 199, use: "Food orders on 1 Jan 2027 only", limit: "Valid once", cat: "food", logo: "slice", ends: "2027-01-01 23:59" },
+      { brand: "Zomato & Swiggy", discount: 20, cap: 75, min: 199, use: "Food orders on 1 Jan 2027 only", limit: "Valid once", cat: "food", logo: "swiggy", logos: ["swiggy", "zomato"], ends: "2027-01-01 23:59" },
       { brand: "bigbasket", discount: 20, cap: 75, min: 199, use: "App purchases only", limit: "Valid once" },
       { brand: "Nykaa Fashion", discount: 15, cap: 300, min: 1199, use: "App purchases only", limit: "Valid once" },
       { brand: "Mobile prepaid recharge", flat: 50, min: 399, use: "Jio, Airtel, BSNL and Vi prepaid; pay in slice Recharge & bills", limit: "Valid once", cat: "bills", logo: "slice" },
