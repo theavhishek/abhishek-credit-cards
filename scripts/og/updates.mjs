@@ -38,6 +38,7 @@ export const UPDATES = {
   "idfc-first-smart-salary-account-cashback-offer": { title: ["Move your", "salary, get", "*5%* back."], sub: "IDFC FIRST debit card, invite only.", set: "burgundy", chip: "Cashback offer" },
   "indigo-amazon-prime-free-fast-forward": { title: ["Prime skips", "the queue on", "IndiGo."], sub: "Free Fast Forward for full Prime members.", set: "blue", chip: "Offer, until 30 Nov 2027" },
   "instinct-ai-whatsapp-india-december-14": { title: ["Instinct AI", "leaves", "WhatsApp."], sub: "In India, from 14 December.", set: "graphite" },
+  "indusind-legend-credit-card-new-rewards": { title: ["Legend gets", "*4X* points", "on weekends."], sub: "Plus a ₹500 voucher every quarter.", set: "boutique", card: "indusind-legend", chip: "Revaluation, from 1 Feb 2027" },
   "ixigo-yatra-online-acquisition": { title: ["ixigo is", "buying", "Yatra."], sub: "A deal worth up to ₹1,408 crore.", set: "orange" },
   "kotak-credit-card-changes-january-2027": { title: ["Pay *₹99* to", "redeem your", "own points."], sub: "Kotak’s new year gift, plus GST.", card: "kotak-cashback-plus", chip: "Devaluation, from 10 Jan 2027" },
   "december-2026": { title: ["Everything", "that changed in", "*December*."], sub: "Credit card recap, 2026.", set: "newsroom", logo: null, chip: "Monthly recap" },
