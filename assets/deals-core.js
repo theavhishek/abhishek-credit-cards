@@ -196,6 +196,9 @@
 
   // ---------- Markup ----------
   function logoHTML(deal, size = 48, cls = "dl-logo") {
+    if (Array.isArray(deal.logos) && deal.logos.length > 1) {
+      return `<span class="${cls} dl-swap" aria-hidden="true">${deal.logos.map((l) => `<img src="/assets/brands/${l}.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`).join("")}</span>`;
+    }
     const b = brandOf(deal);
     if (b.logo) return `<img class="${cls}" src="${b.logo}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
     return `<span class="${cls} ${cls}--text" aria-hidden="true">${esc(deal.brand.trim().charAt(0).toUpperCase())}</span>`;
@@ -439,6 +442,7 @@
         if (deal.cat != null && !CATS[deal.cat]) errors.push(`${dat}: cat must be one of ${Object.keys(CATS).join(", ")}`);
         if (deal.ends != null && !parseWhen(deal.ends, drop.date)) errors.push(`${dat}: ends must be "HH:MM" or "YYYY-MM-DD HH:MM"`);
         if (deal.logo != null && !BRANDS[deal.logo]) errors.push(`${dat}: no logo "${deal.logo}" in assets/brands/`);
+        if (deal.logos != null) for (const l of [].concat(deal.logos)) if (!BRANDS[l]) errors.push(`${dat}: no logo "${l}" in assets/brands/`);
         const b = brandOf(deal);
         if (!b.logo) warnings.push(`${dat}: no logo for "${deal.brand}" in assets/brands/ (add one; a letter tile shows until then)`);
         if (!b.cat) warnings.push(`${dat}: no category for "${deal.brand}" (add cat:)`);
