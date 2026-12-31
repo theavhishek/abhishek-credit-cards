@@ -896,6 +896,15 @@ window.DAILY_DEALS = {
       { brand: "Amazon Pay", discount: 1.5, value: 5000 },
     ] },
 
+    { source: "cred", date: "2027-01-01", deals: [
+      { brand: "Flipkart", discount: 3.5, value: 3000 },
+      { brand: "Uber", discount: 5.5, value: 1500 },
+      { brand: "Amazon Prime", discount: 20, value: 1499, note: "12-month membership" },
+      { brand: "District", discount: 5, value: 2000 },
+      { brand: "Swiggy", discount: 4, value: 2000 },
+      { brand: "Nykaa", discount: 7.75, value: 2000 },
+      { brand: "Amazon Pay", discount: 1.5, value: 5000 },
+    ] },
     { source: "cred", date: "2026-12-31", deals: [
       { brand: "Flipkart", discount: 3.5, value: 5000 },
       { brand: "Blinkit", discount: 3.5, value: 2500 },
