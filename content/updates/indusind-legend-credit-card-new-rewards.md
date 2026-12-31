@@ -14,8 +14,8 @@ tile:
   figure: 4X
   caption: weekend points
   logo: /assets/bank-logos/indb.svg
-image: /assets/updates/indusind-legend-credit-card.webp
-imageAlt: The black IndusInd Bank Legend credit card with a leather texture, the Legend name at the top left and a contactless symbol
+image: /assets/updates/indusind-legend-credit-card-new-rewards.jpg
+imageAlt: "Poster: Legend card now gives more back, from 1 Feb 2027. 4X points on weekends, 4 points per ₹100, up from 2. ₹500 voucher every quarter when you spend ₹1 lakh in the quarter. 500 points a month for tapping, 5 contactless payments, ₹2,500 in total. The black IndusInd Legend card in a boutique."
 sources:
   - label: IndusInd Bank, Legend Credit Card new benefits from 1 Feb 2027, terms and conditions (PDF)
     url: "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Terms-and-Conditions_Legend-(5)-(1).pdf"
