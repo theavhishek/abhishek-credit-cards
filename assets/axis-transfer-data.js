@@ -1,4 +1,4 @@
-/* Axis Bank EDGE Reward Points and EDGE Miles transfer ratios (/tools/axis-transfer-ratios).
+/* Axis Bank EDGE Reward Points and EDGE Miles transfer ratios (/calculator/axis-transfer-ratios).
    Source: Axis Bank Travel EDGE "Terms & Conditions for Points/Miles Transfer Program",
    https://traveledge.axis.bank.in/travel/common/termsandcondition, checked 1 Jan 2027
    (ratios from 1 Jan 2027, group limits, minimums, transfer times).

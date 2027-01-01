@@ -53,7 +53,7 @@ test("yearly limits: Group A + Group B = total", () => {
 });
 
 test("baked page is up to date", () => {
-  const html = fs.readFileSync(new URL("../../tools/axis-transfer-ratios.html", import.meta.url), "utf8");
+  const html = fs.readFileSync(new URL("../../calculator/axis-transfer-ratios.html", import.meta.url), "utf8");
   assert.equal(build(html, d), html);
 });
 

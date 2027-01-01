@@ -1,4 +1,4 @@
-// Bakes the Axis transfer ratio tables into tools/axis-transfer-ratios.html from
+// Bakes the Axis transfer ratio tables into calculator/axis-transfer-ratios.html from
 // assets/axis-transfer-data.js, so the page reads fine without JavaScript.
 //   node scripts/axis-transfer/build.mjs          write the page
 //   node scripts/axis-transfer/build.mjs --check  fail if the page is out of date
@@ -8,7 +8,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const PAGE = "tools/axis-transfer-ratios.html";
+const PAGE = "calculator/axis-transfer-ratios.html";
 
 export function loadData() {
   const ctx = { window: {} };

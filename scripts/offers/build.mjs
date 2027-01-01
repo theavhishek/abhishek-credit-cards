@@ -29,7 +29,7 @@ const BAND_PAGES = [
   "calculator/loan-emi.html",
   "calculator/no-cost-emi.html",
   "tools/transaction-charges.html",
-  "tools/axis-transfer-ratios.html",
+  "calculator/axis-transfer-ratios.html",
   "updates.html",
   "portfolio.html",
   "scripts/updates/templates/page.html",

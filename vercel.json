@@ -302,6 +302,11 @@
       "permanent": true
     },
     {
+      "source": "/tools/axis-transfer-ratios",
+      "destination": "/calculator/axis-transfer-ratios",
+      "permanent": true
+    },
+    {
       "source": "/tools",
       "has": [{ "type": "host", "value": "cards\\.avhishek\\.in" }],
       "destination": "https://avhishek.in/tools",

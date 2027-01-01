@@ -1,4 +1,4 @@
-/* Axis transfer ratio calculator (/tools/axis-transfer-ratios).
+/* Axis transfer ratio calculator (/calculator/axis-transfer-ratios).
    Data: assets/axis-transfer-data.js (window.AXIS_TRANSFER). The tables on the
    page are baked from the same data by scripts/axis-transfer/build.mjs, so the
    page reads fine without JavaScript; this file only runs the calculator. */
