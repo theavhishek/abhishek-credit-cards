@@ -64,9 +64,9 @@
   <link rel="stylesheet" href="/assets/backdrop.css?v=12">
   <link rel="stylesheet" href="/assets/header.css?v=11">
   <link rel="stylesheet" href="/assets/support-page.css?v=20261224b">
-  <link rel="stylesheet" href="/assets/emi-calc.css?v=5">
+  <link rel="stylesheet" href="/assets/emi-calc.css?v=6">
   <link rel="stylesheet" href="/assets/tx-charges.css?v=2">
-  <link rel="stylesheet" href="/assets/axis-transfer.css?v=1">
+  <link rel="stylesheet" href="/assets/axis-transfer.css?v=2">
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=6">
   <link rel="stylesheet" href="/assets/breadcrumbs.css?v=3">
   <link rel="stylesheet" href="/assets/polish.css?v=6">
@@ -162,15 +162,15 @@
         <fieldset class="ce-field">
           <legend class="ce-label">Your Axis Bank card</legend>
           <div class="at-picker"><!-- at:picker -->
-            <label class="at-pick"><input type="radio" name="atCard" value="bp"><span class="at-pick-name">Burgundy Private</span><span class="at-pick-cur">Reward Points</span></label>
             <label class="at-pick"><input type="radio" name="atCard" value="mb" checked><span class="at-pick-name">Magnus for Burgundy</span><span class="at-pick-cur">Reward Points<i class="at-pick-cut">Cut 1 Jan</i></span></label>
-            <label class="at-pick"><input type="radio" name="atCard" value="rm"><span class="at-pick-name">Reserve or Magnus</span><span class="at-pick-cur">Reward Points</span></label>
-            <label class="at-pick"><input type="radio" name="atCard" value="spr"><span class="at-pick-name">Select, Privilege or Rewards</span><span class="at-pick-cur">Reward Points</span></label>
-            <label class="at-pick"><input type="radio" name="atCard" value="oth"><span class="at-pick-name">Other cards incl. debit</span><span class="at-pick-cur">Reward Points</span></label>
-            <label class="at-pick"><input type="radio" name="atCard" value="oly"><span class="at-pick-name">Olympus</span><span class="at-pick-cur">EDGE Miles</span></label>
             <label class="at-pick"><input type="radio" name="atCard" value="atl"><span class="at-pick-name">Atlas</span><span class="at-pick-cur">EDGE Miles<i class="at-pick-cut">Cut 1 Jan</i></span></label>
+            <label class="at-pick"><input type="radio" name="atCard" value="bp"><span class="at-pick-name">Burgundy Private</span><span class="at-pick-cur">Reward Points</span></label>
+            <label class="at-pick"><input type="radio" name="atCard" value="oly"><span class="at-pick-name">Olympus</span><span class="at-pick-cur">EDGE Miles</span></label>
+            <label class="at-pick"><input type="radio" name="atCard" value="rm"><span class="at-pick-name">Reserve or Magnus</span><span class="at-pick-cur">Reward Points</span></label>
             <label class="at-pick"><input type="radio" name="atCard" value="hor"><span class="at-pick-name">Horizon</span><span class="at-pick-cur">EDGE Miles</span></label>
+            <label class="at-pick"><input type="radio" name="atCard" value="spr"><span class="at-pick-name">Select, Privilege or Rewards</span><span class="at-pick-cur">Reward Points</span></label>
             <label class="at-pick"><input type="radio" name="atCard" value="iocl"><span class="at-pick-name">IndianOil Premium</span><span class="at-pick-cur">EDGE Miles</span></label>
+            <label class="at-pick"><input type="radio" name="atCard" value="oth"><span class="at-pick-name">Other cards incl. debit</span><span class="at-pick-cur">Reward Points</span></label>
             <!-- /at:picker --></div>
           <p class="ce-hint">If you hold more than one card on the same points, Axis uses the highest card’s ratio and limit.</p>
         </fieldset>
@@ -181,13 +181,13 @@
               <optgroup label="Group A: airlines and hotels">
                 <option value="accor">Accor ALL</option>
                 <option value="aeroplan">Aeroplan</option>
-                <option value="flyingblue">Flying Blue</option>
                 <option value="airindia" selected>Air India Maharaja Club</option>
                 <option value="ba">British Airways Club</option>
                 <option value="cathay">Cathay</option>
                 <option value="ethiopian">Ethiopian ShebaMiles</option>
                 <option value="etihad">Etihad Guest</option>
                 <option value="finnair">Finnair Plus</option>
+                <option value="flyingblue">Flying Blue</option>
                 <option value="jal">JAL Mileage Bank</option>
                 <option value="qantas">Qantas Frequent Flyer</option>
                 <option value="qatar">Qatar Privilege Club</option>
@@ -226,7 +226,7 @@
             <svg class="at-arc" viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 26 Q100 -26 200 26"/></svg>
             <span class="at-plane"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
             <span class="at-ratio" id="atRatio">5 : 2</span>
-            <span class="at-node at-node-b"><span class="at-bubble at-mono" id="atToMono" data-group="A">AI</span><span class="at-node-lab" id="atToLab">Air India Maharaja Club</span></span>
+            <span class="at-node at-node-b"><span class="at-bubble at-bubble-logo" id="atToMono" data-group="A"><img src="/assets/brands/partners/airindia.webp" alt="" width="44" height="44" decoding="async"></span><span class="at-node-lab" id="atToLab">Air India Maharaja Club</span></span>
           </div>
           <div class="tx-slip-head at-slip-head">
             <div>
@@ -259,100 +259,95 @@
       <div class="sp-guide-head">
         <h2 id="ratios-title">All transfer ratios</h2>
       </div>
-      <p class="tx-lead">Every partner and card type on one page. On Magnus for Burgundy and Atlas, red cells are the ratios Axis cut on 1 January 2027, with the old one struck out. Tap a ratio to open it in the calculator.</p>
+      <p class="tx-lead">All 27 partners from A to Z, for every Axis card. Red cells on Magnus for Burgundy and Atlas are the ratios Axis cut on 1 January 2027, with the old ratio under them. Tap a ratio to open it in the calculator.</p>
       <div class="ce-table-wrap at-table-wrap" tabindex="0" role="region" aria-label="Axis Bank transfer ratios by partner and card" data-at-table><!-- at:table -->
         <table class="ce-table at-table">
-          <caption>Ratios from 1 January 2027, from Axis Bank’s Travel EDGE terms. 5:2 means 5 EDGE Reward Points (or Miles) give 2 partner miles or points. Struck-out figures are the ratios till 31 December 2026 on the two cards Axis revised.</caption>
+          <caption>Ratios from 1 January 2027, from Axis Bank’s Travel EDGE terms. 5:2 means 5 EDGE Reward Points (or EDGE Miles) give 2 partner miles or points. Where Axis cut a ratio on 1 January 2027, the cell is red and shows the old one under it.</caption>
           <colgroup><col class="at-col-partner"><col><col><col><col><col><col><col><col><col></colgroup>
           <thead>
-            <tr class="at-cur-row"><td></td><th scope="colgroup" colspan="5" class="at-cur at-cur-er">EDGE Reward Points</th><th scope="colgroup" colspan="4" class="at-cur at-cur-em">EDGE Miles</th></tr>
-            <tr><th scope="col">Partner</th><th scope="col" data-col="bp">Burgundy Private</th><th scope="col" data-col="mb" class="is-revised">Magnus for Burgundy</th><th scope="col" data-col="rm">Reserve or Magnus</th><th scope="col" data-col="spr">Select, Privilege or Rewards</th><th scope="col" data-col="oth">Other cards incl. debit</th><th scope="col" data-col="oly">Olympus</th><th scope="col" data-col="atl" class="is-revised">Atlas</th><th scope="col" data-col="hor">Horizon</th><th scope="col" data-col="iocl">IndianOil Premium</th></tr>
+            <tr><th scope="col">Partner</th><th scope="col" data-col="mb" class="is-revised"><span>Magnus for Burgundy</span><small>Points</small></th><th scope="col" data-col="atl" class="is-revised"><span>Atlas</span><small>Miles</small></th><th scope="col" data-col="bp"><span>Burgundy Private</span><small>Points</small></th><th scope="col" data-col="oly"><span>Olympus</span><small>Miles</small></th><th scope="col" data-col="rm"><span>Reserve or Magnus</span><small>Points</small></th><th scope="col" data-col="hor"><span>Horizon</span><small>Miles</small></th><th scope="col" data-col="spr"><span>Select, Privilege or Rewards</span><small>Points</small></th><th scope="col" data-col="iocl"><span>IndianOil Premium</span><small>Miles</small></th><th scope="col" data-col="oth"><span>Other cards incl. debit</span><small>Points</small></th></tr>
           </thead>
           <tbody>
-            <tr class="at-grp"><th scope="colgroup" colspan="10"><span>Group A</span><small>18 partners</small></th></tr>
             <tr data-partner="accor">
-              <th scope="row"><span class="at-p">Accor ALL</span><small>Accor hotels</small></th><td data-col="bp">5:4</td><td data-col="mb">5:2</td><td data-col="rm">5:1</td><td data-col="spr">10:1</td><td data-col="oth">10:1</td><td data-col="oly">1:2</td><td data-col="atl">2:1</td><td data-col="hor">2:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/accor.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Accor ALL</span><small>Accor hotels · Group A</small></span></span></th><td data-col="mb">5:2</td><td data-col="atl">2:1</td><td data-col="bp">5:4</td><td data-col="oly">1:2</td><td data-col="rm">5:1</td><td data-col="hor">2:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
             </tr>
             <tr data-partner="aeroplan">
-              <th scope="row"><span class="at-p">Aeroplan</span><small>Air Canada</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="flyingblue">
-              <th scope="row"><span class="at-p">Flying Blue</span><small>Air France and KLM</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/aeroplan.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Aeroplan</span><small>Air Canada · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="airindia">
-              <th scope="row"><span class="at-p">Air India Maharaja Club</span><small>Air India</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/airindia.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Air India Maharaja Club</span><small>Air India · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
+            </tr>
+            <tr data-partner="airasia">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/airasia.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">AirAsia rewards</span><small>AirAsia · Group B</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:3</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>1:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">5:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
             </tr>
             <tr data-partner="ba">
-              <th scope="row"><span class="at-p">British Airways Club</span><small>British Airways</small></th><td data-col="bp">5:4</td><td data-col="mb">5:2</td><td data-col="rm">5:1</td><td data-col="spr">10:1</td><td data-col="oth">10:1</td><td data-col="oly">1:2</td><td data-col="atl">2:1</td><td data-col="hor">2:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/ba.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">British Airways Club</span><small>British Airways · Group A</small></span></span></th><td data-col="mb">5:2</td><td data-col="atl">2:1</td><td data-col="bp">5:4</td><td data-col="oly">1:2</td><td data-col="rm">5:1</td><td data-col="hor">2:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
             </tr>
             <tr data-partner="cathay">
-              <th scope="row"><span class="at-p">Cathay</span><small>Cathay Pacific</small></th><td data-col="bp">5:4</td><td data-col="mb">5:2</td><td data-col="rm">5:1</td><td data-col="spr">10:1</td><td data-col="oth">10:1</td><td data-col="oly">1:2</td><td data-col="atl">2:1</td><td data-col="hor">2:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/cathay.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Cathay</span><small>Cathay Pacific · Group A</small></span></span></th><td data-col="mb">5:2</td><td data-col="atl">2:1</td><td data-col="bp">5:4</td><td data-col="oly">1:2</td><td data-col="rm">5:1</td><td data-col="hor">2:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
             </tr>
             <tr data-partner="ethiopian">
-              <th scope="row"><span class="at-p">Ethiopian ShebaMiles</span><small>Ethiopian Airlines</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/ethiopian.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Ethiopian ShebaMiles</span><small>Ethiopian Airlines · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="etihad">
-              <th scope="row"><span class="at-p">Etihad Guest</span><small>Etihad Airways</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/etihad.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Etihad Guest</span><small>Etihad Airways · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="finnair">
-              <th scope="row"><span class="at-p">Finnair Plus</span><small>Finnair</small></th><td data-col="bp">5:4</td><td data-col="mb">5:2</td><td data-col="rm">5:1</td><td data-col="spr">10:1</td><td data-col="oth">10:1</td><td data-col="oly">1:2</td><td data-col="atl">2:1</td><td data-col="hor">2:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/finnair.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Finnair Plus</span><small>Finnair · Group A</small></span></span></th><td data-col="mb">5:2</td><td data-col="atl">2:1</td><td data-col="bp">5:4</td><td data-col="oly">1:2</td><td data-col="rm">5:1</td><td data-col="hor">2:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
             </tr>
-            <tr data-partner="jal">
-              <th scope="row"><span class="at-p">JAL Mileage Bank</span><small>Japan Airlines</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="qantas">
-              <th scope="row"><span class="at-p">Qantas Frequent Flyer</span><small>Qantas</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="qatar">
-              <th scope="row"><span class="at-p">Qatar Privilege Club</span><small>Qatar Airways</small></th><td data-col="bp">5:4</td><td data-col="mb">5:2</td><td data-col="rm">5:1</td><td data-col="spr">10:1</td><td data-col="oth">10:1</td><td data-col="oly">1:2</td><td data-col="atl">2:1</td><td data-col="hor">2:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="krisflyer">
-              <th scope="row"><span class="at-p">Singapore KrisFlyer</span><small>Singapore Airlines</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="thai">
-              <th scope="row"><span class="at-p">Thai Royal Orchid Plus</span><small>Thai Airways</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="turkish">
-              <th scope="row"><span class="at-p">Turkish Miles&amp;Smiles</span><small>Turkish Airlines</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="united">
-              <th scope="row"><span class="at-p">United MileagePlus</span><small>United Airlines</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="vietnam">
-              <th scope="row"><span class="at-p">Vietnam Lotusmiles</span><small>Vietnam Airlines</small></th><td data-col="bp">5:4</td><td data-col="mb">5:2</td><td data-col="rm">5:1</td><td data-col="spr">10:1</td><td data-col="oth">10:1</td><td data-col="oly">1:2</td><td data-col="atl">2:1</td><td data-col="hor">2:1</td><td data-col="iocl">2:1</td>
-            </tr>
-            <tr data-partner="wyndham">
-              <th scope="row"><span class="at-p">Wyndham Rewards</span><small>Wyndham hotels</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:2</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>2:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
-            </tr>
-          </tbody>
-          <tbody>
-            <tr class="at-grp"><th scope="colgroup" colspan="10"><span>Group B</span><small>9 partners</small></th></tr>
-            <tr data-partner="airasia">
-              <th scope="row"><span class="at-p">AirAsia rewards</span><small>AirAsia</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:3</b></td><td data-col="rm">5:2</td><td data-col="spr">5:1</td><td data-col="oth">10:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>1:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+            <tr data-partner="flyingblue">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/flyingblue.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Flying Blue</span><small>Air France and KLM · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="hilton">
-              <th scope="row"><span class="at-p">Hilton Honors</span><small>Hilton hotels</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:3</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>1:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/hilton.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Hilton Honors</span><small>Hilton hotels · Group B</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:3</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>1:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="ihg">
-              <th scope="row"><span class="at-p">IHG One Rewards</span><small>IHG hotels</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:3</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>1:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/ihg.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">IHG One Rewards</span><small>IHG hotels · Group B</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:3</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>1:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="indigo">
-              <th scope="row"><span class="at-p">IndiGo BluChip</span><small>IndiGo</small></th><td data-col="bp">5:4</td><td data-col="mb">5:3</td><td data-col="rm">5:1</td><td data-col="spr">10:1</td><td data-col="oth">10:1</td><td data-col="oly">1:2</td><td data-col="atl">1:1</td><td data-col="hor">2:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/indigo.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">IndiGo BluChip</span><small>IndiGo · Group B</small></span></span></th><td data-col="mb">5:3</td><td data-col="atl">1:1</td><td data-col="bp">5:4</td><td data-col="oly">1:2</td><td data-col="rm">5:1</td><td data-col="hor">2:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
+            </tr>
+            <tr data-partner="jal">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/jal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">JAL Mileage Bank</span><small>Japan Airlines · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="milesandmore">
-              <th scope="row"><span class="at-p">Miles &amp; More</span><small>Lufthansa Group airlines</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:3</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl">1:1</td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/milesandmore.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Miles &amp; More</span><small>Lufthansa Group airlines · Group B</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:3</b><small>was 5:4</small></td><td data-col="atl">1:1</td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="orchid">
-              <th scope="row"><span class="at-p">Orchid Rewards</span><small>Hotels</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:3</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl">1:1</td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/orchid.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Orchid Rewards</span><small>Hotels · Group B</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:3</b><small>was 5:4</small></td><td data-col="atl">1:1</td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="postcard">
-              <th scope="row"><span class="at-p">The Postcard Sunshine Club</span><small>Hotels</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:3</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>1:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><span class="at-logo at-mono" data-group="B" aria-hidden="true">PS</span><span><span class="at-p">The Postcard Sunshine Club</span><small>Hotels · Group B</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:3</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>1:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
+            </tr>
+            <tr data-partner="qantas">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/qantas.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Qantas Frequent Flyer</span><small>Qantas · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
+            </tr>
+            <tr data-partner="qatar">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/qatar.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Qatar Privilege Club</span><small>Qatar Airways · Group A</small></span></span></th><td data-col="mb">5:2</td><td data-col="atl">2:1</td><td data-col="bp">5:4</td><td data-col="oly">1:2</td><td data-col="rm">5:1</td><td data-col="hor">2:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
             </tr>
             <tr data-partner="radisson">
-              <th scope="row"><span class="at-p">Radisson Rewards</span><small>Radisson hotels</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:3</b></td><td data-col="rm">5:2</td><td data-col="spr">10:1</td><td data-col="oth">20:1</td><td data-col="oly">1:4</td><td data-col="atl">1:1</td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/radisson.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Radisson Rewards</span><small>Radisson hotels · Group B</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:3</b><small>was 5:4</small></td><td data-col="atl">1:1</td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
+            </tr>
+            <tr data-partner="krisflyer">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/krisflyer.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Singapore KrisFlyer</span><small>Singapore Airlines · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
             <tr data-partner="spicejet">
-              <th scope="row"><span class="at-p">SpiceJet SpiceClub</span><small>SpiceJet</small></th><td data-col="bp">5:4</td><td data-col="mb" class="is-changed is-down"><s aria-label="was 5:4">5:4</s><b>5:3</b></td><td data-col="rm">5:2</td><td data-col="spr">5:1</td><td data-col="oth">10:1</td><td data-col="oly">1:4</td><td data-col="atl" class="is-changed is-down"><s aria-label="was 1:2">1:2</s><b>1:1</b></td><td data-col="hor">1:1</td><td data-col="iocl">2:1</td>
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/spicejet.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">SpiceJet SpiceClub</span><small>SpiceJet · Group B</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:3</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>1:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">5:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
+            </tr>
+            <tr data-partner="thai">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/thai.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Thai Royal Orchid Plus</span><small>Thai Airways · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
+            </tr>
+            <tr data-partner="turkish">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/turkish.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Turkish Miles&amp;Smiles</span><small>Turkish Airlines · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
+            </tr>
+            <tr data-partner="united">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/united.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">United MileagePlus</span><small>United Airlines · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
+            </tr>
+            <tr data-partner="vietnam">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/vietnam.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Vietnam Lotusmiles</span><small>Vietnam Airlines · Group A</small></span></span></th><td data-col="mb">5:2</td><td data-col="atl">2:1</td><td data-col="bp">5:4</td><td data-col="oly">1:2</td><td data-col="rm">5:1</td><td data-col="hor">2:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">10:1</td>
+            </tr>
+            <tr data-partner="wyndham">
+              <th scope="row"><span class="at-prow"><img class="at-logo" src="/assets/brands/partners/wyndham.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="at-p">Wyndham Rewards</span><small>Wyndham hotels · Group A</small></span></span></th><td data-col="mb" class="is-changed is-down"><b>5:2</b><small>was 5:4</small></td><td data-col="atl" class="is-changed is-down"><b>2:1</b><small>was 1:2</small></td><td data-col="bp">5:4</td><td data-col="oly">1:4</td><td data-col="rm">5:2</td><td data-col="hor">1:1</td><td data-col="spr">10:1</td><td data-col="iocl">2:1</td><td data-col="oth">20:1</td>
             </tr>
           </tbody>
         </table>
@@ -369,15 +364,15 @@
           <caption>Per customer ID, each calendar year (1 January to 31 December). Group A and Group B limits add up to the total.</caption>
           <thead><tr><th scope="col">Card</th><th scope="col">Group A</th><th scope="col">Group B</th><th scope="col">Total a year</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Burgundy Private The One Metal<small>EDGE Reward Points</small></th><td>3 lakh</td><td>12 lakh</td><td>15 lakh</td></tr>
             <tr class="is-changed"><th scope="row">Magnus for Burgundy<small>EDGE Reward Points</small></th><td><s aria-label="was 2 lakh">2 lakh</s> <b>1.5 lakh</b></td><td><s aria-label="was 8 lakh">8 lakh</s> <b>6 lakh</b></td><td><s aria-label="was 10 lakh">10 lakh</s> <b>7.5 lakh</b></td></tr>
-            <tr><th scope="row">Reserve and Magnus<small>EDGE Reward Points</small></th><td>1 lakh</td><td>4 lakh</td><td>5 lakh</td></tr>
-            <tr><th scope="row">Select, Privilege and Rewards<small>EDGE Reward Points</small></th><td>1 lakh</td><td>4 lakh</td><td>5 lakh</td></tr>
-            <tr><th scope="row">Other Axis credit cards and all debit cards<small>EDGE Reward Points</small></th><td>1 lakh</td><td>4 lakh</td><td>5 lakh</td></tr>
-            <tr><th scope="row">Olympus<small>EDGE Miles</small></th><td>1.5 lakh</td><td>6 lakh</td><td>7.5 lakh</td></tr>
             <tr><th scope="row">Atlas<small>EDGE Miles</small></th><td>30,000</td><td>1.2 lakh</td><td>1.5 lakh</td></tr>
+            <tr><th scope="row">Burgundy Private The One Metal<small>EDGE Reward Points</small></th><td>3 lakh</td><td>12 lakh</td><td>15 lakh</td></tr>
+            <tr><th scope="row">Olympus<small>EDGE Miles</small></th><td>1.5 lakh</td><td>6 lakh</td><td>7.5 lakh</td></tr>
+            <tr><th scope="row">Reserve and Magnus<small>EDGE Reward Points</small></th><td>1 lakh</td><td>4 lakh</td><td>5 lakh</td></tr>
             <tr><th scope="row">Horizon<small>EDGE Miles</small></th><td>1 lakh</td><td>4 lakh</td><td>5 lakh</td></tr>
+            <tr><th scope="row">Select, Privilege and Rewards<small>EDGE Reward Points</small></th><td>1 lakh</td><td>4 lakh</td><td>5 lakh</td></tr>
             <tr><th scope="row">IndianOil Axis Bank Premium<small>EDGE Miles</small></th><td>1 lakh</td><td>4 lakh</td><td>5 lakh</td></tr>
+            <tr><th scope="row">Other Axis credit cards and all debit cards<small>EDGE Reward Points</small></th><td>1 lakh</td><td>4 lakh</td><td>5 lakh</td></tr>
           </tbody>
         </table>
         <!-- /at:limits --></div>
@@ -664,8 +659,8 @@
     <div class="gf-mark-wrap" aria-hidden="true"><svg class="gf-mark" viewBox="0 -14 4131 783" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g transform="translate(0 733) scale(1 -1)"><path fill="currentColor" d="M490 0V344C490 497 342 534 246 534C176 534 100 513 48 481L75 373C110 402 164 422 226 422C292 422 365 398 365 331V310C346 312 322 314 297 314C184 314 28 282 28 144C28 50 100 -10 195 -10C291 -10 344 53 366 130L372 0ZM365 259V199C365 147 319 101 251 101C189 101 157 138 157 175C157 238 250 262 323 262C338 262 353 261 365 259ZM586 733V0H704L710 130C731 53 784 -10 874 -10C990 -10 1061 94 1061 262C1061 428 990 534 874 534C786 534 733 472 711 396V733ZM820 101C755 101 711 152 711 210V314C711 372 755 422 820 422C900 422 932 344 932 260C932 160 890 101 820 101ZM1145 0H1270V314C1270 376 1321 422 1383 422C1440 422 1470 380 1470 314V0H1595V373C1595 469 1541 534 1446 534C1352 534 1292 472 1270 396V733H1145ZM1689 596H1821V716H1689ZM1693 0H1817V524H1693ZM2113 422C2168 422 2218 402 2253 373L2280 481C2243 515 2177 534 2113 534C1990 534 1902 467 1902 366C1902 189 2172 236 2172 156C2172 125 2139 101 2077 101C2011 101 1961 121 1926 150L1899 43C1943 12 2002 -10 2082 -10C2224 -10 2302 58 2302 151C2302 325 2029 285 2029 369C2029 405 2065 422 2113 422ZM2380 0H2505V314C2505 376 2556 422 2618 422C2675 422 2705 380 2705 314V0H2830V373C2830 469 2776 534 2681 534C2587 534 2527 472 2505 396V733H2380ZM3343 43 3316 150C3280 121 3227 101 3179 101C3096 101 3045 161 3038 242H3358C3378 465 3245 534 3140 534C3004 534 2907 423 2907 262C2907 102 3008 -10 3171 -10C3240 -10 3311 11 3343 43ZM3037 302C3041 369 3079 422 3141 422C3198 422 3245 377 3244 302ZM3441 0H3566V162L3642 230L3801 0H3950L3726 320L3935 524H3776L3566 327V733H3441Z"/><path class="gf-mark-dot" fill="#fc6e20" d="M4109 0V133H3977V0Z"/></g></svg></div>
   </footer>
   <script src="/assets/card-reviews.js?v=4" defer></script>
-  <script src="/assets/axis-transfer-data.js?v=1" defer></script>
-  <script src="/assets/axis-transfer.js?v=1" defer></script>
+  <script src="/assets/axis-transfer-data.js?v=2" defer></script>
+  <script src="/assets/axis-transfer.js?v=2" defer></script>
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
   <script type="module" src="/assets/glass-buttons.js?v=2"></script>
   <script src="/assets/motion.js?v=10" defer></script>

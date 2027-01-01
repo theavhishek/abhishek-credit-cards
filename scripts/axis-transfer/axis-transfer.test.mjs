@@ -56,3 +56,10 @@ test("baked page is up to date", () => {
   const html = fs.readFileSync(new URL("../../tools/axis-transfer-ratios.html", import.meta.url), "utf8");
   assert.equal(build(html, d), html);
 });
+
+test("partner logos exist (only The Postcard has none)", () => {
+  for (const p of d.partners) {
+    if (!p.logo) { assert.equal(p.id, "postcard"); continue; }
+    assert.ok(fs.existsSync(new URL(`../..${p.logo}`, import.meta.url)), p.logo);
+  }
+});
