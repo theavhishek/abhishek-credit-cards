@@ -101,6 +101,15 @@ export const PAGES = [
     set: "gadgets",
   },
   {
+    file: "axis-transfer-ratios.jpg",
+    alt: "Axis Bank transfer ratio calculator on avhishek.in: EDGE points to airline miles",
+    chip: "Axis transfer ratios",
+    title: ["What do your", "Axis points", "fly you?"],
+    sub: "27 partners, new ratios from 1 Jan 2027.",
+    set: "lounge-dusk",
+    logo: "utib.svg",
+  },
+  {
     file: "transaction-charges.jpg",
     alt: "Credit card transaction charges on avhishek.in: wallet load and utility fees by bank",
     chip: "Transaction charges",

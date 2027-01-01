@@ -251,3 +251,23 @@
 /* Arc and plane start at the edge of each logo, never over it (2026-12-20). */
 .tl-art-convert .tl-pt { z-index: 2; }
 .tl-art-convert .tl-arc, .tl-art-convert .tl-plane { z-index: 1; }
+
+/* Axis transfer ratios (2027-01-01): Axis -> Air India, the ratio flips from 5 : 4 to 5 : 2 */
+.tl-pt-axis { background: #fff; }
+.tl-pt-axis img { object-fit: contain; padding: 12px; }
+.tl-axr { position: absolute; left: 50%; top: 18px; translate: -50% 0; display: grid; grid-template-columns: auto; justify-items: center; gap: 2px; }
+.tl-axr > span { grid-area: 1 / 1; padding: 4px 12px; border-radius: 999px; font-family: var(--site-mono); font-weight: 700; font-size: .9375rem; }
+.tl-axr-old { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--muted); animation: tl-axr-old 4.8s ease-in-out infinite; }
+.tl-axr-new { background: color-mix(in srgb, #dc2626 14%, transparent); color: #dc2626; opacity: 0; animation: tl-axr-new 4.8s ease-in-out infinite; }
+html[data-theme="dark"] .tl-axr-new { color: #ff8a80; }
+.tl-axr small { font-size: .6875rem; font-weight: 600; color: var(--muted); }
+@keyframes tl-axr-old { 0%, 40% { opacity: 1; translate: 0 0; } 48%, 92% { opacity: 0; translate: 0 -6px; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes tl-axr-new { 0%, 40% { opacity: 0; translate: 0 6px; } 48%, 92% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 6px; } }
+.tl-art-axis .tl-pt { z-index: 2; }
+.tl-art-axis .tl-arc, .tl-art-axis .tl-plane { z-index: 1; }
+.tl-art-axis .tl-pt, .tl-art-axis .tl-arc, .tl-art-axis .tl-plane { translate: 0 24px; }
+.tl-art-axis .tl-pt-lab { translate: -26px 24px; }
+@media (prefers-reduced-motion: reduce) {
+  .tl-axr-old { opacity: 0; }
+  .tl-axr-new { opacity: 1; }
+}

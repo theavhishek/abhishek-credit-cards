@@ -95,6 +95,7 @@ const SETS = {
   graphite: { z: 1.3, x: -278, y: 0, veil: ["16,13,11", 0.5], accent: "#ffb45e", dot: "#fc6e20" },
   kiwi: { z: 1, x: 0, y: 0, at: [840, 464], veil: ["12,10,4", 0.72], accent: "#c8f57d", dot: "#a3d63a" }, // fruit shop with kiwis and a UPI QR standee, plinth on the counter
   boutique: { z: 1.1, x: -20, y: -20, at: [846, 379], veil: ["14,10,6", 0.62], accent: "#ffcf87", dot: "#ffb02e" }, // boutique on a weekend evening: lit shelves with handbags, marble plinth, shopping bags
+  "lounge-dusk": { z: 1, x: 0, y: 0, at: [862, 334], veil: ["28,4,10", 0.55], accent: "#ffcf87", dot: "#ffcf87" }, // airline lounge at dusk, a plane taking off through the glass, burgundy plinth by a globe (Axis transfer ratios)
   parcels: { z: 1, x: 0, y: 0, at: [910, 384], veil: ["20,6,12", 0.68], accent: "#ff9ccb", dot: "#e0458f" }, // home at dusk, online-shopping parcels on the floor, plinth on a console table
 };
 // For posts without a "set" of their own.
