@@ -485,7 +485,7 @@ html[data-theme="dark"] .ex-axr-win img { padding: 0; }
 }
 
 .ex-axr-ratio {
-  position: absolute; left: 50%; top: 14px; translate: -50% 0;
+  position: absolute; left: 50%; top: 67px; translate: -50% 0;
   height: 30px; padding: 0 14px; overflow: hidden;
   border-radius: 999px;
   background: color-mix(in srgb, var(--ex-accent) 14%, var(--surface));
