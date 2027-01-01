@@ -31,7 +31,7 @@ html[data-theme="dark"] .hm-bento {
 .bt-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: minmax(24rem, auto);
+  grid-auto-rows: minmax(21rem, auto);
   gap: 16px;
   margin: 28px 0 0 !important;
   padding: 0;
@@ -56,7 +56,7 @@ html[data-theme="dark"] .hm-bento {
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 20rem;
+  min-height: 18rem;
   overflow: hidden;
   border-radius: 24px;
   background: var(--b3-card);
@@ -119,7 +119,7 @@ html[data-theme="dark"] .bt-light::after { opacity: 1; }
   flex: 1;
   align-items: center;
   justify-content: center;
-  min-height: 15rem;
+  min-height: 12rem;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
@@ -167,13 +167,13 @@ html[data-theme="dark"] .bt-panel.is-lit::before { display: block; }
 .bt-ico { flex: none; width: 16px; height: 16px; }
 
 /* ---------- 1. Card reviews: a stack of ticks, newest review lifts off the stack ---------- */
-.bt-checks { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 24px 32px; }
+.bt-checks { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 20px 32px; }
 .bt-check {
   position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 40px;
+  height: 52px;
   margin-right: -96px;
   padding-left: 12px;
   border-radius: 12px;
@@ -230,7 +230,7 @@ html[data-theme="dark"] .bt-check.is-current::before { opacity: 1; }
 .bt-box svg { width: 12px; height: 12px; }
 .bt-box path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 250ms 80ms, opacity 250ms 80ms; }
 .bt-check.is-checked .bt-box path { stroke-dashoffset: 0; opacity: 1; }
-.bt-check img { flex: none; width: 40px; height: 24px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
+.bt-check img { flex: none; width: 64px; height: 38px; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
 .bt-check span:last-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 /* ---------- 2. News and offers: an inbox running off the card edge ---------- */
@@ -260,8 +260,9 @@ html[data-theme="dark"] .bt-check.is-current::before { opacity: 1; }
 .bt-row.is-enter { opacity: 0; translate: 0 -12px; scale: 0.98; transition: none; }
 .bt-row.is-leave { position: absolute; opacity: 0; transition: opacity 150ms; }
 @media (hover: hover) { .bt-link:hover .bt-row:first-child { background: var(--b3-accent); } }
-.bt-row-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, var(--b3-fg) 15%, transparent); }
-.bt-row:first-child .bt-row-dot { background: var(--bl); }
+.bt-row-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, color-mix(in oklab, var(--b3-fg) 15%, transparent)); }
+.bt-row:first-child .bt-row-dot { box-shadow: 0 0 0 3px color-mix(in oklab, var(--dot) 22%, transparent); }
+.bt-row-cat { flex: none; color: var(--dot); font-size: 0.75rem; font-weight: 600; }
 .bt-avatar {
   display: grid;
   flex: none;
@@ -342,7 +343,14 @@ html[data-theme="dark"] .bt-card-recap { --bl: #f87171; }
 @container (max-width: 24rem) { .bt-elbow { display: none; } }
 
 /* ---------- 4. Bank support: a command palette that looks up each bank's escalation order ---------- */
-.bt-command { width: 100%; padding: 40px 24px 24px; }
+.bt-command { width: 100%; padding: 22px 24px 20px; }
+.bt-banks { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.bt-bank { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 10%, transparent); opacity: 0.55; scale: 0.92; transition: opacity 300ms, scale 400ms var(--b3-spring), box-shadow 300ms, translate 400ms var(--b3-spring); }
+.bt-bank img { width: 22px; height: 22px; object-fit: contain; }
+.bt-bank.is-on { opacity: 1; scale: 1.08; translate: 0 -3px; box-shadow: 0 0 0 2px var(--bl), 0 6px 18px color-mix(in oklab, var(--bl) 35%, transparent); }
+.bt-banks-more { display: grid; place-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: color-mix(in oklab, var(--b3-fg) 5%, transparent); color: var(--muted); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bt-command .bt-panel { transition: opacity 250ms, translate 250ms var(--b3-ease); }
+.bt-command.is-dim .bt-cmd-item, .bt-command.is-dim .bt-cmd-hl { opacity: 0.3 !important; transition: opacity 200ms !important; }
 .bt-command .bt-panel { max-width: 20rem; margin: 0 auto; padding: 4px; }
 .bt-command .bt-panel::after {
   content: "";
@@ -403,72 +411,50 @@ html[data-theme="dark"] .bt-command .bt-panel::after { opacity: 0.5; }
 }
 .bt-cmd-item > span:not(.bt-kbd) { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
-/* ---------- 5. Daily deals: deal, check, offer, joined by a line that draws itself ---------- */
+/* ---------- 5. Daily deals: today's coupons in a panel, live countdown, a highlight that walks the list ---------- */
 .bt-card-deals { --bl: #16a34a; }
 html[data-theme="dark"] .bt-card-deals { --bl: #4ade80; }
-.bt-pipe { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 32px 24px 48px; }
-.bt-pipe-url { width: 100%; max-width: 20rem; padding: 8px; }
-.bt-pipe-dots { display: flex; gap: 6px; padding: 2px 6px 8px; }
-.bt-pipe-dots i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--b3-fg) 15%, transparent); }
-.bt-pipe-bar {
-  display: flex;
+.bt-pipe { width: 100%; padding: 28px 24px 20px; }
+.bt-deals { max-width: 22rem; margin: 0 auto; padding: 6px; opacity: 0; translate: 0 8px; transition: opacity 400ms, translate 400ms var(--b3-ease); }
+.bt-pipe.is-in .bt-deals { opacity: 1; translate: 0 0; }
+.bt-deals-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 32px; padding: 0 8px; font-size: 0.75rem; }
+.bt-live { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.bt-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--bl); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bl) 22%, transparent); animation: bt-live 1.6s ease-in-out infinite; animation-play-state: paused; }
+.hm-bento.is-live .bt-live i { animation-play-state: running; }
+@keyframes bt-live { 50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--bl) 0%, transparent); } }
+.bt-deals-timer { color: var(--muted); font-variant-numeric: tabular-nums; }
+.bt-deals-list { position: relative; display: flex; flex-direction: column; margin-top: 2px; border-top: 1px solid color-mix(in oklab, var(--line) 60%, transparent); padding-top: 4px; }
+.bt-deals-hl { position: absolute; top: 0; left: 0; right: 0; z-index: 0; height: 44px; border-radius: 12px; background: var(--b3-accent); opacity: 0; transition: translate 400ms var(--b3-ease), height 400ms var(--b3-ease), opacity 300ms; }
+.bt-pipe.is-in .bt-deals-hl { opacity: 1; }
+.bt-deal {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--b3-fg) 4%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 6%, transparent);
-  font-size: 0.875rem;
-}
-.bt-pipe-bar img { flex: none; width: 20px; height: 20px; border-radius: 5px; object-fit: cover; background: #fff; }
-.bt-pipe-bar span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.bt-pipe-bar small { margin-left: auto; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
-.bt-pipe-link { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-.bt-pipe-pin { width: 10px; height: 10px; border-radius: 50%; background: var(--b3-card); box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 30%, transparent); }
-.bt-pipe-link .bt-pipe-pin:first-child { margin-top: -5px; }
-.bt-pipe-link .bt-pipe-pin:nth-last-child(2) { margin-bottom: -5px; }
-.bt-pipe-line { width: 1px; height: 20px; background: color-mix(in oklab, var(--b3-fg) 25%, transparent); transform-origin: top; scale: 1 0; transition: scale 250ms ease-out; transition-delay: var(--d, 0ms); }
-.bt-pipe-check {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--b3-pop);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--bl) 40%, transparent), 0 0 20px color-mix(in oklab, var(--bl) 25%, transparent);
+  gap: 10px;
+  padding: 8px;
   opacity: 0;
-  scale: 0.4;
-  transition: opacity 500ms var(--b3-spring) 600ms, scale 500ms var(--b3-spring) 600ms, box-shadow 500ms;
+  translate: 0 6px;
+  transition: opacity 400ms, translate 400ms var(--b3-spring);
+  transition-delay: var(--d, 0ms);
 }
-@media (hover: hover) { .bt-link:hover .bt-pipe-check { box-shadow: 0 0 0 1px color-mix(in oklab, var(--bl) 40%, transparent), 0 0 28px color-mix(in oklab, var(--bl) 50%, transparent); } }
-.bt-pipe-pulse { position: absolute; inset: 0 auto 0 50%; width: 1px; overflow: hidden; }
-.bt-pipe-pulse::after { content: ""; display: block; width: 1px; height: 32px; translate: 0 -100%; background: linear-gradient(to bottom, transparent, var(--bl), transparent); }
-@media (hover: hover) { .bt-link:hover .bt-pipe-pulse::after { translate: 0 400%; transition: translate 1s; } }
-.bt-pipe-out { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 16rem; height: 48px; padding: 0 8px; }
-.bt-pipe-out .bt-pipe-icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--b3-fg) 5%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent);
-}
-.bt-pipe-type { min-width: 0; overflow: hidden; font: 500 0.875rem/1 var(--site-mono); white-space: nowrap; text-overflow: ellipsis; }
-.bt-pipe-type .bt-block { display: inline-block; width: 6px; height: 16px; margin-left: 2px; background: color-mix(in oklab, var(--b3-fg) 60%, transparent); vertical-align: -3px; }
-.bt-pipe .bt-panel { opacity: 0; translate: 0 8px; transition: opacity 400ms, translate 400ms; transition-delay: var(--d, 0ms); }
-.bt-pipe.is-in .bt-panel { opacity: 1; translate: 0 0; }
-.bt-pipe.is-in .bt-pipe-line { scale: 1 1; }
-.bt-pipe.is-in .bt-pipe-check { opacity: 1; scale: 1; }
-.bt-pipe-fig { color: var(--bl); }
+.bt-pipe.is-in .bt-deal { opacity: 1; translate: 0 0; }
+.bt-deal img { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
+.bt-deal-name { display: grid; min-width: 0; font-size: 0.8125rem; line-height: 1.3; }
+.bt-deal-name b { overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.bt-deal-name span { overflow: hidden; color: var(--muted); font-size: 0.6875rem; white-space: nowrap; text-overflow: ellipsis; }
+.bt-deal-fig { color: var(--bl); font-size: 0.9375rem; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; transition: scale 300ms var(--b3-spring); }
+.bt-deal.is-hl .bt-deal-fig { scale: 1.08; }
+.bt-deals-none { display: none; padding: 16px 8px; color: var(--muted); font-size: 0.8125rem; text-align: center; }
+.bt-deals.is-empty .bt-deals-none { display: block; }
+.bt-deals.is-empty .bt-deals-list { display: none; }
 
 /* ---------- 6. Updates calendar: Rare UI subscription-calendar look (https://rareui.com) in a panel ---------- */
 .bt-card-calendar { --bl: #7c3aed; }
 html[data-theme="dark"] .bt-card-calendar { --bl: #a78bfa; }
-.bt-cal { position: absolute; top: 24px; left: 50%; translate: -50% calc(var(--shift, 0px) * -1); transition: translate 500ms var(--b3-ease); }
-@media (hover: hover) { .bt-link:hover .bt-cal { translate: -50% calc(var(--shift, 0px) * -1 - 4px); } }
+.bt-cal { padding: 24px 24px 12px; transition: translate 500ms var(--b3-ease); }
+@media (hover: hover) { .bt-link:hover .bt-cal { translate: 0 -4px; } }
 .bt-cal .bt-panel { padding: 16px; }
 .bt-cal { color: var(--b3-fg); font-variant-numeric: tabular-nums; }
 .bt-cal-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
@@ -481,7 +467,6 @@ html[data-theme="dark"] .bt-card-calendar { --bl: #a78bfa; }
 .bt-cal-week { margin-bottom: 6px; }
 .bt-cal-week span { color: var(--muted); font-size: 0.625rem; font-weight: 500; text-align: center; }
 .bt-cal-blank, .bt-cal-day { position: relative; display: block; height: 36px; border-radius: 10px; }
-.bt-card-calendar .bt-visual { min-height: 22rem; }
 .bt-cal-day { background: color-mix(in oklab, var(--b3-fg) 2.5%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 6%, transparent); }
 .bt-cal-day.is-sel {
   z-index: 1;
@@ -497,6 +482,9 @@ html[data-theme="dark"] .bt-cal-logo[data-invert-dark] { filter: brightness(0) i
 .bt-cal-num { position: absolute; inset-inline: 0; top: 50%; translate: 0 -50%; color: var(--muted); font-size: 0.625rem; font-weight: 500; line-height: 1; text-align: center; }
 .bt-cal-day.has-items .bt-cal-num { top: auto; bottom: 4px; translate: none; }
 .bt-cal-day.is-sel .bt-cal-num { color: var(--b3-fg); font-weight: 700; }
+.bt-cal-days > span { opacity: 0; translate: 0 6px; transition: opacity 350ms, translate 350ms var(--b3-spring), scale 400ms var(--b3-spring), box-shadow 400ms; transition-delay: calc(var(--i, 0) * 22ms); }
+.bt-cal.is-in .bt-cal-days > span { opacity: 1; translate: 0 0; }
+.bt-cal:not(.is-in) .bt-cal-day.is-sel { scale: 1; }
 
 /* Category colours shared by the inbox and the calendar. */
 [data-cat="devaluation"] { --dot: #dc2626; }
@@ -511,12 +499,12 @@ html[data-theme="dark"] .bt-cal-logo[data-invert-dark] { filter: brightness(0) i
 .bt-card-movies { --bl: #e11d48; }
 html[data-theme="dark"] .bt-card-movies { --bl: #fb7185; }
 .bt-card-movies .bt-light { --light-l: -33%; --light-r: 33%; }
-.bt-deck { position: relative; width: min(22rem, calc(100% - 48px)); height: 9.5rem; margin-top: 40px; }
+.bt-deck { position: relative; width: min(26rem, calc(100% - 48px)); height: 10.5rem; margin-top: 36px; }
 .bt-ticket {
   position: absolute;
   inset: 0 0 auto;
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: 36px minmax(0, 1fr);
   align-items: center;
   gap: 4px 12px;
   padding: 14px 16px 16px;
@@ -529,18 +517,22 @@ html[data-theme="dark"] .bt-card-movies { --bl: #fb7185; }
 .bt-ticket > * { transition: opacity 400ms; }
 .bt-ticket[data-pos="1"] > * { opacity: 0.55; }
 .bt-ticket[data-pos="2"] > *, .bt-ticket[data-pos="rest"] > * { opacity: 0.3; }
-.bt-ticket[data-pos="rest"] { z-index: 0; translate: 0 -28px; scale: 0.88; opacity: 0; }
+.bt-ticket[data-pos="rest"] { z-index: 0; translate: 0 -28px; scale: 0.88; opacity: 0; transition: none; }
+.bt-ticket[data-pos="out"] { z-index: 0; translate: 0 -42px; scale: 0.82; opacity: 0; transition: translate 450ms var(--b3-ease), scale 450ms var(--b3-ease), opacity 300ms; }
 @media (hover: hover) { .bt-link:hover .bt-ticket[data-pos="0"] { translate: 0 -4px; } }
-.bt-ticket img { width: 32px; height: 32px; border-radius: 50%; background: #fff; object-fit: contain; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
-.bt-ticket-name { display: grid; min-width: 0; font-size: 0.8125rem; line-height: 1.3; }
+.bt-ticket img { width: 36px; height: 36px; border-radius: 50%; background: #fff; object-fit: contain; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
+.bt-ticket-name { display: grid; min-width: 0; font-size: 0.875rem; line-height: 1.3; }
 .bt-ticket-name b { overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
 .bt-ticket-name span { overflow: hidden; color: var(--muted); font-size: 0.75rem; white-space: nowrap; text-overflow: ellipsis; }
-.bt-ticket-save { grid-column: 1 / -1; margin-top: 10px; padding-top: 10px; border-top: 1px dashed color-mix(in oklab, var(--b3-fg) 15%, transparent); font-size: 1.5rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+.bt-ticket-save { grid-column: 1 / -1; margin-top: 10px; padding-top: 10px; border-top: 1px dashed color-mix(in oklab, var(--b3-fg) 15%, transparent); font-size: 1.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; display: flex; align-items: center; gap: 10px; }
+.bt-ticket-save code { padding: 3px 8px; border: 1px dashed color-mix(in oklab, var(--bl) 60%, transparent); border-radius: 8px; color: var(--bl); font: 600 0.75rem/1.2 var(--site-mono); letter-spacing: 0.02em; }
 .bt-ticket-facts { grid-column: 1 / -1; overflow: hidden; color: var(--muted); font-size: 0.75rem; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
 
 /* ---------- Phones ---------- */
 @media (max-width: 639px) {
   .bt-link { border-radius: 20px; }
+  .bt-checks { padding: 20px 20px 16px; }
+  .bt-check { margin-right: 0; }
   .bt-cal .bt-panel { padding: 12px; }
   .bt-cal-week, .bt-cal-days { grid-template-columns: repeat(7, 36px); gap: 4px; }
   .bt-cal-blank, .bt-cal-day { height: 34px; }
@@ -551,3 +543,11 @@ html[data-theme="dark"] .bt-card-movies { --bl: #fb7185; }
   .hm-bento *, .hm-bento *::before, .hm-bento *::after { transition-duration: 0ms !important; transition-delay: 0ms !important; }
   .bt-light, .bt-needle-wrap { scale: none !important; rotate: none !important; }
 }
+
+/* Category colours, lifted for dark mode so the inbox labels stay readable. */
+html[data-theme="dark"] .hm-bento [data-cat="devaluation"] { --dot: #f87171; }
+html[data-theme="dark"] .hm-bento [data-cat="revaluation"] { --dot: #34d399; }
+html[data-theme="dark"] .hm-bento [data-cat="launch"] { --dot: #818cf8; }
+html[data-theme="dark"] .hm-bento [data-cat="cashback"] { --dot: #4ade80; }
+html[data-theme="dark"] .hm-bento [data-cat="spend-offer"] { --dot: #60a5fa; }
+html[data-theme="dark"] .hm-bento [data-cat="announcement"] { --dot: #c084fc; }
