@@ -60,7 +60,7 @@
   <link rel="stylesheet" href="/assets/backdrop.css?v=12">
   <link rel="stylesheet" href="/assets/header.css?v=11">
   <link rel="stylesheet" href="/assets/home.css?v=20261220e">
-  <link rel="stylesheet" href="/assets/home-bento.css?v=14">
+  <link rel="stylesheet" href="/assets/home-bento.css?v=15">
   <link rel="stylesheet" href="/assets/home-explore.css?v=6">
   <link rel="stylesheet" href="/assets/arc-tabs.css?v=6">
   <link rel="stylesheet" href="/assets/polish.css?v=6">
@@ -153,41 +153,40 @@
         <h2 id="bento-title">What’s new</h2>
         <p>The latest reviews, news and offers, as they’re posted.</p>
       </div>
+      <!-- Layout and card language adapted from Bento 03, Blank by Craftwork (Craftwork License,
+           https://craftwork.design/license#components), rebuilt in plain CSS and JS for this site. -->
       <ul class="bt-grid">
         <li class="bt-card bt-card-reviews">
           <a class="bt-link" href="https://avhishek.in/card-reviews">
+            <span class="bt-light" aria-hidden="true"></span>
             <span class="bt-visual" aria-hidden="true">
-              <span class="bt-marquee" data-bt-marquee></span>
+              <span class="bt-checks" data-bt-checks></span>
             </span>
             <span class="bt-copy">
-              <span class="bt-icon" aria-hidden="true"><svg data-la="lines" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="la-l" pathLength="1" d="M9 13h6"/><path class="la-l" pathLength="1" d="M9 17h4"/></svg></span>
               <span class="bt-title">Card reviews</span>
               <span class="bt-text">What each card really earns, with the catch up front.</span>
-              <span class="bt-go">Read the reviews<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </span>
           </a>
         </li>
         <li class="bt-card bt-card-updates">
           <a class="bt-link" href="https://avhishek.in/updates">
+            <span class="bt-light" aria-hidden="true"></span>
             <span class="bt-visual" aria-hidden="true">
-              <span class="bt-list" data-bt-list></span>
+              <span class="bt-inbox" data-bt-inbox></span>
             </span>
             <span class="bt-copy">
-              <span class="bt-icon" aria-hidden="true"><svg data-la="ring" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><g class="la-g"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g></svg></span>
               <span class="bt-title">News and offers</span>
               <span class="bt-text">Devaluations, launches and card offers, checked against the bank’s own terms.</span>
-              <span class="bt-go">See all updates<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </span>
           </a>
         </li>
         <!-- recap:home:start -->
         <li class="bt-card bt-card-recap">
           <a class="bt-link" href="https://avhishek.in/recap">
+            <span class="bt-light" aria-hidden="true"></span>
             <span class="bt-visual" aria-hidden="true">
-              <span class="bt-recap-sheet">
-                <span class="bt-recap-month">December 2026</span>
-                <span class="bt-recap-total"><strong>37</strong> changes</span>
-                <span class="bt-recap-rows">
+              <span class="bt-gauge" data-bt-gauge data-total="37" data-month="December 2026">
+                <span class="bt-recap-rows" hidden>
                   <span class="bt-recap-row" data-kind="devaluation"><strong>14</strong>Devaluations</span>
                   <span class="bt-recap-row" data-kind="revaluation"><strong>2</strong>Revaluations</span>
                   <span class="bt-recap-row" data-kind="launch"><strong>6</strong>Launches</span>
@@ -197,81 +196,59 @@
               </span>
             </span>
             <span class="bt-copy">
-              <span class="bt-icon" aria-hidden="true"><svg data-la="dots" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
               <span class="bt-title">Monthly recap: December 2026</span>
               <span class="bt-text">Every launch, devaluation and offer of the month on one page, plus what changes next month.</span>
-              <span class="bt-go">Read the December recap<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </span>
           </a>
         </li>
         <!-- recap:home:end -->
         <li class="bt-card bt-card-support">
           <a class="bt-link" href="https://avhishek.in/bank-support">
+            <span class="bt-light" aria-hidden="true"></span>
             <span class="bt-visual" aria-hidden="true">
-              <span class="bt-beam" data-bt-beam>
-                <svg class="bt-beam-lines"></svg>
-                <span class="bt-beam-col bt-beam-banks">
-                  <span class="bt-node" data-beam-from><img src="/assets/bank-logos/sbin.svg" alt="" width="44" height="44" loading="lazy"></span>
-                  <span class="bt-node" data-beam-from><img src="/assets/bank-logos/hdfc.svg" alt="" width="44" height="44" loading="lazy"></span>
-                  <span class="bt-node" data-beam-from><img src="/assets/bank-logos/icic.svg" alt="" width="44" height="44" loading="lazy"></span>
-                  <span class="bt-node" data-beam-from><img src="/assets/bank-logos/utib.svg" alt="" width="44" height="44" loading="lazy"></span>
-                  <span class="bt-node" data-beam-from><img src="/assets/bank-logos/kkbk.svg" alt="" width="44" height="44" loading="lazy"></span>
-                </span>
-                <span class="bt-beam-col">
-                  <span class="bt-node bt-node-hub" data-beam-hub><img src="/assets/favicon.svg?v=3" alt="" width="64" height="64" loading="lazy"></span>
-                </span>
-                <span class="bt-beam-col">
-                  <span class="bt-node bt-node-you" data-beam-to><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-                </span>
-              </span>
+              <span class="bt-command" data-bt-command></span>
             </span>
             <span class="bt-copy">
-              <span class="bt-icon" aria-hidden="true"><svg data-la="call" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><g class="la-g"><path class="la-w2" d="M13 2a9 9 0 0 1 9 9"/><path class="la-w1" d="M13 6a5 5 0 0 1 5 5"/><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></g></svg></span>
               <span class="bt-title">Bank support directory</span>
               <span class="bt-text">Helplines and complaint emails for <span data-count="support-banks">26</span> banks, in the order you should use them.</span>
-              <span class="bt-go">Find your bank<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </span>
-          </a>
-        </li>
-        <li class="bt-card bt-card-calendar">
-          <a class="bt-link" href="https://avhishek.in/updates" data-bt-cal-link>
-            <span class="bt-visual" aria-hidden="true">
-              <span class="bt-cal" data-bt-cal></span>
-            </span>
-            <span class="bt-copy">
-              <span class="bt-icon" aria-hidden="true"><svg data-la="dots" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><circle class="la-dot" cx="8" cy="14" r="1" fill="currentColor" stroke="none"/><circle class="la-dot" cx="12" cy="14" r="1" fill="currentColor" stroke="none"/><circle class="la-dot" cx="16" cy="14" r="1" fill="currentColor" stroke="none"/><circle class="la-dot" cx="8" cy="18" r="1" fill="currentColor" stroke="none"/><circle class="la-dot" cx="12" cy="18" r="1" fill="currentColor" stroke="none"/><circle class="la-dot" cx="16" cy="18" r="1" fill="currentColor" stroke="none"/></svg></span>
-              <span class="bt-title">Updates calendar</span>
-              <span class="bt-text">Pick a day to see what changed on your cards.</span>
-              <span class="bt-go">Browse by date<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </span>
-          </a>
-        </li>
-        <li class="bt-card bt-card-movies">
-          <a class="bt-link" href="/movie-offers">
-            <span class="bt-visual" aria-hidden="true">
-              <span class="bt-deck" data-bt-deck></span>
-            </span>
-            <span class="bt-copy">
-              <span class="bt-icon" aria-hidden="true"><svg data-la="tear" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><g class="la-tl"><path d="M14 4H5a2 2 0 0 0-2 2v3a2 2 0 0 0 0 6v3a2 2 0 0 0 2 2h9"/><path d="M14 4v2M14 11v2M14 18v2"/></g><path class="la-tr" d="M14 4h5a2 2 0 0 1 2 2v3a2 2 0 0 1 0 6v3a2 2 0 0 1-2 2h-5"/></svg></span>
-              <span class="bt-title">Movie offers</span>
-              <span class="bt-text">Card offers on BookMyShow, District and PVR INOX, with the caps and codes from each offer’s terms.</span>
-              <span class="bt-go">Find your card’s offer<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </span>
           </a>
         </li>
         <li class="bt-card bt-card-deals">
           <a class="bt-link" href="/cred-slice-deals">
+            <span class="bt-light" aria-hidden="true"></span>
             <span class="bt-visual" aria-hidden="true">
-              <span class="bt-deals" data-bt-deals>
-                <!-- deals:home --><ul class="bt-coupons" data-bt-coupons><li class="bt-coupon" data-end="1798914599000"><img class="dl-logo" src="/assets/brands/amazon.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="bt-coupon-name"><b>Amazon Shopping Voucher</b><span>CRED Deal of the Day</span></span><span class="bt-coupon-fig">3% off</span></li><li class="bt-coupon" data-end="1798914599000"><img class="dl-logo" src="/assets/brands/amazon-pay.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="bt-coupon-name"><b>Amazon Pay</b><span>CRED Deal of the Day</span></span><span class="bt-coupon-fig">1.5% off</span></li><li class="bt-coupon" data-end="1798914599000"><img class="dl-logo" src="/assets/brands/flipkart.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="bt-coupon-name"><b>Flipkart</b><span>CRED Deal of the Day</span></span><span class="bt-coupon-fig">3.5% off</span></li><li class="bt-coupon" data-end="1799346599000"><img class="dl-logo" src="/assets/brands/apollo-247.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="bt-coupon-name"><b>Apollo 24|7</b><span>slice Spark</span></span><span class="bt-coupon-fig">30% cashback</span></li></ul><!-- /deals:home -->
-                <span class="bt-deals-empty"><span class="bt-deals-src">CRED <i>Deal of the Day</i></span><span class="bt-deals-src">slice <i>Spark</i></span><span class="bt-deals-wait">Today’s deals land here when they go live</span></span>
+              <span class="bt-pipe" data-bt-deals>
+                <span class="bt-src" hidden><!-- deals:home --><ul class="bt-coupons" data-bt-coupons><li class="bt-coupon" data-end="1798914599000"><img class="dl-logo" src="/assets/brands/amazon.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="bt-coupon-name"><b>Amazon Shopping Voucher</b><span>CRED Deal of the Day</span></span><span class="bt-coupon-fig">3% off</span></li><li class="bt-coupon" data-end="1798914599000"><img class="dl-logo" src="/assets/brands/amazon-pay.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="bt-coupon-name"><b>Amazon Pay</b><span>CRED Deal of the Day</span></span><span class="bt-coupon-fig">1.5% off</span></li><li class="bt-coupon" data-end="1798914599000"><img class="dl-logo" src="/assets/brands/flipkart.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="bt-coupon-name"><b>Flipkart</b><span>CRED Deal of the Day</span></span><span class="bt-coupon-fig">3.5% off</span></li><li class="bt-coupon" data-end="1799346599000"><img class="dl-logo" src="/assets/brands/apollo-247.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="bt-coupon-name"><b>Apollo 24|7</b><span>slice Spark</span></span><span class="bt-coupon-fig">30% cashback</span></li></ul><!-- /deals:home --></span>
               </span>
             </span>
             <span class="bt-copy">
-              <span class="bt-icon" aria-hidden="true"><svg data-la="draw" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="la-d" pathLength="1" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
               <span class="bt-title">Daily deals</span>
               <span class="bt-text">Today’s CRED Deal of the Day and this week’s slice Spark, with a live timer on each.</span>
-              <span class="bt-go">See today’s deals<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="bt-card bt-card-calendar">
+          <a class="bt-link" href="https://avhishek.in/updates" data-bt-cal-link>
+            <span class="bt-light" aria-hidden="true"></span>
+            <span class="bt-visual" aria-hidden="true">
+              <span class="bt-cal" data-bt-cal></span>
+            </span>
+            <span class="bt-copy">
+              <span class="bt-title">Updates calendar</span>
+              <span class="bt-text">Pick a day to see what changed on your cards.</span>
+            </span>
+          </a>
+        </li>
+        <li class="bt-card bt-card-movies">
+          <a class="bt-link" href="/movie-offers">
+            <span class="bt-light" aria-hidden="true"></span>
+            <span class="bt-visual" aria-hidden="true">
+              <span class="bt-deck" data-bt-deck></span>
+            </span>
+            <span class="bt-copy">
+              <span class="bt-title">Movie offers</span>
+              <span class="bt-text">Card offers on BookMyShow, District and PVR INOX, with the caps and codes from each offer’s terms.</span>
             </span>
           </a>
         </li>
@@ -784,7 +761,7 @@
   <script src="/assets/pay-data.js?v=6" defer></script>
   <script src="/assets/card-reviews.js?v=4" defer></script>
   <script src="/assets/home.js?v=16" defer></script>
-  <script src="/assets/home-bento.js?v=7" defer></script>
+  <script src="/assets/home-bento.js?v=8" defer></script>
   <script src="/assets/home-explore.js?v=3" defer></script>
   <script src="/assets/follow.js?v=1" defer></script>
   <script type="module" src="/assets/arc-tabs.js?v=8"></script>
