@@ -64,13 +64,31 @@ html[data-theme="dark"] .at { --at-a: #f0668f; --at-b: #2dd4bf; }
   position: absolute; left: 40px; top: 22px; z-index: 1;
   inline-size: 20px; block-size: 20px;
   color: var(--ce-accent);
-  offset-path: path("M0 26 Q100 -26 200 26");
-  offset-rotate: auto 45deg;
-  offset-distance: 50%;
+  transform: translate(90.0px, -10.0px) rotate(45.0deg);
   opacity: 0;
 }
-.at-route.is-fly .at-plane { animation: at-fly 1.4s cubic-bezier(.45, 0, .35, 1) both; }
-@keyframes at-fly { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+/* Transform keyframes along M0 26 Q100 -26 200 26 instead of offset-path (iPhone Safari). */
+.at-route.is-fly .at-plane { animation: at-fly 1.4s linear both, at-move 1.4s linear both; }
+@keyframes at-fly { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes at-move {
+  0.00% { transform: translate(-9.9px, 15.9px) rotate(17.5deg); }
+  6.25% { transform: translate(-8.7px, 15.3px) rotate(17.8deg); }
+  12.50% { transform: translate(-4.2px, 13.1px) rotate(18.9deg); }
+  18.75% { transform: translate(4.4px, 9.1px) rotate(21.0deg); }
+  25.00% { transform: translate(18.5px, 3.3px) rotate(24.6deg); }
+  31.25% { transform: translate(39.5px, -3.4px) rotate(30.3deg); }
+  37.50% { transform: translate(66.6px, -8.6px) rotate(38.1deg); }
+  43.75% { transform: translate(95.8px, -9.9px) rotate(46.7deg); }
+  50.00% { transform: translate(122.0px, -7.3px) rotate(54.4deg); }
+  56.25% { transform: translate(142.9px, -2.7px) rotate(60.4deg); }
+  62.50% { transform: translate(158.6px, 2.2px) rotate(64.6deg); }
+  68.75% { transform: translate(170.1px, 6.7px) rotate(67.6deg); }
+  75.00% { transform: translate(178.3px, 10.3px) rotate(69.7deg); }
+  81.25% { transform: translate(183.9px, 12.9px) rotate(71.0deg); }
+  87.50% { transform: translate(187.5px, 14.7px) rotate(71.9deg); }
+  93.75% { transform: translate(189.4px, 15.7px) rotate(72.3deg); }
+  100.00% { transform: translate(190.0px, 16.0px) rotate(72.5deg); }
+}
 .at-ratio {
   position: absolute; left: 50%; top: 56px; translate: -50% 0;
   padding: 4px 12px; border-radius: 999px;
