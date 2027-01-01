@@ -252,6 +252,15 @@ converter:
 The result is rounded down to whole points. Take every ratio and limit from the
 partner's or the bank's own page.
 
+### Axis transfer calculator
+
+An Axis post can carry a small version of /calculator/axis-transfer-ratios:
+card, partner and points in one row, the miles you get, the old ratio where
+Axis cut it, and a link to the full page. Add `transferCalc: axis` to the
+frontmatter and put `{{transfer-calc}}` on its own line where it should sit.
+The ratios come from `assets/axis-transfer-data.js`, so there is nothing to
+fill in; the maths and wording are in `assets/updates-axis.js`.
+
 ### Yearly value calculator
 
 A card launch or revamp can carry a calculator that adds up a year: monthly
