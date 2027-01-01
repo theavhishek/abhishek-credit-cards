@@ -54,6 +54,10 @@
     return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
   };
 
+  const logo = (p) => (p.logo
+    ? `<img class="at-logo" src="${p.logo}" alt="" width="36" height="36" loading="lazy" decoding="async">`
+    : `<span class="at-logo at-mono" data-group="${p.group}" aria-hidden="true">${esc(monogram(p.name))}</span>`);
+
   function state() {
     const key = form.querySelector('input[name="atCard"]:checked')?.value || "mb";
     return { card: cards[key], partner: partners[el.partner.value] || D.partners[0], pts: readPoints() };
@@ -79,7 +83,13 @@
 
     // Route picture
     el.from.textContent = card.cur === "er" ? "EDGE Reward Points" : "EDGE Miles";
-    el.to.textContent = monogram(partner.name);
+    if (partner.logo) {
+      el.to.className = "at-bubble at-bubble-logo";
+      el.to.innerHTML = `<img src="${partner.logo}" alt="" width="44" height="44" decoding="async">`;
+    } else {
+      el.to.className = "at-bubble at-mono";
+      el.to.textContent = monogram(partner.name);
+    }
     el.to.dataset.group = partner.group;
     el.toLab.textContent = partner.name;
     el.ratioPill.innerHTML = `${a} : ${b}`;
@@ -153,7 +163,7 @@
       const was = card.revised && p.was && p.was[card.key];
       return `<li${p.id === current ? ' class="is-current"' : ""}>
         <button type="button" data-partner="${p.id}" aria-label="${esc(p.name)}: ${fmt(got)}, ratio ${r.replace(":", " to ")}${was ? `, was ${was.replace(":", " to ")}` : ""}. Show in the calculator">
-          <span class="at-rank-name"><span class="at-mono" data-group="${p.group}" aria-hidden="true">${esc(monogram(p.name))}</span><span><b>${esc(p.name)}</b><small>Group ${p.group} · ${esc(r)}${was ? ` · was <s>${esc(was)}</s>` : ""}</small></span></span>
+          <span class="at-rank-name">${logo(p)}<span><b>${esc(p.name)}</b><small>Group ${p.group} · ${esc(r)}${was ? ` · was <s>${esc(was)}</s>` : ""}</small></span></span>
           <span class="at-rank-bar" aria-hidden="true"><i style="--w:${Math.max(3, Math.round((val / top) * 100))}%"></i></span>
           <span class="at-rank-val">${fmt(got)}</span>
         </button>

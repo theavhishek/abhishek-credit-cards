@@ -33,35 +33,41 @@ function options(d) {
   return grp("A", "Group A: airlines and hotels") + grp("B", "Group B: airlines and hotels") + "\n              ";
 }
 
+function logo(p, size) {
+  return p.logo
+    ? `<img class="at-logo" src="${p.logo}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`
+    : `<span class="at-logo at-mono" data-group="${p.group}" aria-hidden="true">${esc(monogram(p.name))}</span>`;
+}
+
+export function monogram(name) {
+  const w = name.replace(/^The /, "").replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter(Boolean);
+  return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
+}
+
+// Partners A to Z with their logos, cards in the same order as the picker.
+// Each column says whether that card earns points or miles.
 function table(d) {
-  const erCols = d.cards.filter((c) => c.cur === "er");
-  const emCols = d.cards.filter((c) => c.cur === "em");
   const head = `
           <colgroup><col class="at-col-partner">${d.cards.map(() => "<col>").join("")}</colgroup>
           <thead>
-            <tr class="at-cur-row"><td></td><th scope="colgroup" colspan="${erCols.length}" class="at-cur at-cur-er">EDGE Reward Points</th><th scope="colgroup" colspan="${emCols.length}" class="at-cur at-cur-em">EDGE Miles</th></tr>
-            <tr><th scope="col">Partner</th>${d.cards.map((c) => `<th scope="col" data-col="${c.key}"${c.revised ? ' class="is-revised"' : ""}>${esc(c.name)}</th>`).join("")}</tr>
+            <tr><th scope="col">Partner</th>${d.cards.map((c) => `<th scope="col" data-col="${c.key}"${c.revised ? ' class="is-revised"' : ""}><span>${esc(c.name)}</span><small>${c.cur === "er" ? "Points" : "Miles"}</small></th>`).join("")}</tr>
           </thead>`;
-  const body = ["A", "B"].map((g) => {
-    const list = d.partners.filter((p) => p.group === g);
-    return `
-          <tbody>
-            <tr class="at-grp"><th scope="colgroup" colspan="${d.cards.length + 1}"><span>Group ${g}</span><small>${list.length} partners</small></th></tr>${list.map((p) => `
+  const body = `
+          <tbody>${d.partners.map((p) => `
             <tr data-partner="${p.id}">
-              <th scope="row"><span class="at-p">${esc(p.name)}</span><small>${esc(p.of)}</small></th>${d.cards.map((c) => {
+              <th scope="row"><span class="at-prow">${logo(p, 28)}<span><span class="at-p">${esc(p.name)}</span><small>${esc(p.of)} · Group ${p.group}</small></span></span></th>${d.cards.map((c) => {
                 const r = p.r[c.key];
                 const was = p.was && p.was[c.key];
                 const up = was && ratio(r) > ratio(was);
                 return was
-                  ? `<td data-col="${c.key}" class="is-changed ${up ? "is-up" : "is-down"}"><s aria-label="was ${sp(was)}">${sp(was)}</s><b>${sp(r)}</b></td>`
+                  ? `<td data-col="${c.key}" class="is-changed ${up ? "is-up" : "is-down"}"><b>${sp(r)}</b><small>was ${sp(was)}</small></td>`
                   : `<td data-col="${c.key}">${sp(r)}</td>`;
               }).join("")}
             </tr>`).join("")}
           </tbody>`;
-  }).join("");
   return `
         <table class="ce-table at-table">
-          <caption>Ratios from 1 January 2027, from Axis Bank’s Travel EDGE terms. 5:2 means 5 EDGE Reward Points (or Miles) give 2 partner miles or points. Struck-out figures are the ratios till 31 December 2026 on the two cards Axis revised.</caption>${head}${body}
+          <caption>Ratios from 1 January 2027, from Axis Bank’s Travel EDGE terms. 5:2 means 5 EDGE Reward Points (or EDGE Miles) give 2 partner miles or points. Where Axis cut a ratio on 1 January 2027, the cell is red and shows the old one under it.</caption>${head}${body}
         </table>
         `;
 }
