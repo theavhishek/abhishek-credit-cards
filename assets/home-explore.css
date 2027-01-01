@@ -453,3 +453,88 @@ html[data-theme="dark"] .ex-link {
   .ex-frame { border-radius: 0; }
   .ex-copy { padding: 4px 22px 22px; }
 }
+
+/* ---------- 6 · Axis transfer ratios (2027-01-02): full-width tile ----------
+   Axis logo, a plane on a dashed arc to a partner that changes every 3s, with the
+   ratio and the miles 1,00,000 Magnus for Burgundy points get there (from
+   assets/axis-transfer-data.js: Air India 5:2, Hilton 5:3, KrisFlyer 5:2, IHG 5:3).
+   The three rolling lists share one 12s timeline; the plane repeats every 3s. */
+.ex-art-axis { --axr-t: 12s; }
+.ex-axr { position: absolute; left: 50%; top: 40px; width: 400px; height: 150px; margin-left: -200px; }
+.ex-axr-arc { position: absolute; left: 0; top: 0; width: 400px; height: 110px; overflow: visible; }
+.ex-axr-arc path { fill: none; stroke: color-mix(in srgb, var(--text) 26%, transparent); stroke-width: 1.5; stroke-dasharray: 3 6; stroke-linecap: round; }
+.ex-axr-from, .ex-axr-to { position: absolute; top: 52px; }
+.ex-axr-from { left: 30px; width: 60px; height: 60px; border-radius: 18px; }
+.ex-axr-from img { width: 32px; height: 32px; }
+.ex-axr-to { left: 310px; width: 60px; height: 60px; }
+.ex-axr-win { position: relative; width: 60px; height: 60px; border-radius: 18px; overflow: hidden; align-items: flex-start; }
+.ex-axr-win .ex-axr-roll { --h: 60px; }
+.ex-axr-win .ex-axr-roll > span { display: flex; align-items: center; justify-content: center; height: 60px; }
+.ex-axr-win img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+html[data-theme="dark"] .ex-axr-win img { padding: 0; }
+.ex-axr-halo { width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 28px; background: color-mix(in srgb, var(--ex-accent) 16%, transparent); animation-duration: 3s; }
+
+.ex-axr-roll { display: flex; flex-direction: column; animation: ex-axr-roll var(--axr-t) cubic-bezier(.7,0,.25,1) infinite; }
+.ex-axr-roll > span { flex: none; height: var(--h); line-height: var(--h); }
+@keyframes ex-axr-roll {
+  0%, 22% { transform: translateY(0); }
+  25%, 47% { transform: translateY(calc(var(--h) * -1)); }
+  50%, 72% { transform: translateY(calc(var(--h) * -2)); }
+  75%, 97% { transform: translateY(calc(var(--h) * -3)); }
+  100% { transform: translateY(calc(var(--h) * -4)); }
+}
+
+.ex-axr-ratio {
+  position: absolute; left: 50%; top: 14px; translate: -50% 0;
+  height: 30px; padding: 0 14px; overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ex-accent) 14%, var(--surface));
+  color: color-mix(in srgb, var(--ex-accent) 70%, var(--text));
+  font-family: var(--site-mono); font-size: 0.9375rem; font-weight: 700; white-space: nowrap;
+}
+.ex-axr-ratio .ex-axr-roll { --h: 30px; }
+.ex-axr-sum {
+  position: absolute; left: 50%; top: 124px; translate: -50% 0;
+  display: flex; align-items: center; gap: 8px;
+  color: var(--muted); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.ex-axr-sum svg { color: var(--ex-accent); }
+.ex-axr-miles {
+  display: block; height: 24px; overflow: hidden; padding: 0 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ex-accent) 14%, transparent);
+  color: color-mix(in srgb, var(--ex-accent) 70%, var(--text)); font-weight: 650;
+}
+.ex-axr-miles .ex-axr-roll { --h: 24px; }
+
+.ex-axr-plane {
+  position: absolute; left: 0; top: 0;
+  width: 22px; height: 22px;
+  color: var(--ex-accent);
+  offset-path: path("M60 82Q200 -8 340 82");
+  offset-rotate: auto 90deg;
+  offset-distance: 0%;
+  opacity: 0;
+  animation: ex-axr-fly 3s cubic-bezier(.45,0,.35,1) infinite;
+}
+.ex-axr-plane svg { display: block; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.2)); }
+@keyframes ex-axr-fly {
+  0% { offset-distance: 12%; opacity: 0; }
+  10% { opacity: 1; }
+  58% { opacity: 1; }
+  66%, 100% { offset-distance: 88%; opacity: 0; }
+}
+
+@media (min-width: 900px) {
+  .ex-card.ex-full { grid-column: 1 / -1; }
+  /* Wide row: words on the left, picture on the right */
+  .ex-full .ex-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; }
+  .ex-full .ex-art { grid-column: 2; grid-row: 1; height: 220px; }
+  .ex-full .ex-copy { grid-column: 1; grid-row: 1; align-self: end; padding-block-start: 24px; }
+  .ex-full .ex-live { left: auto; right: 24px; }
+}
+@media (max-width: 459px) {
+  .ex-axr { scale: 0.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-axr-plane { opacity: 1; offset-distance: 50%; }
+}
