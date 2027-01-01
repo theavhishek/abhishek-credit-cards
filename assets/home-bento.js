@@ -62,59 +62,67 @@
     });
   }
 
-  /* 5. Daily deals pipeline: coupons baked by pnpm build:deals; drop the ones that ended since the build. */
-  const pipe = root.querySelector("[data-bt-deals]");
-  if (pipe) {
-    const live = () => [...pipe.querySelectorAll("[data-bt-coupons] .bt-coupon")].filter((li) => +li.dataset.end > Date.now()).map((li) => {
+  /* 5. Daily deals: coupons baked by pnpm build:deals in a panel with a live countdown; ended ones drop out. */
+  const dealsBox = root.querySelector("[data-bt-deals]");
+  if (dealsBox) {
+    const read = () => [...dealsBox.querySelectorAll("[data-bt-coupons] .bt-coupon")].map((li) => {
       const name = li.querySelector(".bt-coupon-name");
       return {
+        end: +li.dataset.end,
         logo: (li.querySelector("img") || { getAttribute: () => "" }).getAttribute("src") || "",
         name: ((name && name.querySelector("b")) || {}).textContent || "",
         src: ((name && name.querySelector("span")) || {}).textContent || "",
         fig: ((li.querySelector(".bt-coupon-fig") || {}).textContent || "").trim(),
       };
     });
-    let deals = live();
-    const fallback = { logo: "", name: "CRED Deal of the Day", src: "slice Spark", fig: "New deals land here" };
-    const view = document.createElement("span");
-    view.className = "bt-pipe-view";
-    view.style.display = "contents";
-    view.innerHTML = `<span class="bt-panel bt-pipe-url is-lit" style="--d:0ms"><span class="bt-pipe-dots"><i></i><i></i><i></i></span><span class="bt-pipe-bar"><img alt="" width="20" height="20" decoding="async" hidden><span data-name></span><small data-src></small></span></span>
-      <span class="bt-pipe-link"><span class="bt-pipe-pin"></span><span class="bt-pipe-line" style="--d:350ms"></span><span class="bt-pipe-check">${icon("check")}</span><span class="bt-pipe-line" style="--d:850ms"></span><span class="bt-pipe-pin"></span><span class="bt-pipe-pulse"></span></span>
-      <span class="bt-panel bt-pipe-out" style="--d:1000ms"><span class="bt-pipe-icon">${icon("tag")}</span><span class="bt-pipe-type"><span class="bt-pipe-fig" data-typed></span><span class="bt-block"></span></span></span>`;
-    pipe.appendChild(view);
-    const img = view.querySelector(".bt-pipe-bar img");
-    const typed = view.querySelector("[data-typed]");
-    const show = (d) => {
-      if (d.logo) { img.src = d.logo; img.hidden = false; } else img.hidden = true;
-      view.querySelector("[data-name]").textContent = d.name;
-      view.querySelector("[data-src]").textContent = d.src;
+    const all = read();
+    const panel = document.createElement("span");
+    panel.className = "bt-panel bt-deals is-lit";
+    panel.innerHTML = `<span class="bt-deals-head"><span class="bt-live"><i></i>Live now</span><span class="bt-deals-timer" data-timer></span></span><span class="bt-deals-list">${all.map((d, k) => `<span class="bt-deal" style="--d:${120 + k * 90}ms" data-end="${d.end}">${d.logo ? `<img src="${esc(d.logo)}" alt="" width="28" height="28" loading="lazy" decoding="async">` : "<span></span>"}<span class="bt-deal-name"><b>${esc(d.name)}</b><span>${esc(d.src)}</span></span><span class="bt-deal-fig">${esc(d.fig)}</span></span>`).join("")}<span class="bt-deals-hl"></span></span><span class="bt-deals-none">New deals land here when they go live</span>`;
+    dealsBox.appendChild(panel);
+    const timer = panel.querySelector("[data-timer]");
+    const hl = panel.querySelector(".bt-deals-hl");
+    const pad = (n) => String(n).padStart(2, "0");
+    let pick = 0;
+    const tick = () => {
+      const now = Date.now();
+      const rows = [...panel.querySelectorAll(".bt-deal")];
+      rows.forEach((el) => { if (+el.dataset.end <= now) el.remove(); });
+      const live = rows.filter((el) => el.isConnected);
+      panel.classList.toggle("is-empty", !live.length);
+      if (!live.length) { timer.textContent = ""; return live; }
+      const end = Math.min(...live.map((el) => +el.dataset.end));
+      const left = Math.max(0, Math.floor((end - now) / 1000));
+      const d = Math.floor(left / 86400), h = Math.floor((left % 86400) / 3600), m = Math.floor((left % 3600) / 60), sec = left % 60;
+      timer.textContent = `Next ends in ${d ? `${d}d ` : ""}${pad(h)}:${pad(m)}:${pad(sec)}`;
+      return live;
     };
-    const type = async (text, first) => {
-      typed.textContent = "";
-      if (reduce) { typed.textContent = text; return; }
-      await wait(first ? 1300 : 300);
-      for (let k = 1; k <= text.length; k += 1) { typed.textContent = text.slice(0, k); await wait(45); }
+    const moveHl = (live) => {
+      if (!live.length) return;
+      pick %= live.length;
+      const el = live[pick];
+      hl.style.translate = `0 ${el.offsetTop}px`;
+      hl.style.height = `${el.offsetHeight}px`;
+      live.forEach((r, k) => r.classList.toggle("is-hl", k === pick));
     };
-    show(deals[0] || fallback);
-    inView(pipe, async () => {
-      pipe.classList.add("is-in");
-      let n = 0;
-      await type((deals[0] || fallback).fig, true);
+    tick();
+    setInterval(tick, 1000);
+    inView(dealsBox, async () => {
+      dealsBox.classList.add("is-in");
+      await wait(500);
+      moveHl(tick());
       if (reduce) return;
       for (;;) {
-        await wait(3200);
+        await wait(2200);
         await whenLive();
-        deals = live();
-        if (deals.length < 2) { if (!deals.length) { show(fallback); typed.textContent = fallback.fig; } continue; }
-        n = (n + 1) % deals.length;
-        show(deals[n]);
-        await type(deals[n].fig, false);
+        pick += 1;
+        moveHl(tick());
       }
     });
   }
 
-  /* 7. Movie offers deck, built from the #bt-movie-offers template that pnpm build:movies bakes into home.html. */
+  /* 7. Movie offers deck, built from the #bt-movie-offers template that pnpm build:movies bakes into home.html.
+     The front offer slides out and the next one steps forward. */
   const deck = root.querySelector("[data-bt-deck]");
   const today = new Date().toISOString().slice(0, 10);
   const movieData = document.getElementById("bt-movie-offers");
@@ -126,10 +134,11 @@
       where: (li.querySelector(".mox-name span") || {}).textContent || "",
       save: ((li.querySelector(".mox-save") || {}).textContent || "").trim(),
       facts: ((li.querySelector(".mox-facts") || {}).textContent || "").trim(),
+      code: ((li.querySelector(".mox-code code") || {}).textContent || "").trim(),
     }))
     .filter((o) => o.name && o.save);
   if (deck && offers.length) {
-    deck.innerHTML = offers.map((o) => `<span class="bt-panel bt-ticket is-lit">${o.logo ? `<img src="${esc(o.logo)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : "<span></span>"}<span class="bt-ticket-name"><b>${esc(o.name)}</b><span>${esc(o.where)}</span></span><span class="bt-ticket-save">${esc(o.save)}</span><span class="bt-ticket-facts">${esc(o.facts)}</span></span>`).join("");
+    deck.innerHTML = offers.map((o) => `<span class="bt-panel bt-ticket is-lit">${o.logo ? `<img src="${esc(o.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async">` : "<span></span>"}<span class="bt-ticket-name"><b>${esc(o.name)}</b><span>${esc(o.where)}</span></span><span class="bt-ticket-save">${esc(o.save)}${o.code ? `<code>${esc(o.code)}</code>` : ""}</span><span class="bt-ticket-facts">${esc(o.facts)}</span></span>`).join("");
     const cards = [...deck.children];
     let front = 0;
     const place = () => cards.forEach((el, k) => {
@@ -140,10 +149,14 @@
     if (!reduce && cards.length > 1) {
       (async () => {
         for (;;) {
-          await wait(2800);
+          await wait(3000);
           await whenLive();
+          const out = cards[front];
+          out.dataset.pos = "out";
           front = (front + 1) % cards.length;
-          place();
+          cards.forEach((el, k) => { if (el !== out) { const pos = (k - front + cards.length) % cards.length; el.dataset.pos = pos < 3 ? String(pos) : "rest"; } });
+          await wait(450);
+          out.dataset.pos = "rest";
         }
       })();
     }
@@ -211,18 +224,30 @@
     const render = (b) => {
       list.innerHTML = b.items.map((it, k) => `<span class="bt-cmd-item" style="--d:${k * 40}ms">${icon(it.icon)}<span>${esc(it.label)}</span><span class="bt-kbd">${k + 1}</span></span>`).join("");
     };
-    const run = async (b, first) => {
-      command.classList.remove("is-done");
-      render(b);
+    const type = async (name, delay) => {
       caret.hidden = false;
       q.textContent = "";
       if (!reduce) {
-        await wait(first ? 300 : 400);
-        for (let k = 1; k <= b.name.length; k += 1) { q.textContent = b.name.slice(0, k); await wait(55); }
+        await wait(delay);
+        for (let k = 1; k <= name.length; k += 1) { q.textContent = name.slice(0, k); await wait(55); }
       }
-      q.textContent = b.name;
+      q.textContent = name;
       caret.hidden = true;
-      command.classList.add("is-done");
+    };
+    const run = async (b, first) => {
+      if (first) {
+        render(b);
+        await type(b.name, 300);
+        command.classList.add("is-done");
+        return;
+      }
+      // The old bank's rows stay, dimmed, while the next name types; then the new rows swap in.
+      command.classList.add("is-dim");
+      await type(b.name, 250);
+      command.classList.remove("is-done");
+      render(b);
+      command.classList.remove("is-dim");
+      requestAnimationFrame(() => requestAnimationFrame(() => command.classList.add("is-done")));
     };
     inView(command, async () => {
       await run(banks[0], true);
@@ -342,8 +367,11 @@
     const count = new Date(y, m, 0).getDate();
     const cellCount = Math.ceil((lead + count) / 7) * 7;
     const sel = Number(latest.slice(8));
+    // Only the three weeks up to the latest post's week, so the tile stays compact.
+    const selRow = Math.floor((lead + sel - 1) / 7);
+    const fromRow = Math.max(0, selRow - 2);
     let cells = "";
-    for (let k = 0; k < cellCount; k += 1) {
+    for (let k = fromRow * 7; k < Math.min(cellCount, (selRow + 1) * 7); k += 1) {
       const d = k - lead + 1;
       if (d < 1 || d > count) { cells += '<span class="bt-cal-blank"></span>'; continue; }
       const list = (byDay.get(d) || []).slice().reverse();
@@ -357,18 +385,7 @@
     cal.innerHTML = `<span class="bt-panel is-lit"><span class="bt-cal-top"><span class="bt-cal-month">${month} <span>${y}</span></span><span class="bt-cal-sum"><span>This month</span><b>${posts} ${posts === 1 ? "update" : "updates"}</b></span></span><span class="bt-cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></span><span class="bt-cal-days">${cells}</span></span>`;
     const link = root.querySelector("[data-bt-cal-link]");
     if (link) link.href = `https://avhishek.in/updates?date=${latest}`;
-    // Keep the latest day in view: when its week sits below the fade, slide the panel up.
-    const stage = cal.parentElement;
-    const fit = () => {
-      const day = cal.querySelector(".is-sel");
-      if (!day || !stage.offsetHeight) return;
-      // offsetTop ignores the current translate, so this works mid-transition too.
-      let bottom = day.offsetHeight;
-      for (let el = day; el && el !== stage; el = el.offsetParent) bottom += el.offsetTop;
-      const shift = Math.max(0, Math.ceil(bottom - (stage.offsetHeight - 60)));
-      cal.style.setProperty("--shift", `${shift}px`);
-    };
-    requestAnimationFrame(fit);
-    new ResizeObserver(() => requestAnimationFrame(fit)).observe(stage);
+    [...cal.querySelectorAll(".bt-cal-days > span")].forEach((el, k) => el.style.setProperty("--i", k));
+    if (reduce) cal.classList.add("is-in"); else inView(cal, () => cal.classList.add("is-in"), 0.3);
   }
 })();
