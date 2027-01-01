@@ -205,6 +205,7 @@
   /* 4. Bank support command palette: types a bank's name, then lists its escalation order from support-data.js. */
   const command = root.querySelector("[data-bt-command]");
   const BANKS = ["HDFC Bank", "SBI Card", "ICICI Bank", "Axis Bank"];
+  const LOGOS = { "HDFC Bank": "hdfc", "SBI Card": "sbin", "ICICI Bank": "icic", "Axis Bank": "utib" };
   const startCommand = () => {
     const contacts = window.SUPPORT_CONTACTS || {};
     const banks = BANKS.map((name) => {
@@ -214,10 +215,10 @@
       if (c.care && c.care[0]) items.push({ icon: "phone", label: `Call ${c.care[0]}` });
       if (c.l1Email && c.l1Email[0]) items.push({ icon: "mail", label: c.l1Email[0] });
       if (c.l2Email && c.l2Email[0]) items.push({ icon: "up", label: c.l2Email[0] });
-      return items.length ? { name, items } : null;
+      return items.length ? { name, items, logo: `/assets/bank-logos/${LOGOS[name]}.svg` } : null;
     }).filter(Boolean);
     if (!command || !banks.length) return;
-    command.innerHTML = `<span class="bt-panel is-lit"><span class="bt-cmd-search">${icon("search")}<span class="bt-cmd-query"><span data-q></span><span class="bt-caret"></span></span><span class="bt-kbd">Esc</span></span><span class="bt-cmd-rule"></span><span class="bt-cmd-heading">Contact in this order</span><span class="bt-cmd-list"><span class="bt-cmd-hl"></span><span data-items></span></span></span>`;
+    command.innerHTML = `<span class="bt-banks">${banks.map((b) => `<span class="bt-bank"><img src="${b.logo}" alt="" width="22" height="22" loading="lazy" decoding="async"></span>`).join("")}<span class="bt-banks-more">+${Math.max(0, Object.keys(contacts).length - banks.length)}</span></span><span class="bt-panel is-lit"><span class="bt-cmd-search">${icon("search")}<span class="bt-cmd-query"><span data-q></span><span class="bt-caret"></span></span><span class="bt-kbd">Esc</span></span><span class="bt-cmd-rule"></span><span class="bt-cmd-heading">Contact in this order</span><span class="bt-cmd-list"><span class="bt-cmd-hl"></span><span data-items></span></span></span>`;
     const q = command.querySelector("[data-q]");
     const caret = command.querySelector(".bt-caret");
     const list = command.querySelector("[data-items]");
@@ -234,7 +235,9 @@
       q.textContent = name;
       caret.hidden = true;
     };
+    const chips = [...command.querySelectorAll(".bt-bank")];
     const run = async (b, first) => {
+      chips.forEach((c, k) => c.classList.toggle("is-on", banks[k] === b));
       if (first) {
         render(b);
         await type(b.name, 300);
@@ -301,7 +304,7 @@
       const el = document.createElement("span");
       el.className = "bt-row";
       el.dataset.cat = LABELS[i.category] ? i.category : "news";
-      el.innerHTML = `<span class="bt-row-dot"></span>${avatar}<span class="bt-row-title">${esc(i.title)}</span><span class="bt-row-time">${ago(i.published)}</span>`;
+      el.innerHTML = `<span class="bt-row-dot"></span>${avatar}<span class="bt-row-cat">${esc(({ devaluation: "Devaluation", revaluation: "Revaluation", launch: "Launch", cashback: "Cashback", "spend-offer": "Offer", announcement: "News" })[i.category] || (i.type === "offer" ? "Offer" : "News"))}</span><span class="bt-row-title">${esc(i.title)}</span><span class="bt-row-time">${ago(i.published)}</span>`;
       return el;
     };
     const ROWS = 4;

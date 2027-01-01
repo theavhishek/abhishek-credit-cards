@@ -167,13 +167,13 @@ html[data-theme="dark"] .bt-panel.is-lit::before { display: block; }
 .bt-ico { flex: none; width: 16px; height: 16px; }
 
 /* ---------- 1. Card reviews: a stack of ticks, newest review lifts off the stack ---------- */
-.bt-checks { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 24px 32px; }
+.bt-checks { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 20px 32px; }
 .bt-check {
   position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 40px;
+  height: 52px;
   margin-right: -96px;
   padding-left: 12px;
   border-radius: 12px;
@@ -230,7 +230,7 @@ html[data-theme="dark"] .bt-check.is-current::before { opacity: 1; }
 .bt-box svg { width: 12px; height: 12px; }
 .bt-box path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 250ms 80ms, opacity 250ms 80ms; }
 .bt-check.is-checked .bt-box path { stroke-dashoffset: 0; opacity: 1; }
-.bt-check img { flex: none; width: 40px; height: 24px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
+.bt-check img { flex: none; width: 64px; height: 38px; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
 .bt-check span:last-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 /* ---------- 2. News and offers: an inbox running off the card edge ---------- */
@@ -260,8 +260,9 @@ html[data-theme="dark"] .bt-check.is-current::before { opacity: 1; }
 .bt-row.is-enter { opacity: 0; translate: 0 -12px; scale: 0.98; transition: none; }
 .bt-row.is-leave { position: absolute; opacity: 0; transition: opacity 150ms; }
 @media (hover: hover) { .bt-link:hover .bt-row:first-child { background: var(--b3-accent); } }
-.bt-row-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, var(--b3-fg) 15%, transparent); }
-.bt-row:first-child .bt-row-dot { background: var(--bl); }
+.bt-row-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, color-mix(in oklab, var(--b3-fg) 15%, transparent)); }
+.bt-row:first-child .bt-row-dot { box-shadow: 0 0 0 3px color-mix(in oklab, var(--dot) 22%, transparent); }
+.bt-row-cat { flex: none; color: var(--dot); font-size: 0.75rem; font-weight: 600; }
 .bt-avatar {
   display: grid;
   flex: none;
@@ -342,7 +343,12 @@ html[data-theme="dark"] .bt-card-recap { --bl: #f87171; }
 @container (max-width: 24rem) { .bt-elbow { display: none; } }
 
 /* ---------- 4. Bank support: a command palette that looks up each bank's escalation order ---------- */
-.bt-command { width: 100%; padding: 28px 24px 20px; }
+.bt-command { width: 100%; padding: 22px 24px 20px; }
+.bt-banks { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.bt-bank { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 10%, transparent); opacity: 0.55; scale: 0.92; transition: opacity 300ms, scale 400ms var(--b3-spring), box-shadow 300ms, translate 400ms var(--b3-spring); }
+.bt-bank img { width: 22px; height: 22px; object-fit: contain; }
+.bt-bank.is-on { opacity: 1; scale: 1.08; translate: 0 -3px; box-shadow: 0 0 0 2px var(--bl), 0 6px 18px color-mix(in oklab, var(--bl) 35%, transparent); }
+.bt-banks-more { display: grid; place-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: color-mix(in oklab, var(--b3-fg) 5%, transparent); color: var(--muted); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .bt-command .bt-panel { transition: opacity 250ms, translate 250ms var(--b3-ease); }
 .bt-command.is-dim .bt-cmd-item, .bt-command.is-dim .bt-cmd-hl { opacity: 0.3 !important; transition: opacity 200ms !important; }
 .bt-command .bt-panel { max-width: 20rem; margin: 0 auto; padding: 4px; }
@@ -537,3 +543,11 @@ html[data-theme="dark"] .bt-card-movies { --bl: #fb7185; }
   .hm-bento *, .hm-bento *::before, .hm-bento *::after { transition-duration: 0ms !important; transition-delay: 0ms !important; }
   .bt-light, .bt-needle-wrap { scale: none !important; rotate: none !important; }
 }
+
+/* Category colours, lifted for dark mode so the inbox labels stay readable. */
+html[data-theme="dark"] .hm-bento [data-cat="devaluation"] { --dot: #f87171; }
+html[data-theme="dark"] .hm-bento [data-cat="revaluation"] { --dot: #34d399; }
+html[data-theme="dark"] .hm-bento [data-cat="launch"] { --dot: #818cf8; }
+html[data-theme="dark"] .hm-bento [data-cat="cashback"] { --dot: #4ade80; }
+html[data-theme="dark"] .hm-bento [data-cat="spend-offer"] { --dot: #60a5fa; }
+html[data-theme="dark"] .hm-bento [data-cat="announcement"] { --dot: #c084fc; }
