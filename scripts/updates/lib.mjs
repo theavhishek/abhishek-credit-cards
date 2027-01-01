@@ -23,7 +23,7 @@ const TOP_KEYS = new Set([
   "type", "title", "seoTitle", "summary", "seoDescription", "category", "published", "updated", "issuer", "merchant", "cards", "tags",
   "confirmation", "sources", "link", "related", "image", "imageAlt", "cta", "readNext", "tile", "page", "archived", "draft", "offer", "section",
   "calculator", "limitChecker", "converter", "compare", "rewardCalc", "valueCalc", "reviews", "offers", "effective",
-  "scratch", "video", "socialTitle", "socialDescription",
+  "scratch", "video", "socialTitle", "socialDescription", "transferCalc",
 ]);
 const EFFECTIVE_KEYS = new Set(["date", "label"]);
 const EFFECTIVE_LABEL_MAX = 70;
@@ -40,6 +40,7 @@ const CONVERT_KEYS = new Set(["title", "intro", "fromLabel", "toLabel", "min", "
 const CONVERT_RATE_KEYS = new Set(["name", "from", "to"]);
 const CONVERT_MARKER = "{{converter}}";
 const OFFERS_MARKER = "{{offers}}";
+const TRANSFER_MARKER = "{{transfer-calc}}";
 const REWARD_KEYS = new Set(["title", "intro", "taxLabel", "taxMax", "taxValue", "accelLabel", "accelMax", "accelValue", "spendLabel", "spendMax", "spendValue", "step",
   "minSpend", "bonusCap", "totalCap", "voucher", "note", "before", "after", "redemptions"]);
 const REWARD_ERA_KEYS = new Set(["label", "taxPoints", "taxPer", "spendPoints", "spendPer", "multiplier", "taxCountsForMin", "milestone", "taxCountsForMilestone", "milestoneText", "milestoneNote"]);
@@ -728,6 +729,9 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       }
     }
     if (parsed.body.includes(CONVERT_MARKER) && d.converter == null) fail(`The body has ${CONVERT_MARKER} but there's no "converter" block.`);
+    // Axis transfer calculator (data from assets/axis-transfer-data.js), placed where the body has {{transfer-calc}}.
+    if (d.transferCalc != null && d.transferCalc !== "axis") fail(`"transferCalc" can only be "axis".`);
+    if (parsed.body.includes(TRANSFER_MARKER) && d.transferCalc == null) fail(`The body has ${TRANSFER_MARKER} but there's no "transferCalc: axis".`);
     // Before/after bar card (e.g. a milestone that needs more spend), placed where the body has {{compare}}.
     let compare = null;
     if (d.compare != null) {
@@ -940,6 +944,7 @@ export function loadItems({ fixtures = false, drafts = false, now = Date.now() }
       calculator,
       limitChecker,
       converter,
+      transferCalc: d.transferCalc || null,
       compare,
       scratch,
       video,

@@ -1617,3 +1617,31 @@ html[data-theme="dark"] .dc-row-logo { box-shadow: inset 0 1px 0 rgb(255 255 255
 @media (prefers-reduced-motion: reduce) {
   .usc-labels > span, .usc-text, .usc-copy, .usc-copy svg, .up-scratch[data-revealed] .usc-latex { transition: none; }
 }
+
+/* ---------- Axis transfer calculator (transferCalc: axis, {{transfer-calc}}) ----------
+   A small version of /calculator/axis-transfer-ratios, in the same card as the
+   points converter: three fields in a row, the result and a link to the full page. */
+.up-axt-fields { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }
+.up-axt-field { display: grid; gap: 8px; min-width: 0; }
+.up-axt-field > span:first-child { font-size: var(--rv-fs-small); font-weight: 500; color: var(--muted); }
+.up-axt-select { position: relative; display: block; }
+.up-axt-select::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; margin-top: -5px; border-right: 1.75px solid var(--muted); border-bottom: 1.75px solid var(--muted); rotate: 45deg; pointer-events: none; }
+.up-axt select, .up-axt input {
+  inline-size: 100%; min-width: 0; min-height: 46px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--page); color: var(--text);
+  font: inherit; font-size: 0.9375rem; font-weight: 600;
+}
+.up-axt select { appearance: none; -webkit-appearance: none; padding-inline-end: 36px; cursor: pointer; text-overflow: ellipsis; }
+.up-axt input { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.up-axt select:focus-visible, .up-axt input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.up-axt[data-out] .up-calc-why { color: var(--up-danger); }
+.up-axt-more { display: inline-flex; align-items: center; gap: 6px; justify-self: start; font-size: var(--rv-fs-small); font-weight: 600; color: var(--text); text-decoration: none; }
+.up-axt-more svg { color: var(--accent, #fc6e20); transition: translate 200ms var(--ease, ease); }
+@media (hover: hover) { .up-axt-more:hover svg { translate: 3px 0; } }
+@media (max-width: 720px) {
+  .up-axt-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .up-axt-pts { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  .up-axt-fields { grid-template-columns: minmax(0, 1fr); }
+}

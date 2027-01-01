@@ -7,6 +7,7 @@ seoDescription: "From 1 Jan 2027, Magnus for Burgundy moves to 5:2 and 5:3 trans
 category: devaluation
 confirmation: official
 published: 2026-12-01
+transferCalc: axis
 cta:
   label: Check your transfer ratio
   url: https://avhishek.in/calculator/axis-transfer-ratios
@@ -68,7 +69,7 @@ Axis has packed its new year gifts in three boxes: 1 January, 1 April and 1 July
 
 After the bonus cap, you're back to 12 points per ₹200. A few Group A partners (Accor, British Airways, Cathay, Finnair, Qatar and Vietnam Airlines) are already at 5:2 today. Group A is the big airline list (Air India, Singapore, United, Qatar and more). Group B is AirAsia, IndiGo, SpiceJet, Miles & More and hotels like Hilton and IHG.
 
-Want the numbers for your own points? My [Axis transfer ratio calculator](https://avhishek.in/calculator/axis-transfer-ratios) shows all 27 partners for every Axis card, old and new.
+{{transfer-calc}}
 
 ## What ₹100 of spends gets you in miles
 

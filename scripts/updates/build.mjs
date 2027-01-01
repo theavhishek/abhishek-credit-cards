@@ -13,11 +13,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import vm from "node:vm";
 import { loadItems, core, ROOT, inline, renderMarkdown, slugify } from "./lib.mjs";
 import { CARDS as OFFER_CARDS } from "../offers/cards.mjs";
 import { banner as offerBanner } from "../offers/banner.mjs";
 import { createRequire } from "node:module";
 const REWARDS = createRequire(import.meta.url)("../../assets/updates-rewards.js");
+const AXIS = createRequire(import.meta.url)("../../assets/updates-axis.js");
 const VALUE = createRequire(import.meta.url)("../../assets/updates-value.js");
 const lifecycle = createRequire(import.meta.url)("../../assets/lifecycle.js");
 
@@ -85,6 +87,8 @@ const assetVersions = {
   rewards: hash(read("assets/updates-rewards.js")),
   value: hash(read("assets/updates-value.js")),
   scratch: hash(read("assets/updates-scratch.js")),
+  axis: hash(read("assets/updates-axis.js")),
+  axisData: hash(read("assets/axis-transfer-data.js")),
 };
 
 const lastChanged = (item) => item.updated || item.published;
@@ -540,6 +544,45 @@ function converterHtml(item) {
         </section>`;
 }
 
+/* ---------- Axis transfer calculator (transferCalc: axis in the frontmatter) ---------- */
+// A small version of /calculator/axis-transfer-ratios. assets/updates-axis.js does the maths
+// and wording for both the baked HTML and the live view; the data is assets/axis-transfer-data.js.
+let axisData = null;
+function loadAxisData() {
+  if (!axisData) {
+    const ctx = { window: {} };
+    vm.runInNewContext(read("assets/axis-transfer-data.js"), ctx);
+    axisData = JSON.parse(JSON.stringify(ctx.window.AXIS_TRANSFER));
+  }
+  return axisData;
+}
+function withTransferCalc(item, html) {
+  if (item.transferCalc !== "axis") return html;
+  return html.includes("<p>{{transfer-calc}}</p>") ? html.replace("<p>{{transfer-calc}}</p>", transferCalcHtml()) : html + "\n" + transferCalcHtml();
+}
+function transferCalcHtml() {
+  const D = loadAxisData();
+  const card = "mb", partner = "airindia", pts = 100000;
+  const out = AXIS.result(D, card, partner, pts);
+  const cards = D.cards.map((c) => `<option value="${c.key}"${c.key === card ? " selected" : ""}>${esc(c.name)}</option>`).join("");
+  const group = (g, label) => `<optgroup label="${label}">${D.partners.filter((p) => p.group === g).map((p) => `<option value="${p.id}"${p.id === partner ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</optgroup>`;
+  return `<section class="rv-calc up-calc up-axt" data-axt id="transfer-calculator" aria-labelledby="axt-title">
+          <div class="rv-calc-intro">
+            <h2 id="axt-title">Check your points</h2>
+            <p>Pick your Axis card and a partner. Ratios from Axis Bank’s Travel EDGE terms, from 1 January 2027.</p>
+          </div>
+          <div class="up-calc-row">
+            <div class="up-axt-fields">
+              <label class="up-axt-field"><span>Your card</span><span class="up-axt-select"><select data-axt-card>${cards}</select></span></label>
+              <label class="up-axt-field"><span>Transfer to</span><span class="up-axt-select"><select data-axt-partner>${group("A", "Group A")}${group("B", "Group B")}</select></span></label>
+              <label class="up-axt-field up-axt-pts"><span data-axt-label>${esc(out.pointsLabel)}</span><input data-axt-points type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="${num.format(pts)}"></label>
+            </div>
+            <p class="up-calc-result" role="status"><span class="up-calc-fee">You get <strong data-axt-total>${out.gotText}</strong> <span data-axt-unit>${esc(out.unit)}</span></span><span class="up-calc-why" data-axt-why>${esc(out.why)}</span></p>
+            <a class="up-axt-more" data-axt-more href="${out.href}">Every partner and your yearly limit<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </section>`;
+}
+
 /* ---------- Rewards calculator (rewardCalc: in the frontmatter) ---------- */
 // assets/updates-rewards.js does the maths for both the baked HTML and the live view.
 function withRewardCalc(item, html) {
@@ -726,9 +769,9 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
       <article class="rv-article">
         ${item.offer ? offerPanel(item) : ""}
         <section class="rv-section up-prose">
-          ${withValueCalc(item, withRewardCalc(item, withCompare(item, withScratch(item, withCharts(withOffers(item, withConverter(item, withLimitChecker(item, item.calculator
+          ${withValueCalc(item, withRewardCalc(item, withCompare(item, withScratch(item, withCharts(withOffers(item, withConverter(item, withTransferCalc(item, withLimitChecker(item, item.calculator
             ? (item.bodyHtml.includes("<p>{{calculator}}</p>") ? item.bodyHtml.replace("<p>{{calculator}}</p>", calculatorHtml(item)) : item.bodyHtml + "\n" + calculatorHtml(item))
-            : item.bodyHtml))))))))}
+            : item.bodyHtml)))))))))}
         </section>
         ${onSite.length ? `<section class="rv-section" aria-labelledby="onsite-title">
           <h2 id="onsite-title">On this site</h2>
@@ -806,7 +849,7 @@ ${breadcrumbHtml([["Updates", "/updates"], [core.categoryLabel(item.category)]])
     main,
     coreVersion: assetVersions.core,
     lifecycleVersion: assetVersions.lifecycle,
-    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}${item.scratch ? `  <script src="/assets/updates-scratch.js?v=${assetVersions.scratch}" defer></script>\n` : ""}${item.video ? `  <script src="/assets/yt-facade.js?v=${hash(read("assets/yt-facade.js"))}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
+    scripts: `  <script src="/assets/updates-article.js?v=${assetVersions.article}" defer></script>\n${xWidget}${item.calculator ? `  <script src="/assets/updates-calc.js?v=${assetVersions.calc}" defer></script>\n` : ""}${item.limitChecker ? `  <script src="/assets/updates-limit.js?v=${assetVersions.limit}" defer></script>\n` : ""}${item.converter ? `  <script src="/assets/updates-convert.js?v=${assetVersions.convert}" defer></script>\n` : ""}${item.transferCalc ? `  <script src="/assets/axis-transfer-data.js?v=${assetVersions.axisData}" defer></script>\n  <script src="/assets/updates-axis.js?v=${assetVersions.axis}" defer></script>\n` : ""}${item.rewardCalc ? `  <script src="/assets/updates-rewards.js?v=${assetVersions.rewards}" defer></script>\n` : ""}${item.valueCalc ? `  <script src="/assets/updates-value.js?v=${assetVersions.value}" defer></script>\n` : ""}${item.scratch ? `  <script src="/assets/updates-scratch.js?v=${assetVersions.scratch}" defer></script>\n` : ""}${item.video ? `  <script src="/assets/yt-facade.js?v=${hash(read("assets/yt-facade.js"))}" defer></script>\n` : ""}  <script src="/assets/follow.js?v=1" defer></script>\n${recapView ? `  <script src="/assets/recap.js?v=${hash(read("assets/recap.js"))}" defer></script>\n` : ""}`,
   });
   return previewise(item.category === "recap" ? recapNav(html) : html);
 }
