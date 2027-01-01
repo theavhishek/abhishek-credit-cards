@@ -1,13 +1,28 @@
-/* Homepage "What's new" bento: reviews marquee, animated updates list, support beam, updates calendar.
-   Every visual is decorative (aria-hidden); each tile's link text carries the content. */
+/* Homepage "What's new" bento, in the card language of Bento 03 from Blank by Craftwork
+   (Copyright (c) 2026 Craftwork. Craftwork License, use in your projects, no resale:
+   https://craftwork.design/license#components. Source: https://github.com/craftwork-design/blank-new).
+   Rebuilt without React: each card's picture is a UI fragment filled with live site data.
+   Every visual is decorative (aria-hidden); each card's link text carries the content. */
 (() => {
   const root = document.querySelector(".hm-bento");
   if (!root) return;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const LABELS = { devaluation: "Devaluation", revaluation: "Revaluation", launch: "Card launch", cashback: "Cashback deal", "spend-offer": "Spend-based offer", announcement: "Announcement" };
-  const shortDate = (key) => { const [, m, d] = key.split("-").map(Number); return `${d} ${MONTHS[m - 1]}`; };
+  const ICON = {
+    chevron: '<path d="m6 9 6 6 6-6"/>',
+    dots: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+    settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    phone: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+  };
+  const icon = (name, cls = "") => `<svg class="bt-ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
 
   /* Pause every loop while the section is off screen. */
   let visible = false;
@@ -15,30 +30,91 @@
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     root.classList.toggle("is-live", visible);
-    if (visible) onShow.forEach((fn) => fn());
+    if (visible) onShow.splice(0).forEach((fn) => fn());
   }, { rootMargin: "120px 0px" }).observe(root);
+  const whenLive = () => new Promise((r) => (visible && !document.hidden ? r() : onShow.push(r)));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) onShow.splice(0).forEach((fn) => fn()); });
 
-  /* 1. Reviews marquee, built from the "Latest reviews" row so it stays in sync with the reviews build. */
-  const marquee = root.querySelector("[data-bt-marquee]");
-  const reviews = [...document.querySelectorAll("#hm-reviews .hm-review")].slice(0, 8).map((a) => {
+  /* Run once when half of the element is on screen (the component's useInView({ once, amount: 0.5 })). */
+  const inView = (el, fn, amount = 0.5) => {
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fn(); } }, { threshold: amount });
+    io.observe(el);
+  };
+
+  /* 1. Card reviews checklist, built from the hidden "Latest reviews" row so it stays in sync with the reviews build. */
+  const checks = root.querySelector("[data-bt-checks]");
+  const reviews = [...document.querySelectorAll("#hm-reviews .hm-review")].slice(0, 5).map((a) => {
     const img = a.querySelector(".hm-review-media img");
-    const meta = a.querySelector(".hm-review-meta");
-    const read = meta ? (meta.textContent.match(/(\d+)\s*min read/) || [])[1] : "";
-    return {
-      title: (a.querySelector(".hm-review-title") || {}).textContent || "",
-      tag: (a.querySelector(".hm-review-tag") || {}).textContent || "",
-      read,
-      src: img ? img.currentSrc || img.getAttribute("src") : "",
-    };
-  }).filter((r) => r.title);
-  if (marquee && reviews.length) {
-    const fig = (r) => `<span class="bt-review">${r.src ? `<img src="${esc(r.src)}" alt="" width="160" height="90" loading="lazy" decoding="async">` : ""}<span class="bt-review-title">${esc(r.title)}</span><span class="bt-review-meta">${esc(r.tag)}${r.read ? ` · ${esc(r.read)} min read` : ""}</span></span>`;
-    const track = reviews.map(fig).join("");
-    marquee.innerHTML = `<span class="bt-marquee-inner"><span class="bt-marquee-track">${track}</span><span class="bt-marquee-track">${track}</span></span>`;
-    marquee.style.setProperty("--bt-duration", `${Math.max(24, reviews.length * 5)}s`);
+    return { title: ((a.querySelector(".hm-review-title") || {}).textContent || "").trim(), src: img ? img.getAttribute("src") : "" };
+  }).filter((r) => r.title).reverse(); // oldest at the top, so the newest ticks last and lifts off the stack
+  if (checks && reviews.length) {
+    const CASCADE = [12, -12, 28, 0, 20, -4];
+    checks.innerHTML = reviews.map((r, k) => `<span class="bt-check" style="margin-left:${CASCADE[k % CASCADE.length]}px;--d:${k * 60}ms"><span class="bt-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" pathLength="1" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${r.src ? `<img src="${esc(r.src)}" alt="" width="40" height="24" loading="lazy" decoding="async">` : ""}<span>${esc(r.title)}</span></span>`).join("");
+    const rows = [...checks.children];
+    inView(checks, async () => {
+      checks.classList.add("is-in");
+      await wait(500);
+      for (let k = 0; k < rows.length; k += 1) {
+        rows.forEach((el, j) => { el.classList.toggle("is-checked", j <= k); el.classList.toggle("is-current", j === k); el.style.setProperty("--d", "0ms"); });
+        if (k < rows.length - 1) await wait(550);
+      }
+    });
   }
 
-  /* 5. Movie offers deck, built from the #bt-movie-offers template that pnpm build:movies bakes into home.html. */
+  /* 5. Daily deals pipeline: coupons baked by pnpm build:deals; drop the ones that ended since the build. */
+  const pipe = root.querySelector("[data-bt-deals]");
+  if (pipe) {
+    const live = () => [...pipe.querySelectorAll("[data-bt-coupons] .bt-coupon")].filter((li) => +li.dataset.end > Date.now()).map((li) => {
+      const name = li.querySelector(".bt-coupon-name");
+      return {
+        logo: (li.querySelector("img") || { getAttribute: () => "" }).getAttribute("src") || "",
+        name: ((name && name.querySelector("b")) || {}).textContent || "",
+        src: ((name && name.querySelector("span")) || {}).textContent || "",
+        fig: ((li.querySelector(".bt-coupon-fig") || {}).textContent || "").trim(),
+      };
+    });
+    let deals = live();
+    const fallback = { logo: "", name: "CRED Deal of the Day", src: "slice Spark", fig: "New deals land here" };
+    const view = document.createElement("span");
+    view.className = "bt-pipe-view";
+    view.style.display = "contents";
+    view.innerHTML = `<span class="bt-panel bt-pipe-url is-lit" style="--d:0ms"><span class="bt-pipe-dots"><i></i><i></i><i></i></span><span class="bt-pipe-bar"><img alt="" width="20" height="20" decoding="async" hidden><span data-name></span><small data-src></small></span></span>
+      <span class="bt-pipe-link"><span class="bt-pipe-pin"></span><span class="bt-pipe-line" style="--d:350ms"></span><span class="bt-pipe-check">${icon("check")}</span><span class="bt-pipe-line" style="--d:850ms"></span><span class="bt-pipe-pin"></span><span class="bt-pipe-pulse"></span></span>
+      <span class="bt-panel bt-pipe-out" style="--d:1000ms"><span class="bt-pipe-icon">${icon("tag")}</span><span class="bt-pipe-type"><span class="bt-pipe-fig" data-typed></span><span class="bt-block"></span></span></span>`;
+    pipe.appendChild(view);
+    const img = view.querySelector(".bt-pipe-bar img");
+    const typed = view.querySelector("[data-typed]");
+    const show = (d) => {
+      if (d.logo) { img.src = d.logo; img.hidden = false; } else img.hidden = true;
+      view.querySelector("[data-name]").textContent = d.name;
+      view.querySelector("[data-src]").textContent = d.src;
+    };
+    const type = async (text, first) => {
+      typed.textContent = "";
+      if (reduce) { typed.textContent = text; return; }
+      await wait(first ? 1300 : 300);
+      for (let k = 1; k <= text.length; k += 1) { typed.textContent = text.slice(0, k); await wait(45); }
+    };
+    show(deals[0] || fallback);
+    inView(pipe, async () => {
+      pipe.classList.add("is-in");
+      let n = 0;
+      await type((deals[0] || fallback).fig, true);
+      if (reduce) return;
+      for (;;) {
+        await wait(3200);
+        await whenLive();
+        deals = live();
+        if (deals.length < 2) { if (!deals.length) { show(fallback); typed.textContent = fallback.fig; } continue; }
+        n = (n + 1) % deals.length;
+        show(deals[n]);
+        await type(deals[n].fig, false);
+      }
+    });
+  }
+
+  /* 7. Movie offers deck, built from the #bt-movie-offers template that pnpm build:movies bakes into home.html. */
   const deck = root.querySelector("[data-bt-deck]");
   const today = new Date().toISOString().slice(0, 10);
   const movieData = document.getElementById("bt-movie-offers");
@@ -48,94 +124,203 @@
       logo: (li.querySelector(".mox-logo img") || { getAttribute: () => "" }).getAttribute("src") || "",
       name: (li.querySelector(".mox-name strong") || {}).textContent || "",
       where: (li.querySelector(".mox-name span") || {}).textContent || "",
-      save: (li.querySelector(".mox-save") || {}).textContent || "",
-      facts: (li.querySelector(".mox-facts") || {}).textContent || "",
+      save: ((li.querySelector(".mox-save") || {}).textContent || "").trim(),
+      facts: ((li.querySelector(".mox-facts") || {}).textContent || "").trim(),
     }))
     .filter((o) => o.name && o.save);
   if (deck && offers.length) {
-    const ticket = (o) => `<span class="bt-ticket">${o.logo ? `<img src="${esc(o.logo)}" alt="" width="28" height="28" loading="lazy" decoding="async">` : ""}<span class="bt-ticket-name"><b>${esc(o.name)}</b><span>${esc(o.where)}</span></span><span class="bt-ticket-save">${esc(o.save.trim())}</span><span class="bt-ticket-facts">${esc(o.facts.trim())}</span></span>`;
-    deck.innerHTML = offers.map(ticket).join("");
+    deck.innerHTML = offers.map((o) => `<span class="bt-panel bt-ticket is-lit">${o.logo ? `<img src="${esc(o.logo)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : "<span></span>"}<span class="bt-ticket-name"><b>${esc(o.name)}</b><span>${esc(o.where)}</span></span><span class="bt-ticket-save">${esc(o.save)}</span><span class="bt-ticket-facts">${esc(o.facts)}</span></span>`).join("");
     const cards = [...deck.children];
-    let front = 0, timer = 0;
+    let front = 0;
     const place = () => cards.forEach((el, k) => {
       const pos = (k - front + cards.length) % cards.length;
       el.dataset.pos = pos < 3 ? String(pos) : "rest";
     });
     place();
-    if (!reduce.matches && cards.length > 1) {
-      const tick = () => {
-        clearTimeout(timer);
-        if (!visible || document.hidden) return;
-        front = (front + 1) % cards.length;
-        place();
-        timer = setTimeout(tick, 2600);
-      };
-      onShow.push(() => { timer = setTimeout(tick, 1600); });
-      document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) tick(); });
-      if (visible) timer = setTimeout(tick, 1600);
+    if (!reduce && cards.length > 1) {
+      (async () => {
+        for (;;) {
+          await wait(2800);
+          await whenLive();
+          front = (front + 1) % cards.length;
+          place();
+        }
+      })();
     }
   }
 
-  /* 6. Daily deals: coupons baked by pnpm build:deals; drop the ones that ended since the build. */
-  const coupons = root.querySelector("[data-bt-coupons]");
-  if (coupons) {
-    const prune = () => {
-      const now = Date.now();
-      for (const li of [...coupons.children]) if (+li.dataset.end <= now) li.remove();
-      coupons.closest("[data-bt-deals]").classList.toggle("has-deals", coupons.children.length > 0);
-    };
-    prune();
-    setInterval(prune, 60e3);
+  /* 3. Monthly recap gauge: baked by the updates build; the needle shows how much of the month was devaluations. */
+  const gauge = root.querySelector("[data-bt-gauge]");
+  if (gauge) {
+    const total = +gauge.dataset.total || 0;
+    const devals = +((gauge.querySelector('[data-kind="devaluation"] strong') || {}).textContent || 0);
+    const share = total ? Math.min(devals / total, 1) : 0;
+    const month = (gauge.dataset.month || "").split(" ")[0];
+    const START = -120, SWEEP = 240, TICKS = 48;
+    const pt = (r, deg) => { const a = ((deg - 90) * Math.PI) / 180; return `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`; };
+    const track = `M ${pt(118, START)} A 118 118 0 1 1 ${pt(118, START + SWEEP)}`;
+    let ticks = "";
+    for (let i = 0; i <= TICKS; i += 1) {
+      const deg = START + (SWEEP * i) / TICKS;
+      const lit = i / TICKS <= share;
+      ticks += `<path class="bt-tick${lit ? " is-lit" : ""}" d="M ${pt(140, deg)} L ${pt(i % 6 ? 133 : 128, deg)}" stroke-linecap="round" stroke-width="${i % 6 ? 1.25 : 1.75}" style="--d:${Math.round(300 + (i / TICKS) * 1100)}ms"/>`;
+    }
+    gauge.style.setProperty("--share", share.toFixed(4));
+    gauge.insertAdjacentHTML("beforeend", `<span class="bt-dial"><svg viewBox="-160 -160 320 320" fill="none" aria-hidden="true"><defs><linearGradient id="bt-gauge-grad" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="-118"><stop offset="0" style="stop-color:var(--gauge);stop-opacity:.1"/><stop offset="1" style="stop-color:var(--gauge)"/></linearGradient></defs>
+      <circle r="152" stroke-width="10" style="fill:color-mix(in oklab,var(--b3-fg) 1.5%,transparent);stroke:color-mix(in oklab,var(--b3-fg) 5%,transparent)"/>
+      <circle r="104" stroke-dasharray="1 5" style="stroke:color-mix(in oklab,var(--b3-fg) 5%,transparent)"/>${ticks}
+      <path d="${track}" stroke-width="6" stroke-linecap="round" style="stroke:color-mix(in oklab,var(--b3-fg) 6%,transparent)"/>
+      <path class="bt-arc" d="${track}" pathLength="1" stroke="url(#bt-gauge-grad)" stroke-width="12" stroke-linecap="round" style="filter:blur(6px);opacity:.5"/>
+      <path class="bt-arc" d="${track}" pathLength="1" stroke="url(#bt-gauge-grad)" stroke-width="6" stroke-linecap="round"/></svg>
+      <span class="bt-needle-wrap"><span class="bt-needle"></span></span><span class="bt-hub"></span></span>
+      <span class="bt-panel bt-readout"><span class="bt-readout-num"><span data-ticker>0</span><small> of ${total}</small></span><span class="bt-readout-label">changes in ${esc(month)} were devaluations</span></span>
+      <span class="bt-elbow"></span>`);
+    const num = gauge.querySelector("[data-ticker]");
+    inView(gauge, () => {
+      gauge.classList.add("is-in");
+      if (reduce) { num.textContent = devals; return; }
+      const t0 = performance.now(), dur = 1400;
+      const step = (t) => {
+        const p = Math.min((t - t0) / dur, 1);
+        num.textContent = Math.round(devals * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
   }
 
-  /* 2-4 need the updates index (same file the site search uses). */
+  /* 4. Bank support command palette: types a bank's name, then lists its escalation order from support-data.js. */
+  const command = root.querySelector("[data-bt-command]");
+  const BANKS = ["HDFC Bank", "SBI Card", "ICICI Bank", "Axis Bank"];
+  const startCommand = () => {
+    const contacts = window.SUPPORT_CONTACTS || {};
+    const banks = BANKS.map((name) => {
+      const c = contacts[name];
+      if (!c) return null;
+      const items = [];
+      if (c.care && c.care[0]) items.push({ icon: "phone", label: `Call ${c.care[0]}` });
+      if (c.l1Email && c.l1Email[0]) items.push({ icon: "mail", label: c.l1Email[0] });
+      if (c.l2Email && c.l2Email[0]) items.push({ icon: "up", label: c.l2Email[0] });
+      return items.length ? { name, items } : null;
+    }).filter(Boolean);
+    if (!command || !banks.length) return;
+    command.innerHTML = `<span class="bt-panel is-lit"><span class="bt-cmd-search">${icon("search")}<span class="bt-cmd-query"><span data-q></span><span class="bt-caret"></span></span><span class="bt-kbd">Esc</span></span><span class="bt-cmd-rule"></span><span class="bt-cmd-heading">Contact in this order</span><span class="bt-cmd-list"><span class="bt-cmd-hl"></span><span data-items></span></span></span>`;
+    const q = command.querySelector("[data-q]");
+    const caret = command.querySelector(".bt-caret");
+    const list = command.querySelector("[data-items]");
+    const render = (b) => {
+      list.innerHTML = b.items.map((it, k) => `<span class="bt-cmd-item" style="--d:${k * 40}ms">${icon(it.icon)}<span>${esc(it.label)}</span><span class="bt-kbd">${k + 1}</span></span>`).join("");
+    };
+    const run = async (b, first) => {
+      command.classList.remove("is-done");
+      render(b);
+      caret.hidden = false;
+      q.textContent = "";
+      if (!reduce) {
+        await wait(first ? 300 : 400);
+        for (let k = 1; k <= b.name.length; k += 1) { q.textContent = b.name.slice(0, k); await wait(55); }
+      }
+      q.textContent = b.name;
+      caret.hidden = true;
+      command.classList.add("is-done");
+    };
+    inView(command, async () => {
+      await run(banks[0], true);
+      if (reduce || banks.length < 2) return;
+      for (let n = 1; ; n = (n + 1) % banks.length) {
+        await wait(3600);
+        await whenLive();
+        await run(banks[n], false);
+      }
+    });
+  };
+  if (window.SUPPORT_CONTACTS) startCommand(); else window.addEventListener("load", startCommand, { once: true });
+
+  /* 2 and 6 need the updates index (same file the site search uses). */
   fetch("/assets/updates-index.json", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((data) => {
       const items = (data.items || []).filter((i) => i.published && i.title && i.section !== "tech")
         .sort((a, b) => (a.published < b.published ? 1 : -1));
       if (!items.length) return;
-      buildList(items.slice(0, 8));
+      buildInbox(items);
       buildCalendar(items);
     })
     .catch(() => {});
 
-  function buildList(items) {
-    const list = root.querySelector("[data-bt-list]");
-    if (!list) return;
+  // Days since a post, counted in IST like the rest of the site's dates.
+  const istToday = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const ago = (key) => {
+    const days = Math.round((Date.parse(istToday) - Date.parse(key.slice(0, 10))) / 864e5);
+    if (days <= 0) return "Today";
+    if (days < 7) return `${days}d`;
+    if (days < 60) return `${Math.floor(days / 7)}w`;
+    const [, m, d] = key.split("-").map(Number);
+    return `${d} ${MONTHS[m - 1]}`;
+  };
+
+  function buildInbox(items) {
+    const box = root.querySelector("[data-bt-inbox]");
+    if (!box) return;
+    const recent = items.filter((i) => Date.parse(istToday) - Date.parse(i.published.slice(0, 10)) <= 30 * 864e5);
+    const pool = recent.length >= 4 ? recent : items.slice(0, 8);
+    const offers = pool.filter((i) => i.type === "offer").length;
+    box.innerHTML = `<span class="bt-panel is-lit"><span class="bt-inbox-head">Updates${icon("chevron")}${icon("dots", "is-end")}${icon("settings")}</span><span class="bt-tabs"><span class="bt-tab">All<b>${pool.length}</b></span><span class="bt-tab">News<b>${pool.length - offers}</b></span><span class="bt-tab">Offers<b>${offers}</b></span></span><span class="bt-rows"></span></span>`;
+    const rowsEl = box.querySelector(".bt-rows");
+    const queue = pool.slice(0, 8);
     const row = (i) => {
-      const cat = LABELS[i.category] ? i.category : "news";
-      const label = LABELS[i.category] || (i.type === "offer" ? "Offer" : "News");
-      return `<span class="bt-note" data-cat="${esc(cat)}"><span class="bt-note-dot"></span><span class="bt-note-body"><span class="bt-note-head"><b>${esc(label)}</b><span>${esc(i.issuer || "")} · ${shortDate(i.published)}</span></span><span class="bt-note-title">${esc(i.title)}</span></span></span>`;
+      const who = i.issuer || i.merchant || "";
+      const logo = i.tile && i.tile.logo;
+      const initials = who.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "a.";
+      const avatar = logo ? `<span class="bt-avatar"><img src="${esc(logo)}" alt="" width="16" height="16" loading="lazy" decoding="async"></span>` : `<span class="bt-avatar is-text">${esc(initials)}</span>`;
+      const el = document.createElement("span");
+      el.className = "bt-row";
+      el.dataset.cat = LABELS[i.category] ? i.category : "news";
+      el.innerHTML = `<span class="bt-row-dot"></span>${avatar}<span class="bt-row-title">${esc(i.title)}</span><span class="bt-row-time">${ago(i.published)}</span>`;
+      return el;
     };
-    if (reduce.matches) {
-      list.innerHTML = items.slice(0, 4).map(row).join("");
-      return;
-    }
-    // Oldest of the batch first, so the newest lands on top last; then keep cycling.
-    const queue = items.slice().reverse();
-    let n = 0, timer = 0;
-    const MAX = 5;
-    const push = () => {
-      const tmp = document.createElement("span");
-      tmp.innerHTML = row(queue[n % queue.length]);
-      const el = tmp.firstChild;
-      el.classList.add("is-new");
-      list.prepend(el);
-      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("is-new")));
-      while (list.children.length > MAX) list.lastElementChild.remove();
-      n += 1;
+    const ROWS = 4;
+    // Start with four older posts, then land the four newest on top one by one, so the feed
+    // settles on the real latest posts in order.
+    const older = queue.slice(ROWS, ROWS * 2);
+    const start = reduce || older.length < ROWS ? queue.slice(0, ROWS) : older;
+    const incoming = start === older ? queue.slice(0, ROWS).reverse() : [];
+    start.forEach((i) => { const el = row(i); if (!reduce) el.classList.add("is-enter"); rowsEl.appendChild(el); });
+    const enter = () => {
+      const rows = [...rowsEl.children];
+      rows.forEach((el, k) => { el.style.transitionDelay = `${150 + k * 80}ms`; });
+      requestAnimationFrame(() => requestAnimationFrame(() => rows.forEach((el) => { el.classList.remove("is-enter"); })));
+      setTimeout(() => rows.forEach((el) => { el.style.transitionDelay = ""; }), 1200);
     };
-    const tick = () => {
-      clearTimeout(timer);
-      if (!visible || document.hidden) return;
-      push();
-      timer = setTimeout(tick, 2200);
+    const turn = (item) => {
+      const before = new Map([...rowsEl.children].map((el) => [el, el.getBoundingClientRect().top]));
+      const fresh = row(item);
+      fresh.classList.add("is-enter");
+      rowsEl.prepend(fresh);
+      const last = rowsEl.children[ROWS];
+      if (last) last.remove();
+      // FLIP: slide the rows that moved down into their new places.
+      for (const [el, top] of before) {
+        if (!el.isConnected) continue;
+        const dy = top - el.getBoundingClientRect().top;
+        if (!dy) continue;
+        el.style.transition = "none";
+        el.style.translate = `0 ${dy}px`;
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        fresh.classList.remove("is-enter");
+        for (const el of before.keys()) { el.style.transition = ""; el.style.translate = ""; }
+      }));
     };
-    for (let k = 0; k < 3; k += 1) push();
-    onShow.push(() => { timer = setTimeout(tick, 1200); });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) tick(); });
-    if (visible) timer = setTimeout(tick, 1200);
+    if (reduce) return;
+    inView(box, async () => {
+      enter();
+      for (const item of incoming) {
+        await wait(2400);
+        await whenLive();
+        turn(item);
+      }
+    }, 0.4);
   }
 
   // Rare UI subscription-calendar look (https://rareui.com, © 2026 Swami Malode, MIT + Commons Clause +
@@ -169,41 +354,21 @@
     }
     const posts = [...byDay.values()].reduce((n, l) => n + l.length, 0);
     const month = first.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-    cal.innerHTML = `<span class="bt-cal-top"><span class="bt-cal-month">${month} <span>${y}</span></span><span class="bt-cal-sum"><span>This month</span><b>${posts} ${posts === 1 ? "update" : "updates"}</b></span></span><span class="bt-cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></span><span class="bt-cal-days">${cells}</span>`;
+    cal.innerHTML = `<span class="bt-panel is-lit"><span class="bt-cal-top"><span class="bt-cal-month">${month} <span>${y}</span></span><span class="bt-cal-sum"><span>This month</span><b>${posts} ${posts === 1 ? "update" : "updates"}</b></span></span><span class="bt-cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></span><span class="bt-cal-days">${cells}</span></span>`;
     const link = root.querySelector("[data-bt-cal-link]");
     if (link) link.href = `https://avhishek.in/updates?date=${latest}`;
-  }
-
-  /* 3. Animated beams: curved paths from each bank into the hub, then from the hub to "you". */
-  const beam = root.querySelector("[data-bt-beam]");
-  if (beam) {
-    const svg = beam.querySelector(".bt-beam-lines");
-    const hub = beam.querySelector("[data-beam-hub]");
-    const you = beam.querySelector("[data-beam-to]");
-    const froms = [...beam.querySelectorAll("[data-beam-from]")];
-    const centre = (el, box) => {
-      const r = el.getBoundingClientRect();
-      return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 };
+    // Keep the latest day in view: when its week sits below the fade, slide the panel up.
+    const stage = cal.parentElement;
+    const fit = () => {
+      const day = cal.querySelector(".is-sel");
+      if (!day || !stage.offsetHeight) return;
+      // offsetTop ignores the current translate, so this works mid-transition too.
+      let bottom = day.offsetHeight;
+      for (let el = day; el && el !== stage; el = el.offsetParent) bottom += el.offsetTop;
+      const shift = Math.max(0, Math.ceil(bottom - (stage.offsetHeight - 60)));
+      cal.style.setProperty("--shift", `${shift}px`);
     };
-    // Leaves each node level, then bends into the target (a soft S like Magic UI's beams).
-    const curve = (a, b) => {
-      const mx = (a.x + b.x) / 2;
-      const f = (n) => n.toFixed(1);
-      return `M${f(a.x)},${f(a.y)} C${f(mx)},${f(a.y)} ${f(mx)},${f(b.y)} ${f(b.x)},${f(b.y)}`;
-    };
-    const draw = () => {
-      const box = beam.getBoundingClientRect();
-      if (!box.width) return;
-      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
-      svg.setAttribute("width", box.width);
-      svg.setAttribute("height", box.height);
-      const h = centre(hub, box);
-      const paths = froms.map((el, k) => ({ d: curve(centre(el, box), h), delay: k * 0.35 }));
-      paths.push({ d: curve(h, centre(you, box)), delay: 0.9, out: true });
-      svg.innerHTML = paths.map((p) => `<path class="bt-beam-base" d="${p.d}"/><path class="bt-beam-pulse${p.out ? " is-out" : ""}" d="${p.d}" pathLength="100" style="animation-delay:${p.delay}s"/>`).join("");
-    };
-    draw();
-    new ResizeObserver(draw).observe(beam);
-    froms.concat(hub).forEach((el) => { const img = el.querySelector("img"); if (img && !img.complete) img.addEventListener("load", draw, { once: true }); });
+    requestAnimationFrame(fit);
+    new ResizeObserver(() => requestAnimationFrame(fit)).observe(stage);
   }
 })();

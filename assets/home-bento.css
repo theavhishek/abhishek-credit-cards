@@ -1,592 +1,553 @@
-/* Homepage "What's new" bento (home.html only). Visuals are built by home-bento.js. */
+/* Homepage "What's new" bento (home.html only). Visuals are built by home-bento.js.
+   Card language from Bento 03, Blank by Craftwork (Craftwork License,
+   https://craftwork.design/license#components): a lit top edge, a soft light with a dot field
+   falling into each card, UI fragments ("panels") that run off the stage, copy underneath.
+   Rebuilt in plain CSS on the site's tokens; live data as before. */
+
 .hm-bento {
+  --b3-fg: var(--text);
+  --b3-card: var(--surface);
+  --b3-pop: var(--surface);
+  --b3-hl: #fff;
+  --b3-glow: color-mix(in oklab, var(--text) 6%, transparent);
+  --b3-accent: color-mix(in oklab, var(--text) 5%, transparent);
+  --b3-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --b3-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --b3-sweep: cubic-bezier(0.2, 1.12, 0.35, 1);
+  --bl: var(--hm-orange, #fc6e20);
   margin-top: 64px;
   padding-block-start: 24px;
   border-block-start: 1px solid var(--line);
 }
+html[data-theme="dark"] .hm-bento {
+  --b3-card: color-mix(in oklab, var(--surface) 62%, var(--page));
+  --b3-pop: var(--surface-soft);
+  --b3-hl: rgb(255 255 255 / 0.07);
+  --b3-glow: rgb(255 255 255 / 0.14);
+  --b3-accent: rgb(255 255 255 / 0.08);
+}
+
+/* Six columns from 768px: two halves, then three thirds, then two halves. One column below. */
 .bt-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(24rem, auto);
   gap: 16px;
   margin: 28px 0 0 !important;
   padding: 0;
   list-style: none;
 }
+@media (min-width: 768px) {
+  .bt-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .bt-card { grid-column: span 2; }
+  .bt-card-reviews, .bt-card-updates, .bt-card-calendar, .bt-card-movies { grid-column: span 3; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Thirds are too narrow here: recap and support pair up, deals runs full width. */
+  .bt-card-recap, .bt-card-support { grid-column: span 3; }
+  .bt-card-deals { grid-column: 1 / -1; }
+}
 .bt-card { min-width: 0; }
+
+/* The card: raised surface, hairline ring, lit top edge. */
 .bt-link {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   height: 100%;
-  min-height: 380px;
+  min-height: 20rem;
   overflow: hidden;
-  /* Edges ported from Magic UI BentoCard: rounded-xl, layered shadow in light,
-     hairline border + inner top glow in dark. */
-  border-radius: 12px;
-  border: 0;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.03), 0 2px 4px rgb(0 0 0 / 0.05), 0 12px 24px rgb(0 0 0 / 0.05);
-  color: var(--text);
+  border-radius: 24px;
+  background: var(--b3-card);
+  box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent);
+  color: var(--b3-fg);
   text-decoration: none;
-  isolation: isolate;
-  transform: translateZ(0);
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 300ms ease-out, box-shadow 300ms ease-out;
+  transition: box-shadow 300ms ease-out;
 }
-html[data-theme="dark"] .bt-link {
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: var(--page);
-  box-shadow: inset 0 -20px 80px -20px rgb(255 255 255 / 0.12);
-}
-/* Hover wash, as in Magic UI (black/3 light, neutral-800/10 dark). */
-.bt-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: inherit;
-  background: transparent;
-  transition: background-color 300ms ease-out;
+html:not([data-theme="dark"]) .bt-link {
+  box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent), 0 1px 2px rgb(0 0 0 / 0.03);
 }
 .bt-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 @media (hover: hover) {
-  .bt-link:hover::after { background: rgb(0 0 0 / 0.03); }
-  html[data-theme="dark"] .bt-link:hover::after { background: rgb(38 38 38 / 0.1); }
+  .bt-link:hover { box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 12%, transparent); }
+  html:not([data-theme="dark"]) .bt-link:hover { box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 12%, transparent), 0 1px 2px rgb(0 0 0 / 0.03); }
 }
 
-/* Visual area: fills the card, fades out behind the copy. */
-.bt-visual {
+/* Soft light falling in from the top edge: a tinted haze, a dot field it reveals, a lit line (dark only). */
+.bt-light {
+  --tint: color-mix(in oklab, var(--bl) 35%, transparent);
   position: absolute;
-  inset: 0 0 0 0;
+  inset: 0 var(--light-r, 0) auto var(--light-l, 0);
   z-index: -1;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to top, transparent 34%, #000 62%);
-  mask-image: linear-gradient(to top, transparent 34%, #000 62%);
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.8;
+  transform-origin: top;
+  background:
+    radial-gradient(50% 70% at 50% 0%, var(--tint), color-mix(in oklab, var(--tint) 45%, transparent) 25%, color-mix(in oklab, var(--tint) 12%, transparent) 55%, transparent),
+    radial-gradient(50% 90% at 50% 0%, var(--b3-glow), color-mix(in oklab, var(--b3-glow) 45%, transparent) 25%, color-mix(in oklab, var(--b3-glow) 12%, transparent) 55%, transparent);
+  transition: opacity 700ms, scale 700ms;
 }
-
-/* Copy: Magic UI style, lifts on hover to reveal the link line. */
-.bt-copy {
-  display: grid;
-  gap: 8px;
-  padding: 24px;
-  transition: translate 300ms var(--hm-ease);
+.bt-light::before,
+.bt-light::after { content: ""; position: absolute; }
+.bt-light::before {
+  inset: 0;
+  background: radial-gradient(color-mix(in oklab, var(--bl) 22%, transparent) 1px, transparent 1px) 0 0 / 12px 12px;
+  -webkit-mask-image: radial-gradient(40% 50% at 50% 0%, #000, transparent);
+  mask-image: radial-gradient(40% 50% at 50% 0%, #000, transparent);
 }
-.bt-icon { color: var(--text); transform-origin: left center; transition: scale 300ms var(--hm-ease); }
-.bt-icon svg { display: block; width: 40px; height: 40px; stroke-width: 1.5; }
-.bt-title { font-size: 1.375rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
-.bt-text { max-width: 42ch; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
-.bt-text [data-count] { font-variant-numeric: tabular-nums; }
-.bt-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition: opacity 300ms var(--hm-ease);
-}
-.bt-go svg { flex: none; transition: translate 200ms var(--hm-ease); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .bt-copy { translate: 0 38px; }
-  .bt-go { opacity: 0; }
-  .bt-link:hover .bt-copy,
-  .bt-link:focus-visible .bt-copy { translate: 0 0; }
-  .bt-link:hover .bt-go,
-  .bt-link:focus-visible .bt-go { opacity: 1; }
-  .bt-link:hover .bt-icon { scale: 0.8; }
-  .bt-link:hover .bt-go svg { translate: 3px 0; }
-}
-
-/* 1. Reviews marquee: crisp tiles, full 16:9 card images, soft fade at the left and right edges. */
-.bt-card-reviews .bt-visual {
-  -webkit-mask-image: linear-gradient(to top, transparent 36%, #000 56%);
-  mask-image: linear-gradient(to top, transparent 36%, #000 56%);
-}
-.bt-marquee {
-  position: absolute;
-  top: 28px;
-  left: 0;
-  right: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-}
-.bt-marquee-inner { display: flex; gap: 12px; width: max-content; }
-.bt-marquee-track {
-  display: flex;
-  flex: none;
-  gap: 12px;
-  animation: bt-marquee var(--bt-duration, 40s) linear infinite;
-  animation-play-state: paused;
-}
-.hm-bento.is-live .bt-marquee-track { animation-play-state: running; }
-@media (hover: hover) { .bt-link:hover .bt-marquee-track { animation-play-state: paused; } }
-@keyframes bt-marquee { to { translate: calc(-100% - 12px) 0; } }
-.bt-review {
-  display: grid;
-  grid-template-rows: auto auto auto;
-  align-content: start;
-  gap: 4px;
-  width: 176px;
-  padding: 8px 8px 12px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-}
-html[data-theme="dark"] .bt-review { background: var(--surface-soft); box-shadow: none; }
-.bt-review img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  margin-bottom: 6px;
-  border-radius: 10px;
-  background: var(--surface-muted);
-}
-.bt-review-title {
-  display: -webkit-box;
-  overflow: hidden;
-  min-height: 2.6em;
-  padding: 0 4px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.3;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-.bt-review-meta { padding: 0 4px; color: var(--muted); font-size: 0.75rem; line-height: 1.3; white-space: nowrap; }
-
-/* 2. Animated updates list */
-.bt-list {
-  position: absolute;
-  top: 20px;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: min(440px, calc(100% - 32px));
-  translate: -50% 0;
-  scale: 0.92;
-  transform-origin: top center;
-  transition: scale 300ms var(--hm-ease);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-list { scale: 0.98; } }
-.bt-note {
-  --dot: var(--hm-orange);
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 24px -16px rgb(0 0 0 / 0.18);
-  transition: opacity 420ms var(--hm-ease), translate 420ms var(--hm-ease), scale 420ms var(--hm-ease);
-}
-html[data-theme="dark"] .bt-note { background: var(--surface-soft); box-shadow: none; }
-.bt-note.is-new { opacity: 0; translate: 0 -12px; scale: 0.96; }
-.bt-note[data-cat="devaluation"] { --dot: #dc2626; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 17l-8.5-8.5-5 5L2 7'/%3E%3Cpath d='M16 17h6v-6'/%3E%3C/svg%3E"); }
-.bt-note[data-cat="revaluation"] { --dot: #047857; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 7l-8.5 8.5-5-5L2 17'/%3E%3Cpath d='M16 7h6v6'/%3E%3C/svg%3E"); }
-.bt-note[data-cat="launch"] { --dot: #4f46e5; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 2l2.4 7.1L21.5 12l-7.1 2.4L12 21.5l-2.4-7.1L2.5 12l7.1-2.9z'/%3E%3C/svg%3E"); }
-.bt-note[data-cat="cashback"] { --dot: #15803d; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='7' r='2.5'/%3E%3Ccircle cx='17' cy='17' r='2.5'/%3E%3Cpath d='M19 5L5 19'/%3E%3C/svg%3E"); }
-.bt-note[data-cat="spend-offer"] { --dot: #1d4ed8; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 13H6z'/%3E%3Cpath d='M9 10V6a3 3 0 0 1 6 0v4'/%3E%3C/svg%3E"); }
-.bt-note[data-cat="announcement"] { --dot: #7e22ce; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l18-5v12L3 14z' fill='black'/%3E%3Cpath d='M11.6 16.8a3 3 0 1 1-5.8-1.6'/%3E%3C/svg%3E"); }
-.bt-note-dot {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: var(--dot);
-}
-/* Same category icons as the Latest updates badges, in white on the colour square. */
-.bt-note-dot::after {
-  content: "";
-  width: 18px;
-  height: 18px;
-  background: #fff;
-  -webkit-mask: var(--icon, none) center / contain no-repeat;
-  mask: var(--icon, none) center / contain no-repeat;
-}
-.bt-note[data-cat="news"] .bt-note-dot::after { content: none; }
-.bt-note-body { display: grid; gap: 3px; min-width: 0; }
-.bt-note-head { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 0.75rem; line-height: 1.3; }
-.bt-note-head b { color: var(--dot); font-weight: 650; }
-html[data-theme="dark"] .bt-note-head b { color: color-mix(in srgb, var(--dot) 55%, white); }
-.bt-note-head span { color: var(--muted); }
-.bt-note-title {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: 0.875rem;
-  font-weight: 550;
-  line-height: 1.35;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-/* 3. Support beam */
-.bt-beam {
-  position: absolute;
-  top: 24px;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: min(460px, calc(100% - 48px));
-  height: 236px;
-  translate: -50% 0;
-  transition: scale 300ms var(--hm-ease);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-beam { scale: 1.04; } }
-.bt-beam-lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.bt-beam-col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; }
-.bt-node {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--text);
-  box-shadow: 0 0 18px -10px rgb(0 0 0 / 0.5);
-}
-.bt-node img { width: 26px; height: 26px; object-fit: contain; }
-.bt-node-hub { width: 68px; height: 68px; border-radius: 20px; padding: 0; background: transparent; border: 0; }
-.bt-node-hub img { width: 68px; height: 68px; border-radius: 18px; }
-.bt-node-you { background: var(--surface); }
-html[data-theme="dark"] .bt-node-you { background: var(--surface-soft); }
-.bt-beam-base { fill: none; stroke: var(--line-strong); stroke-width: 2; }
-.bt-beam-pulse {
-  fill: none;
-  stroke: var(--hm-orange);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 18 200;
-  stroke-dashoffset: 18;
+.bt-light::after {
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, color-mix(in oklab, var(--bl) 70%, transparent), transparent);
+  box-shadow: 0 0 16px 2px var(--b3-glow);
   opacity: 0;
-  animation: bt-pulse 3s var(--hm-ease) infinite;
-  animation-play-state: paused;
 }
-.hm-bento.is-live .bt-beam-pulse { animation-play-state: running; }
-@keyframes bt-pulse {
-  0% { stroke-dashoffset: 18; opacity: 0; }
-  8% { opacity: 1; }
-  60% { stroke-dashoffset: -100; opacity: 1; }
-  61%, 100% { stroke-dashoffset: -100; opacity: 0; }
+html[data-theme="dark"] .bt-light::after { opacity: 1; }
+@media (hover: hover) {
+  .bt-link:hover .bt-light { scale: 1.1; opacity: 1; }
 }
 
-/* 4. Updates calendar: Rare UI subscription-calendar look (https://rareui.com) */
-.bt-cal {
-  --tile: var(--surface);
-  position: absolute;
-  top: 24px;
-  left: 50%;
-  display: grid;
-  width: 324px;
-  translate: -50% 0;
-  scale: 0.9;
-  transform-origin: top center;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-  transition: scale 300ms var(--hm-ease);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-cal { scale: 0.96; } }
-.bt-cal-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-.bt-cal-month { font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
-.bt-cal-month span { color: color-mix(in srgb, var(--text) 38%, transparent); }
-.bt-cal-sum { display: grid; gap: 6px; text-align: right; }
-.bt-cal-sum span { font-size: 11px; line-height: 1; color: var(--muted); }
-.bt-cal-sum b { font-size: 17px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
-.bt-cal-week,
-.bt-cal-days { display: grid; grid-template-columns: repeat(7, 42px); gap: 5px; }
-.bt-cal-week { margin-bottom: 7px; }
-.bt-cal-week span {
+/* The stage: fills the top, melts into the surface. */
+.bt-visual {
+  position: relative;
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  height: 16px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text) 6%, transparent);
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--text) 58%, transparent);
+  min-height: 15rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
 }
-.bt-cal-blank, .bt-cal-day { position: relative; display: block; height: 42px; border-radius: 10px; }
-.bt-cal-blank { border: 1px dashed color-mix(in srgb, var(--text) 12%, transparent); }
-.bt-cal-day { background: var(--tile); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.045), 0 1px 1px rgb(0 0 0 / 0.04); }
-html[data-theme="dark"] .bt-cal-day { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.045); }
-.bt-cal-day.is-sel, html[data-theme="dark"] .bt-cal-day.is-sel { box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 80%, transparent); }
-.bt-cal-logo { position: absolute; left: 13.5px; top: 7px; width: 15px; height: 15px; object-fit: contain; }
-html[data-theme="dark"] .bt-cal-logo[data-invert-dark] { filter: brightness(0) invert(1); }
-.bt-cal-dots { position: absolute; right: 5px; top: 5px; display: flex; }
-.bt-cal-dots i { width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: var(--dot, #a1a1aa); box-shadow: 0 0 0 1.5px var(--tile); }
-.bt-cal-dots i:first-child { margin-left: 0; }
-.bt-cal-dots i[data-cat="devaluation"] { --dot: #dc2626; }
-.bt-cal-dots i[data-cat="revaluation"] { --dot: #047857; }
-.bt-cal-dots i[data-cat="launch"] { --dot: #4f46e5; }
-.bt-cal-dots i[data-cat="cashback"] { --dot: #15803d; }
-.bt-cal-dots i[data-cat="spend-offer"] { --dot: #1d4ed8; }
-.bt-cal-dots i[data-cat="announcement"] { --dot: #7e22ce; }
-.bt-cal-dots i[data-cat="news"] { --dot: var(--hm-orange); }
-.bt-cal-num { position: absolute; inset-inline: 0; top: 50%; translate: 0 -50%; font-size: 10px; font-weight: 500; line-height: 1; text-align: center; color: color-mix(in srgb, var(--text) 58%, transparent); }
-.bt-cal-day.has-items .bt-cal-num { top: auto; bottom: 6px; translate: none; }
-.bt-cal-day.is-sel .bt-cal-num { font-weight: 700; color: var(--text); }
+.bt-copy { display: flex; flex-direction: column; gap: 6px; padding: 0 24px 24px; }
+.bt-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.bt-text { max-width: 24rem; color: var(--muted); font-size: 0.875rem; line-height: 1.5; text-wrap: pretty; }
+.bt-text [data-count] { font-variant-numeric: tabular-nums; }
 
-
-/* 5. Movie offers deck: real offers from the homepage movie row, front ticket cycles to the back. */
-.bt-card-movies .bt-visual {
-  -webkit-mask-image: none;
-  mask-image: none;
+/* A raised fragment on the stage: lighter than the card in dark mode, a soft lift in light mode. */
+.bt-panel {
+  position: relative;
+  display: block;
+  border-radius: 16px;
+  background: var(--b3-pop);
+  box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 10%, transparent), 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
 }
-.bt-deck {
+html[data-theme="dark"] .bt-panel { box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 10%, transparent), 0 25px 50px -12px rgb(0 0 0 / 0.6); }
+/* Lit top edge on panels in dark mode. */
+.bt-panel.is-lit::before {
+  content: "";
   position: absolute;
-  top: 34px;
-  left: 50%;
-  width: min(340px, calc(100% - 48px));
-  height: 200px;
-  translate: -50% 0;
+  top: -1px;
+  left: 48px;
+  right: 48px;
+  height: 1px;
+  display: none;
+  background: linear-gradient(to right, transparent, var(--bl), transparent);
 }
+html[data-theme="dark"] .bt-panel.is-lit::before { display: block; }
+.bt-kbd {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--b3-fg) 5%, transparent);
+  color: var(--muted);
+  font: 500 0.6875rem/1 var(--site-font);
+}
+.bt-ico { flex: none; width: 16px; height: 16px; }
+
+/* ---------- 1. Card reviews: a stack of ticks, newest review lifts off the stack ---------- */
+.bt-checks { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 24px 32px; }
+.bt-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  margin-right: -96px;
+  padding-left: 12px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--b3-fg) 2.5%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 6%, transparent);
+  color: var(--muted);
+  font-size: 0.875rem;
+  opacity: 0;
+  transform-origin: left center;
+  translate: 24px 0;
+  scale: 0.98;
+  transition: opacity 500ms var(--b3-ease), translate 500ms var(--b3-spring), scale 500ms var(--b3-spring), background-color 300ms, box-shadow 300ms, color 300ms;
+  transition-delay: var(--d, 0ms);
+}
+.bt-checks.is-in .bt-check { opacity: 0.55; translate: 0 0; }
+.bt-checks.is-in .bt-check.is-checked { opacity: 0.8; color: color-mix(in oklab, var(--b3-fg) 80%, transparent); }
+.bt-checks.is-in .bt-check.is-current {
+  z-index: 1;
+  opacity: 1;
+  translate: 0 -2px;
+  scale: 1.04;
+  background: var(--b3-pop);
+  color: var(--b3-fg);
+  box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 12%, transparent), 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+@media (hover: hover) {
+  .bt-link:hover .bt-checks.is-in .bt-check.is-current { box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 20%, transparent), 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+}
+.bt-check::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, color-mix(in oklab, var(--b3-fg) 40%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 300ms;
+}
+html[data-theme="dark"] .bt-check.is-current::before { opacity: 1; }
+.bt-box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 20%, transparent);
+  color: #fff;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+.bt-check.is-checked .bt-box { background: var(--bl); box-shadow: none; }
+.bt-box svg { width: 12px; height: 12px; }
+.bt-box path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 250ms 80ms, opacity 250ms 80ms; }
+.bt-check.is-checked .bt-box path { stroke-dashoffset: 0; opacity: 1; }
+.bt-check img { flex: none; width: 40px; height: 24px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
+.bt-check span:last-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---------- 2. News and offers: an inbox running off the card edge ---------- */
+.bt-inbox { position: absolute; inset: 0; padding: 32px 0 0 32px; }
+.bt-inbox .bt-panel { width: calc(100% + 2rem); transition: translate 500ms var(--b3-ease); }
+@media (hover: hover) { .bt-link:hover .bt-inbox .bt-panel { translate: 0 -4px; } }
+.bt-inbox .bt-panel.is-lit::before { left: 24px; right: 50%; }
+.bt-inbox-head { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; font-size: 0.875rem; font-weight: 600; }
+.bt-inbox-head .bt-ico { color: var(--muted); }
+.bt-inbox-head .bt-ico:first-of-type { width: 14px; height: 14px; }
+.bt-inbox-head .bt-ico.is-end { margin-left: auto; }
+.bt-inbox-head .bt-ico.is-end + .bt-ico { margin-left: 12px; }
+.bt-tabs { display: flex; gap: 20px; padding: 0 16px; border-bottom: 1px solid color-mix(in oklab, var(--line) 60%, transparent); font-size: 0.875rem; }
+.bt-tab { position: relative; display: flex; align-items: center; gap: 6px; padding-bottom: 10px; color: var(--muted); }
+.bt-tab:first-child { color: var(--b3-fg); }
+.bt-tab:first-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--b3-fg); }
+.bt-tab b { min-width: 16px; padding: 1px 5px; border-radius: 999px; background: color-mix(in oklab, var(--b3-fg) 7%, transparent); color: var(--b3-fg); font-size: 0.6875rem; font-weight: 500; line-height: 1.4; text-align: center; font-variant-numeric: tabular-nums; }
+.bt-rows { display: flex; flex-direction: column; padding: 6px; }
+.bt-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  transition: background-color 300ms, opacity 500ms var(--b3-ease), translate 500ms var(--b3-spring), scale 500ms var(--b3-spring);
+}
+.bt-row.is-enter { opacity: 0; translate: 0 -12px; scale: 0.98; transition: none; }
+.bt-row.is-leave { position: absolute; opacity: 0; transition: opacity 150ms; }
+@media (hover: hover) { .bt-link:hover .bt-row:first-child { background: var(--b3-accent); } }
+.bt-row-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, var(--b3-fg) 15%, transparent); }
+.bt-row:first-child .bt-row-dot { background: var(--bl); }
+.bt-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent);
+  color: var(--b3-fg);
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+.bt-avatar.is-text { background: color-mix(in oklab, var(--b3-fg) 6%, transparent); }
+.bt-avatar img { width: 16px; height: 16px; object-fit: contain; }
+.bt-row-title { flex: 1; min-width: 0; overflow: hidden; font-size: 0.875rem; white-space: nowrap; text-overflow: ellipsis; }
+.bt-row-time { flex: none; padding-right: 32px; color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- 3. Monthly recap: a dial for how much of the month was devaluations ---------- */
+.bt-card-recap { --bl: #dc2626; }
+html[data-theme="dark"] .bt-card-recap { --bl: #f87171; }
+.bt-card-recap .bt-light { --light-l: 33%; --light-r: -33%; }
+.bt-gauge { --gauge: var(--bl); position: relative; width: 100%; height: 16rem; align-self: flex-start; container-type: inline-size; }
+.bt-dial { position: absolute; right: -40px; bottom: -96px; width: 320px; height: 320px; }
+.bt-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bt-dial .bt-tick { stroke: color-mix(in oklab, var(--b3-fg) 15%, transparent); }
+.bt-dial .bt-tick.is-lit { stroke: var(--gauge); opacity: 0.2; transition: opacity 300ms; transition-delay: var(--d, 0ms); }
+.bt-gauge.is-in .bt-tick.is-lit { opacity: 1; }
+.bt-dial .bt-arc { stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--b3-sweep) 200ms; }
+.bt-gauge.is-in .bt-arc { stroke-dashoffset: calc(1 - var(--share)); }
+.bt-needle-wrap { position: absolute; inset: 0; transition: rotate 700ms var(--b3-spring); }
+@media (hover: hover) { .bt-link:hover .bt-needle-wrap { rotate: 6deg; } }
+.bt-needle {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 4px;
+  height: 39%;
+  margin-left: -2px;
+  border-radius: 999px;
+  background: linear-gradient(to top, transparent, color-mix(in oklab, var(--b3-fg) 60%, transparent), var(--b3-fg));
+  box-shadow: 0 0 12px var(--gauge);
+  transform-origin: bottom;
+  rotate: -120deg;
+  transition: rotate 1.8s var(--b3-sweep) 200ms;
+}
+.bt-gauge.is-in .bt-needle { rotate: calc(-120deg + 240deg * var(--share)); }
+.bt-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  border-radius: 50%;
+  background: var(--b3-pop);
+  box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--b3-fg) 10%, transparent), 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+.bt-hub::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: color-mix(in oklab, var(--b3-fg) 70%, transparent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--b3-fg) 5%, transparent); }
+.bt-gauge .bt-readout { position: absolute; top: 24px; left: 24px; padding: 12px 16px; transition: box-shadow 300ms; }
+.bt-readout-num { display: block; font-size: 1.875rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+.bt-readout-num small { font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; }
+.bt-readout-label { display: block; max-width: 8.5rem; color: var(--muted); font-size: 0.75rem; line-height: 1.35; }
+.bt-elbow {
+  position: absolute;
+  top: 116px;
+  left: 48px;
+  width: 96px;
+  height: 64px;
+  border-bottom: 1px dashed color-mix(in oklab, var(--b3-fg) 20%, transparent);
+  border-left: 1px dashed color-mix(in oklab, var(--b3-fg) 20%, transparent);
+  border-bottom-left-radius: 16px;
+}
+.bt-elbow::after { content: ""; position: absolute; right: -4px; bottom: -3.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--gauge); box-shadow: 0 0 12px 2px var(--gauge); }
+@container (max-width: 24rem) { .bt-elbow { display: none; } }
+
+/* ---------- 4. Bank support: a command palette that looks up each bank's escalation order ---------- */
+.bt-command { width: 100%; padding: 40px 24px 24px; }
+.bt-command .bt-panel { max-width: 20rem; margin: 0 auto; padding: 4px; }
+.bt-command .bt-panel::after {
+  content: "";
+  position: absolute;
+  top: -32px;
+  left: 25%;
+  right: 25%;
+  z-index: -1;
+  height: 64px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--bl) 35%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 500ms;
+}
+html[data-theme="dark"] .bt-command .bt-panel::after { opacity: 0.5; }
+@media (hover: hover) { html[data-theme="dark"] .bt-link:hover .bt-command .bt-panel::after { opacity: 1; } }
+.bt-cmd-search { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; font-size: 0.875rem; }
+.bt-cmd-search .bt-ico { color: var(--muted); }
+.bt-cmd-query { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bt-caret[hidden] { display: none; }
+.bt-caret { display: inline-block; width: 1px; height: 16px; margin-left: 1px; background: var(--b3-fg); vertical-align: -3px; }
+.bt-cmd-rule { height: 1px; margin: 4px -4px; background: color-mix(in oklab, var(--line) 60%, transparent); }
+.bt-cmd-heading { padding: 8px 12px 6px; color: var(--muted); font-size: 0.75rem; opacity: 0; transition: opacity 300ms; }
+.bt-command.is-done .bt-cmd-heading { opacity: 1; }
+.bt-cmd-list { position: relative; }
+.bt-cmd-hl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--b3-accent);
+  opacity: 0;
+  transition: translate 300ms ease-out, opacity 300ms ease-out;
+}
+.bt-command.is-done .bt-cmd-hl { opacity: 1; }
+@media (hover: hover) { .bt-link:hover .bt-cmd-hl { translate: 0 36px; } }
+.bt-cmd-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  opacity: 0;
+  translate: 0 4px;
+  transition: opacity 300ms, translate 300ms, color 300ms;
+  transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms;
+}
+.bt-command.is-done .bt-cmd-item { opacity: 1; translate: 0 0; }
+.bt-cmd-item:first-child { color: var(--b3-fg); }
+@media (hover: hover) {
+  .bt-link:hover .bt-cmd-item:first-child { color: var(--muted); }
+  .bt-link:hover .bt-cmd-item:nth-child(2) { color: var(--b3-fg); }
+}
+.bt-cmd-item > span:not(.bt-kbd) { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---------- 5. Daily deals: deal, check, offer, joined by a line that draws itself ---------- */
+.bt-card-deals { --bl: #16a34a; }
+html[data-theme="dark"] .bt-card-deals { --bl: #4ade80; }
+.bt-pipe { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 32px 24px 48px; }
+.bt-pipe-url { width: 100%; max-width: 20rem; padding: 8px; }
+.bt-pipe-dots { display: flex; gap: 6px; padding: 2px 6px 8px; }
+.bt-pipe-dots i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--b3-fg) 15%, transparent); }
+.bt-pipe-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--b3-fg) 4%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 6%, transparent);
+  font-size: 0.875rem;
+}
+.bt-pipe-bar img { flex: none; width: 20px; height: 20px; border-radius: 5px; object-fit: cover; background: #fff; }
+.bt-pipe-bar span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bt-pipe-bar small { margin-left: auto; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+.bt-pipe-link { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.bt-pipe-pin { width: 10px; height: 10px; border-radius: 50%; background: var(--b3-card); box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 30%, transparent); }
+.bt-pipe-link .bt-pipe-pin:first-child { margin-top: -5px; }
+.bt-pipe-link .bt-pipe-pin:nth-last-child(2) { margin-bottom: -5px; }
+.bt-pipe-line { width: 1px; height: 20px; background: color-mix(in oklab, var(--b3-fg) 25%, transparent); transform-origin: top; scale: 1 0; transition: scale 250ms ease-out; transition-delay: var(--d, 0ms); }
+.bt-pipe-check {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--b3-pop);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--bl) 40%, transparent), 0 0 20px color-mix(in oklab, var(--bl) 25%, transparent);
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity 500ms var(--b3-spring) 600ms, scale 500ms var(--b3-spring) 600ms, box-shadow 500ms;
+}
+@media (hover: hover) { .bt-link:hover .bt-pipe-check { box-shadow: 0 0 0 1px color-mix(in oklab, var(--bl) 40%, transparent), 0 0 28px color-mix(in oklab, var(--bl) 50%, transparent); } }
+.bt-pipe-pulse { position: absolute; inset: 0 auto 0 50%; width: 1px; overflow: hidden; }
+.bt-pipe-pulse::after { content: ""; display: block; width: 1px; height: 32px; translate: 0 -100%; background: linear-gradient(to bottom, transparent, var(--bl), transparent); }
+@media (hover: hover) { .bt-link:hover .bt-pipe-pulse::after { translate: 0 400%; transition: translate 1s; } }
+.bt-pipe-out { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 16rem; height: 48px; padding: 0 8px; }
+.bt-pipe-out .bt-pipe-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--b3-fg) 5%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent);
+}
+.bt-pipe-type { min-width: 0; overflow: hidden; font: 500 0.875rem/1 var(--site-mono); white-space: nowrap; text-overflow: ellipsis; }
+.bt-pipe-type .bt-block { display: inline-block; width: 6px; height: 16px; margin-left: 2px; background: color-mix(in oklab, var(--b3-fg) 60%, transparent); vertical-align: -3px; }
+.bt-pipe .bt-panel { opacity: 0; translate: 0 8px; transition: opacity 400ms, translate 400ms; transition-delay: var(--d, 0ms); }
+.bt-pipe.is-in .bt-panel { opacity: 1; translate: 0 0; }
+.bt-pipe.is-in .bt-pipe-line { scale: 1 1; }
+.bt-pipe.is-in .bt-pipe-check { opacity: 1; scale: 1; }
+.bt-pipe-fig { color: var(--bl); }
+
+/* ---------- 6. Updates calendar: Rare UI subscription-calendar look (https://rareui.com) in a panel ---------- */
+.bt-card-calendar { --bl: #7c3aed; }
+html[data-theme="dark"] .bt-card-calendar { --bl: #a78bfa; }
+.bt-cal { position: absolute; top: 24px; left: 50%; translate: -50% calc(var(--shift, 0px) * -1); transition: translate 500ms var(--b3-ease); }
+@media (hover: hover) { .bt-link:hover .bt-cal { translate: -50% calc(var(--shift, 0px) * -1 - 4px); } }
+.bt-cal .bt-panel { padding: 16px; }
+.bt-cal { color: var(--b3-fg); font-variant-numeric: tabular-nums; }
+.bt-cal-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.bt-cal-month { font-size: 1.25rem; font-weight: 650; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.bt-cal-month span { color: color-mix(in oklab, var(--b3-fg) 38%, transparent); }
+.bt-cal-sum { display: grid; gap: 4px; text-align: right; }
+.bt-cal-sum span { color: var(--muted); font-size: 0.6875rem; line-height: 1; }
+.bt-cal-sum b { font-size: 0.9375rem; font-weight: 600; line-height: 1; }
+.bt-cal-week, .bt-cal-days { display: grid; grid-template-columns: repeat(7, 40px); gap: 5px; }
+.bt-cal-week { margin-bottom: 6px; }
+.bt-cal-week span { color: var(--muted); font-size: 0.625rem; font-weight: 500; text-align: center; }
+.bt-cal-blank, .bt-cal-day { position: relative; display: block; height: 36px; border-radius: 10px; }
+.bt-card-calendar .bt-visual { min-height: 22rem; }
+.bt-cal-day { background: color-mix(in oklab, var(--b3-fg) 2.5%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 6%, transparent); }
+.bt-cal-day.is-sel {
+  z-index: 1;
+  background: var(--b3-pop);
+  box-shadow: inset 0 1px 0 var(--b3-hl), 0 0 0 1px color-mix(in oklab, var(--bl) 60%, transparent), 0 0 18px color-mix(in oklab, var(--bl) 35%, transparent);
+  scale: 1.06;
+}
+.bt-cal-logo { position: absolute; left: 12.5px; top: 5px; width: 15px; height: 15px; object-fit: contain; }
+html[data-theme="dark"] .bt-cal-logo[data-invert-dark] { filter: brightness(0) invert(1); }
+.bt-cal-dots { position: absolute; right: 4px; top: 4px; display: flex; }
+.bt-cal-dots i { width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: var(--dot, #a1a1aa); box-shadow: 0 0 0 1.5px var(--b3-card); }
+.bt-cal-dots i:first-child { margin-left: 0; }
+.bt-cal-num { position: absolute; inset-inline: 0; top: 50%; translate: 0 -50%; color: var(--muted); font-size: 0.625rem; font-weight: 500; line-height: 1; text-align: center; }
+.bt-cal-day.has-items .bt-cal-num { top: auto; bottom: 4px; translate: none; }
+.bt-cal-day.is-sel .bt-cal-num { color: var(--b3-fg); font-weight: 700; }
+
+/* Category colours shared by the inbox and the calendar. */
+[data-cat="devaluation"] { --dot: #dc2626; }
+[data-cat="revaluation"] { --dot: #047857; }
+[data-cat="launch"] { --dot: #4f46e5; }
+[data-cat="cashback"] { --dot: #15803d; }
+[data-cat="spend-offer"] { --dot: #1d4ed8; }
+[data-cat="announcement"] { --dot: #7e22ce; }
+[data-cat="news"] { --dot: var(--hm-orange, #fc6e20); }
+
+/* ---------- 7. Movie offers: a deck of offer panels, the front one cycles to the back ---------- */
+.bt-card-movies { --bl: #e11d48; }
+html[data-theme="dark"] .bt-card-movies { --bl: #fb7185; }
+.bt-card-movies .bt-light { --light-l: -33%; --light-r: 33%; }
+.bt-deck { position: relative; width: min(22rem, calc(100% - 48px)); height: 9.5rem; margin-top: 40px; }
 .bt-ticket {
-  --bt-ok: #15803d;
   position: absolute;
   inset: 0 0 auto;
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 6px 10px;
-  align-content: start;
-  height: 158px;
-  overflow: hidden;
-  padding: 16px 18px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 30px -18px rgb(0 0 0 / 0.25);
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  padding: 14px 16px 16px;
   transform-origin: top center;
-  transition: translate 520ms var(--hm-ease), scale 520ms var(--hm-ease), opacity 520ms var(--hm-ease);
+  transition: translate 600ms var(--b3-spring), scale 600ms var(--b3-spring), opacity 400ms;
 }
-html[data-theme="dark"] .bt-ticket { --bt-ok: #4ade80; background: var(--surface-soft); box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.7); }
-/* Ticket notches on both sides. */
-.bt-ticket::before,
-.bt-ticket::after {
-  content: "";
-  position: absolute;
-  top: 58px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-.bt-ticket { overflow: visible; }
-.bt-ticket::before { left: -8px; clip-path: inset(0 0 0 50%); }
-.bt-ticket::after { right: -8px; clip-path: inset(0 50% 0 0); }
-.bt-ticket img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: #fff; }
-.bt-ticket-name { display: grid; gap: 1px; min-width: 0; font-size: 0.8125rem; line-height: 1.3; }
-.bt-ticket-name b { overflow: hidden; font-weight: 650; white-space: nowrap; text-overflow: ellipsis; }
-.bt-ticket-name span { color: var(--muted); font-size: 0.75rem; }
-.bt-ticket-save {
-  grid-column: 1 / -1;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line-strong);
-  color: var(--bt-ok);
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-.bt-ticket-facts { grid-column: 1 / -1; overflow: hidden; color: var(--muted); font-size: 0.75rem; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
 .bt-ticket[data-pos="0"] { z-index: 3; }
-.bt-ticket[data-pos="1"] { z-index: 2; translate: 0 18px; scale: 0.94; opacity: 0.75; }
-.bt-ticket[data-pos="2"] { z-index: 1; translate: 0 34px; scale: 0.88; opacity: 0.4; }
-.bt-ticket[data-pos="rest"] { z-index: 0; translate: 0 34px; scale: 0.88; opacity: 0; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-deck { scale: 1.03; } }
-.bt-deck { transition: scale 300ms var(--hm-ease); }
+.bt-ticket[data-pos="1"] { z-index: 2; translate: 0 -14px; scale: 0.94; }
+.bt-ticket[data-pos="2"] { z-index: 1; translate: 0 -28px; scale: 0.88; }
+.bt-ticket > * { transition: opacity 400ms; }
+.bt-ticket[data-pos="1"] > * { opacity: 0.55; }
+.bt-ticket[data-pos="2"] > *, .bt-ticket[data-pos="rest"] > * { opacity: 0.3; }
+.bt-ticket[data-pos="rest"] { z-index: 0; translate: 0 -28px; scale: 0.88; opacity: 0; }
+@media (hover: hover) { .bt-link:hover .bt-ticket[data-pos="0"] { translate: 0 -4px; } }
+.bt-ticket img { width: 32px; height: 32px; border-radius: 50%; background: #fff; object-fit: contain; box-shadow: 0 0 0 1px color-mix(in oklab, var(--b3-fg) 8%, transparent); }
+.bt-ticket-name { display: grid; min-width: 0; font-size: 0.8125rem; line-height: 1.3; }
+.bt-ticket-name b { overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.bt-ticket-name span { overflow: hidden; color: var(--muted); font-size: 0.75rem; white-space: nowrap; text-overflow: ellipsis; }
+.bt-ticket-save { grid-column: 1 / -1; margin-top: 10px; padding-top: 10px; border-top: 1px dashed color-mix(in oklab, var(--b3-fg) 15%, transparent); font-size: 1.5rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+.bt-ticket-facts { grid-column: 1 / -1; overflow: hidden; color: var(--muted); font-size: 0.75rem; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
 
-/* Layout */
-@media (min-width: 720px) {
-  .bt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bt-card-updates,
-  .bt-card-support,
-  .bt-card-movies { grid-column: 1 / -1; }
-}
-@media (min-width: 1024px) {
-  .bt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .bt-card-reviews,
-  .bt-card-calendar { grid-column: span 1; }
-  .bt-card-updates,
-  .bt-card-support { grid-column: span 2; }
-  /* Wide last row: copy on the left, ticket deck on the right. */
-  .bt-card-movies { grid-column: 1 / -1; }
-  .bt-card-movies .bt-link { min-height: 320px; }
-  .bt-card-movies .bt-copy { max-width: 46%; }
-  .bt-card-movies .bt-deck { top: 50%; left: auto; right: 7%; width: 400px; translate: 0 -62%; }
-  .bt-link { min-height: 400px; }
-  .bt-copy { padding: 30px; }
-}
-@media (max-width: 640px) {
-  .hm-bento { margin-top: 48px; padding-block-start: 20px; }
-  .bt-link { min-height: 400px; }
-  .bt-copy { padding: 22px; }
-  .bt-beam { top: 18px; width: calc(100% - 40px); }
+/* ---------- Phones ---------- */
+@media (max-width: 639px) {
+  .bt-link { border-radius: 20px; }
+  .bt-cal .bt-panel { padding: 12px; }
+  .bt-cal-week, .bt-cal-days { grid-template-columns: repeat(7, 36px); gap: 4px; }
+  .bt-cal-blank, .bt-cal-day { height: 34px; }
+  .bt-cal-logo { left: 10.5px; top: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bt-marquee-track,
-  .bt-beam-pulse { animation: none; }
-  .bt-marquee-track + .bt-marquee-track { display: none; }
-  .bt-note,
-  .bt-ticket { transition: none; }
-}
-
-/* 0. Monthly recap (wide, first row): month sheet with a count per kind of change. Baked by pnpm build:updates. */
-.bt-card-recap { grid-column: 1 / -1; }
-.bt-recap-sheet {
-  position: absolute;
-  top: 24px;
-  left: 50%;
-  translate: -50% 0;
-  display: grid;
-  gap: 10px;
-  width: min(320px, 100% - 48px);
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--page);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.25);
-}
-.bt-recap-month { font-size: 0.8125rem; font-weight: 600; color: var(--hm-orange, #fc6e20); }
-.bt-recap-total { font-size: 0.9375rem; color: var(--muted); }
-.bt-recap-total strong { margin-inline-end: 6px; font-size: 2.5rem; font-weight: 650; line-height: 1; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
-.bt-recap-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.bt-recap-row {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--text) 5%, transparent);
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-.bt-recap-row strong { font-size: 1.125rem; font-weight: 650; color: var(--bt-kind, var(--text)); font-variant-numeric: tabular-nums; }
-.bt-recap-row[data-kind="devaluation"] { --bt-kind: #dc2626; }
-.bt-recap-row[data-kind="revaluation"] { --bt-kind: #047857; }
-.bt-recap-row[data-kind="launch"] { --bt-kind: #4f46e5; }
-.bt-recap-row[data-kind="offer"] { --bt-kind: #1d4ed8; }
-html[data-theme="dark"] .bt-recap-row[data-kind="devaluation"] { --bt-kind: #ff6b6b; }
-html[data-theme="dark"] .bt-recap-row[data-kind="revaluation"] { --bt-kind: #34d399; }
-html[data-theme="dark"] .bt-recap-row[data-kind="launch"] { --bt-kind: #a5b4fc; }
-html[data-theme="dark"] .bt-recap-row[data-kind="offer"] { --bt-kind: #60a5fa; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .bt-recap-sheet { transition: scale 300ms var(--hm-ease); }
-  .bt-link:hover .bt-recap-sheet { scale: 1.03; }
-}
-/* Wide screens: copy on the left, sheet on the right, nothing faded. */
-@media (min-width: 720px) {
-  .bt-card-recap .bt-link { min-height: 320px; }
-  .bt-card-recap .bt-visual { -webkit-mask-image: none; mask-image: none; }
-  .bt-card-recap .bt-copy { max-width: 50%; }
-  .bt-recap-sheet { top: 50%; left: auto; right: 6%; translate: 0 -50%; width: 340px; }
-}
-@media (min-width: 720px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .bt-link:hover .bt-recap-sheet { scale: 1.03; }
-}
-
-/* 6. Daily deals (wide, last row): today's CRED and slice deals as coupons, baked by pnpm build:deals.
-   With no live deal, the two app labels show instead. */
-.bt-card-deals { grid-column: 1 / -1; }
-.bt-card-deals .bt-visual { -webkit-mask-image: none; mask-image: none; }
-.bt-deals {
-  --bt-ok: #15803d;
-  position: absolute;
-  top: 28px;
-  left: 50%;
-  width: min(340px, calc(100% - 48px));
-  translate: -50% 0;
-  transition: scale 300ms var(--hm-ease);
-}
-html[data-theme="dark"] .bt-deals { --bt-ok: #4ade80; }
-.bt-coupons { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.bt-deals:not(.has-deals) .bt-coupons,
-.bt-deals.has-deals .bt-deals-empty { display: none; }
-.bt-coupon {
-  position: relative;
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px 10px 10px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-}
-html[data-theme="dark"] .bt-coupon { background: var(--surface-soft); box-shadow: none; }
-.bt-coupon .dl-logo { display: block; width: 32px; height: 32px; border-radius: 9px; box-shadow: none; object-fit: cover; background: #fff; }
-.bt-coupon .dl-logo--text { display: grid; place-items: center; background: var(--page); color: var(--text); font-weight: 650; font-size: 0.875rem; box-shadow: 0 0 0 1px var(--line); }
-.bt-coupon-name { display: grid; min-width: 0; font-size: 0.8125rem; line-height: 1.3; }
-.bt-coupon-name b { overflow: hidden; font-weight: 650; white-space: nowrap; text-overflow: ellipsis; }
-.bt-coupon-name span { overflow: hidden; color: var(--muted); font-size: 0.6875rem; white-space: nowrap; text-overflow: ellipsis; }
-.bt-coupon-fig { padding-left: 12px; border-left: 1px dashed var(--line-strong); color: var(--bt-ok); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.bt-deals-empty { display: grid; justify-items: center; gap: 10px; padding-top: 18px; }
-.bt-deals-src {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 10px 18px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 1rem;
-  font-weight: 650;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 30px -20px rgb(0 0 0 / 0.25);
-}
-.bt-deals-src:nth-child(1) { rotate: -3deg; translate: -18px 0; }
-.bt-deals-src:nth-child(2) { rotate: 2.5deg; translate: 22px 0; }
-.bt-deals-src i { color: var(--muted); font-style: normal; font-weight: 500; }
-.bt-deals-wait { margin-top: 6px; color: var(--muted); font-size: 0.8125rem; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .bt-link:hover .bt-deals { scale: 1.03; } }
-@media (min-width: 1024px) {
-  .bt-card-deals .bt-link { min-height: 320px; }
-  .bt-card-deals .bt-copy { max-width: 46%; }
-  .bt-deals { top: 50%; left: auto; right: 7%; width: 380px; translate: 0 -50%; }
-}
-@media (max-width: 1023px) {
-  .bt-coupon:nth-child(n+4) { display: none; }
-}
-
-/* Same corner as the Explore tiles, About panel and WhatsApp block (2026-12-20). */
-.bt-link { border-radius: 24px; }
-@media (max-width: 639px) { .bt-link { border-radius: 20px; } }
-
-/* Reviews marquee: one-line titles so the tiles stay clear of the copy below,
-   even when a review has a long title (2026-12-20). */
-.bt-marquee { top: 20px; }
-.bt-review { grid-template-columns: minmax(0, 1fr); }
-.bt-review-title {
-  display: block;
-  min-height: 0;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  -webkit-line-clamp: unset;
-  min-width: 0;
-}
-
-/* Touch screens show the link line all the time, so the copy sits higher and used to cover the
-   bottom of the picture above it. The tile grows and the picture fades out before the copy starts. */
-@media (max-width: 719px) {
-  :is(.bt-card-updates, .bt-card-support, .bt-card-calendar, .bt-card-deals) .bt-link { min-height: 440px; }
-  .bt-card-recap .bt-link { min-height: 490px; } /* two-line title and a taller sheet */
-  :is(.bt-card-updates, .bt-card-support, .bt-card-calendar) .bt-visual { -webkit-mask-image: linear-gradient(to bottom, #000 176px, transparent 232px); mask-image: linear-gradient(to bottom, #000 176px, transparent 232px); }
-  .bt-card-recap .bt-visual { -webkit-mask-image: linear-gradient(to bottom, #000 214px, transparent 256px); mask-image: linear-gradient(to bottom, #000 214px, transparent 256px); }
+  .hm-bento *, .hm-bento *::before, .hm-bento *::after { transition-duration: 0ms !important; transition-delay: 0ms !important; }
+  .bt-light, .bt-needle-wrap { scale: none !important; rotate: none !important; }
 }

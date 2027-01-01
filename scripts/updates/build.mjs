@@ -1482,20 +1482,17 @@ function buildHomeRecap(html) {
   const block = `
         <li class="bt-card bt-card-recap">
           <a class="bt-link" href="https://avhishek.in/recap">
+            <span class="bt-light" aria-hidden="true"></span>
             <span class="bt-visual" aria-hidden="true">
-              <span class="bt-recap-sheet">
-                <span class="bt-recap-month">${esc(month)}</span>
-                <span class="bt-recap-total"><strong>${stats.total}</strong> changes</span>
-                <span class="bt-recap-rows">
+              <span class="bt-gauge" data-bt-gauge data-total="${stats.total}" data-month="${esc(month)}">
+                <span class="bt-recap-rows" hidden>
 ${rows}
                 </span>
               </span>
             </span>
             <span class="bt-copy">
-              <span class="bt-icon" aria-hidden="true"><svg data-la="dots" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
               <span class="bt-title">Monthly recap: ${esc(month)}</span>
               <span class="bt-text">Every launch, devaluation and offer of the month on one page, plus what changes next month.</span>
-              <span class="bt-go">Read the ${esc(month.split(" ")[0])} recap${ARROW_SVG}</span>
             </span>
           </a>
         </li>

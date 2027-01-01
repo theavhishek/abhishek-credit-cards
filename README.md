@@ -214,6 +214,8 @@ The envelope newsletter signup on [/updates](https://avhishek.in/updates) is por
 
 The devaluation calendar on the Devaluations tab of [/updates](https://avhishek.in/updates?view=devaluations), the Date filter calendar on /updates and the updates calendar tile on the homepage are ported from the subscription-calendar component by [Rare UI](https://rareui.com) (© 2026 Swami Malode, MIT + Commons Clause + Attribution).
 
+The card style of the homepage “What’s new” section (lit card edges, the review checklist, updates inbox, recap gauge, bank support palette and deals pipeline) is adapted from Bento 03 in [Blank by Craftwork](https://craftwork.design/components/blank/bento-03) (© 2026 Craftwork, [Craftwork License](https://craftwork.design/license#components)), rebuilt in plain CSS and JavaScript.
+
 ## Independence and accuracy
 
 avhishek.in is maintained independently by Abhishek Meena. It is not affiliated with, endorsed by or sponsored by any bank, card issuer or payment network it mentions, and nothing on it is financial advice. Some pages may carry affiliate links on their “Apply” buttons and the “Card offers” banners shown across the site, as explained in the [disclaimer](https://avhishek.in/disclaimer).
