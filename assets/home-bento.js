@@ -42,22 +42,67 @@
     io.observe(el);
   };
 
-  /* 1. Card reviews checklist, built from the hidden "Latest reviews" row so it stays in sync with the reviews build. */
+  /* 1. Card reviews checklist, built from the hidden "Latest reviews" row so it stays in sync with the reviews build.
+     Five rows at a time; after the newest five tick, every other review rolls in at the bottom, ticks and lifts,
+     so the card works through all the reviews and starts again. */
   const checks = root.querySelector("[data-bt-checks]");
-  const reviews = [...document.querySelectorAll("#hm-reviews .hm-review")].slice(0, 5).map((a) => {
+  const allReviews = [...document.querySelectorAll("#hm-reviews .hm-review")].map((a) => {
     const img = a.querySelector(".hm-review-media img");
     return { title: ((a.querySelector(".hm-review-title") || {}).textContent || "").trim(), src: img ? img.getAttribute("src") : "" };
-  }).filter((r) => r.title).reverse(); // oldest at the top, so the newest ticks last and lifts off the stack
-  if (checks && reviews.length) {
+  }).filter((r) => r.title);
+  if (checks && allReviews.length) {
+    const SHOW = Math.min(5, allReviews.length);
     const CASCADE = [12, -12, 28, 0, 20, -4];
-    checks.innerHTML = reviews.map((r, k) => `<span class="bt-check" style="margin-left:${CASCADE[k % CASCADE.length]}px;--d:${k * 60}ms"><span class="bt-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" pathLength="1" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${r.src ? `<img src="${esc(r.src)}" alt="" width="40" height="24" loading="lazy" decoding="async">` : ""}<span>${esc(r.title)}</span></span>`).join("");
-    const rows = [...checks.children];
+    const box = '<span class="bt-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" pathLength="1" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    const make = (r) => {
+      const el = document.createElement("span");
+      el.className = "bt-check";
+      el.style.marginLeft = `${CASCADE[made++ % CASCADE.length]}px`; // each row keeps its own indent as it moves up
+      el.innerHTML = `${box}${r.src ? `<img src="${esc(r.src)}" alt="" width="64" height="38" loading="lazy" decoding="async">` : ""}<span>${esc(r.title)}</span>`;
+      return el;
+    };
+    let made = 0;
+    // Newest five, oldest of them on top, so the newest ticks last.
+    allReviews.slice(0, SHOW).reverse().forEach((r, k) => { const el = make(r); el.style.setProperty("--d", `${k * 60}ms`); checks.appendChild(el); });
+    let next = SHOW % allReviews.length;
+    const roll = async () => {
+      const rows = [...checks.children];
+      const gone = rows[0];
+      gone.style.opacity = "0";
+      gone.style.translate = "0 -12px";
+      await wait(320);
+      const before = new Map(rows.map((el) => [el, el.getBoundingClientRect().top]));
+      const fresh = make(allReviews[next]);
+      next = (next + 1) % allReviews.length;
+      gone.remove();
+      checks.appendChild(fresh);
+      rows.slice(1).forEach((el) => {
+        el.classList.remove("is-current");
+        const dy = before.get(el) - el.getBoundingClientRect().top;
+        el.style.transition = "none";
+        el.style.translate = `0 ${dy}px`;
+      });
+      fresh.style.transition = "none";
+      fresh.style.opacity = "0";
+      fresh.style.translate = "0 16px";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        rows.slice(1).concat(fresh).forEach((el) => { el.style.transition = ""; el.style.translate = ""; el.style.opacity = ""; });
+        setTimeout(() => fresh.classList.add("is-checked", "is-current"), 350);
+      }));
+    };
     inView(checks, async () => {
       checks.classList.add("is-in");
       await wait(500);
+      const rows = [...checks.children];
       for (let k = 0; k < rows.length; k += 1) {
         rows.forEach((el, j) => { el.classList.toggle("is-checked", j <= k); el.classList.toggle("is-current", j === k); el.style.setProperty("--d", "0ms"); });
         if (k < rows.length - 1) await wait(550);
+      }
+      if (reduce || allReviews.length <= SHOW) return;
+      for (;;) {
+        await wait(2600);
+        await whenLive();
+        await roll();
       }
     });
   }
@@ -353,6 +398,7 @@
 
   // Rare UI subscription-calendar look (https://rareui.com, © 2026 Swami Malode, MIT + Commons Clause +
   // Attribution): day tiles with the first post's logo and a dot per post, coloured by category.
+  // Beside it, a panel shows the posts of the lit day; the light walks back through the month's posting days.
   function buildCalendar(items) {
     const cal = root.querySelector("[data-bt-cal]");
     if (!cal) return;
@@ -369,26 +415,56 @@
     const lead = (first.getDay() + 6) % 7; // weeks start on Monday
     const count = new Date(y, m, 0).getDate();
     const cellCount = Math.ceil((lead + count) / 7) * 7;
-    const sel = Number(latest.slice(8));
-    // Only the three weeks up to the latest post's week, so the tile stays compact.
-    const selRow = Math.floor((lead + sel - 1) / 7);
-    const fromRow = Math.max(0, selRow - 2);
     let cells = "";
-    for (let k = fromRow * 7; k < Math.min(cellCount, (selRow + 1) * 7); k += 1) {
+    for (let k = 0; k < cellCount; k += 1) {
       const d = k - lead + 1;
       if (d < 1 || d > count) { cells += '<span class="bt-cal-blank"></span>'; continue; }
       const list = (byDay.get(d) || []).slice().reverse();
       const withLogo = list.find((i) => i.tile && i.tile.logo);
       const logo = withLogo ? `<img class="bt-cal-logo" src="${esc(withLogo.tile.logo)}" alt="" width="15" height="15" loading="lazy" decoding="async"${withLogo.tile.invertOnDark ? " data-invert-dark" : ""}>` : "";
       const dots = list.slice(0, 3).map((i) => `<i data-cat="${esc(LABELS[i.category] ? i.category : "news")}"></i>`).join("");
-      cells += `<span class="bt-cal-day${list.length ? " has-items" : ""}${d === sel ? " is-sel" : ""}">${logo}${dots ? `<span class="bt-cal-dots">${dots}</span>` : ""}<span class="bt-cal-num">${String(d).padStart(2, "0")}</span></span>`;
+      cells += `<span class="bt-cal-day${list.length ? " has-items" : ""}" data-day="${d}" style="--i:${k}">${logo}${dots ? `<span class="bt-cal-dots">${dots}</span>` : ""}<span class="bt-cal-num">${String(d).padStart(2, "0")}</span></span>`;
     }
     const posts = [...byDay.values()].reduce((n, l) => n + l.length, 0);
     const month = first.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-    cal.innerHTML = `<span class="bt-panel is-lit"><span class="bt-cal-top"><span class="bt-cal-month">${month} <span>${y}</span></span><span class="bt-cal-sum"><span>This month</span><b>${posts} ${posts === 1 ? "update" : "updates"}</b></span></span><span class="bt-cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></span><span class="bt-cal-days">${cells}</span></span>`;
+    const monthLong = first.toLocaleDateString("en-US", { month: "short" });
+    cal.innerHTML = `<span class="bt-cal-wrap"><span class="bt-panel is-lit bt-cal-panel"><span class="bt-cal-top"><span class="bt-cal-month">${month} <span>${y}</span></span><span class="bt-cal-sum"><span>This month</span><b>${posts} ${posts === 1 ? "update" : "updates"}</b></span></span><span class="bt-cal-week"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></span><span class="bt-cal-days">${cells}</span></span><span class="bt-panel bt-spot"><span class="bt-spot-date" data-spot-date></span><span class="bt-spot-list" data-spot-list></span></span></span>`;
     const link = root.querySelector("[data-bt-cal-link]");
-    if (link) link.href = `https://avhishek.in/updates?date=${latest}`;
-    [...cal.querySelectorAll(".bt-cal-days > span")].forEach((el, k) => el.style.setProperty("--i", k));
-    if (reduce) cal.classList.add("is-in"); else inView(cal, () => cal.classList.add("is-in"), 0.3);
+    const days = [...byDay.keys()].sort((p, q) => q - p); // newest first
+    const spotDate = cal.querySelector("[data-spot-date]");
+    const spotList = cal.querySelector("[data-spot-list]");
+    const spot = cal.querySelector(".bt-spot");
+    const short = { devaluation: "Devaluation", revaluation: "Revaluation", launch: "Launch", cashback: "Cashback", "spend-offer": "Offer", announcement: "News" };
+    const show = (d) => {
+      cal.querySelectorAll(".bt-cal-day.is-sel").forEach((el) => el.classList.remove("is-sel"));
+      const cell = cal.querySelector(`[data-day="${d}"]`);
+      if (cell) cell.classList.add("is-sel");
+      const list = byDay.get(d) || [];
+      const wd = new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "short" });
+      spotDate.innerHTML = `<b>${d} ${monthLong}</b><span>${wd} · ${list.length} ${list.length === 1 ? "post" : "posts"}</span>`;
+      spotList.innerHTML = list.slice(0, 3).map((i) => {
+        const cat = LABELS[i.category] ? i.category : "news";
+        const lg = i.tile && i.tile.logo;
+        return `<span class="bt-spot-item" data-cat="${esc(cat)}">${lg ? `<span class="bt-avatar"><img src="${esc(lg)}" alt="" width="16" height="16" loading="lazy" decoding="async"></span>` : '<span class="bt-avatar is-text">a.</span>'}<span class="bt-spot-text"><em>${esc(short[i.category] || (i.type === "offer" ? "Offer" : "News"))}</em><span>${esc(i.title)}</span></span></span>`;
+      }).join("") + (list.length > 3 ? `<span class="bt-spot-more">+${list.length - 3} more</span>` : "");
+      if (link) link.href = `https://avhishek.in/updates?date=${latest.slice(0, 8)}${String(d).padStart(2, "0")}`;
+    };
+    show(days[0]);
+    const swap = async (d) => {
+      spot.classList.add("is-swap");
+      await wait(220);
+      show(d);
+      spot.classList.remove("is-swap");
+    };
+    if (reduce) { cal.classList.add("is-in"); return; }
+    inView(cal, async () => {
+      cal.classList.add("is-in");
+      if (days.length < 2) return;
+      for (let n = 1; ; n = (n + 1) % days.length) {
+        await wait(n === 1 ? 3200 : 2600);
+        await whenLive();
+        await swap(days[n]);
+      }
+    }, 0.3);
   }
 })();
