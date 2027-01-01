@@ -510,18 +510,38 @@ html[data-theme="dark"] .ex-axr-win img { padding: 0; }
   position: absolute; left: 0; top: 0;
   width: 22px; height: 22px;
   color: var(--ex-accent);
-  offset-path: path("M60 82Q200 -8 340 82");
-  offset-rotate: auto 90deg;
-  offset-distance: 0%;
+  transform: translate(189.1px, 26.0px) rotate(90.0deg);
   opacity: 0;
-  animation: ex-axr-fly 3s cubic-bezier(.45,0,.35,1) infinite;
+  /* Moves with transform keyframes (worked out from the arc) rather than
+     offset-path, which iPhone Safari drew at the corner. */
+  animation: ex-axr-fly 3s linear infinite, ex-axr-move 3s linear infinite;
 }
 .ex-axr-plane svg { display: block; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.2)); }
 @keyframes ex-axr-fly {
-  0% { offset-distance: 12%; opacity: 0; }
-  10% { opacity: 1; }
-  58% { opacity: 1; }
-  66%, 100% { offset-distance: 88%; opacity: 0; }
+  0% { opacity: 0; }
+  10%, 58% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+/* The plane's path along M60 82 Q200 -8 340 82 (12% to 88% of the arc), eased like cubic-bezier(.45,0,.35,1). */
+@keyframes ex-axr-move {
+  0.00% { transform: translate(80.1px, 53.2px) rotate(63.4deg); }
+  4.12% { transform: translate(81.5px, 52.5px) rotate(63.7deg); }
+  8.25% { transform: translate(86.4px, 50.2px) rotate(64.8deg); }
+  12.38% { transform: translate(95.8px, 46.0px) rotate(66.8deg); }
+  16.50% { transform: translate(111.3px, 39.9px) rotate(70.4deg); }
+  20.62% { transform: translate(134.1px, 32.9px) rotate(75.9deg); }
+  24.75% { transform: translate(163.5px, 27.5px) rotate(83.3deg); }
+  28.88% { transform: translate(195.3px, 26.1px) rotate(91.7deg); }
+  33.00% { transform: translate(223.9px, 28.8px) rotate(99.1deg); }
+  37.12% { transform: translate(246.5px, 33.6px) rotate(104.8deg); }
+  41.25% { transform: translate(263.6px, 38.8px) rotate(108.9deg); }
+  45.38% { transform: translate(276.2px, 43.5px) rotate(111.8deg); }
+  49.50% { transform: translate(285.2px, 47.2px) rotate(113.8deg); }
+  53.62% { transform: translate(291.3px, 50.0px) rotate(115.2deg); }
+  57.75% { transform: translate(295.3px, 51.9px) rotate(116.0deg); }
+  61.88% { transform: translate(297.4px, 53.0px) rotate(116.5deg); }
+  66.00% { transform: translate(298.1px, 53.3px) rotate(116.6deg); }
+  100% { transform: translate(298.1px, 53.3px) rotate(116.6deg); }
 }
 
 @media (min-width: 900px) {
@@ -536,5 +556,5 @@ html[data-theme="dark"] .ex-axr-win img { padding: 0; }
   .ex-axr { scale: 0.8; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ex-axr-plane { opacity: 1; offset-distance: 50%; }
+  .ex-axr-plane { opacity: 1; transform: translate(189.1px, 26.0px) rotate(90.0deg); }
 }
