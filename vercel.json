@@ -74,6 +74,12 @@
       "permanent": false
     },
     {
+      "source": "/apply-scapia",
+      "has": [{ "type": "host", "value": "avhishek\\.in" }],
+      "destination": "https://apply.scapia.cards/landing_page?referral_code=cdcdc1",
+      "permanent": false
+    },
+    {
       "source": "/social",
       "has": [{ "type": "host", "value": "avhishek\\.in" }],
       "destination": "/links",
